@@ -804,6 +804,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   }
   .aas-code-trace .ct-at {
     margin-left: auto;
+    white-space: nowrap;
     color: var(--aas-muted);
     font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
     font-size: 0.78em;
@@ -815,7 +816,9 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     padding-block: 0.12em;
   }
   .aas-code-trace.has-address .ct-var > .ct-value {
-    min-width: 4.4em;
+    min-width: 3.7em;
+    padding-inline: 0.35em;
+    white-space: nowrap;
   }
   .aas-code-trace .ct-value.is-followed {
     outline: 0.13em solid var(--aas-role-trace);

@@ -21,7 +21,7 @@ const { trace, table, slide = false, inside = false } = Astro.props;
 const { starts, rows } = loopTable(trace, table);
 ---
 
-<div class:list={['aas-loop-table', slide && !inside && 'is-slide', inside && 'is-inside']} data-lt>
+<div class:list={['aas-loop-table', slide && !inside && 'is-slide', inside && 'is-inside', starts.length > 10 && 'is-long']} data-lt>
   <table>
     <thead>
       <tr>
@@ -93,6 +93,11 @@ const { starts, rows } = loopTable(trace, table);
     font-size: 1em;
     text-align: center;
     white-space: nowrap;
+  }
+  /* 열이 많으면 칸을 좁혀 옆으로 밀지 않고 다 보이게 한다. */
+  .aas-loop-table.aas-loop-table.is-long :is(th, td) {
+    min-width: 3.6em;
+    padding-inline: 0.3em;
   }
   .aas-loop-table.aas-loop-table tbody tr:last-child > * {
     border-bottom: 0;

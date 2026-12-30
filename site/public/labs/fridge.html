@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>냉장고 지킴이 화면 설계</title>
+<style>
+  body { max-width: 34rem; margin: 0 auto; padding: 1rem; color: #222; background: #fff; font: 16px/1.5 system-ui, sans-serif; }
+  h1 { margin: 0; font-size: 1.3rem; }
+  .today { margin: 0 0 0.8rem; color: #666; font-size: 0.9rem; }
+  form { display: flex; gap: 0.4rem; }
+  input, button { box-sizing: border-box; padding: 0.4rem 0.6rem; border: 1px solid #bbb; border-radius: 0.4rem; font: inherit; }
+  #name { flex: 1; min-width: 0; }
+  button { background: #fff; cursor: pointer; }
+  form button { border-color: #222; background: #222; color: #fff; }
+  #error { min-height: 1.5rem; margin: 0.2rem 0; color: #b3261e; font-size: 0.9rem; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0; border-top: 1px solid #ddd; }
+  li b { flex: 1; }
+  li button { padding: 0.1rem 0.6rem; }
+  .soon { color: #b3261e; font-weight: 700; }
+</style>
+</head>
+<body>
+  <h1>냉장고 지킴이</h1>
+  <p class="today">오늘은 5월 17일입니다</p>
+  <form id="add" novalidate>
+    <input id="name" placeholder="이름 (예: 우유)" aria-label="이름">
+    <input id="date" type="date" min="2027-05-17" value="2027-05-20" aria-label="유통기한">
+    <button>넣기</button>
+  </form>
+  <p id="error" role="alert"></p>
+  <ul id="list"></ul>
+  <script>
+    // 화면 설계라서 저장하지 않는다. 새로 고치면 처음으로 돌아간다.
+    const today = new Date('2027-05-17');
+    let foods = [
+      { name: '우유', date: '2027-05-18' },
+      { name: '두부', date: '2027-05-21' },
+      { name: '김치', date: '2027-08-01' },
+    ];
+    const left = (food) => Math.round((new Date(food.date) - today) / 86400000);
+
+    function draw() {
+      foods.sort((a, b) => left(a) - left(b));
+      list.replaceChildren(...foods.map((food) => {
+        const row = document.createElement('li');
+        const name = document.createElement('b');
+        const days = document.createElement('span');
+        const eat = document.createElement('button');
+        name.textContent = food.name;
+        days.textContent = left(food) === 0 ? '오늘까지' : `${left(food)}일 남음`;
+        days.className = left(food) <= 3 ? 'soon' : '';
+        eat.textContent = '먹음';
+        eat.onclick = () => { foods = foods.filter((other) => other !== food); draw(); };
+        row.append(name, days, eat);
+        return row;
+      }));
+      if (foods.length === 0) list.textContent = '냉장고가 비었습니다';
+    }
+
+    const list = document.getElementById('list');
+    const error = document.getElementById('error');
+    document.getElementById('add').onsubmit = (event) => {
+      event.preventDefault();
+      const name = document.getElementById('name');
+      const date = document.getElementById('date');
+      const food = { name: name.value.trim(), date: date.value };
+      if (!food.name) error.textContent = '이름을 적어 주세요';
+      else if (!food.date) error.textContent = '유통기한을 골라 주세요';
+      else if (left(food) < 0) error.textContent = '이미 지난 날짜입니다';
+      else { foods.push(food); error.textContent = ''; name.value = ''; draw(); }
+    };
+    draw();
+  </script>
+</body>
+</html>

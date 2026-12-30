@@ -1,0 +1,70 @@
+{
+ "file": "src/topic-01-intro/05_truncate/truncate.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n\n    age = 21.9;\n    printf(\"%d\\n\", age);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "21"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "21"
+      }
+     ]
+    }
+   ],
+   "out": "21\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "21"
+      }
+     ]
+    }
+   ],
+   "out": "21\n"
+  }
+ ]
+}

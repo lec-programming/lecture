@@ -15,6 +15,7 @@ import helloTrace from '@aas-data/traces/topic-01-intro/hello.json';
 import commentsTrace from '@aas-data/traces/topic-01-intro/comments.json';
 import variablesTrace from '@aas-data/traces/topic-01-intro/variables.json';
 import dataTypesTrace from '@aas-data/traces/topic-01-intro/dataTypes.json';
+import truncateTrace from '@aas-data/traces/topic-01-intro/truncate.json';
 
 > 첫 주제입니다. 내가 쓴 글이 어떻게 **실행되는 프로그램**이 되는지 보고, 값을 담아
 > 두는 **변수**까지 배웁니다.
@@ -255,17 +256,7 @@ warning: ‘score’ is used uninitialized [-Wuninitialized]
 
 ### 정수 변수에 실수를 넣으면 \{#truncate}
 
-```c
-int age = 20;
-age = 21.9;
-printf("%d\n", age);
-```
-
-- 결과
-
-```console
-21
-```
+<CodeTrace trace={truncateTrace} />
 
 반올림하지 않고 **소수점 아래를 버립니다.** 오류도 경고도 나오지 않아서 모르고 지나치기
 쉽습니다. 타입은 주제 04에서 더 자세히 봅니다.

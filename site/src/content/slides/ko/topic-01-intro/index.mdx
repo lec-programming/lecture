@@ -15,6 +15,7 @@ import helloTrace from '@aas-data/traces/topic-01-intro/hello.json';
 import commentsTrace from '@aas-data/traces/topic-01-intro/comments.json';
 import variablesTrace from '@aas-data/traces/topic-01-intro/variables.json';
 import dataTypesTrace from '@aas-data/traces/topic-01-intro/dataTypes.json';
+import truncateTrace from '@aas-data/traces/topic-01-intro/truncate.json';
 
 {/* 작성 규칙은 docs/writing-rules.md의 "슬라이드 규칙"을 따른다. 코드와 출력은
     programming-code에서 실제로 돌린 것이다. 예제를 고치면 여기도 함께 고친다. */}
@@ -391,27 +392,14 @@ age = age + 1;
 <Slide class="compact">
 
 ### 무엇이 나올까요
+::sub[정수 변수에 실수를 넣었습니다]
 
-```c
-int age = 20;
-age = 21.9;
-printf("%d\n", age);
-```
+<CodeTrace trace={truncateTrace} slide>
 
-</Slide>
+반올림하지 않고 소수점 아래를 **버립니다.**  
+오류도 경고도 나오지 않아서 더 조심해야 합니다.
 
-<Slide class="compact">
-
-### 21입니다
-::sub[반올림하지 않고 소수점 아래를 버립니다]
-
-```console
-21
-```
-
-- 정수를 담는 자리에는 정수만 들어갑니다.
-- 오류도 경고도 나오지 않습니다.  
-  그래서 더 조심해야 합니다.
+</CodeTrace>
 
 </Slide>
 

@@ -110,11 +110,17 @@ const actions = [
       const to = box(target).getBoundingClientRect();
       const em = parseFloat(getComputedStyle(root).fontSize);
       const x1 = from.left + from.width / 2 - base.left;
-      const y1 = from.top - base.top;
+      const y1 = from.top - base.top - em * 0.25;
       const x2 = to.left + to.width / 2 - base.left;
-      const y2 = to.bottom - base.top + em * 0.25;
-      const mid = (y1 + y2) / 2;
-      line.setAttribute('d', `M${x1} ${y1}C${x1} ${mid} ${x2} ${mid} ${x2} ${y2 + em * 0.2}`);
+      const y2 = to.bottom - base.top + em * 0.3;
+      /* 위로, 옆으로, 다시 위로. 끝이 곧게 올라가야 화살촉과 어긋나지 않는다. */
+      const mid = y1 - em * 0.75;
+      const side = Math.sign(x2 - x1);
+      const r = Math.min(em * 0.6, Math.abs(x2 - x1) / 2);
+      line.setAttribute(
+        'd',
+        `M${x1} ${y1}Q${x1} ${mid} ${x1 + side * r} ${mid}H${x2 - side * r}Q${x2} ${mid} ${x2} ${mid - r}V${y2}`,
+      );
       head.setAttribute('d', `M${x2 - em * 0.4} ${y2 + em * 0.5}L${x2} ${y2}L${x2 + em * 0.4} ${y2 + em * 0.5}`);
     }
 
@@ -302,7 +308,7 @@ const actions = [
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    gap: 2.4em;
+    gap: 2.7em;
     padding: 0.9em 1em;
   }
   .aas-locker .lk-row {
@@ -516,6 +522,13 @@ const actions = [
     }
     .aas-locker .lk-row {
       gap: 1.6em;
+    }
+    /* 옆에 자리가 없으므로 문을 거의 직각으로만 연다. */
+    .aas-locker .lk-box {
+      perspective-origin: left;
+    }
+    .aas-locker .is-open .lk-door {
+      transform: rotateY(-95deg);
     }
     .aas-locker .lk-actions {
       border-top: 1px solid var(--aas-border);

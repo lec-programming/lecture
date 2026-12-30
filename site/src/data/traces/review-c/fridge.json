@@ -1,0 +1,1515 @@
+{
+ "file": "src/review-c/09_all/fridge.c",
+ "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Food {\n    char name[20];\n    int days;\n};\n\nint isUrgent(struct Food* food) {\n    return food->days <= 3;\n}\n\nint main(void) {\n    int count;\n    printf(\"몇 개? \");\n    scanf(\"%d\", &count);\n\n    struct Food* foods = malloc(count * sizeof(struct Food));\n    if (foods == NULL) {\n        return 1;\n    }\n    for (int i = 0; i < count; i++) {\n        scanf(\"%19s %d\", foods[i].name, &foods[i].days);\n    }\n    for (int i = 0; i < count; i++) {\n        if (isUrgent(&foods[i])) {\n            printf(\"%s %d일 남음\\n\", foods[i].name, foods[i].days);\n        }\n    }\n    free(foods);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "6356991",
+       "at": "0xfffffffffb0c"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? "
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\n"
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "?",
+       "days": "?"
+      },
+      {
+       "name": "?",
+       "days": "?"
+      },
+      {
+       "name": "?",
+       "days": "?"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "?",
+       "days": "?"
+      },
+      {
+       "name": "?",
+       "days": "?"
+      },
+      {
+       "name": "?",
+       "days": "?"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb1c"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "?",
+       "days": "?"
+      },
+      {
+       "name": "?",
+       "days": "?"
+      },
+      {
+       "name": "?",
+       "days": "?"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 23,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb1c"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "?",
+       "days": "?"
+      },
+      {
+       "name": "?",
+       "days": "?"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffb1c"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "?",
+       "days": "?"
+      },
+      {
+       "name": "?",
+       "days": "?"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 23,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffb1c"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "?",
+       "days": "?"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffb1c"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "?",
+       "days": "?"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 23,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffb1c"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ],
+   "gone": {
+    "i": "3"
+   }
+  },
+  {
+   "line": 25,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb18"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb18"
+      }
+     ]
+    },
+    {
+     "name": "isUrgent",
+     "vars": [
+      {
+       "name": "food",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb18"
+      }
+     ]
+    },
+    {
+     "name": "isUrgent",
+     "vars": [
+      {
+       "name": "food",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb18"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ],
+   "returned": "1"
+  },
+  {
+   "line": 27,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb18"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\nmilk 1일 남음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 25,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffb18"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\nmilk 1일 남음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffb18"
+      }
+     ]
+    },
+    {
+     "name": "isUrgent",
+     "vars": [
+      {
+       "name": "food",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12b8",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 1
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\nmilk 1일 남음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffb18"
+      }
+     ]
+    },
+    {
+     "name": "isUrgent",
+     "vars": [
+      {
+       "name": "food",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12b8",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 1
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\nmilk 1일 남음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffb18"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\nmilk 1일 남음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ],
+   "returned": "0"
+  },
+  {
+   "line": 25,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffb18"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\nmilk 1일 남음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffb18"
+      }
+     ]
+    },
+    {
+     "name": "isUrgent",
+     "vars": [
+      {
+       "name": "food",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12d0",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 2
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\nmilk 1일 남음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffb18"
+      }
+     ]
+    },
+    {
+     "name": "isUrgent",
+     "vars": [
+      {
+       "name": "food",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12d0",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 2
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\nmilk 1일 남음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffb18"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\nmilk 1일 남음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ],
+   "returned": "1"
+  },
+  {
+   "line": 27,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffb18"
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\nmilk 1일 남음\ntofu 3일 남음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 25,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\nmilk 1일 남음\ntofu 3일 남음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": [
+      {
+       "name": "\"milk\"",
+       "days": "1"
+      },
+      {
+       "name": "\"kimchi\"",
+       "days": "76"
+      },
+      {
+       "name": "\"tofu\"",
+       "days": "3"
+      }
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ],
+   "gone": {
+    "i": "3"
+   }
+  },
+  {
+   "line": 30,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\nmilk 1일 남음\ntofu 3일 남음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 31,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "foods",
+       "type": "struct Food *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb10",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 개? 3 milk 1 kimchi 76 tofu 3\nmilk 1일 남음\ntofu 3일 남음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Food [3]",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    }
+   ]
+  }
+ ]
+}

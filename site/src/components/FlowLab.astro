@@ -61,7 +61,11 @@ const places = [
     branch: Commit[] | null;
   }
 
-  const names = ['add-limit', 'add-hint', 'fix-typo'];
+  const works = [
+    { name: 'add-limit', messages: ['Add guess limit', 'Show guesses left'] },
+    { name: 'add-hint', messages: ['Add closer hint', 'Reword hint'] },
+    { name: 'fix-typo', messages: ['Fix typo in prompt', 'Fix spacing'] },
+  ];
 
   function setup(root: HTMLElement) {
     const get = (name: string) => root.querySelector<HTMLElement>(`[data-lk-${name}]`)!;
@@ -75,7 +79,8 @@ const places = [
     let made = 1;
     let lines: string[] = [];
 
-    const name = () => names[(round - 1) % names.length];
+    const work = () => works[(round - 1) % works.length];
+    const name = () => work().name;
     const say = (text: string, mean: string) => {
       get('say').textContent = text;
       get('mean').textContent = mean;
@@ -105,7 +110,8 @@ const places = [
       },
       commit() {
         local.branch!.push({ id: String((made += 1)), from: round });
-        lines.push('git commit -am "Add guess limit"');
+        const { messages } = work();
+        lines.push(`git commit -am "${messages[(local.branch!.length - 1) % messages.length]}"`);
         say('교정지에 고친 것을 남깁니다', '커밋마다 되돌아올 수 있는 자리가 하나 생깁니다');
       },
       push() {

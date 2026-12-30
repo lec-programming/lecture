@@ -131,8 +131,12 @@
 }
 
 /* PickQuiz. 카드를 겹쳐 두어 문제마다 높이가 같다. */
+.aas-locker.is-pick.is-slide .lb-cards {
+  font-size: 1.15em;
+}
 .aas-locker .lb-cards {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 .aas-locker .lb-cards > section {
   grid-area: 1 / 1;
@@ -278,7 +282,7 @@
 .aas-locker .lb-lane {
   position: relative;
   display: grid;
-  grid-template-columns: 5.8em minmax(0, 1fr);
+  grid-template-columns: 7em minmax(0, 1fr);
   align-items: center;
   height: 3.6em;
 }
@@ -288,6 +292,7 @@
   border: 1px solid transparent;
   border-radius: 0.3em;
   font-size: 0.9em;
+  white-space: nowrap;
 }
 .aas-locker.aas-locker .lb-lane.is-here > code {
   border-color: var(--aas-role-trace);

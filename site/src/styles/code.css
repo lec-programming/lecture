@@ -35,3 +35,8 @@ code {
 .aas-slide:not(.quote) blockquote p {
   margin: 0;
 }
+
+/* 코드 블록이나 창 바로 아래의 글이 붙어 보이지 않게 한다. */
+.aas-slide.compact :is(pre:only-of-type, .aas-screen) + p {
+  margin-top: 0.6em;
+}

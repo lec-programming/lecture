@@ -1,0 +1,60 @@
+---
+// site/public/labs/의 HTML 한 장을 창 안에 띄운다. 눌러 볼 수 있는 화면 설계를 보여 줄 때 쓴다(실습 2).
+//
+//   <Screen slide file="fridge.html" title="냉장고 지킴이" height="21em" />
+interface Props {
+  file: string;
+  title: string;
+  height?: string;
+  slide?: boolean;
+}
+const { file, title, height = '22em', slide = false } = Astro.props;
+const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/labs/${file}`;
+---
+
+<figure class:list={['aas-screen', slide && 'is-slide']}>
+  <figcaption><i></i><i></i><i></i><span>{title}</span><a href={src} target="_blank" rel="noopener">새 창으로 열기</a></figcaption>
+  <iframe {src} {title} loading="lazy" style={`height:${height}`}></iframe>
+</figure>
+
+<style>
+  .aas-screen {
+    width: 100%;
+    margin: 1.2rem 0;
+    overflow: hidden;
+    border: 1px solid var(--aas-border);
+    border-radius: 0.7rem;
+    background: var(--aas-panel);
+  }
+  .is-slide {
+    max-width: 44em;
+    margin: 0.4em 0;
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.4rem 0.8rem;
+    border-bottom: 1px solid var(--aas-border);
+    color: var(--aas-muted);
+    font-size: 0.85rem;
+  }
+  figcaption i {
+    width: 0.65rem;
+    height: 0.65rem;
+    border: 1px solid var(--aas-muted);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+  figcaption span {
+    flex: 1;
+    margin-left: 0.4rem;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: #fff;
+  }
+</style>

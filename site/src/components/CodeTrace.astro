@@ -833,11 +833,21 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   .aas-code-trace .ct-mark.is-plain {
     box-shadow: 0 0 0 0.09em rgb(255 255 255 / 45%);
   }
+  /* &age는 변수가 아니라 포인터 값이다. 포인터 변수와 같은 색을 쓰되 채우지 않는다. */
+  .aas-code-trace .ct-mark.is-address {
+    background: rgb(109 99 214 / 38%);
+    box-shadow: 0 0 0 0.14em #a79ff5;
+  }
+  .aas-code-trace .ct-mark.is-address .ct-mark.is-plain {
+    box-shadow: none;
+  }
   .aas-code-trace .ct-mark.is-pointer {
     background: #6d63d6;
     /* 앞의 *를 덮지 않게 위아래로만 넓힌다. */
     box-shadow: 0 0.1em 0 #6d63d6, 0 -0.1em 0 #6d63d6;
   }
+  .aas-code-trace .ct-mark.is-address,
+  .aas-code-trace .ct-mark.is-address span,
   .aas-code-trace .ct-mark.is-pointer,
   .aas-code-trace .ct-mark.is-pointer span {
     color: #fff !important;

@@ -85,6 +85,17 @@ warning: format ‘%d’ expects argument of type ‘int *’, but argument 2 ha
 주소를 담는 변수를 [[pointer|포인터]]라고 합니다. 타입 뒤에 `*`를 붙여 만듭니다. `int*`는
 "`int`의 포인터"라는 타입이고, 오류 메시지에는 `int *`로 띄어 나옵니다.
 
+`int` 변수 앞에 `&`를 붙이면 `int` 포인터가 됩니다. 그래서 `int* p`에 담을 수 있습니다.
+
+| 쓴 것 | 타입 | 무엇인가 |
+| --- | --- | --- |
+| `age` | `int` | `int` 변수 |
+| `&age` | `int*` | `int` 포인터 값, 곧 `age`의 주소 |
+| `p` | `int*` | 그 주소를 담는 `int` 포인터 변수 |
+
+`&age`는 변수가 아니라 값이라서 `&age = p;`처럼 다른 것을 넣을 수는 없습니다. `age`도 그대로 `int` 변수입니다. 이 문서의
+실행 화면은 포인터 변수를 보라색으로 채우고, `&age` 같은 포인터 값은 보라색 테두리로 표시합니다.
+
 <CodeTrace trace={pointerTrace} why={{ 7: 'age의 주소입니다', 8: 'p에 담긴 것도 같은 주소입니다', 9: 'p가 가리키는 곳으로 가서 값을 읽습니다' }} />
 
 `p`에는 `age`의 주소가 들어 있습니다. 이럴 때 `p`가 `age`를 **가리킨다**고 말합니다. `*p`는 그 주소로 가서 만나는
@@ -99,7 +110,7 @@ warning: format ‘%d’ expects argument of type ‘int *’, but argument 2 ha
 
 `*p`로 읽을 수도 있고 바꿀 수도 있습니다.
 
-<CodeTrace trace={writeThroughTrace} why={{ 7: 'p를 따라가서 age에 21을 넣었습니다', 8: 'age가 21입니다', 10: '*p는 age의 다른 이름입니다' }} />
+<CodeTrace trace={writeThroughTrace} why={{ 5: '&age는 int 포인터 값이라 p에 담깁니다', 7: 'p를 따라가서 age에 21을 넣었습니다', 8: 'age가 21입니다', 10: '*p는 age의 다른 이름입니다' }} />
 
 이름이 비슷한 다섯 가지를 한꺼번에 출력해 봅시다. 어느 것이 서로 같을까요?
 

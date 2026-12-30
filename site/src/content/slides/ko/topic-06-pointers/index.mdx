@@ -263,6 +263,33 @@ int* p = &age;
 
 <Slide class="compact">
 
+### &를 붙이면 int 포인터가 됩니다
+::sub[`int` 변수 `age`에 `&`를 붙이면?]
+
+<Flow slide height="7.4em">
+  <FlowCard tone="model" title="age" name="int 변수" note="20이 담겨 있습니다" mono center>
+    int
+  </FlowCard>
+  <FlowArrow label="& 붙이기" />
+  <FlowCard tone="trace" title="&age" name="int 포인터 값" note="age의 주소입니다" mono center>
+    int*
+  </FlowCard>
+  <FlowArrow label="담기" />
+  <FlowCard tone="tool" title="p" name="int 포인터 변수" note="그 주소를 담아 둡니다" mono center>
+    int*
+  </FlowCard>
+</Flow>
+
+<br/>
+
+- `&age`와 `p`는 타입이 `int*`로 같아서 `int* p = &age;`로 담습니다.
+- `&age`는 변수가 아니라 **값**이라서, `&age = p;`처럼 넣을 수는 없습니다.
+- `age`는 그대로 `int` 변수입니다.
+
+</Slide>
+
+<Slide class="compact">
+
 ### 포인터 만들고 따라가기
 ::sub[`*p`는 무엇일까요?]
 
@@ -348,7 +375,7 @@ int* p = &age;
 ### 포인터로 바꾸기
 ::sub[age에 직접 넣지 않았는데 바뀔까요?]
 
-<CodeTrace trace={writeThroughTrace} slide why={{ 7: 'p를 따라가서 age에 21을 넣었습니다', 8: 'age가 21입니다', 10: '*p는 age의 다른 이름입니다' }} />
+<CodeTrace trace={writeThroughTrace} slide why={{ 5: '&age는 int 포인터 값이라 p에 담깁니다', 7: 'p를 따라가서 age에 21을 넣었습니다', 8: 'age가 21입니다', 10: '*p는 age의 다른 이름입니다' }} />
 
 </Slide>
 

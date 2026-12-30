@@ -183,4 +183,16 @@ export const glossary = {
     label: { ko: '범위', en: 'Scope' },
     def: { ko: '변수를 쓸 수 있는 곳. 만든 줄부터 그 변수를 둘러싼 중괄호가 닫힐 때까지다.' },
   },
+  debugger: {
+    label: { ko: '디버거', en: 'Debugger' },
+    def: { ko: '프로그램을 한 줄씩 실행하며 변수의 값을 보여 주는 도구. 이 수업에서는 gdb를 쓰고 `F5`로 시작한다.' },
+  },
+  breakpoint: {
+    label: { ko: '중단점', en: 'Breakpoint' },
+    def: { ko: '실행하다가 멈출 줄에 해 두는 표시. 줄 번호 왼쪽에 빨간 점으로 보인다.' },
+  },
+  'call-stack': {
+    label: { ko: '호출 스택', en: 'Call stack' },
+    def: { ko: '지금 실행 중인 함수와 그 함수를 부르고 기다리는 함수들의 목록. 맨 위가 실행 중인 함수다.' },
+  },
 };

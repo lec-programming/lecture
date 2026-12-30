@@ -93,6 +93,10 @@ const color = (role: string) => `--tone:var(--aas-role-${role})`;
   .body.is-mono {
     font-size: 0.92em;
   }
+  /* 코드의 들여쓰기를 살린다. */
+  .is-mono .text {
+    white-space: pre;
+  }
   .is-center {
     align-items: center;
     letter-spacing: 0.04em;

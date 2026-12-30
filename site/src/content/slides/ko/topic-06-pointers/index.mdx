@@ -107,6 +107,23 @@ import writeThroughTrace from '@aas-data/traces/topic-06-pointers/writeThrough.j
 
 <Slide class="compact">
 
+### 파일을 보낼까요, 링크를 보낼까요
+::sub[친구가 내 보고서를 고쳐 주기로 했습니다]
+
+<Flow slide height="10.2em">
+  <FlowCard tone="eval" title="파일 보내기" name="내 보고서는 그대로" note="친구는 사본을 고쳤습니다" rows={[{ text: '친구가 받은 것', value: '사본' }, { text: '친구가 고친 것', value: '사본' }]} />
+  <FlowCard tone="tool" title="공유 링크 보내기" name="내 보고서가 바뀜" note="친구가 링크를 열어 원본을 고쳤습니다" rows={[{ text: '친구가 받은 것', value: '링크' }, { text: '친구가 고친 것', value: '원본', tone: 'trace' }]} />
+</Flow>
+
+<br/>
+
+- 지금까지 함수에는 **사본**을 보냈습니다.
+- 변수의 **링크**를 보내면 함수가 원본을 고칠 수 있습니다.
+
+</Slide>
+
+<Slide class="compact">
+
 ### 변수는 메모리에 있습니다
 ::sub[메모리에는 자리마다 번호가 있습니다]
 
@@ -263,10 +280,36 @@ int* p = &age;
 
 <Slide class="compact">
 
-### &를 붙이면 int 포인터가 됩니다
-::sub[`int` 변수 `age`에 `&`를 붙이면?]
+### 공유 문서로 생각해 봅시다
+::sub[링크를 복사해서 메모에 적어 둡니다]
 
-<Flow slide height="7.4em">
+<Flow slide height="7.8em">
+  <FlowCard tone="model" title="보고서" name="문서" note="내용이 들어 있습니다" monoTitle={false} center>
+    내용
+  </FlowCard>
+  <FlowArrow label="링크 복사" />
+  <FlowCard tone="trace" title="복사한 링크" name="문서가 있는 곳" note="문서의 내용은 아닙니다" monoTitle={false} mono center>
+    …/a1b2
+  </FlowCard>
+  <FlowArrow label="적어 두기" />
+  <FlowCard tone="tool" title="메모" name="링크를 적어 둔 곳" note="언제든 열 수 있습니다" monoTitle={false} mono center>
+    …/a1b2
+  </FlowCard>
+</Flow>
+
+<br/>
+
+- 메모에는 보고서가 아니라 **링크**가 적혀 있습니다.
+- 링크를 열면 **진짜 보고서**가 나오고, 거기서 고치면 보고서가 바뀝니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### &를 붙이면 int 포인터가 됩니다
+::sub[`&`는 '링크 복사'입니다]
+
+<Flow slide height="7.8em">
   <FlowCard tone="model" title="age" name="int 변수" note="20이 담겨 있습니다" mono center>
     int
   </FlowCard>
@@ -381,6 +424,24 @@ int* p = &age;
 
 <Slide class="compact">
 
+### 공유 문서와 견주면
+
+| 공유 문서 | C | 하는 일 |
+| --- | --- | --- |
+| 보고서 | `age` | 내용이 들어 있습니다 |
+| 링크 복사 | `&age` | 어디에 있는지 알아냅니다 |
+| 메모에 적기 | `int* p = &age;` | 그 주소를 담아 둡니다 |
+| 링크를 열어 읽기 | `*p` | 따라가서 값을 봅니다 |
+| 링크를 열어 고치기 | `*p = 21;` | 따라가서 값을 바꿉니다 |
+
+<br/>
+
+- 헷갈리면 `&`는 **링크 복사**, `*`는 **링크 열기**로 읽어 봅니다.
+
+</Slide>
+
+<Slide class="compact">
+
 ### 다섯 가지를 구별합니다
 ::sub[무엇이 나올까요?]
 
@@ -438,8 +499,10 @@ error: invalid type argument of unary ‘*’ (have ‘int’)
 
 <br/>
 
-- `p`에는 **주소**를 넣습니다.
-- `*p`에는 **값**을 넣습니다.
+- `p`에는 **주소**를 넣습니다.  
+  메모에 다른 링크를 적는 것과 같습니다.
+- `*p`에는 **값**을 넣습니다.  
+  링크를 열어 문서를 고치는 것과 같습니다.
 
 </Slide>
 
@@ -508,7 +571,7 @@ error: initialization of ‘int *’ from incompatible pointer type ‘double *�
 <Slide class="compact">
 
 ### 아직 가리킬 곳이 없으면 NULL
-::sub[비어 있다는 표시입니다]
+::sub[메모에 아직 링크를 적지 않은 것과 같습니다]
 
 <CodeTrace trace={nullCheckTrace} slide>
 
@@ -588,6 +651,7 @@ error: initialization of ‘int *’ from incompatible pointer type ‘double *�
 
 | | 값을 넘기기 | 주소를 넘기기 |
 | --- | --- | --- |
+| 문서라면 | 파일 보내기 | 링크 보내기 |
 | 부르기 | `addOne(score)` | `addOne(&score)` |
 | 매개변수 | `int number` | `int* number` |
 | 바꾸기 | `number = number + 1` | `*number = *number + 1` |

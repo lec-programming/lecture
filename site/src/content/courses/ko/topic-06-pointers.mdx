@@ -45,6 +45,10 @@ import writeThroughTrace from '@aas-data/traces/topic-06-pointers/writeThrough.j
 그대로 5 3이 나옵니다. 함수 안의 `a`와 `b`는 `left`와 `right`의 값을 복사한 다른 변수입니다. `return`으로 돌려줄 수
 있는 값도 하나뿐이라, 다른 방법이 필요합니다.
 
+친구가 내 보고서를 고쳐 준다고 해 봅시다. **파일**을 보내면 친구는 사본을 고치고 내 보고서는 그대로입니다. **공유 링크**를
+보내면 친구가 원본을 열어 고치므로 내 보고서가 바뀝니다. 지금까지 함수에는 사본을 보낸 셈입니다. 이번에는 변수의 링크를
+보내는 방법을 배웁니다.
+
 변수는 [[memory|메모리]]에 놓이고, 메모리에는 자리마다 번호가 있습니다. 이 번호를 [[address|주소]]라고 합니다. 아파트의
 호수처럼, 안에 담긴 것과는 다른 정보입니다. 변수 앞에 `&`를 붙이면 주소를 얻습니다.
 
@@ -85,6 +89,9 @@ warning: format ‘%d’ expects argument of type ‘int *’, but argument 2 ha
 주소를 담는 변수를 [[pointer|포인터]]라고 합니다. 타입 뒤에 `*`를 붙여 만듭니다. `int*`는
 "`int`의 포인터"라는 타입이고, 오류 메시지에는 `int *`로 띄어 나옵니다.
 
+공유 문서로 생각하면 쉽습니다. 보고서의 링크를 복사해 메모에 적어 두면, 메모에는 보고서가 아니라 보고서가 **어디 있는지**가
+적힙니다. 그 링크를 열면 진짜 보고서가 나옵니다. `&`는 링크 복사, 포인터는 링크를 적어 둔 메모, `*`는 링크 열기입니다.
+
 `int` 변수 앞에 `&`를 붙이면 `int` 포인터가 됩니다. 그래서 `int* p`에 담을 수 있습니다.
 
 | 쓴 것 | 타입 | 무엇인가 |
@@ -112,6 +119,16 @@ warning: format ‘%d’ expects argument of type ‘int *’, but argument 2 ha
 
 <CodeTrace trace={writeThroughTrace} why={{ 5: '&age는 int 포인터 값이라 p에 담깁니다', 7: 'p를 따라가서 age에 21을 넣었습니다', 8: 'age가 21입니다', 10: '*p는 age의 다른 이름입니다' }} />
 
+공유 문서와 견주면 이렇습니다.
+
+| 공유 문서 | C | 하는 일 |
+| --- | --- | --- |
+| 보고서 | `age` | 내용이 들어 있습니다 |
+| 링크 복사 | `&age` | 어디에 있는지 알아냅니다 |
+| 메모에 적기 | `int* p = &age;` | 그 주소를 담아 둡니다 |
+| 링크를 열어 읽기 | `*p` | 따라가서 값을 봅니다 |
+| 링크를 열어 고치기 | `*p = 21;` | 따라가서 값을 바꿉니다 |
+
 이름이 비슷한 다섯 가지를 한꺼번에 출력해 봅시다. 어느 것이 서로 같을까요?
 
 <CodeTrace trace={namesTrace} why={{ 7: '담긴 값', 8: 'value가 있는 곳', 9: 'p에 담긴 것, 곧 value의 주소', 10: 'p가 가리키는 곳의 값', 11: 'p도 변수라서 자기 주소가 있습니다' }} />
@@ -128,7 +145,8 @@ warning: format ‘%d’ expects argument of type ‘int *’, but argument 2 ha
 
 <CodeTrace trace={copyThroughTrace} why={{ 8: 'b의 값 2를 a에 복사했습니다', 9: 'p는 아직 a를 가리킵니다', 10: 'b는 그대로입니다' }} />
 
-`p`에는 주소를 넣고, `*p`에는 값을 넣습니다. 포인터끼리 넣으면 주소가 복사되어 둘이 같은 변수를 가리킵니다.
+`p`에는 주소를 넣고, `*p`에는 값을 넣습니다. 메모에 다른 링크를 적는 것과, 링크를 열어 문서를 고치는 것의 차이입니다.
+포인터끼리 넣으면 주소가 복사되어 둘이 같은 변수를 가리킵니다.
 
 <CodeTrace trace={twoPointersTrace} why={{ 6: '주소를 복사했으니 q도 coins를 가리킵니다', 9: '변수는 하나뿐이라 모두 2입니다', 10: 'q로 바꿔도', 11: '모두 4가 됩니다' }} />
 
@@ -193,6 +211,7 @@ error: initialization of ‘int *’ from incompatible pointer type ‘double *�
 
 | | 값을 넘기기 | 주소를 넘기기 |
 | --- | --- | --- |
+| 문서라면 | 파일 보내기 | 링크 보내기 |
 | 부르기 | `addOne(score)` | `addOne(&score)` |
 | 매개변수 | `int number` | `int* number` |
 | 바꾸기 | `number = number + 1` | `*number = *number + 1` |

@@ -44,7 +44,13 @@ export const site = {
         href: '/course/',
         name: { ko: '강의' },
         description: { ko: '주제별 강의 문서<br>첫 프로그램부터 포인터, 연결 리스트까지' },
-        tags: ['C', 'AI 에이전트'],
+        tags: ['C'],
+      },
+      {
+        href: '/course/category/labs/',
+        name: { ko: 'AI 에이전트와 프로젝트 실습' },
+        description: { ko: 'AI에게 일을 맡기고 확인하는 방법<br>설계부터 GitHub에 공개하기까지' },
+        tags: ['AI 에이전트', 'GitHub'],
       },
       {
         href: '/slides/',

@@ -223,4 +223,12 @@ export const glossary = {
     label: { ko: '널 문자', en: 'Null character' },
     def: { ko: '문자열의 끝을 알리는 글자 `\\0`. 아스키 코드는 0이고 화면에 나오지 않는다.' },
   },
+  struct: {
+    label: { ko: '구조체', en: 'Structure' },
+    def: { ko: '함께 다니는 값을 하나로 묶은 타입. `struct Monster { … };`처럼 어떤 칸이 있는지 정하고, 변수를 만들어 쓴다.' },
+  },
+  member: {
+    label: { ko: '멤버', en: 'Member' },
+    def: { ko: '구조체를 이루는 칸 하나. `slime.hp`처럼 점으로 고르고, 포인터에서는 `p->hp`로 고른다.' },
+  },
 };

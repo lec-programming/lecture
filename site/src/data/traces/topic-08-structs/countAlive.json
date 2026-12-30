@@ -1,0 +1,525 @@
+{
+ "file": "src/topic-08-structs/05_array/countAlive.c",
+ "code": "#include <stdio.h>\n\nstruct Monster {\n    char name[8];\n    int hp;\n    int attack;\n};\n\nint main(void) {\n    struct Monster party[3] = {\n        {\"slime\", 30, 5}, {\"bat\", 0, 3}, {\"wolf\", 45, 9}\n    };\n    int alive = 0;\n\n    for (int i = 0; i < 3; i++) {\n        if (party[i].hp > 0) {\n            alive++;\n        }\n    }\n    printf(\"%d\\n\", alive);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "0",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "0",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ]
+      },
+      {
+       "name": "alive",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "0",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ]
+      },
+      {
+       "name": "alive",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "0",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ]
+      },
+      {
+       "name": "alive",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "0",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ]
+      },
+      {
+       "name": "alive",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "0",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ]
+      },
+      {
+       "name": "alive",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "0",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ]
+      },
+      {
+       "name": "alive",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "0",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ]
+      },
+      {
+       "name": "alive",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "0",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ]
+      },
+      {
+       "name": "alive",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "0",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ]
+      },
+      {
+       "name": "alive",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "0",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ]
+      },
+      {
+       "name": "alive",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "i": "3"
+   }
+  },
+  {
+   "line": 20,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "0",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ]
+      },
+      {
+       "name": "alive",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "2\n"
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "0",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ]
+      },
+      {
+       "name": "alive",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "2\n"
+  }
+ ]
+}

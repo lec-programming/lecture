@@ -1,0 +1,200 @@
+{
+ "file": "src/topic-08-structs/03_copy/copyMonster.c",
+ "code": "#include <stdio.h>\n\nstruct Monster {\n    char name[8];\n    int hp;\n    int attack;\n};\n\nint main(void) {\n    struct Monster first = {\"slime\", 30, 5};\n    struct Monster second = first;\n\n    second.hp = 50;\n    second.name[0] = 'S';\n    printf(\"%s %d\\n\", first.name, first.hp);\n    printf(\"%s %d\\n\", second.name, second.hp);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "first",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "first",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      },
+      {
+       "name": "second",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "first",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      },
+      {
+       "name": "second",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "50",
+        "attack": "5"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "first",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      },
+      {
+       "name": "second",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"Slime\"",
+        "hp": "50",
+        "attack": "5"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "first",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      },
+      {
+       "name": "second",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"Slime\"",
+        "hp": "50",
+        "attack": "5"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\n"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "first",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      },
+      {
+       "name": "second",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"Slime\"",
+        "hp": "50",
+        "attack": "5"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\nSlime 50\n"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "first",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      },
+      {
+       "name": "second",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"Slime\"",
+        "hp": "50",
+        "attack": "5"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\nSlime 50\n"
+  }
+ ]
+}

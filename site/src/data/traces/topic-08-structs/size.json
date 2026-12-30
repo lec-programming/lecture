@@ -1,0 +1,101 @@
+{
+ "file": "src/topic-08-structs/13_size/size.c",
+ "code": "#include <stdio.h>\n\nstruct Item {\n    char grade;\n    int price;\n};\n\nint main(void) {\n    struct Item sword = {'A', 300};\n\n    printf(\"%zu\\n\", sizeof(sword.grade));\n    printf(\"%zu\\n\", sizeof(sword.price));\n    printf(\"%zu\\n\", sizeof(sword));\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sword",
+       "type": "struct Item",
+       "value": {
+        "grade": "'A'",
+        "price": "300"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sword",
+       "type": "struct Item",
+       "value": {
+        "grade": "'A'",
+        "price": "300"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "1\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sword",
+       "type": "struct Item",
+       "value": {
+        "grade": "'A'",
+        "price": "300"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "1\n4\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sword",
+       "type": "struct Item",
+       "value": {
+        "grade": "'A'",
+        "price": "300"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "1\n4\n8\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sword",
+       "type": "struct Item",
+       "value": {
+        "grade": "'A'",
+        "price": "300"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "1\n4\n8\n"
+  }
+ ]
+}

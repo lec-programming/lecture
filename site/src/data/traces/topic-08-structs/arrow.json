@@ -1,0 +1,213 @@
+{
+ "file": "src/topic-08-structs/07_pointer/arrow.c",
+ "code": "#include <stdio.h>\n\nstruct Monster {\n    char name[8];\n    int hp;\n    int attack;\n};\n\nint main(void) {\n    struct Monster slime = {\"slime\", 30, 5};\n    struct Monster* p = &slime;\n\n    (*p).hp = 20;\n    printf(\"%d\\n\", slime.hp);\n    p->hp = 10;\n    printf(\"%d\\n\", slime.hp);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       },
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       },
+       "at": "0xfffffffffaf8"
+      },
+      {
+       "name": "p",
+       "type": "struct Monster *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "20",
+        "attack": "5"
+       },
+       "at": "0xfffffffffaf8"
+      },
+      {
+       "name": "p",
+       "type": "struct Monster *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "20",
+        "attack": "5"
+       },
+       "at": "0xfffffffffaf8"
+      },
+      {
+       "name": "p",
+       "type": "struct Monster *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "20\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "10",
+        "attack": "5"
+       },
+       "at": "0xfffffffffaf8"
+      },
+      {
+       "name": "p",
+       "type": "struct Monster *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "20\n"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "10",
+        "attack": "5"
+       },
+       "at": "0xfffffffffaf8"
+      },
+      {
+       "name": "p",
+       "type": "struct Monster *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "20\n10\n"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "10",
+        "attack": "5"
+       },
+       "at": "0xfffffffffaf8"
+      },
+      {
+       "name": "p",
+       "type": "struct Monster *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "20\n10\n"
+  }
+ ]
+}

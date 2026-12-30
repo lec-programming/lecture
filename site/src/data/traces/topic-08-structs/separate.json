@@ -1,0 +1,301 @@
+{
+ "file": "src/topic-08-structs/01_separate/separate.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    char firstName[8] = \"slime\";\n    int firstHp = 30;\n    char secondName[8] = \"bat\";\n    int secondHp = 12;\n\n    printf(\"%s %d\\n\", firstName, firstHp);\n    printf(\"%s %d\\n\", secondName, secondHp);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "firstName",
+       "type": "char [8]",
+       "value": [
+        "'s'",
+        "'l'",
+        "'i'",
+        "'m'",
+        "'e'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "firstName",
+       "type": "char [8]",
+       "value": [
+        "'s'",
+        "'l'",
+        "'i'",
+        "'m'",
+        "'e'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "firstHp",
+       "type": "int",
+       "value": "30"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "firstName",
+       "type": "char [8]",
+       "value": [
+        "'s'",
+        "'l'",
+        "'i'",
+        "'m'",
+        "'e'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "firstHp",
+       "type": "int",
+       "value": "30"
+      },
+      {
+       "name": "secondName",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "firstName",
+       "type": "char [8]",
+       "value": [
+        "'s'",
+        "'l'",
+        "'i'",
+        "'m'",
+        "'e'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "firstHp",
+       "type": "int",
+       "value": "30"
+      },
+      {
+       "name": "secondName",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "secondHp",
+       "type": "int",
+       "value": "12"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "firstName",
+       "type": "char [8]",
+       "value": [
+        "'s'",
+        "'l'",
+        "'i'",
+        "'m'",
+        "'e'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "firstHp",
+       "type": "int",
+       "value": "30"
+      },
+      {
+       "name": "secondName",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "secondHp",
+       "type": "int",
+       "value": "12"
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "firstName",
+       "type": "char [8]",
+       "value": [
+        "'s'",
+        "'l'",
+        "'i'",
+        "'m'",
+        "'e'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "firstHp",
+       "type": "int",
+       "value": "30"
+      },
+      {
+       "name": "secondName",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "secondHp",
+       "type": "int",
+       "value": "12"
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\nbat 12\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "firstName",
+       "type": "char [8]",
+       "value": [
+        "'s'",
+        "'l'",
+        "'i'",
+        "'m'",
+        "'e'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "firstHp",
+       "type": "int",
+       "value": "30"
+      },
+      {
+       "name": "secondName",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "secondHp",
+       "type": "int",
+       "value": "12"
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\nbat 12\n"
+  }
+ ]
+}

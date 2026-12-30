@@ -1,0 +1,415 @@
+{
+ "file": "src/topic-08-structs/15_mistakes/structMistakes.c",
+ "code": "#include <stdio.h>\n\nstruct Monster {\n    char name[8];\n    int hp;\n    int attack;\n};\n\nint main(void) {\n    struct Monster party[2] = {{\"slime\", 5, 30}, {\"bat\", 12, 3}};\n    struct Monster boss = party[1];\n    struct Monster* p = &party[0];\n\n    printf(\"%d\\n\", party[0].hp);\n    boss.hp = 50;\n    printf(\"%s %d\\n\", boss.name, party[1].hp);\n    *p = party[1];\n    printf(\"%s %s\\n\", p->name, party[0].name);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [2]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "5",
+         "attack": "30"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        }
+       ],
+       "at": "0xfffffffffad8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [2]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "5",
+         "attack": "30"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        }
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "boss",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       },
+       "at": "0xfffffffffac8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [2]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "5",
+         "attack": "30"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        }
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "boss",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       },
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "struct Monster *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [2]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "5",
+         "attack": "30"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        }
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "boss",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       },
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "struct Monster *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "5\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [2]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "5",
+         "attack": "30"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        }
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "boss",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "50",
+        "attack": "3"
+       },
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "struct Monster *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "5\n"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [2]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "5",
+         "attack": "30"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        }
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "boss",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "50",
+        "attack": "3"
+       },
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "struct Monster *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "5\nbat 12\n"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [2]",
+       "value": [
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        }
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "boss",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "50",
+        "attack": "3"
+       },
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "struct Monster *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "5\nbat 12\n"
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [2]",
+       "value": [
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        }
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "boss",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "50",
+        "attack": "3"
+       },
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "struct Monster *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "5\nbat 12\nbat bat\n"
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "struct Monster [2]",
+       "value": [
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        }
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "boss",
+       "type": "struct Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "50",
+        "attack": "3"
+       },
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "struct Monster *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "5\nbat 12\nbat bat\n"
+  }
+ ]
+}

@@ -26,6 +26,7 @@ import closeTrace from '@aas-data/traces/topic-04-types-arrays/close.json';
 import compareSumsTrace from '@aas-data/traces/topic-04-types-arrays/compareSums.json';
 import constantSizeTrace from '@aas-data/traces/topic-04-types-arrays/constantSize.json';
 import copyArrayTrace from '@aas-data/traces/topic-04-types-arrays/copyArray.json';
+import countStepsTrace from '@aas-data/traces/topic-04-types-arrays/countSteps.json';
 import diceTrace from '@aas-data/traces/topic-04-types-arrays/dice.json';
 import digitCharTrace from '@aas-data/traces/topic-04-types-arrays/digitChar.json';
 import floatDoubleTrace from '@aas-data/traces/topic-04-types-arrays/floatDouble.json';
@@ -34,6 +35,7 @@ import intRangeTrace from '@aas-data/traces/topic-04-types-arrays/intRange.json'
 import longLongTrace from '@aas-data/traces/topic-04-types-arrays/longLong.json';
 import maxValueTrace from '@aas-data/traces/topic-04-types-arrays/maxValue.json';
 import maxWrongTrace from '@aas-data/traces/topic-04-types-arrays/maxWrong.json';
+import missOneTrace from '@aas-data/traces/topic-04-types-arrays/missOne.json';
 import mixedTrace from '@aas-data/traces/topic-04-types-arrays/mixed.json';
 import outOfRangeTrace from '@aas-data/traces/topic-04-types-arrays/outOfRange.json';
 import overflowTrace from '@aas-data/traces/topic-04-types-arrays/overflow.json';
@@ -370,23 +372,28 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2
 
 <Slide class="compact">
 
-### 이 루프는 끝나지 않습니다
-::sub[x가 1.0이 되면 멈추려고 했습니다]
+### 1.0에서 멈출까요
 
-```c
-for (double x = 0; x != 1.0; x += 0.1) {
-    printf("%f\n", x);
-}
-```
+<CodeTrace trace={missOneTrace} slide table={{ line: 4, at: ['x'] }}>
 
-- `x`는 1.0을 아주 조금 비켜 지나갑니다.
-- 횟수는 **정수로** 셉니다.
+`x`는 1.0을 아주 조금 **비켜 지나갑니다.**  
+`break`가 없으면 끝나지 않습니다.
 
-```c
-for (int i = 0; i < 10; i++) {
-    printf("%f\n", i / 10.0);
-}
-```
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 횟수는 정수로 셉니다
+::sub[같은 수를 정수로 세어 만듭니다]
+
+<CodeTrace trace={countStepsTrace} slide table={{ line: 4, at: ['i'] }}>
+
+`i`는 정수라 오차가 없습니다.  
+**정확히 열 번** 돌고 멈춥니다.
+
+</CodeTrace>
 
 </Slide>
 

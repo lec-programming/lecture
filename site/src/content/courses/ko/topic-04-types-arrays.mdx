@@ -24,6 +24,7 @@ import closeTrace from '@aas-data/traces/topic-04-types-arrays/close.json';
 import compareSumsTrace from '@aas-data/traces/topic-04-types-arrays/compareSums.json';
 import constantSizeTrace from '@aas-data/traces/topic-04-types-arrays/constantSize.json';
 import copyArrayTrace from '@aas-data/traces/topic-04-types-arrays/copyArray.json';
+import countStepsTrace from '@aas-data/traces/topic-04-types-arrays/countSteps.json';
 import diceTrace from '@aas-data/traces/topic-04-types-arrays/dice.json';
 import digitCharTrace from '@aas-data/traces/topic-04-types-arrays/digitChar.json';
 import floatDoubleTrace from '@aas-data/traces/topic-04-types-arrays/floatDouble.json';
@@ -32,6 +33,7 @@ import intRangeTrace from '@aas-data/traces/topic-04-types-arrays/intRange.json'
 import longLongTrace from '@aas-data/traces/topic-04-types-arrays/longLong.json';
 import maxValueTrace from '@aas-data/traces/topic-04-types-arrays/maxValue.json';
 import maxWrongTrace from '@aas-data/traces/topic-04-types-arrays/maxWrong.json';
+import missOneTrace from '@aas-data/traces/topic-04-types-arrays/missOne.json';
 import mixedTrace from '@aas-data/traces/topic-04-types-arrays/mixed.json';
 import outOfRangeTrace from '@aas-data/traces/topic-04-types-arrays/outOfRange.json';
 import overflowTrace from '@aas-data/traces/topic-04-types-arrays/overflow.json';
@@ -144,8 +146,14 @@ C만의 문제가 아닙니다. CPU 칩이 실수를 이렇게 처리합니다. 
 
 <CodeTrace trace={closeTrace} />
 
-루프를 실수로 멈추려 해도 같은 일이 생깁니다. `x != 1.0`을 조건으로 0.1씩 더하면 1.0을 아주 조금 비켜
-지나가 끝나지 않습니다. 횟수는 정수로 셉니다.
+루프를 실수로 멈추려 해도 같은 일이 생깁니다. `x`가 1.0이 되면 멈출까요?
+
+<CodeTrace trace={missOneTrace} table={{ line: 4, at: ['x'] }} />
+
+11번째에 `x`는 1로 보이지만 1.0보다 아주 조금 작습니다. 그래서 조건이 참이고, 다음은 1.1입니다.
+`break`가 없으면 끝나지 않습니다. 횟수는 정수로 셉니다.
+
+<CodeTrace trace={countStepsTrace} table={{ line: 4, at: ['i'] }} />
 
 돈처럼 조금도 틀리면 안 되는 것은 실수로 세지 않습니다. 원 단위의 정수로 셉니다.
 

@@ -168,9 +168,11 @@ const hasHeap = steps.some((step) => step.heap);
 const hasCalls = hasHeap || steps.some((step) => step.frames.length > 1);
 // 구조체가 있으면 변수 칸을 넓힌다. 멤버를 옆으로 늘어놓기 때문이다.
 const hasStruct = steps.some((step) => [...step.frames.flatMap((frame) => frame.vars), ...(step.heap ?? [])].some((v) => hasFields(v.value)));
+// 서로 가리키는 구조체(연결 리스트의 노드)는 하나를 한 줄로 그려 화살표가 잘 보이게 한다.
+const hasNodes = steps.some((step) => [...step.frames.flatMap((frame) => frame.vars), ...(step.heap ?? [])].some((v) => v.links));
 const dense = slide && hasCalls;
 const outLines = output ? Math.max(slide ? 2 : 3, ...steps.map((step) => step.out.replace(/\n$/, '').split('\n').length)) : 0;
-const look = { article: !slide, tight: slide && hasFoot, dense, longArrays: hasArrays && longest > 5, outLines, tips, wide };
+const look = { article: !slide, tight: slide && hasFoot, dense, longArrays: hasArrays && longest > 5, outLines, tips, wide, nodes: hasNodes };
 // 기다리는 함수의 변수도 하나씩 칸으로 그린다. 그러면 글자가 너무 작아질 때만 한 줄에 모은다.
 const drawn = [4, 0].map((few) => steps.map((step) => ({ ...step, frames: markRest(step, few) })));
 steps = !slide || space / stateHeight(drawn[0], look) >= 0.8 ? drawn[0] : drawn[1];
@@ -182,7 +184,7 @@ const layout = `--ct-fit:${fit.toFixed(3)};--ct-state-fit:${stateFit.toFixed(3)}
 const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.vars.length > 0));
 ---
 
-<div class:list={['aas-code-trace', slide && 'is-slide', hasFoot && 'has-foot', from && 'is-side', dense && 'is-dense', hasCalls && 'has-calls', hasAddress && 'has-address', hasKinds && 'has-kinds', tips > 0 && 'has-tips', wide && 'has-wide', hasStruct && 'has-struct', arrays]} style={layout} data-ct-steps={data}>
+<div class:list={['aas-code-trace', slide && 'is-slide', hasFoot && 'has-foot', from && 'is-side', dense && 'is-dense', hasCalls && 'has-calls', hasAddress && 'has-address', hasKinds && 'has-kinds', tips > 0 && 'has-tips', wide && 'has-wide', hasStruct && 'has-struct', hasNodes && 'has-nodes', arrays]} style={layout} data-ct-steps={data}>
   <div class="ct-bar">
     <a class="ct-file" href={source} target="_blank" rel="noopener noreferrer">{file}</a>
     <div class="ct-controls">
@@ -443,7 +445,8 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     for (const v of blocks) {
       const was = prev?.heap?.find((b) => b.name === v.name);
       if (v.freed && was?.freed && !reached.has(v.name)) continue;
-      const isLost = !v.freed && !reached.has(v.name);
+      /* 함수가 방금 돌려준 주소는 아직 어느 변수에도 없지만 잃어버린 것이 아니다. */
+      const isLost = !v.freed && !reached.has(v.name) && !step.note?.endsWith(short(v.at!));
       const row = make('div', 'ct-var');
       row.classList.toggle('is-freed', !!v.freed);
       row.classList.toggle('is-lost', isLost);
@@ -1250,6 +1253,22 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     flex: 0 0 100%;
     justify-content: flex-end;
   }
+  /* 이어진 구조체. 이름과 멤버를 한 줄에 놓고, 멤버의 이름은 마지막 것 아래에만 적는다. */
+  .aas-code-trace.has-nodes .ct-var:has(> .ct-fields) {
+    flex-wrap: nowrap;
+  }
+  .aas-code-trace.has-nodes .ct-var > .ct-fields {
+    flex: 0 0 auto;
+  }
+  .aas-code-trace.has-nodes .ct-var:has(> .ct-fields):has(+ .ct-var > .ct-fields) .ct-index {
+    display: none;
+  }
+  .aas-code-trace.has-nodes .ct-var:has(> .ct-fields):not(:has(+ .ct-var > .ct-fields)) {
+    align-items: baseline;
+  }
+  .aas-code-trace.has-nodes .ct-fields .ct-cell .ct-value {
+    min-width: 3.4em;
+  }
   .aas-code-trace .ct-table {
     display: grid;
     grid-template-columns: auto repeat(var(--ct-columns), max-content);
@@ -1282,6 +1301,10 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     color: var(--aas-role-guard);
     font-family: var(--aas-font-sans, inherit);
     font-weight: 700;
+  }
+  .aas-code-trace .ct-var.is-freed > .ct-value {
+    min-width: 1em;
+    padding-inline: 0;
   }
   .aas-code-trace .ct-var.is-freed .ct-value {
     border-style: dashed;

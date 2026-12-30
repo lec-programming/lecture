@@ -35,14 +35,17 @@ interface Look {
   tips: number;
   /** 배열이 이름 아래로 내려간다 */
   wide: boolean;
+  /** 서로 이어진 구조체(연결 리스트)라 하나를 한 줄로 그린다 */
+  nodes: boolean;
   /** 터미널의 줄 수. 0이면 터미널이 없다 */
   outLines: number;
 }
 
 /** 변수 한 줄의 높이 */
-function varHeight({ value, of, at }: Variable, { article, dense, longArrays, tips, wide }: Look): number {
+function varHeight({ value, of, at }: Variable, { article, dense, longArrays, tips, wide, nodes }: Look): number {
   const one = article ? 2.45 : dense ? (at ? 2.1 : 1.85) : 2.2;
   if (of || typeof value !== 'object') return one;
+  if (nodes && isFields(value)) return one;
   /* 이름 아래에 멤버를 한 줄로 놓는다. 구조체 속의 구조체는 이름이 한 줄 더 있다. */
   if (isFields(value)) return one + 2.4 + (Object.values(value).some(isFields) ? 0.7 : 0);
   if (isFields(value[0])) return one + 1.75 * value.length + 0.7;
@@ -50,9 +53,13 @@ function varHeight({ value, of, at }: Variable, { article, dense, longArrays, ti
   return one + 1.1 + (longArrays || wide ? 1.1 : 0) + (wide ? 0.4 : 0) + tips * 0.95;
 }
 
+/** 이어진 구조체들은 마지막 것 아래에만 멤버의 이름을 적는다. 그 줄이 몇 번 나오는지 */
+const captions = (rows: Variable[], { nodes }: Look) =>
+  nodes ? rows.filter((v, i) => isFields(v.value) && !(rows[i + 1] && isFields(rows[i + 1].value))).length : 0;
+
 /** 이 단계에서 변수들이 차지하는 높이 */
 function varsHeight(step: Step, look: Look): number {
-  const heap = step.heap ? 2.75 + step.heap.reduce((height, v) => height + (v.freed && !v.type ? 0 : varHeight(v, look)), 0) : 0;
+  const heap = step.heap ? 2.75 + step.heap.reduce((height, v) => height + (v.freed && !v.type ? 0 : varHeight(v, look)), 0) + captions(step.heap, look) : 0;
   return heap + step.frames.reduce((sum, frame, depth) => {
     const rows = frame.vars.filter((v) => !v.rest);
     return (
@@ -61,6 +68,7 @@ function varsHeight(step: Step, look: Look): number {
       (step.frames.length > 1 ? 2.25 : 0) +
       (depth > 0 ? 0.5 : 0) +
       rows.reduce((height, v) => height + varHeight(v, look), 0) +
+      captions(rows, look) +
       /* 변수가 없으면 '없음'이라고 적는 줄 */
       (step.frames.length > 1 && !frame.vars.length ? 1.6 : 0) +
       (frame.vars.length > rows.length ? 1.9 : 0)

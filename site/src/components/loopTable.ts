@@ -1,7 +1,8 @@
 // 실행 기록에서 루프 표를 만든다. 열 하나가 조건을 한 번 확인한 때다.
 // 값은 모두 기록에서 뽑으므로 표를 손으로 적지 않는다.
 import { evaluate, namesAt } from './cExpr';
-import { doLine, lastLine, splitLoops, type Step, type Trace } from './loopSteps';
+import { splitSteps } from './callSteps';
+import { doLine, lastLine, type Step, type Trace } from './loopSteps';
 
 export interface TableSpec {
   /** 조건이 있는 줄 번호 (while, for, do의 while) */
@@ -28,7 +29,7 @@ export interface Row {
 
 /** starts: 열마다 처음 채워지는 단계 */
 export function loopTable(trace: Trace, spec: TableSpec): { starts: number[]; rows: Row[] } {
-  const { code, steps } = splitLoops(trace);
+  const { code, steps } = splitSteps(trace);
   const lines = code.split('\n');
   const head = lines[spec.line - 1] ?? '';
   const isDo = /}\s*while/.test(head);
@@ -46,7 +47,10 @@ export function loopTable(trace: Trace, spec: TableSpec): { starts: number[]; ro
   } else {
     last = lastLine(lines, spec.line);
   }
-  const inBody = (step?: Step) => !!step && step.line >= first && step.line <= last;
+  /* 루프 안에서 부른 함수를 실행하는 동안도 루프 안이다. */
+  const depth = steps.find((step) => step.line === spec.line)?.frames.length ?? 1;
+  const inBody = (step?: Step) =>
+    !!step && (step.frames.length > depth || (step.frames.length === depth && step.line >= first && step.line <= last));
 
   const read = (i: number, name: string) => {
     const value = steps[i].gone?.[name] ?? evaluate(name, namesAt(trace, steps[i]));

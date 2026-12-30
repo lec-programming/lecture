@@ -5,6 +5,7 @@
 한 단계는 "방금 실행한 줄"과 "그 뒤의 상태"다.
   line    방금 실행한 줄 번호
   frames  함수마다의 변수 (바깥 함수부터). 아직 선언하지 않은 변수는 넣지 않는다
+  returned  함수를 끝내는 `}`를 실행했을 때, 그 함수가 돌려준 값
   gone    방금 사라진 변수의 마지막 값. 루프를 끝낸 for의 i가 얼마였는지 알려 준다
   out     지금까지 터미널에 보이는 글자. 키보드로 친 줄도 읽힌 순간에 끼워 넣는다
 """
@@ -42,6 +43,28 @@ def text_of(value):
     return str(value)
 
 
+def owner_of(frame, value):
+    """매개변수로 받은 배열이 바깥 함수의 어느 배열인지 찾는다. (함수의 깊이, 이름, 배열)"""
+    outer = []
+    frame = frame.older()
+    while frame and frame.is_valid() and frame.function():
+        outer.insert(0, frame)
+        frame = frame.older()
+    for depth, where in enumerate(outer):
+        block = where.block()
+        while block and not block.is_global and not block.is_static:
+            for symbol in block:
+                if not symbol.is_variable or symbol.type.strip_typedefs().code != gdb.TYPE_CODE_ARRAY:
+                    continue
+                array = symbol.value(where)
+                if int(array.address) == int(value):
+                    return depth, symbol.name, array
+            if block.function:
+                break
+            block = block.superblock
+    return None
+
+
 def variables(frame, line, before):
     """before는 이 함수에서 방금 실행한 줄이다. 바깥 함수라면 None"""
     found = {}
@@ -59,12 +82,20 @@ def variables(frame, line, before):
                     continue  # 아직 선언한 줄을 지나지 않았다
             if frame == gdb.selected_frame():
                 places[symbol.name] = symbol.value(frame).address
+            value = symbol.value(frame)
             found[symbol.name] = {
                 "name": symbol.name,
                 "type": str(symbol.type),
-                "value": text_of(symbol.value(frame)),
+                "value": text_of(value),
                 "order": symbol.line,
             }
+            # 배열을 받은 매개변수는 주소가 아니라, 함께 쓰는 바깥 함수의 배열로 적는다.
+            owner = symbol.is_argument and symbol.type.code == gdb.TYPE_CODE_PTR and owner_of(frame, value)
+            if owner:
+                depth, name, array = owner
+                found[symbol.name].update(
+                    type=f"{value.type.target()} []", value=text_of(array), of={"depth": depth, "name": name}
+                )
         if block.function:
             break
         block = block.superblock
@@ -99,6 +130,32 @@ def read_screen():
         screen += text[typed:end].decode("utf-8", "replace")
         typed = end
     return screen
+
+
+def place():
+    """지금 있는 함수의 깊이와 이름"""
+    depth, frame = 0, gdb.selected_frame()
+    name = frame.name()
+    while frame.older():
+        depth, frame = depth + 1, frame.older()
+    return depth, name
+
+
+def advance(line):
+    """한 줄 실행한다. 값을 돌려주는 함수의 `}`였으면 그 값을 알려 준다."""
+    frame = gdb.selected_frame()
+    kind = frame.function().type.target().strip_typedefs()
+    ends = frame.name() != "main" and code[line - 1].rstrip() == "}"
+    if not ends or kind.code == gdb.TYPE_CODE_VOID:
+        gdb.execute("step", to_string=True)
+        return None
+    # 부른 자리로 돌아와야 값을 안다. 부른 줄에 할 일이 남았으면 마저 실행한다.
+    called_from = frame.older().find_sal().line
+    gdb.execute("finish", to_string=True)
+    value = text_of(gdb.history(0))
+    if current_line() == called_from:
+        gdb.execute("step", to_string=True)
+    return value
 
 
 def snapshot(before):
@@ -147,27 +204,38 @@ gdb.execute("call (int)setvbuf(*(void**)&stdout, 0, 2, 0)", to_string=True)
 # 입력도 한 글자씩 읽게 한다. 그래야 어디까지 읽었는지 알 수 있다.
 gdb.execute("call (int)setvbuf(*(void**)&stdin, 0, 2, 0)", to_string=True)
 
+with open(SOURCE, encoding="utf-8") as f:
+    code = f.read().split("\n")
+
 steps = []
 line = current_line()
 while line is not None and len(steps) < MAX_STEPS:
-    gdb.execute("step", to_string=True)
+    here = place()
+    outer = gdb.selected_frame().older()
+    called_from = outer.find_sal().line if outer and here[0] else None
+    returned = advance(line)
     after = current_line()
     if after is None:
         break  # main이 끝났다. 마지막 닫는 중괄호는 단계로 세지 않는다
-    frames, out = snapshot(line)
+    # 이 함수에서 바로 앞에 실행한 줄. 함수에서 돌아왔으면 부른 줄이고, 막 들어왔으면 없다.
+    there = place()
+    if there[0] < here[0]:
+        before = called_from
+    else:
+        before = line if there == here and returned is None else None
+    frames, out = snapshot(before)
     step = {"line": line, "frames": frames, "out": out}
     gone = last_values(steps[-1]["frames"] if steps else None, frames)
     if gone:
         step["gone"] = gone
+    if returned is not None:
+        step["returned"] = returned
     steps.append(step)
     line = after
 
-with open(SOURCE, encoding="utf-8") as f:
-    code = f.read()
-
 with open(OUTPUT, "w", encoding="utf-8") as f:
     json.dump(
-        {"file": os.environ["TRACE_NAME"], "code": code, "steps": steps},
+        {"file": os.environ["TRACE_NAME"], "code": "\n".join(code), "steps": steps},
         f,
         ensure_ascii=False,
         indent=1,

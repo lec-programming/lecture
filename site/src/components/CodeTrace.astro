@@ -27,6 +27,9 @@
 // 루프의 머리는 줄 전체가 아니라 부분을 짚는다. while은 조건, for는 시작, 조건, 다음으로(i++)다.
 // 나누는 일은 loopSteps.ts가 한다.
 //
+// 함수를 부르면 부른 부분, 돌려줄 값, 받은 값을 차례로 짚고, 함수마다 변수를 따로 보인다.
+// 나누는 일은 callSteps.ts가 한다. 배열을 받은 매개변수는 어느 함수의 배열인지만 적는다.
+//
 // 배열은 칸을 늘어놓고, 지금 실행한 줄이 쓰는 칸(`scores[i]`)에 테두리를 두른다. 없는
 // 칸이면 점선으로 그린다. 어느 칸인지는 cExpr.ts가 기록의 값으로 계산한다.
 //
@@ -36,7 +39,8 @@
 // 대한 em이라 그 값 하나로 전체 크기가 바뀐다.
 import { Code } from 'astro:components';
 import { usedCells } from './cExpr';
-import { splitLoops, type Trace } from './loopSteps';
+import { splitSteps } from './callSteps';
+import type { Trace } from './loopSteps';
 import LoopTable from './LoopTable.astro';
 import { loopTable, type TableSpec } from './loopTable';
 
@@ -66,7 +70,7 @@ const partOf = (line: number, text: string): [number, number] => {
   return [from, from + text.length];
 };
 if (table && Object.keys(work).length) throw new Error(`${file}: table과 work는 함께 쓸 수 없습니다.`);
-const steps = splitLoops(trace).steps.flatMap((step, i, all) => {
+const steps = splitSteps(trace).steps.flatMap((step, i, all) => {
   const whole = { ...step, cells: usedCells(trace, step) };
   const stages = work[step.line];
   if (!stages) return [whole];
@@ -105,7 +109,7 @@ const room = hasFoot ? 18.5 - foot : 16;
 const fit = slide ? Math.min(1, room / trace.code.trimEnd().split('\n').length) : 1;
 // 한 화면에 배열이 둘 이상이면 0번 칸이 같은 자리에서 시작하게 맞춘다. 6칸 이상인데 좁으면 이름 아래로 내린다.
 const isRow = (value: unknown) => Array.isArray(value) && !Array.isArray(value[0]);
-const frames = trace.steps.flatMap((step) => step.frames.map((frame) => frame.vars.filter((v) => isRow(v.value))));
+const frames = trace.steps.flatMap((step) => step.frames.map((frame) => frame.vars.filter((v) => isRow(v.value) && !v.of)));
 const hasArrays = frames.some((rows) => rows.length > 1);
 const longest = Math.max(0, ...frames.flat().map((v) => v.value.length));
 const arrays = hasArrays && (longest > 5 ? 'has-arrays has-long-arrays' : 'has-arrays');
@@ -240,16 +244,9 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     const toEnd = root.querySelector<HTMLButtonElement>('[data-ct-act="end"]');
     const board = root.querySelector<HTMLElement>('[data-lt]');
     const cells = [...root.querySelectorAll<HTMLElement>('[data-lt-from]')];
-    /* 루프 머리의 부분들. 줄과 글자 위치로 찾는다. */
-    const parts = new Map<string, HTMLElement>();
-    const partKey = (step: Step) => `${step.line}:${step.part![0]}`;
-    for (const step of steps) {
-      if (!step.part || step.work !== undefined || parts.has(partKey(step))) continue;
-      parts.set(partKey(step), wrapPart(lines[step.line - 1], ...step.part));
-    }
     const note = make('span', 'ct-note');
-    /* 계산 과정에서 짚는 부분은 서로 겹치므로(0.1 + 0.2 다음에 전체) 단계마다 새로 감싼다. */
-    let workPart: HTMLElement | undefined;
+    /* 짚는 부분은 서로 겹치기도 하므로(0.1 + 0.2 다음에 전체) 단계마다 새로 감싼다. */
+    let part: HTMLElement | undefined;
     let at = -1; /* -1은 아직 아무 줄도 실행하지 않은 상태 */
 
     function draw() {
@@ -259,16 +256,15 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
         el.classList.toggle('is-now', step?.line === i + 1);
         el.classList.toggle('is-split', step?.line === i + 1 && !!step.part);
       });
-      parts.forEach((el) => el.classList.remove('is-now'));
       note.remove();
-      workPart?.replaceWith(...workPart.childNodes);
-      workPart = undefined;
-      if (step?.part && step.work !== undefined) {
-        workPart = wrapPart(lines[step.line - 1], ...step.part);
-        workPart.classList.add('is-now');
-      } else if (step?.part) {
-        parts.get(partKey(step))!.classList.add('is-now');
-        note.textContent = step.note ?? '';
+      part?.replaceWith(...part.childNodes);
+      part = undefined;
+      if (step?.part) {
+        part = wrapPart(lines[step.line - 1], ...step.part);
+        part.classList.add('is-now');
+      }
+      if (step?.note) {
+        note.textContent = step.note;
         lines[step.line - 1].append(note);
         /* 좁은 화면에서 줄 끝의 말이 잘리면 보일 만큼만 민다. */
         const over = note.getBoundingClientRect().right - pre.getBoundingClientRect().right;
@@ -282,7 +278,13 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
       vars?.replaceChildren();
       frames.forEach((frame, depth) => {
         const box = make('div', 'ct-frame');
-        if (frames.length > 1) box.append(make('div', 'ct-frame-name', `${frame.name}()`));
+        if (frames.length > 1) {
+          const isNow = depth === frames.length - 1;
+          const name = make('div', 'ct-frame-name', `${frame.name}()`);
+          if (isNow) box.classList.add('is-running');
+          else name.append(make('span', '', '기다리는 중'));
+          box.append(name);
+        }
         /* 같은 깊이의 같은 함수일 때만 앞 단계와 견준다. */
         const same = prev?.frames[depth]?.name === frame.name ? prev.frames[depth] : undefined;
         for (const v of frame.vars) {
@@ -292,7 +294,12 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
           const [, type, size] = v.type.match(/^(.*?)\s*((?:\[\d*\])*)$/)!;
           label.append(make('span', 'ct-type', type), make('span', 'ct-name', v.name + size));
           const old = same?.vars.find((p) => p.name === v.name)?.value;
-          row.append(label, drawValue(v.value, old, step?.cells?.[v.name]));
+          row.append(
+            label,
+            v.of
+              ? make('span', 'ct-of', `${frames[v.of.depth].name}의 ${v.of.name}`)
+              : drawValue(v.value, old, step?.cells?.[`${depth}:${v.name}`]),
+          );
           box.append(row);
         }
         vars?.append(box);
@@ -535,6 +542,23 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     margin-bottom: 0.3em;
     color: var(--aas-muted);
   }
+  .aas-code-trace .ct-frame.is-running .ct-frame-name {
+    color: var(--aas-role-trace);
+    font-weight: 700;
+  }
+  .aas-code-trace .ct-frame-name span {
+    margin-left: 0.8em;
+    font-family: var(--aas-font-sans, inherit);
+    font-size: 0.95em;
+  }
+  /* 배열을 받은 매개변수. 칸을 따로 갖지 않고 부른 쪽의 배열을 함께 쓴다. */
+  .aas-code-trace .ct-of {
+    padding: 0.2em 0.6em;
+    border: 1px dashed var(--aas-accent);
+    border-radius: 0.4em;
+    color: var(--aas-accent);
+    font-size: 0.86em;
+  }
   .aas-code-trace .ct-var {
     display: flex;
     flex-wrap: wrap;
@@ -585,7 +609,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   .aas-code-trace.has-arrays .ct-var {
     display: contents;
   }
-  .aas-code-trace.has-arrays .ct-var > .ct-value {
+  .aas-code-trace.has-arrays .ct-var > :is(.ct-value, .ct-of) {
     justify-self: end;
   }
   .aas-code-trace.has-long-arrays .ct-state {

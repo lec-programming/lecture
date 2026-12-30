@@ -14,14 +14,15 @@
 | `programming-env` | 실습 환경 template. 환경 파일의 **단일 원본** | `Use this template`으로 과제 저장소를 만든다 |
 
 - 강의 내용의 기준은 `docs/syllabus.md`(학교에 등록한 계획서)다. 수정하지 않는다.
-- 운영 계획, 주제 목록, 시험 범위는 `docs/course-plan.md`
+- 주제 번호와 슬러그는 `docs/topics.md`
 - 이전 슬라이드와 새 주제의 대응, 고칠 오류는 `docs/source-materials.md`
-- 과제 명세는 `docs/assignments.md`
+- 시험 출제 방침, 과제 명세, 제출 사이트 설계는 비공개 저장소 `lecture-private`에 있다.
+  **그 내용을 이 저장소에 옮기거나 인용하지 않는다.** 이 저장소는 공개된다.
 
 ## 저장소 구조
 
 - `site/`: stack-site-builder 기반 Astro 강의 사이트. 작성 위치는 `site/README.md`
-- `docs/`: 계획서, 운영 계획, 작성 규칙
+- `docs/`: 수업계획서, 주제 목록, 작성 규칙
 - `scripts/`: 스타일 검사, 실행 기록 추출
 
 ## 콘텐츠 작성

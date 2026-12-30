@@ -247,4 +247,72 @@ export const glossary = {
     label: { ko: '노드', en: 'Node' },
     def: { ko: '연결 리스트를 이루는 하나. 값과 다음 노드의 주소를 묶은 구조체로 만든다.' },
   },
+  repository: {
+    label: { ko: '저장소', en: 'Repository' },
+    def: { ko: '프로젝트의 파일과 고친 기록을 함께 담아 두는 곳. GitHub에 두면 어디서나 열 수 있다.' },
+  },
+  codespace: {
+    label: { ko: 'codespace', en: 'Codespace' },
+    def: { ko: 'GitHub가 빌려주는 컴퓨터에서 저장소를 여는 작업 공간. 브라우저만 있으면 코드를 고치고 실행할 수 있다.' },
+  },
+  commit: {
+    label: { ko: '커밋', en: 'Commit' },
+    def: { ko: '파일의 지금 모습을 설명과 함께 기록으로 남기는 일, 또는 그 기록 하나. 나중에 그 모습으로 돌아갈 수 있다.' },
+  },
+  branch: {
+    label: { ko: '브랜치', en: 'Branch' },
+    def: { ko: '원래 줄기를 건드리지 않고 따로 고쳐 보는 갈래. 마음에 들면 합치고, 아니면 버린다.' },
+  },
+  push: {
+    label: { ko: 'push', en: 'Push' },
+    def: { ko: '내 컴퓨터나 codespace에 남긴 커밋을 GitHub에 올리는 일' },
+  },
+  'pull-request': {
+    label: { ko: 'PR', en: 'Pull request' },
+    def: { ko: '브랜치에서 고친 것을 합쳐 달라고 올리는 글. 바뀐 줄을 모아 보고 의견을 남길 수 있다.' },
+  },
+  merge: {
+    label: { ko: '머지', en: 'Merge' },
+    def: { ko: '브랜치에서 고친 것을 다른 브랜치에 합치는 일. 보통 `main`에 합친다.' },
+  },
+  issue: {
+    label: { ko: '이슈', en: 'Issue' },
+    def: { ko: '할 일이나 고칠 문제를 저장소에 적어 두는 글. 번호가 붙고, 끝나면 닫는다.' },
+  },
+  diff: {
+    label: { ko: 'diff', en: 'Diff' },
+    def: { ko: '고치기 전과 뒤를 견주어 더한 줄과 지운 줄만 보여 주는 것' },
+  },
+  tag: {
+    label: { ko: '태그', en: 'Tag' },
+    def: { ko: '커밋 하나에 붙이는 이름표. `v0.1.0`처럼 버전 번호를 적는다.' },
+  },
+  release: {
+    label: { ko: '릴리스', en: 'Release' },
+    def: { ko: '태그에 설명과 내려받을 파일을 붙여 내놓은 것. 다른 사람은 이것을 받아 쓴다.' },
+  },
+  readme: {
+    label: { ko: 'README', en: 'README' },
+    def: { ko: '저장소를 처음 연 사람이 가장 먼저 보는 설명서. 무엇을 하는 프로그램이고 어떻게 실행하는지 적는다.' },
+  },
+  'api-key': {
+    label: { ko: 'API 키', en: 'API key' },
+    def: { ko: '다른 서비스를 쓸 때 내가 누구인지 알리는 긴 글자. 비밀번호와 같아서 저장소에 올리지 않는다.' },
+  },
+  agent: {
+    label: { ko: '에이전트', en: 'AI agent' },
+    def: { ko: '맡긴 일을 끝낼 때까지 파일을 읽고, 고치고, 명령을 실행하는 AI 프로그램' },
+  },
+  'language-model': {
+    label: { ko: '언어 모델', en: 'Language model' },
+    def: { ko: '지금까지의 글을 보고 다음에 올 말을 골라 이어 붙이는 프로그램. Copilot, ChatGPT, Gemini 같은 AI의 바탕이다.' },
+  },
+  context: {
+    label: { ko: '맥락', en: 'Context' },
+    def: { ko: '언어 모델이 답을 만들 때 한 번에 보는 글 전체. 한도가 있어서 길어지면 앞의 것이 요약되거나 빠진다.' },
+  },
+  'prompt-injection': {
+    label: { ko: '프롬프트 인젝션', en: 'Prompt injection' },
+    def: { ko: '웹 페이지나 파일에 숨겨 둔 말로 AI에게 엉뚱한 일을 시키는 공격' },
+  },
 };

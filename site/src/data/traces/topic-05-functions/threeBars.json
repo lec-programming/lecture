@@ -1,0 +1,309 @@
+{
+ "file": "src/topic-05-functions/01_repeat/threeBars.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 0; i < 2; i++) {\n        printf(\"*\");\n    }\n    printf(\"\\n\");\n    for (int i = 0; i < 4; i++) {\n        printf(\"*\");\n    }\n    printf(\"\\n\");\n    for (int i = 0; i < 1; i++) {\n        printf(\"*\");\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "*"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "*"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "**"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "**",
+   "gone": {
+    "i": "2"
+   }
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "**\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "**\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "**\n*"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "**\n*"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "**\n**"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "**\n**"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "**\n***"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "**\n***"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "**\n****"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "**\n****",
+   "gone": {
+    "i": "4"
+   }
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "**\n****\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "**\n****\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "**\n****\n*"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "**\n****\n*",
+   "gone": {
+    "i": "1"
+   }
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "**\n****\n*\n"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "**\n****\n*\n"
+  }
+ ]
+}

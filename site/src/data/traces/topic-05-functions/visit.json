@@ -1,0 +1,184 @@
+{
+ "file": "src/topic-05-functions/12_local/visit.c",
+ "code": "#include <stdio.h>\n\nvoid visit(void) {\n    int count = 0;\n\n    count++;\n    printf(\"%d번째 방문\\n\", count);\n}\n\nint main(void) {\n    visit();\n    visit();\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "visit",
+     "vars": []
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "visit",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "visit",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "visit",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1번째 방문\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "1번째 방문\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "visit",
+     "vars": []
+    }
+   ],
+   "out": "1번째 방문\n"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "visit",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "1번째 방문\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "visit",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1번째 방문\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "visit",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1번째 방문\n1번째 방문\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "1번째 방문\n1번째 방문\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "1번째 방문\n1번째 방문\n"
+  }
+ ]
+}

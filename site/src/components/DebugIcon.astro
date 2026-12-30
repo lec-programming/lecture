@@ -1,0 +1,47 @@
+---
+// VS Code 디버거 단추의 그림. 한국어 화면에서는 단추 이름이 번역되어 나오므로 모양으로 찾게 한다.
+//   <DebugIcon name="into" />
+interface Props {
+  name: 'continue' | 'over' | 'into' | 'out' | 'stop';
+}
+const { name } = Astro.props;
+---
+
+<svg class:list={['debug-icon', name === 'stop' && 'is-stop']} viewBox="0 0 16 16" aria-hidden="true">
+  {name === 'continue' && <path d="M3 2.5v11M6.5 3v10l7-5z" />}
+  {name === 'over' && <path d="M2.5 8.5a5.6 5.6 0 0 1 10.6-1.8M13.5 2.8v4.2H9.3" />}
+  {name === 'into' && <path d="M8 1.5v8M4.6 6.2 8 9.6l3.4-3.4" />}
+  {name === 'out' && <path d="M8 10V1.8M4.6 5.2 8 1.8l3.4 3.4" />}
+  {name === 'stop' && <path d="M3 3h10v10H3z" />}
+  {['over', 'into', 'out'].includes(name) && <circle cx="8" cy="13" r="1.7" />}
+</svg>
+
+<style>
+  .debug-icon {
+    display: inline-block;
+    width: 1.25em;
+    height: 1.25em;
+    vertical-align: -0.25em;
+    fill: none;
+    stroke: #0a72c8;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .debug-icon circle {
+    fill: #0a72c8;
+    stroke: none;
+  }
+  .is-stop {
+    stroke: #a1260d;
+  }
+  :global(.dark) .debug-icon:not(.is-stop) {
+    stroke: #75beff;
+  }
+  :global(.dark) .debug-icon circle {
+    fill: #75beff;
+  }
+  :global(.dark) .is-stop {
+    stroke: #f48771;
+  }
+</style>

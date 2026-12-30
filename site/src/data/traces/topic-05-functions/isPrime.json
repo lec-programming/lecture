@@ -1,0 +1,180 @@
+{
+ "file": "src/topic-05-functions/07_yes_or_no/isPrime.c",
+ "code": "#include <stdio.h>\n\nint isPrime(int number) {\n    for (int i = 2; i < number; i++) {\n        if (number % i == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main(void) {\n    if (isPrime(9)) {\n        printf(\"소수입니다.\\n\");\n    } else {\n        printf(\"소수가 아닙니다.\\n\");\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "isPrime",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "9"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "isPrime",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "9"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "isPrime",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "9"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "isPrime",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "9"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "isPrime",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "9"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "isPrime",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "9"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "i": "3"
+   }
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "",
+   "returned": "0"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "소수가 아닙니다.\n"
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "소수가 아닙니다.\n"
+  }
+ ]
+}

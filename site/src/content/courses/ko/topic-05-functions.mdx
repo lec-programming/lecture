@@ -1,0 +1,459 @@
+---
+title: "주제 05. 함수"
+description: "함수 만들고 부르기, 매개변수와 반환값, 선언, 지역 변수, 배열 넘기기, 함수로 나누기"
+date: 2026-12-30
+category: basics
+order: "9095"
+level: 1
+hours: "3:00"
+slides: ["topic-05-functions"]
+---
+
+import breakpointShot from '@assets/debugger/breakpoint.png';
+import stepIntoShot from '@assets/debugger/step-into.png';
+import DebugIcon from '@components/DebugIcon.astro';
+import Shot from '@components/Shot.astro';
+import Cells from '@components/Cells.astro';
+import CodeTrace from '@components/CodeTrace.astro';
+import EvalSteps from '@components/EvalSteps.astro';
+import Flow from '@components/Flow.astro';
+import FlowArrow from '@components/FlowArrow.astro';
+import FlowCard from '@components/FlowCard.astro';
+import addBonusTrace from '@aas-data/traces/topic-05-functions/addBonus.json';
+import bmiTrace from '@aas-data/traces/topic-05-functions/bmi.json';
+import callMistakesTrace from '@aas-data/traces/topic-05-functions/callMistakes.json';
+import copyValueTrace from '@aas-data/traces/topic-05-functions/copyValue.json';
+import countPassedTrace from '@aas-data/traces/topic-05-functions/countPassed.json';
+import guessGameTrace from '@aas-data/traces/topic-05-functions/guessGame.json';
+import isPrimeTrace from '@aas-data/traces/topic-05-functions/isPrime.json';
+import isPrimeWrongTrace from '@aas-data/traces/topic-05-functions/isPrimeWrong.json';
+import leapYearTrace from '@aas-data/traces/topic-05-functions/leapYear.json';
+import leapYearFixedTrace from '@aas-data/traces/topic-05-functions/leapYearFixed.json';
+import letterOfTrace from '@aas-data/traces/topic-05-functions/letterOf.json';
+import notCalledTrace from '@aas-data/traces/topic-05-functions/notCalled.json';
+import printBarTrace from '@aas-data/traces/topic-05-functions/printBar.json';
+import printOrReturnTrace from '@aas-data/traces/topic-05-functions/printOrReturn.json';
+import returnNewTrace from '@aas-data/traces/topic-05-functions/returnNew.json';
+import squareTrace from '@aas-data/traces/topic-05-functions/square.json';
+import sumOfSquaresTrace from '@aas-data/traces/topic-05-functions/sumOfSquares.json';
+import threeBarsTrace from '@aas-data/traces/topic-05-functions/threeBars.json';
+import toCelsiusTrace from '@aas-data/traces/topic-05-functions/toCelsius.json';
+import twoClassesTrace from '@aas-data/traces/topic-05-functions/twoClasses.json';
+import visitTrace from '@aas-data/traces/topic-05-functions/visit.json';
+import voteChartTrace from '@aas-data/traces/topic-05-functions/voteChart.json';
+
+> 지금까지는 모든 코드를 `main` 안에 적었습니다. 이제 코드에 **이름을 붙여** 함수로 만들고,
+> 값을 주고 돌려받으며 프로그램을 나눕니다.
+
+## 함수란 \{#function}
+
+`printf`, `scanf`, `fabs`는 이름을 부르면 정해진 일을 하는 [[function|함수]]입니다. 안에서 어떻게 하는지 몰라도
+부를 수 있습니다. 이런 함수를 직접 만들 수도 있습니다.
+
+별 막대 세 개를 그려 봅시다. 같은 루프가 세 번 나옵니다.
+
+<CodeTrace trace={threeBarsTrace} />
+
+별을 `#`으로 바꾸려면 세 곳을 고쳐야 합니다. 되풀이되는 코드에 `printBar`라는 이름을 붙이면 한 번만 적습니다.
+
+<CodeTrace trace={printBarTrace} />
+
+함수를 부르면 `main`은 그 자리에서 기다리고, 함수의 본문이 끝나면 멈췄던 곳에서 이어집니다. 이름을 불러 실행하는
+것을 [[call|호출]]이라고 합니다.
+
+### 함수의 모양 \{#shape}
+
+```c
+int square(int number) {
+    return number * number;
+}
+```
+
+| 자리 | 적은 것 | 뜻 |
+| --- | --- | --- |
+| 반환 타입 | `int` | 돌려줄 값의 타입 |
+| 이름 | `square` | 부를 때 쓰는 이름 |
+| 매개변수 | `int number` | 받을 값의 타입과 이름 |
+| 본문 | `{`부터 `}`까지 | 부르면 실행할 문장들 |
+
+만들기만 하고 부르지 않으면 실행되지 않습니다. 프로그램은 언제나 `main`에서 시작합니다.
+
+<CodeTrace trace={notCalledTrace} />
+
+### 이름 짓기 \{#naming}
+
+이름만 보고 하는 일을 알 수 있어야 합니다.
+
+- 무엇인가 하는 함수는 `printBar`처럼 동사로 시작합니다.
+- 값을 구하는 함수는 `square`처럼 구하는 값으로 짓습니다.
+- 예나 아니오로 답하는 함수는 `isPrime`처럼 `is`로 시작합니다.
+
+## 값을 주고받기 \{#values}
+
+7을 주면 무엇이 돌아올까요?
+
+<CodeTrace trace={squareTrace} />
+
+<Flow height="9em">
+  <FlowCard tone="model" title="main" name="인수" note="넣어 주는 값 7" mono center>
+    square(7)
+  </FlowCard>
+  <FlowArrow label="7" />
+  <FlowCard tone="eval" title="square" name="매개변수" note="받는 변수 number" mono rows={[{ text: 'number = 7' }, { text: 'return 7 * 7;' }]} />
+  <FlowArrow label="49" />
+  <FlowCard tone="model" title="main" name="반환값" note="돌아온 값 49" mono center>
+    area = 49
+  </FlowCard>
+</Flow>
+
+넣어 주는 값을 [[argument|인수]], 받는 변수를 [[parameter|매개변수]], 돌려주는 값을 [[return-value|반환값]]이라고
+합니다. 부른 자리에 반환값이 들어가므로 식 안에서도 부를 수 있습니다.
+
+<CodeTrace trace={sumOfSquaresTrace} />
+
+<EvalSteps cards={[
+  { title: 'sumOfSquares.c', tone: 'eval', name: '25', note: '하나씩 불러 값으로 바꾼 뒤 더합니다', steps: ['[square(3)] + square(4)', '9 + [square(4)]', '[9 + 16]', '25'] },
+]} />
+
+값을 둘 받을 때는 쉼표로 나눕니다. 인수는 적은 순서대로 들어갑니다. 순서가 바뀌어도 경고가 없습니다.
+
+<CodeTrace trace={bmiTrace} />
+
+`double weight`에 60을 주면 60.0으로 바뀝니다. 개수가 다르면 컴파일되지 않습니다.
+
+```console
+error: too few arguments to function ‘bmi’
+    8 |     printf("%.1f\n", bmi(60));
+      |                      ^~~
+```
+
+### return에서 끝납니다 \{#return}
+
+`return`을 만나면 함수가 곧바로 끝나고 부른 자리로 돌아갑니다. 그래서 여기에는 `else`가 없어도 됩니다.
+
+<CodeTrace trace={letterOfTrace} />
+
+### 예, 아니오로 답하기 \{#yes-no}
+
+맞으면 1, 아니면 0을 돌려주면 `if`의 조건에 바로 쓸 수 있습니다.
+
+<CodeTrace trace={isPrimeTrace} table={{ line: 4, at: ['i'] }} />
+
+소수가 **아닌** 것은 나누어떨어지는 수를 하나 찾으면 압니다. 소수가 **맞는** 것은 끝까지 봐야 압니다. 그래서
+`return 0;`은 루프 안에, `return 1;`은 루프가 끝난 뒤에 있습니다. 자리를 잘못 두면 이렇게 됩니다.
+
+<CodeTrace trace={isPrimeWrongTrace} />
+
+### 디버거로 따라가기 \{#debugger}
+
+참고로 알아 두는 내용입니다. 요즘에는 [[debugger|디버거]]를 직접 쓰는 일이 많지 않습니다. 그래도 언젠가 세부적으로
+따져 보아야 할 때가 있습니다. 그럴 때 쓸 수 있도록 이런 도구가 있다는 것을 보여 줍니다.
+
+지금까지 본 실행 화면을 **내 코드로도** 볼 수 있습니다. Codespaces에 디버거가 들어 있습니다.
+
+1. 줄 번호 왼쪽을 눌러 빨간 점을 만듭니다. 이 줄에서 멈춥니다. [[breakpoint|중단점]]이라고 합니다.
+2. `F5`를 누릅니다. 중단점까지 실행하고 멈춥니다. 노란 줄은 **이제 실행할** 줄입니다.
+3. 위쪽에 나타난 단추로 한 줄씩 실행합니다.
+
+| 단추 | 이름 | 하는 일 |
+| --- | --- | --- |
+| <DebugIcon name="continue" /> | Continue (계속) | 다음 중단점까지 실행합니다 |
+| <DebugIcon name="over" /> | Step Over (단위 실행) | 한 줄 실행합니다. 함수를 불러도 안을 보지 않습니다 |
+| <DebugIcon name="into" /> | Step Into (단계 정보) | 한 줄 실행합니다. 함수를 부르면 안으로 들어갑니다 |
+| <DebugIcon name="out" /> | Step Out (단계 출력) | 이 함수를 끝까지 실행하고 부른 곳으로 돌아갑니다 |
+| <DebugIcon name="stop" /> | Stop (중지) | 끝냅니다 |
+
+괄호 안은 VS Code가 한국어로 나올 때의 이름입니다. 번역이 어색하니 모양으로 찾으세요.
+
+위의 `isPrimeWrong.c`에서 15번째 줄에 중단점을 만들고 `F5`를 누르면 이렇게 멈춥니다.
+
+<Shot src={breakpointShot} alt="codespace에서 isPrimeWrong.c의 15번째 줄 중단점에 멈춘 화면" marks={[
+  { at: [502, 505, 28, 32], badge: 'left', name: '중단점', text: '줄 번호 왼쪽을 누르면 생깁니다' },
+  { at: [1382, 4, 38, 40], badge: 'top', name: 'Step Into', text: '세 번 누르면 8번째 줄에서 멈춥니다' },
+]} />
+
+Step Into를 세 번 누르면 8번째 줄에서 멈춥니다.
+
+<Shot src={stepIntoShot} alt="codespace에서 isPrimeWrong.c의 8번째 줄에 멈춘 화면. i는 2, number는 9이고 호출 스택에 isPrime과 main이 있다" marks={[
+  { at: [8, 58, 474, 186], name: '변수', text: '지금 이 함수의 변수와 값' },
+  { at: [8, 354, 474, 122], name: '호출 스택', text: '맨 위가 실행 중인 함수, 아래가 기다리는 함수' },
+  { at: [500, 297, 400, 31], name: '노란 줄', text: '이제 실행할 줄' },
+  { at: [1262, 3, 296, 42], name: '단추', text: '한 줄씩 실행합니다' },
+]} />
+
+`i`가 아직 2인데 `return 1;`을 하려고 합니다. 어디서 틀렸는지 짐작하지 않고 볼 수 있습니다. 함수들이 기다리는
+순서를 [[call-stack|호출 스택]]이라고 합니다. AI가 준 코드도 이렇게 따라가 볼 수 있습니다.
+
+### 출력과 return \{#print-or-return}
+
+돌려줄 값이 없으면 반환 타입에 `void`를 적습니다. 받는 값이 없을 때도 괄호 안에 `void`를 적습니다.
+
+세 번 부르는데 화면에는 두 줄만 나옵니다.
+
+<CodeTrace trace={printOrReturnTrace} />
+
+`return`은 화면에 아무것도 보이지 않습니다. 돌려받은 값은 쓰지 않으면 버려집니다. 거꾸로 `printSum`은 화면에 7을
+보여 줄 뿐 돌려주는 값이 없어서 변수에 담을 수 없습니다.
+
+```console
+error: void value not ignored as it ought to be
+    8 |     int total = printSum(3, 4);
+      |                 ^~~~~~~~
+```
+
+계산하는 함수는 되도록 값을 돌려주고, 출력은 부른 쪽에 맡깁니다.
+
+값을 돌려주겠다고 하고 `return`을 빠뜨리면 경고가 나옵니다. 이때 돌아오는 값은 정해져 있지 않습니다. 우연히 맞는
+값이 나오기도 하므로 경고를 넘기지 않습니다.
+
+```console
+warning: control reaches end of non-void function [-Wreturn-type]
+    5 | }
+      | ^
+```
+
+## 선언과 main \{#declaration}
+
+컴파일러는 위에서 아래로 읽습니다. 함수를 `main` 아래에 만들면 부르는 줄에서는 아직 모르는 이름입니다.
+
+```console
+error: implicit declaration of function ‘toCelsius’ [-Wimplicit-function-declaration]
+    4 |     printf("%.1f\n", toCelsius(68));
+      |                      ^~~~~~~~~
+```
+
+함수를 `main` 위에 만들거나, 모양만 먼저 알려 줍니다. 이 줄을 [[declaration|선언]]이라고 합니다.
+
+<CodeTrace trace={toCelsiusTrace} />
+
+| | 모습 | 하는 일 |
+| --- | --- | --- |
+| 선언 | `double toCelsius(double fahrenheit);` | 이런 함수가 있다고 알립니다 |
+| 정의 | `double toCelsius(double fahrenheit) { … }` | 할 일을 적습니다 |
+| 호출 | `toCelsius(68)` | 실행합니다 |
+
+`stdio.h` 같은 헤더에는 `printf`의 선언이 들어 있습니다. 그래서 `#include`를 하면 부를 수 있습니다. 정의는 미리
+컴파일된 라이브러리에 있고 링크할 때 이어집니다. 선언만 하고 정의하지 않으면 컴파일은 되고 링크에서 멈춥니다.
+
+```console
+/usr/bin/ld: /tmp/cc6XeaGB.o: in function `main':
+/tmp/a/toCelsius.c:6:(.text+0x11): undefined reference to `toCelsius'
+collect2: error: ld returned 1 exit status
+```
+
+`main`도 함수입니다. 프로그램을 실행하면 불리고, 잘 끝났다는 뜻으로 0을 돌려줍니다.
+
+## 변수의 범위 \{#scope}
+
+`main`과 `addOne`에 모두 `number`가 있습니다. `main`의 `number`는 몇이 될까요?
+
+<CodeTrace trace={copyValueTrace} />
+
+이름이 같아도 다른 변수입니다. 부를 때 **값만 복사**하므로, 함수 안에서 매개변수를 바꿔도 부른 쪽은 그대로입니다.
+바꾸고 싶으면 돌려받은 값을 다시 넣습니다.
+
+<CodeTrace trace={returnNewTrace} />
+
+함수가 다른 함수의 변수를 직접 바꾸는 방법은 주제 06에서 다룹니다.
+
+### 지역 변수 \{#local}
+
+함수 안에서 만든 변수를 [[local-variable|지역 변수]]라고 합니다. 다른 함수에서는 보이지 않습니다.
+
+```console
+error: ‘result’ undeclared (first use in this function)
+   10 |     printf("%d\n", result);
+      |                    ^~~~~~
+```
+
+함수가 끝나면 사라지고, 다시 부르면 새로 만들어집니다.
+
+<CodeTrace trace={visitTrace} />
+
+변수를 쓸 수 있는 곳을 [[scope|범위]]라고 합니다.
+
+| 만든 곳 | 쓸 수 있는 곳 |
+| --- | --- |
+| 매개변수 | 그 함수 안 |
+| 함수 본문 | 만든 줄부터 함수의 끝까지 |
+| `for`의 괄호 안 | 그 루프 안 |
+| `if`나 루프의 중괄호 안 | 그 중괄호 안 |
+
+서로 보이지 않으니 함수마다 `i`를 써도 섞이지 않고, 함수 하나를 볼 때 그 안만 보면 됩니다.
+
+## 배열 넘기기 \{#array}
+
+배열을 받을 때는 매개변수에 빈 대괄호를 붙입니다. 넘길 때는 이름만 씁니다. 칸 수도 함께 넘깁니다.
+
+<CodeTrace trace={countPassedTrace} table={{ line: 6, at: ['i', 'scores[i]'], after: ['passed'] }} />
+
+실행 화면의 `main의 scores`는 `main`에 있는 배열을 함께 쓴다는 표시입니다.
+
+### 칸 수를 넘기는 까닭 \{#length}
+
+함수는 배열이 어디에 있는지만 받고, 몇 칸인지는 모릅니다. 함수 안에서 `sizeof`로 구하려 하면 네 칸짜리 배열인데도
+2가 나옵니다. 컴파일러도 알려 줍니다.
+
+```console
+warning: ‘sizeof’ on array function parameter ‘scores’ will return size of ‘int *’ [-Wsizeof-array-argument]
+    4 |     return sizeof(scores) / sizeof(scores[0]);
+      |                  ^
+```
+
+칸 수를 받으므로 크기가 다른 배열에도 같은 함수를 씁니다.
+
+<CodeTrace trace={twoClassesTrace} />
+
+### 배열은 복사되지 않습니다 \{#shared}
+
+변수는 값이 복사되었습니다. 배열은 어떨까요?
+
+<CodeTrace trace={addBonusTrace} />
+
+`return`이 없는데도 `main`의 배열이 바뀌었습니다. 배열은 통째로 복사하지 않고 **함께 씁니다.**
+
+| | 넘기는 것 | 함수가 바꾸면 |
+| --- | --- | --- |
+| 변수 하나 | 값의 복사본 | 부른 쪽은 그대로입니다 |
+| 배열 | 배열이 있는 곳 | 부른 쪽도 바뀝니다 |
+
+### 함수가 함수를 부르기 \{#nested}
+
+앞에서 만든 `printBar`를 다른 함수에서도 부를 수 있습니다. 가장 나중에 부른 함수가 먼저 끝납니다.
+
+<CodeTrace trace={voteChartTrace} />
+
+## 함수로 나누기 \{#split}
+
+주제 03의 숫자 맞히기 [`guess.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-03-control-flow/22_guess/guess.c)를 함수로 나누어 봅시다.
+
+### 떼어 낼 줄 고르기 \{#choose}
+
+하는 일에 **이름을 붙일 수 있는** 줄끼리 묶습니다. 루프 안에는 두 덩어리가 있습니다.
+
+<Flow height="12.5em">
+  <FlowCard tone="model" title="입력받기" name="readGuess" note="묻고 읽습니다" monoTitle={false} mono rows={[
+    { no: '9', text: 'printf("몇일까요? ");' },
+    { no: '10', text: 'scanf("%d", &guess);' },
+  ]} />
+  <FlowCard tone="eval" title="알려 주기" name="printHint" note="큰지 작은지 말해 줍니다" monoTitle={false} mono rows={[
+    { no: '12', text: 'if (guess < answer) {' },
+    { no: '13', text: '    printf("더 큽니다.\\n");' },
+    { no: '14', text: '} else if (guess > answer) {' },
+    { no: '15', text: '    printf("더 작습니다.\\n");' },
+    { no: '16', text: '}' },
+  ]} />
+</Flow>
+
+### 넘길 것과 돌려줄 것 \{#pass-return}
+
+떼어 낸 줄에 나오는 변수를 하나씩 봅니다. 밖에서 만든 값을 읽으면 매개변수가 되고, 바뀐 값이 밖에서 필요하면
+`return`으로 돌려줍니다. 그 안에서만 쓰는 변수는 함수 안에 만듭니다.
+
+| | `readGuess` | `printHint` |
+| --- | --- | --- |
+| 밖에서 만든 값을 읽나요? | 아니오 | `answer`, `guess` |
+| 바뀐 값이 밖에서 필요한가요? | `guess` | 아니오 |
+| 함수의 첫 줄 | `int readGuess(void)` | `void printHint(int answer, int guess)` |
+
+나눈 뒤입니다. 50, 20, 37을 차례로 쳤습니다.
+
+<CodeTrace trace={guessGameTrace} />
+
+`main`만 읽어도 입력받고, 세고, 알려 주기를 맞힐 때까지 되풀이한다는 것이 보입니다. 나누기 전과 **출력이 똑같아야**
+잘 나눈 것입니다.
+
+### 언제 나눌까 \{#when}
+
+- 같은 코드를 두 번 썼으면 함수로 만들어 두 번 부릅니다.
+- 하는 일을 말하는데 '그리고'가 나오면 둘로 나눕니다.
+- 돌아가게 만든 뒤에 나눠도 됩니다.
+
+### AI에게 함수 하나를 부탁하기 \{#ask-ai}
+
+프로그램 전체보다 함수 하나가 확인하기 쉽습니다. 이름, 받는 값, 돌려줄 값, 답을 아는 예를 말해 줍니다.
+
+> `isLeapYear`라는 C 함수를 만들어 줘. 연도를 `int`로 받아서 윤년이면 1, 아니면 0을 돌려줘.
+> 2024는 1, 2027은 0, 2100은 0이어야 해.
+
+받은 함수는 **답을 아는 값**으로 불러 봅니다. 바라는 값은 차례로 1, 0, 0입니다.
+
+<CodeTrace trace={leapYearTrace} />
+
+2024와 2027만 봤다면 맞는 줄 알았을 것입니다. 100으로 나누어떨어지는 해는 윤년이 아니고, 400으로 나누어떨어지는
+해는 윤년입니다.
+
+<CodeTrace trace={leapYearFixedTrace} />
+
+| 넣을 값 | 답 | 고른 까닭 |
+| --- | --- | --- |
+| 2024 | 1 | 흔한 경우 |
+| 2027 | 0 | 반대의 경우 |
+| 2100 | 0 | 100으로 나누어떨어지는 예외 |
+| 2000 | 1 | 400으로 나누어떨어지는 예외의 예외 |
+
+이런 예외를 확인했는지 AI가 먼저 말해 주지 않을 수 있습니다. 예외가 있다는 것을 내가 알아야 물어볼 수 있습니다.
+
+## 자주 하는 실수 \{#mistakes}
+
+바라는 값은 차례로 6, 1500, 2.5입니다. 경고 없이 빌드되지만 세 줄 모두 다른 값이 나옵니다.
+
+<CodeTrace trace={callMistakesTrace} why={{ 20: 'addOne이 돌려준 6을 버렸습니다', 21: '낸 돈과 값의 순서가 바뀌었습니다', 23: '반환 타입이 int라 0.5를 버렸습니다' }} />
+
+컴파일러가 알려 주는 실수도 있습니다.
+
+| 실수 | 메시지에 나오는 말 |
+| --- | --- |
+| `square(int 7)`이라고 부름 | `expected expression before ‘int’` |
+| 정의에 세미콜론을 붙임 | `expected identifier or ‘(’ before ‘{’` |
+| 배열을 받을 자리에 `scores[4]`를 넘김 | `makes pointer from integer` |
+| 인수를 빠뜨림 | `too few arguments` |
+| `main` 아래에 정의하고 선언하지 않음 | `implicit declaration` |
+| 정의가 없음 | `undefined reference` |
+| `return`을 빠뜨림 | `control reaches end` |
+
+## 직접 해 볼 것 \{#exercises}
+
+[programming-code](https://github.com/lec-programming/programming-code)의
+[`src/topic-05-functions/`](https://github.com/lec-programming/programming-code/tree/main/src/topic-05-functions)를
+열어 고쳐 봅니다.
+
+- 만들고 부르기
+
+1. [`printBar.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/01_repeat/printBar.c)의 `main`에서 길이가 1부터 5까지인 막대를 루프로 그리세요.
+2. [`square.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/03_square/square.c)에 세제곱을 돌려주는 `cube`를 더하세요. `cube(3)`은 27입니다.
+3. [`letterOf.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/06_early_return/letterOf.c)에 70점 이상은 C, 나머지는 F를 더하세요.
+4. [`isPrime.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/07_yes_or_no/isPrime.c)에 1을 넣어 보세요. 1은 소수가 아닙니다. 어떻게 고칠까요?
+5. [`toCelsius.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/09_prototype/toCelsius.c)에 섭씨를 화씨로 바꾸는 `toFahrenheit`를 더하세요. 20도는 68도입니다.
+
+- 변수의 범위
+
+6. [`copyValue.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/10_copy/copyValue.c)의 매개변수 이름을 `value`로 바꾸면 결과가 달라질지 짐작한 뒤 실행하세요.
+7. [`returnNew.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/11_return_new/returnNew.c)에서 `addOne`을 세 번 불러 8을 만드세요.
+8. [`visit.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/12_local/visit.c)가 `count`를 매개변수로 받게 고치세요.
+
+- 배열
+
+9. [`countPassed.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/13_array_parameter/countPassed.c)의 80을 매개변수 `cut`으로 받게 고치세요.
+10. [`addBonus.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/15_array_change/addBonus.c)에서 100점이 넘으면 100으로 만드세요.
+11. [`voteChart.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/16_function_calls_function/voteChart.c)에서 별 대신 `#`을 그리세요. 몇 군데를 고쳤나요?
+
+- 나누고 확인하기
+
+12. [`leapYearFixed.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/18_check/leapYearFixed.c)에 2000년을 확인하는 줄을 넣으세요.
+13. [`guessGame.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/17_split/guessGame.c)가 1보다 작거나 100보다 큰 수는 다시 묻게 고치세요. `main`도 고쳐야 할까요?
+14. [`callMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/19_mistakes/callMistakes.c)의 세 실수를 고치세요. 어디서 틀리는지 찾기 어려우면 디버거로 따라가 볼 수도 있습니다.
+
+## 정리 \{#summary}
+
+- 함수는 받는 값, 하는 일, 돌려줄 값으로 이루어집니다.
+- `return`은 값을 돌려주고 함수를 끝냅니다. 출력과는 다릅니다.
+- 변수는 값이 복사되고, 배열은 함께 씁니다.
+- 지역 변수는 만든 함수 안에서만 쓰고, 끝나면 사라집니다.
+- 함수 하나에 일 하나를 시키고, 답을 아는 값으로 확인합니다.
+
+## 자료 이력 \{#changelog}
+
+| 버전 | 날짜 | 내용 |
+| --- | --- | --- |
+| v1 | 2026-12-30 | 처음 만듦 |

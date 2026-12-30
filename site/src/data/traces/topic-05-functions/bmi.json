@@ -1,0 +1,138 @@
+{
+ "file": "src/topic-05-functions/05_two_parameters/bmi.c",
+ "code": "#include <stdio.h>\n\ndouble bmi(double weight, double height) {\n    return weight / (height * height);\n}\n\nint main(void) {\n    printf(\"%.1f\\n\", bmi(60, 1.7));\n    printf(\"%.1f\\n\", bmi(1.7, 60));\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "bmi",
+     "vars": [
+      {
+       "name": "weight",
+       "type": "double",
+       "value": "60"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "1.7"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "bmi",
+     "vars": [
+      {
+       "name": "weight",
+       "type": "double",
+       "value": "60"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "1.7"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "20.8\n",
+   "returned": "20.7612456747405"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "bmi",
+     "vars": [
+      {
+       "name": "weight",
+       "type": "double",
+       "value": "1.7"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "60"
+      }
+     ]
+    }
+   ],
+   "out": "20.8\n"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "bmi",
+     "vars": [
+      {
+       "name": "weight",
+       "type": "double",
+       "value": "1.7"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "60"
+      }
+     ]
+    }
+   ],
+   "out": "20.8\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "20.8\n0.0\n",
+   "returned": "0.000472222222222222"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "20.8\n0.0\n"
+  }
+ ]
+}

@@ -10,8 +10,14 @@ export interface Variable {
   name: string;
   type: string;
   value: Value;
+  /** 배열을 받은 매개변수면, 함께 쓰는 바깥 함수의 배열 */
+  of?: { depth: number; name: string };
 }
 export interface Step {
+  /** 함수가 돌려준 값. 그 함수의 `}` 단계에만 있다 */
+  returned?: string;
+  /** 함수를 부른 단계인가, 돌아온 단계인가. callSteps.ts가 붙인다 */
+  call?: 'enter' | 'leave';
   line: number;
   frames: { name: string; vars: Variable[] }[];
   /** 방금 사라진 변수의 마지막 값 */
@@ -41,7 +47,7 @@ export function lastLine(lines: string[], first: number): number {
   return last;
 }
 
-type Part = [number, number];
+export type Part = [number, number];
 interface Head {
   condition: Part;
   /** 되풀이하는 줄들 [첫 줄, 끝 줄]. 머리는 넣지 않는다 */
@@ -102,7 +108,8 @@ export function splitLoops(trace: Trace): Trace {
   const steps = trace.steps.flatMap((step, i): Step[] => {
     const head = heads.get(step.line);
     if (!head) return [step];
-    const inBody = (other?: Step) => !!other && other.line >= head.body[0] && other.line <= head.body[1];
+    const inBody = (other?: Step) =>
+      !!other && other.frames.length >= step.frames.length && other.line >= head.body[0] && other.line <= head.body[1];
     const condition = {
       part: head.condition,
       kind: 'condition' as const,

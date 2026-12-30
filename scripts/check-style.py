@@ -178,7 +178,8 @@ def check_file(path: str) -> list[str]:
             s = line.strip()
             if s.startswith(("|", "::")):
                 continue
-            if re.search(r"(다|요|까)[.?!]\)?(\*\*)?\s+\S", s):
+            # printf("몇일까요? ")처럼 문자열이 스페이스로 끝나는 코드는 두 문장이 아니다.
+            if re.search(r"(다|요|까)[.?!]\)?(\*\*)?\s+(?!\"\))\S", s):
                 problems.append(f"{path}:{i}: 한 줄에 문장이 둘. 문장 끝에 스페이스 2개를 넣고 줄을 나눈다")
 
     return problems

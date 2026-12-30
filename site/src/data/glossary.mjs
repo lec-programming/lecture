@@ -155,4 +155,44 @@ export const glossary = {
     label: { ko: '2차원 배열', en: 'Two-dimensional array' },
     def: { ko: '행과 열로 된 배열. `grid[1][2]`는 1번 행의 2번 열이다.' },
   },
+  call: {
+    label: { ko: '호출', en: 'Call' },
+    def: { ko: '이름을 불러 함수를 실행하는 것. 함수가 끝나면 부른 자리로 돌아온다.' },
+  },
+  parameter: {
+    label: { ko: '매개변수', en: 'Parameter' },
+    def: { ko: '함수가 값을 받는 변수. 함수를 부를 때마다 새로 만들어진다.' },
+  },
+  argument: {
+    label: { ko: '인수', en: 'Argument' },
+    def: { ko: '함수를 부를 때 넣어 주는 값. 매개변수에 차례대로 들어간다.' },
+  },
+  'return-value': {
+    label: { ko: '반환값', en: 'Return value' },
+    def: { ko: '함수가 `return`으로 돌려주는 값. 부른 자리에 들어간다.' },
+  },
+  declaration: {
+    label: { ko: '선언', en: 'Declaration' },
+    def: { ko: '함수의 이름, 매개변수, 반환 타입을 먼저 알리는 줄. 본문 대신 세미콜론을 쓴다.' },
+  },
+  'local-variable': {
+    label: { ko: '지역 변수', en: 'Local variable' },
+    def: { ko: '함수 안에서 만든 변수. 그 함수 안에서만 쓰고, 함수가 끝나면 사라진다.' },
+  },
+  scope: {
+    label: { ko: '범위', en: 'Scope' },
+    def: { ko: '변수를 쓸 수 있는 곳. 만든 줄부터 그 변수를 둘러싼 중괄호가 닫힐 때까지다.' },
+  },
+  debugger: {
+    label: { ko: '디버거', en: 'Debugger' },
+    def: { ko: '프로그램을 한 줄씩 실행하며 변수의 값을 보여 주는 도구. 이 수업에서는 gdb를 쓰고 `F5`로 시작한다.' },
+  },
+  breakpoint: {
+    label: { ko: '중단점', en: 'Breakpoint' },
+    def: { ko: '실행하다가 멈출 줄에 해 두는 표시. 줄 번호 왼쪽에 빨간 점으로 보인다.' },
+  },
+  'call-stack': {
+    label: { ko: '호출 스택', en: 'Call stack' },
+    def: { ko: '지금 실행 중인 함수와 그 함수를 부르고 기다리는 함수들의 목록. 맨 위가 실행 중인 함수다.' },
+  },
 };

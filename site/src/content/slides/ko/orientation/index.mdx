@@ -12,6 +12,8 @@ import Slide from 'stack-site-builder/components/Slide.astro';
 import Flow from '@components/Flow.astro';
 import FlowArrow from '@components/FlowArrow.astro';
 import FlowCard from '@components/FlowCard.astro';
+import XPost from '@components/XPost.astro';
+import XPosts from '@components/XPosts.astro';
 
 {/* 날짜, 비중, 진도의 기준은 docs/syllabus.md다. 출석 감점 규칙은 이 덱과
     소개 페이지(pages/ko/about.mdx) 두 곳에 있으므로 함께 고친다. */}
@@ -36,6 +38,77 @@ import FlowCard from '@components/FlowCard.astro';
 - **AI 에이전트와 GitHub로 내 프로그램을 만듭니다.**
   - 주제와 언어는 자유입니다.
   - 완성한 프로그램은 GitHub에 공개합니다.
+
+</Slide>
+
+<Slide class="compact">
+
+## AI가 다 만들어 주는데 왜 배우나요
+::sub[AI로 만들었다고 소개한 눈길 자동차 경주 영상입니다]
+
+<XPost slide id="2137212620511817939" title="Julien Brévalune의 눈길 자동차 경주 영상">
+
+- 이런 화면이 나오게 하려면 **뭐라고 부탁해야 할까요?**
+  - “눈길 자동차 경주 게임을 만들어 줘.”
+- 이 한마디로 원하는 화면이 나올까요?
+- 마음에 들지 않으면 무엇을 고쳐 달라고 할까요?
+
+<br/>
+
+[X에서 영상 보기 ↗](https://x.com/JulienBrevalun/status/2137212620511817939)
+
+</XPost>
+
+</Slide>
+
+<Slide class="compact">
+
+## 아는 만큼 시킬 수 있습니다
+::sub[영상에서 보이는 것을 부탁하는 말의 예입니다]
+
+| 보이는 것 | 용어를 모르면 | 용어를 알면 |
+| --- | --- | --- |
+| 눈에 남는 바퀴 자국 | “눈을 진짜처럼 해 줘” | 바퀴가 지나간 곳의 **지형을 변형**해 줘 |
+| 튀는 눈가루 | “눈이 날리게 해 줘” | 바퀴 뒤에 **파티클**을 뿌려 줘 |
+| 빨라 보이는 화면 | “속도감 있게 해 줘” | **모션 블러**를 넣어 줘 |
+
+<br/>
+
+- C에서도 같습니다.
+  - 실수에 오차가 있는 줄 알아야 “오차 때문에 틀릴 곳을 찾아 줘”라고 묻습니다.
+- 용어와 개념을 알면 **정확히 시키고, 틀린 것을 알아챕니다.**
+
+</Slide>
+
+<Slide class="compact">
+
+## 이것은 지금 이야기입니다
+::sub[프로그래밍 세계 대회 우승자 Psyho가 1년 사이에 쓴 글을 간추렸습니다]
+
+<Flow slide height="10.6em">
+  <FlowCard tone="eval" title="2025년 7월 16일" name="우승" note="AtCoder 세계 결선, OpenAI의 AI가 2등" center><span style="text-align:center">사람이 이겼습니다.<br/>아직은 그렇습니다.<br/>[원문 ↗](https://x.com/FakePsyho/status/1945444118924272018)</span></FlowCard>
+  <FlowCard tone="model" title="2026년 7월 7일" name="대회 전 예상" note="이번에는 나가지 않고 지켜봤습니다" center><span style="text-align:center">AI가 많이 발전했지만<br/>쉽게 이기지는 못할 것입니다.<br/>[원문 ↗](https://x.com/FakePsyho/status/2074204365121077700)</span></FlowCard>
+  <FlowCard tone="guard" title="2026년 7월 8일" name="결과" note="사람 결선 진출자 12명이 모두 뒤졌습니다" center><span style="text-align:center">사람이 졌습니다.<br/>AI가 압도했습니다.<br/>[원문 ↗](https://x.com/FakePsyho/status/2074814988389359691)</span></FlowCard>
+</Flow>
+
+<br/>
+
+- 1년 만에 결과가 **뒤집혔습니다.**
+- 앞으로는 용어나 지침을 주지 않아도 AI가 알아서 할지도 모릅니다.
+- 그래도 **지금은** 알아야 정확히 시키고, 맞는지 확인할 수 있습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 그때 쓴 원문
+::sub[AI를 보는 생각이 1년 사이에 이렇게 달라졌습니다]
+
+<XPosts posts={[
+  { id: '1945444118924272018', title: '2025년 7월 16일' },
+  { id: '2074204365121077700', title: '2026년 7월 7일' },
+  { id: '2074814988389359691', title: '2026년 7월 8일' },
+]} />
 
 </Slide>
 

@@ -1,0 +1,463 @@
+{
+ "file": "src/topic-05-functions/15_array_change/addBonus.c",
+ "code": "#include <stdio.h>\n\nvoid addBonus(int scores[], int count) {\n    for (int i = 0; i < count; i++) {\n        scores[i] += 5;\n    }\n}\n\nint main(void) {\n    int scores[3] = {70, 80, 90};\n\n    addBonus(scores, 3);\n    printf(\"%d %d %d\\n\", scores[0], scores[1], scores[2]);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "70",
+        "80",
+        "90"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "70",
+        "80",
+        "90"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "addBonus",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "70",
+        "80",
+        "90"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "70",
+        "80",
+        "90"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "addBonus",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "70",
+        "80",
+        "90"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "75",
+        "80",
+        "90"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "addBonus",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "75",
+        "80",
+        "90"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "75",
+        "80",
+        "90"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "addBonus",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "75",
+        "80",
+        "90"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "75",
+        "85",
+        "90"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "addBonus",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "75",
+        "85",
+        "90"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "75",
+        "85",
+        "90"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "addBonus",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "75",
+        "85",
+        "90"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "75",
+        "85",
+        "95"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "addBonus",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "75",
+        "85",
+        "95"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "75",
+        "85",
+        "95"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "addBonus",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "75",
+        "85",
+        "95"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "i": "3"
+   }
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "75",
+        "85",
+        "95"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "75",
+        "85",
+        "95"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "75 85 95\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "75",
+        "85",
+        "95"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "75 85 95\n"
+  }
+ ]
+}

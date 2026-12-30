@@ -56,7 +56,8 @@ export function evaluate(text: string, names: Names): Value | undefined {
   return at === tokens.length ? value : undefined;
 }
 
-/** 방금 실행한 코드가 쓴 배열의 칸. { scores: [[2]], grid: [[1, 0]] } */
+/** 방금 실행한 코드가 쓴 배열의 칸. { '0:scores': [[2]], '0:grid': [[1, 0]] }
+    앞의 수는 그 배열이 있는 함수의 깊이다(main은 0). 매개변수로 받은 배열이면 원래 배열을 가리킨다. */
 export function usedCells(trace: Trace, step: Step): Record<string, number[][]> | undefined {
   const line = trace.code.split('\n')[step.line - 1] ?? '';
   let code = step.part ? line.slice(...step.part) : line;
@@ -82,5 +83,10 @@ export function usedCells(trace: Trace, step: Step): Record<string, number[][]> 
     }
     if (path.every(Number.isInteger)) (cells[m[1]] ??= []).push(path);
   }
-  return Object.keys(cells).length ? cells : undefined;
+  const depth = step.frames.length - 1;
+  const owned = Object.entries(cells).map(([name, paths]) => {
+    const of = step.frames.at(-1)!.vars.find((v) => v.name === name)?.of;
+    return [of ? `${of.depth}:${of.name}` : `${depth}:${name}`, paths];
+  });
+  return owned.length ? Object.fromEntries(owned) : undefined;
 }

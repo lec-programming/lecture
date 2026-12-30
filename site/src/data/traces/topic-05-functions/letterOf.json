@@ -1,0 +1,107 @@
+{
+ "file": "src/topic-05-functions/06_early_return/letterOf.c",
+ "code": "#include <stdio.h>\n\nchar letterOf(int score) {\n    if (score >= 90) {\n        return 'A';\n    }\n    if (score >= 80) {\n        return 'B';\n    }\n    return 'C';\n}\n\nint main(void) {\n    printf(\"%c\\n\", letterOf(85));\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "letterOf",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "85"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "letterOf",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "85"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "letterOf",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "85"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "letterOf",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "85"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "B\n",
+   "returned": "'B'"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "B\n"
+  }
+ ]
+}

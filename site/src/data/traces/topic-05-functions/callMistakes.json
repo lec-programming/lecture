@@ -1,0 +1,368 @@
+{
+ "file": "src/topic-05-functions/19_mistakes/callMistakes.c",
+ "code": "#include <stdio.h>\n\nint addOne(int number) {\n    return number + 1;\n}\n\nint change(int paid, int price) {\n    return paid - price;\n}\n\nint half(double number) {\n    return number / 2;\n}\n\nint main(void) {\n    int score = 5;\n    double result = 0;\n\n    addOne(score);\n    printf(\"%d\\n\", score);\n    printf(\"%d\\n\", change(3500, 5000));\n    result = half(5);\n    printf(\"%.1f\\n\", result);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "name": "addOne",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "name": "addOne",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "returned": "6"
+  },
+  {
+   "line": 20,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "5\n"
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "name": "change",
+     "vars": [
+      {
+       "name": "paid",
+       "type": "int",
+       "value": "3500"
+      },
+      {
+       "name": "price",
+       "type": "int",
+       "value": "5000"
+      }
+     ]
+    }
+   ],
+   "out": "5\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "name": "change",
+     "vars": [
+      {
+       "name": "paid",
+       "type": "int",
+       "value": "3500"
+      },
+      {
+       "name": "price",
+       "type": "int",
+       "value": "5000"
+      }
+     ]
+    }
+   ],
+   "out": "5\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "5\n-1500\n",
+   "returned": "-1500"
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "name": "half",
+     "vars": [
+      {
+       "name": "number",
+       "type": "double",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "5\n-1500\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "name": "half",
+     "vars": [
+      {
+       "name": "number",
+       "type": "double",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "5\n-1500\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "double",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "5\n-1500\n",
+   "returned": "2"
+  },
+  {
+   "line": 23,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "double",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "5\n-1500\n2.0\n"
+  },
+  {
+   "line": 24,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "double",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "5\n-1500\n2.0\n"
+  }
+ ]
+}

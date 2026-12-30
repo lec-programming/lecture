@@ -1,0 +1,873 @@
+{
+ "file": "src/topic-05-functions/13_array_parameter/countPassed.c",
+ "code": "#include <stdio.h>\n\nint countPassed(int scores[], int count) {\n    int passed = 0;\n\n    for (int i = 0; i < count; i++) {\n        if (scores[i] >= 80) {\n            passed++;\n        }\n    }\n    return passed;\n}\n\nint main(void) {\n    int scores[4] = {80, 95, 70, 100};\n\n    printf(\"%d명\\n\", countPassed(scores, 4));\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "countPassed",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "countPassed",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "passed",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "countPassed",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "passed",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "countPassed",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "passed",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "countPassed",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "passed",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "countPassed",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "passed",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "countPassed",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "passed",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "countPassed",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "passed",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "countPassed",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "passed",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "countPassed",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "passed",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "countPassed",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "passed",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "countPassed",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "passed",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "countPassed",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "passed",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "countPassed",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "passed",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "i": "4"
+   }
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "countPassed",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int []",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ],
+       "of": {
+        "depth": 0,
+        "name": "scores"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "passed",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "3명\n",
+   "returned": "3"
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "3명\n"
+  }
+ ]
+}

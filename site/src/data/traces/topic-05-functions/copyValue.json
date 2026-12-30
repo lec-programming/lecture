@@ -1,0 +1,148 @@
+{
+ "file": "src/topic-05-functions/10_copy/copyValue.c",
+ "code": "#include <stdio.h>\n\nvoid addOne(int number) {\n    number = number + 1;\n    printf(\"addOne: %d\\n\", number);\n}\n\nint main(void) {\n    int number = 5;\n\n    addOne(number);\n    printf(\"main: %d\\n\", number);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "name": "addOne",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "name": "addOne",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "name": "addOne",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": "addOne: 6\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "addOne: 6\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "addOne: 6\nmain: 5\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "addOne: 6\nmain: 5\n"
+  }
+ ]
+}

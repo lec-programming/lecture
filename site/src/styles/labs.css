@@ -1,4 +1,4 @@
-/* 실습 데모(AskBuilder, ChatOrAgent, PickQuiz, CheckList, FlowLab, NextWord, DeskLab, AgentLoop)의 모양.
+/* 실습 데모(AskBuilder, ChatOrAgent, PickQuiz, CheckList, FlowLab, NextWord, DeskLab, AgentLoop, MinuteFilm)의 모양.
    바깥 상자, 단추, 설명 칸은 lockers.css의 것을 그대로 쓴다. */
 .aas-locker.is-lab p,
 .aas-locker.is-lab ul,
@@ -412,6 +412,65 @@
   visibility: hidden;
 }
 
+/* MinuteFilm */
+.aas-locker .lb-film {
+  position: relative;
+  display: flex;
+  height: 3.4em;
+  margin: 1em 1.1em 0.4em;
+  overflow: hidden;
+  border: 1px solid var(--aas-muted);
+  border-radius: 0.4em;
+}
+.aas-locker .lb-film > div {
+  display: grid;
+  place-content: center;
+  overflow: hidden;
+  border-right: 1px solid var(--aas-muted);
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  transition: width 0.2s;
+}
+.aas-locker .lb-film span {
+  color: var(--aas-muted);
+  font-size: 0.88em;
+}
+.aas-locker .lb-film i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.16em;
+  background: var(--aas-role-guard);
+}
+.aas-locker .lb-film .is-now,
+.aas-locker .lb-scenes .is-now {
+  background: color-mix(in srgb, var(--aas-role-trace) 16%, transparent);
+}
+.aas-locker .lb-scenes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0.4em 1.1em 1em;
+}
+.aas-locker .lb-scenes section {
+  display: grid;
+  align-content: start;
+  gap: 0.45em;
+  padding: 0.6em 0.7em 0.8em;
+  border-radius: 0.4em;
+  word-break: keep-all;
+}
+.aas-locker.is-lab .lb-scenes p:not(.lb-say) {
+  color: var(--aas-muted);
+}
+.aas-locker.is-lab .lb-scenes .lb-say {
+  min-height: 3em;
+}
+.aas-locker .lb-scenes section > div {
+  display: flex;
+  gap: 0.4em;
+}
+
 /* CheckList */
 .aas-locker .lb-checks {
   display: grid;
@@ -580,6 +639,9 @@
   }
   .aas-locker .lb-corpus {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .aas-locker .lb-scenes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .aas-locker.is-lab .lb-loop h4 {
     flex-direction: column;

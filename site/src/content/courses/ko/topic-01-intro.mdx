@@ -10,6 +10,7 @@ slides: ["topic-01-intro"]
 ---
 
 import CodeTrace from '@components/CodeTrace.astro';
+import CompileFlow from '@components/CompileFlow.astro';
 import variablesTrace from '@aas-data/traces/topic-01-intro/variables.json';
 import dataTypesTrace from '@aas-data/traces/topic-01-intro/dataTypes.json';
 
@@ -21,10 +22,7 @@ import dataTypesTrace from '@aas-data/traces/topic-01-intro/dataTypes.json';
 컴퓨터는 숫자로 된 명령만 알아듣습니다. 이런 명령을 **기계어**라고 합니다. 사람이
 기계어로 직접 쓰기는 어려우므로, 읽을 수 있는 글로 쓰고 기계어로 바꿉니다.
 
-```mermaid
-flowchart LR
-    A("소스 코드<br/>hello.c") --> B("컴파일러<br/>gcc") --> C("실행 파일<br/>hello.out") --> D("실행<br/>Hello, world!")
-```
+<CompileFlow />
 
 - [[source-code|소스 코드]]는 사람이 쓰는 글입니다. C에서는 `.c` 파일에 씁니다.
 - [[compiler|컴파일러]]는 소스 코드를 기계어로 바꾸는 프로그램입니다. 이 수업에서는

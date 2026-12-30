@@ -1,0 +1,127 @@
+{
+ "file": "src/topic-03-control-flow/06_nested_if/entrance.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int hasTicket = 1;  // 표가 있으면 1, 없으면 0\n    int age = 17;\n\n    if (hasTicket) {\n        if (age >= 19) {\n            printf(\"들어가세요.\\n\");\n        } else {\n            printf(\"나이가 모자랍니다.\\n\");\n        }\n    } else {\n        printf(\"표를 먼저 사세요.\\n\");\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hasTicket",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hasTicket",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "age",
+       "type": "int",
+       "value": "17"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hasTicket",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "age",
+       "type": "int",
+       "value": "17"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hasTicket",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "age",
+       "type": "int",
+       "value": "17"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hasTicket",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "age",
+       "type": "int",
+       "value": "17"
+      }
+     ]
+    }
+   ],
+   "out": "나이가 모자랍니다.\n"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hasTicket",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "age",
+       "type": "int",
+       "value": "17"
+      }
+     ]
+    }
+   ],
+   "out": "나이가 모자랍니다.\n"
+  }
+ ]
+}

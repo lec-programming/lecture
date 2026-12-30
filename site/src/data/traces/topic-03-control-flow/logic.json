@@ -1,0 +1,173 @@
+{
+ "file": "src/topic-03-control-flow/02_logic/logic.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 15;\n\n    int teen = age >= 13 && age <= 18;    // 둘 다 맞아야 1\n    int discount = age < 8 || age >= 65;  // 하나만 맞아도 1\n\n    printf(\"청소년: %d\\n\", teen);\n    printf(\"할인: %d\\n\", discount);\n    printf(\"할인 아님: %d\\n\", !discount);  // 1과 0을 뒤집는다\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "15"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "15"
+      },
+      {
+       "name": "teen",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "15"
+      },
+      {
+       "name": "teen",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "discount",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "15"
+      },
+      {
+       "name": "teen",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "discount",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "청소년: 1\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "15"
+      },
+      {
+       "name": "teen",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "discount",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "청소년: 1\n할인: 0\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "15"
+      },
+      {
+       "name": "teen",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "discount",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "청소년: 1\n할인: 0\n할인 아님: 1\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "15"
+      },
+      {
+       "name": "teen",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "discount",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "청소년: 1\n할인: 0\n할인 아님: 1\n"
+  }
+ ]
+}

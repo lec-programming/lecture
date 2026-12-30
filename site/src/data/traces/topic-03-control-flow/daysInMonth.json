@@ -1,0 +1,86 @@
+{
+ "file": "src/topic-03-control-flow/08_switch_group/daysInMonth.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int month = 9;\n\n    switch (month) {\n    case 2:\n        printf(\"28일\\n\");\n        break;\n    case 4: case 6: case 9: case 11:\n        printf(\"30일\\n\");\n        break;\n    default:\n        printf(\"31일\\n\");\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "month",
+       "type": "int",
+       "value": "9"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "month",
+       "type": "int",
+       "value": "9"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "month",
+       "type": "int",
+       "value": "9"
+      }
+     ]
+    }
+   ],
+   "out": "30일\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "month",
+       "type": "int",
+       "value": "9"
+      }
+     ]
+    }
+   ],
+   "out": "30일\n"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "month",
+       "type": "int",
+       "value": "9"
+      }
+     ]
+    }
+   ],
+   "out": "30일\n"
+  }
+ ]
+}

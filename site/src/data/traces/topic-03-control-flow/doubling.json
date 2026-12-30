@@ -1,0 +1,421 @@
+{
+ "file": "src/topic-03-control-flow/10_doubling/doubling.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int layers = 1;  // 종이가 몇 겹인가\n    int folds = 0;   // 몇 번 접었는가\n\n    while (layers < 20) {\n        layers *= 2;\n        folds++;\n    }\n    printf(\"%d번 접으면 %d겹입니다.\\n\", folds, layers);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "8"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "8"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "8"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "16"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "16"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "16"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "32"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "32"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "32"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "32"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "5번 접으면 32겹입니다.\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "layers",
+       "type": "int",
+       "value": "32"
+      },
+      {
+       "name": "folds",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "5번 접으면 32겹입니다.\n"
+  }
+ ]
+}

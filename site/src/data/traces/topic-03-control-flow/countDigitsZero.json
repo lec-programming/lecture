@@ -1,0 +1,148 @@
+{
+ "file": "src/topic-03-control-flow/12_do_while/countDigits.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int number = 0;\n    int count = 0;\n\n    printf(\"정수: \");\n    scanf(\"%d\", &number);\n\n    while (number > 0) {\n        number /= 10;  // 끝자리를 버린다\n        count++;\n    }\n    printf(\"%d자리입니다.\\n\", count);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "정수: "
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "정수: 0\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "정수: 0\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "정수: 0\n0자리입니다.\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "정수: 0\n0자리입니다.\n"
+  }
+ ]
+}

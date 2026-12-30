@@ -1,0 +1,148 @@
+{
+ "file": "src/topic-03-control-flow/01_compare/compare.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 3;\n    int b = 5;\n\n    printf(\"a < b: %d\\n\", a < b);    // 맞으면 1\n    printf(\"a > b: %d\\n\", a > b);    // 틀리면 0\n    printf(\"a == b: %d\\n\", a == b);  // 같은가\n    printf(\"a != b: %d\\n\", a != b);  // 다른가\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "a < b: 1\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "a < b: 1\na > b: 0\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "a < b: 1\na > b: 0\na == b: 0\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "a < b: 1\na > b: 0\na == b: 0\na != b: 1\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "a < b: 1\na > b: 0\na == b: 0\na != b: 1\n"
+  }
+ ]
+}

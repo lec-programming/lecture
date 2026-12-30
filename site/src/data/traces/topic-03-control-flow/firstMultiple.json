@@ -1,0 +1,212 @@
+{
+ "file": "src/topic-03-control-flow/17_break/firstMultiple.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    // 10부터 20까지에서 처음 나오는 7의 배수를 찾는다.\n    for (int i = 10; i <= 20; i++) {\n        if (i % 7 == 0) {\n            printf(\"%d를 찾았습니다.\\n\", i);\n            break;  // 더 볼 필요가 없다\n        }\n    }\n    printf(\"끝\\n\");\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "11"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "11"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "12"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "12"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "13"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "13"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "14"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "14"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "14"
+      }
+     ]
+    }
+   ],
+   "out": "14를 찾았습니다.\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "14를 찾았습니다.\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "14를 찾았습니다.\n끝\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "14를 찾았습니다.\n끝\n"
+  }
+ ]
+}

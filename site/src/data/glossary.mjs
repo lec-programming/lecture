@@ -95,4 +95,20 @@ export const glossary = {
     label: { ko: '연산자 우선순위', en: 'Operator precedence' },
     def: { ko: '한 식에 연산자가 여럿일 때 무엇을 먼저 계산할지 정한 순서. 괄호가 가장 먼저다.' },
   },
+  condition: {
+    label: { ko: '조건', en: 'Condition' },
+    def: { ko: '참인지 거짓인지 묻는 표현식. C에서는 0이면 거짓이고, 0이 아니면 참이다.' },
+  },
+  block: {
+    label: { ko: '블록', en: 'Block' },
+    def: { ko: '중괄호 `{`와 `}`로 묶은 문장들. 안에서 만든 변수는 그 안에서만 쓸 수 있다.' },
+  },
+  loop: {
+    label: { ko: '루프', en: 'Loop' },
+    def: { ko: '같은 일을 되풀이하는 문장. C에는 `while`, `do`, `for`가 있다. 반복문이라고도 한다.' },
+  },
+  'infinite-loop': {
+    label: { ko: '무한 루프', en: 'Infinite loop' },
+    def: { ko: '조건이 언제나 참이라 끝나지 않는 루프. 터미널에서 `Ctrl + C`를 눌러 멈춘다.' },
+  },
 };

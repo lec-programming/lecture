@@ -1,0 +1,190 @@
+{
+ "file": "src/topic-03-control-flow/12_do_while/countDigitsDo.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int number = 0;\n    int count = 0;\n\n    printf(\"정수: \");\n    scanf(\"%d\", &number);\n\n    do {\n        number /= 10;  // 끝자리를 버린다\n        count++;\n    } while (number > 0);\n    printf(\"%d자리입니다.\\n\", count);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "정수: "
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "정수: 0\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "정수: 0\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "정수: 0\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "정수: 0\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "정수: 0\n1자리입니다.\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "정수: 0\n1자리입니다.\n"
+  }
+ ]
+}

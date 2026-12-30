@@ -43,6 +43,7 @@ import { splitSteps } from './callSteps';
 import type { Trace } from './loopSteps';
 import LoopTable from './LoopTable.astro';
 import { loopTable, type TableSpec } from './loopTable';
+import { mainStart, stateHeight, widest } from './traceLayout';
 
 interface Props {
   trace: Trace;
@@ -94,8 +95,13 @@ const hasParts = steps.some((step) => step.part);
 // 아래에 표나 결론을 붙이면 줄 간격을 좁혀 18.5줄쯤이 되고, 거기서 붙인 만큼 덜어 낸다.
 const hasEnd = Astro.slots.has('default');
 const reasons = Object.entries(why ?? {}).map(([line, text]) => {
-  const from = steps.findIndex((step) => step.line === Number(line));
+  let from = steps.findIndex((step) => step.line === Number(line));
   if (from < 0) throw new Error(`${file}: ${line}번째 줄은 실행되지 않아 까닭을 붙일 수 없습니다.`);
+  /* 함수를 부르는 줄이면 돌아와서 그 줄을 마친 뒤에 보인다. */
+  if (steps[from].call === 'enter') {
+    const depth = steps[from].frames.length;
+    while (steps[from + 1] && (steps[from + 1].frames.length >= depth || steps[from + 1].line === Number(line))) from++;
+  }
   return { line, text, from };
 });
 const whyRows = Math.ceil(reasons.length / 2);
@@ -106,18 +112,41 @@ const foot =
   (table ? (loopTable(trace, table).rows.length + 1) * 1.4 + 0.7 : hasEnd ? 4.5 : 0) +
   (noteRows ? noteRows * 1.5 + 1 : 0);
 const room = hasFoot ? 18.5 - foot : 16;
-const fit = slide ? Math.min(1, room / trace.code.trimEnd().split('\n').length) : 1;
+const total = trace.code.trimEnd().split('\n').length;
+// 함수가 여럿이라 글자가 너무 작아지면 함수들은 왼쪽, main은 오른쪽에 나란히 놓는다.
+const from = slide && room / total < 0.8 ? mainStart(trace) : 0;
+// 왼쪽 열의 너비는 줄 번호와 여백 6글자를 더한 것이다. 한 장에 가로로 92글자쯤 들어간다.
+const left = from ? widest(trace, steps, 1, from - 1) + 6 : 0;
+const fit = !slide
+  ? 1
+  : from
+    ? Math.min(1, room / Math.max(from - 1, total - from + 1), 92 / (left + widest(trace, steps, from, total) + 6))
+    : Math.min(1, room / total);
+const place = {
+  line(node: { properties: Record<string, unknown> }, line: number) {
+    const right = line >= from;
+    node.properties.style = `--ct-col:${right ? 2 : 1};--ct-line:${right ? line - from + 1 : line}`;
+  },
+};
 // 한 화면에 배열이 둘 이상이면 0번 칸이 같은 자리에서 시작하게 맞춘다. 6칸 이상인데 좁으면 이름 아래로 내린다.
 const isRow = (value: unknown) => Array.isArray(value) && !Array.isArray(value[0]);
 const frames = trace.steps.flatMap((step) => step.frames.map((frame) => frame.vars.filter((v) => isRow(v.value) && !v.of)));
+const lineHeight = hasFoot ? 1.4 : 1.6;
 const hasArrays = frames.some((rows) => rows.length > 1);
 const longest = Math.max(0, ...frames.flat().map((v) => v.value.length));
 const arrays = hasArrays && (longest > 5 ? 'has-arrays has-long-arrays' : 'has-arrays');
+// 변수 칸이 가장 길 때의 높이를 미리 잡아 두고, 코드보다 길어지면 그만큼 글자를 줄인다.
+const space = room * 0.86 * lineHeight + (hasFoot ? 1.2 : 1.8);
+const dense = slide && steps.some((step) => step.frames.length > 1);
+const outLines = output ? Math.max(slide ? 2 : 3, ...steps.map((step) => step.out.replace(/\n$/, '').split('\n').length)) : 0;
+const tallest = stateHeight(steps, { tight: hasFoot, dense, longArrays: hasArrays && longest > 5, outLines });
+const stateFit = slide ? Math.min(1, space / tallest) : 1;
+const layout = `--ct-fit:${fit.toFixed(3)};--ct-state-fit:${stateFit.toFixed(3)};--ct-state:${tallest.toFixed(1)}em;--ct-out-lines:${outLines};--ct-left:${left.toFixed(1)}ch`;
 // 변수를 쓰지 않는 프로그램이면 변수 칸을 숨긴다.
 const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.vars.length > 0));
 ---
 
-<div class:list={['aas-code-trace', slide && 'is-slide', hasFoot && 'has-foot', arrays]} style={`--ct-fit:${fit.toFixed(3)}`} data-ct-steps={data}>
+<div class:list={['aas-code-trace', slide && 'is-slide', hasFoot && 'has-foot', from && 'is-side', dense && 'is-dense', arrays]} style={layout} data-ct-steps={data}>
   <div class="ct-bar">
     <a class="ct-file" href={source} target="_blank" rel="noopener noreferrer">{file}</a>
     <div class="ct-controls">
@@ -129,7 +158,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     </div>
   </div>
   <div class="ct-body">
-    <div class="ct-code"><Code code={trace.code.trimEnd()} lang="c" /></div>
+    <div class="ct-code"><Code code={trace.code.trimEnd()} lang="c" transformers={from ? [place] : []} /></div>
     <div class="ct-state">
       {hasVars && (
         <section>
@@ -287,7 +316,16 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
         }
         /* 같은 깊이의 같은 함수일 때만 앞 단계와 견준다. */
         const same = prev?.frames[depth]?.name === frame.name ? prev.frames[depth] : undefined;
+        /* 기다리는 함수의 값은 한 줄에 모아 적는다. 배열은 함께 쓰는 함수가 바꿀 수 있어 그대로 둔다. */
+        const waiting = depth < frames.length - 1;
+        const rest = make('div', 'ct-rest');
         for (const v of frame.vars) {
+          if (waiting && (v.of || !Array.isArray(v.value))) {
+            const item = make('span', '', `${v.name} `);
+            item.append(make('b', '', v.of ? `${frames[v.of.depth].name}의 ${v.of.name}` : String(v.value)));
+            rest.append(item);
+            continue;
+          }
           const row = make('div', 'ct-var');
           const label = make('span', 'ct-label');
           /* 배열은 `int [5]`가 아니라 코드에 적는 대로 `int scores[5]`로 쓴다. */
@@ -302,6 +340,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
           );
           box.append(row);
         }
+        if (rest.childNodes.length) box.append(rest);
         vars?.append(box);
       });
       if (!frames.some((f) => f.vars.length)) {
@@ -494,6 +533,27 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--aas-role-trace) 45%, transparent);
     background: color-mix(in srgb, var(--aas-role-trace) 45%, transparent);
   }
+  /* 함수들은 왼쪽, main은 오른쪽. 자리는 줄마다 붙인 --ct-col과 --ct-line이 정한다. */
+  @media (min-width: 900px) {
+    .aas-code-trace.is-side .ct-body {
+      grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+    }
+    .aas-code-trace.is-side .ct-code code {
+      display: grid;
+      grid-template-columns: var(--ct-left) 1fr;
+    }
+    .aas-code-trace.is-side .ct-code pre.astro-code .line {
+      grid-area: var(--ct-line) / var(--ct-col);
+      min-height: 1lh;
+      padding-right: 0;
+    }
+  }
+  /* 4:3 화면은 글자 크기에 견주어 좁다. */
+  @media (min-width: 900px) and (max-aspect-ratio: 3 / 2) {
+    .aas-code-trace.is-side .ct-code pre {
+      font-size: calc(0.73em * var(--ct-fit, 1));
+    }
+  }
   .aas-code-trace .ct-code .ct-note {
     margin-left: 1.5em;
     color: var(--aas-role-trace);
@@ -511,6 +571,11 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     min-width: 0;
     padding: 0.9em;
     border-left: 1px solid var(--aas-border);
+  }
+  .aas-code-trace.is-slide .ct-state {
+    box-sizing: border-box;
+    min-height: var(--ct-state);
+    font-size: calc(1em * var(--ct-state-fit, 1));
   }
   .aas-code-trace .ct-state h4 {
     margin: 0 0 0.5em;
@@ -558,6 +623,19 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     border-radius: 0.4em;
     color: var(--aas-accent);
     font-size: 0.86em;
+  }
+  .aas-code-trace .ct-rest {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.2em;
+    padding: 0.2em 0;
+    font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
+    font-size: 0.82em;
+    color: var(--aas-muted);
+  }
+  .aas-code-trace .ct-rest b {
+    color: var(--aas-text);
   }
   .aas-code-trace .ct-var {
     display: flex;
@@ -695,6 +773,19 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   .aas-code-trace .ct-out mark {
     background: color-mix(in srgb, var(--aas-role-trace) 30%, transparent);
     color: inherit;
+  }
+  .aas-code-trace.is-slide .ct-out {
+    min-height: calc(var(--ct-out-lines) * 1lh);
+  }
+  .aas-code-trace.is-dense .ct-var {
+    padding: 0;
+  }
+  .aas-code-trace.is-dense .ct-frame + .ct-frame {
+    margin-top: 0.5em;
+    padding-top: 0.5em;
+  }
+  .aas-code-trace.is-dense.has-arrays .ct-frame {
+    row-gap: 0.15em;
   }
   /* 표나 결론까지 한 장에 들어가도록 글자 크기보다 줄 간격과 여백을 먼저 줄인다. */
   .aas-code-trace.is-slide.has-foot .ct-code pre {

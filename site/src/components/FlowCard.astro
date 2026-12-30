@@ -20,16 +20,18 @@ interface Props {
   rows?: Row[];
   /** 본문을 등폭 글꼴로 (코드, 터미널) */
   mono?: boolean;
+  /** 제목도 등폭 글꼴로. 따로 정하지 않으면 mono를 따른다 */
+  monoTitle?: boolean;
   /** 본문을 가운데로 */
   center?: boolean;
 }
-const { tone, title, name, note, rows, mono = false, center = false } = Astro.props;
+const { tone, title, name, note, rows, mono = false, monoTitle = mono, center = false } = Astro.props;
 const color = (role: string) => `--tone:var(--aas-role-${role})`;
 ---
 
 <div class="item" style={color(tone)}>
   <div class="card">
-    <div class:list={['head', mono && 'is-mono']}><span class="dot"></span>{title}</div>
+    <div class:list={['head', monoTitle && 'is-mono']}><span class="dot"></span>{title}</div>
     <div class:list={['body', mono && 'is-mono', center && 'is-center']}>
       {rows?.map((row) => (
         <span class="row">

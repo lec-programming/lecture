@@ -1,0 +1,43 @@
+---
+// printf의 % 자리에 뒤의 값이 차례로 들어가는 모습. 주제 02의 교안과 슬라이드가 함께
+// 쓴다. 코드와 결과는 01_printf/printValues.c의 두 번째 printf다.
+import Flow from './Flow.astro';
+import FlowArrow from './FlowArrow.astro';
+import FlowCard from './FlowCard.astro';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+---
+
+<Flow
+  slide={slide}
+  height="8em"
+  label="printf의 첫 번째 % 자리에는 height의 값이, 두 번째 % 자리에는 blood의 값이 차례로 들어간다"
+>
+  <FlowCard tone="model" title="printValues.c" name="자리와 값" note="앞에서부터 짝을 짓습니다" mono>
+    <span>printf("키는 <b class="one">%f</b>cm, 혈액형은 <b class="two">%c</b>형입니다.\n",</span>
+    <span class="in"><b class="one">height</b>, <b class="two">blood</b>);</span>
+  </FlowCard>
+  <FlowArrow label="채우기" code="printf" />
+  <FlowCard tone="eval" title="터미널" name="결과" note="자리마다 값이 들어갑니다" mono>
+    <span>키는 <b class="one">172.500000</b>cm, 혈액형은 <b class="two">A</b>형입니다.</span>
+  </FlowCard>
+</Flow>
+
+<style>
+  .in {
+    padding-left: 7ch;
+  }
+  b {
+    border-bottom: 0.18em solid var(--tone);
+    font-weight: 700;
+  }
+  .one {
+    --tone: var(--aas-role-trace);
+  }
+  .two {
+    --tone: var(--aas-role-tool);
+  }
+</style>

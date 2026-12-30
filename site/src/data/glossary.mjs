@@ -71,4 +71,28 @@ export const glossary = {
     label: { ko: '대입', en: 'Assignment' },
     def: { ko: '`=`의 오른쪽을 계산해 왼쪽 변수에 넣는 것. 수학의 "같다"와 다르다.' },
   },
+  'format-specifier': {
+    label: { ko: '변환 지정자', en: 'Format specifier' },
+    def: {
+      ko: '`printf`와 `scanf`에서 값의 종류와 모양을 정하는 표시. `%d`, `%f`, `%c`처럼 `%`로 시작한다.',
+    },
+  },
+  'escape-sequence': {
+    label: { ko: '이스케이프 문자', en: 'Escape sequence' },
+    def: {
+      ko: '그대로 칠 수 없는 글자를 역슬래시로 시작해 적은 것. `\\n`은 줄 바꿈, `\\t`는 탭이다.',
+    },
+  },
+  expression: {
+    label: { ko: '표현식', en: 'Expression' },
+    def: { ko: '계산하면 값 하나가 되는 것. `3`, `age`, `age + 3`이 모두 표현식이다.' },
+  },
+  operator: {
+    label: { ko: '연산자', en: 'Operator' },
+    def: { ko: '계산을 시키는 기호. `+`, `-`, `*`, `/`, `%`, `=` 등이 있다.' },
+  },
+  precedence: {
+    label: { ko: '연산자 우선순위', en: 'Operator precedence' },
+    def: { ko: '한 식에 연산자가 여럿일 때 무엇을 먼저 계산할지 정한 순서. 괄호가 가장 먼저다.' },
+  },
 };

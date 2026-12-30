@@ -5,7 +5,7 @@
 한 단계는 "방금 실행한 줄"과 "그 뒤의 상태"다.
   line    방금 실행한 줄 번호
   frames  함수마다의 변수 (바깥 함수부터). 아직 선언하지 않은 변수는 넣지 않는다
-  out     지금까지의 출력
+  out     지금까지 터미널에 보이는 글자. 키보드로 친 줄도 읽힌 순간에 끼워 넣는다
 """
 
 import json
@@ -33,6 +33,8 @@ def text_of(value):
         return "%.*g" % (6 if kind.sizeof == 4 else 15, float(value))
     if kind.code == gdb.TYPE_CODE_INT and kind.sizeof == 1:
         code = int(value) & 0xFF
+        if code == 10:
+            return r"'\n'"
         return repr(chr(code)) if 32 <= code < 127 else str(int(value))
     if kind.code == gdb.TYPE_CODE_PTR:
         return hex(int(value))
@@ -65,6 +67,32 @@ def variables(frame, line):
     return ordered
 
 
+screen = ""  # 터미널에 보이는 글자
+printed = 0  # 그중 프로그램이 출력한 글자 수
+typed = 0  # 화면에 옮긴 입력의 바이트 수
+
+
+def read_screen():
+    """프로그램의 출력과 키보드로 친 줄을 터미널에 보이는 순서로 합친다.
+
+    터미널은 친 글자를 그대로 보여 준다. 프로그램이 한 줄에서 앞부분만 읽었더라도
+    사람은 엔터까지 친 뒤이므로 그 줄을 통째로 넣는다.
+    """
+    global screen, printed, typed
+    with open(STDOUT, encoding="utf-8", errors="replace") as f:
+        out = f.read()
+    screen += out[printed:]
+    printed = len(out)
+    used = int(gdb.parse_and_eval("(long)lseek(0, 0, 1)"))
+    if used > typed:
+        with open(STDIN, "rb") as f:
+            text = f.read()
+        end = text.find(b"\n", used - 1) + 1 or len(text)
+        screen += text[typed:end].decode("utf-8", "replace")
+        typed = end
+    return screen
+
+
 def snapshot():
     frames = []
     frame = gdb.selected_frame()
@@ -73,8 +101,7 @@ def snapshot():
         if sal.symtab and sal.symtab.filename.endswith(os.path.basename(SOURCE)):
             frames.insert(0, {"name": frame.name(), "vars": variables(frame, sal.line)})
         frame = frame.older()
-    with open(STDOUT, encoding="utf-8", errors="replace") as f:
-        return frames, f.read()
+    return frames, read_screen()
 
 
 def current_line():
@@ -95,6 +122,8 @@ gdb.execute("break main")
 gdb.execute(f"run < {STDIN} > {STDOUT}")
 # 출력을 모아 두지 않고 바로 내보내게 한다. 그래야 단계마다 출력이 보인다.
 gdb.execute("call (int)setvbuf(*(void**)&stdout, 0, 2, 0)", to_string=True)
+# 입력도 한 글자씩 읽게 한다. 그래야 어디까지 읽었는지 알 수 있다.
+gdb.execute("call (int)setvbuf(*(void**)&stdin, 0, 2, 0)", to_string=True)
 
 steps = []
 line = current_line()

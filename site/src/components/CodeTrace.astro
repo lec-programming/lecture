@@ -1,6 +1,6 @@
 ---
 // 프로그램이 한 줄씩 실행되는 모습을 보여 준다. 왼쪽은 코드, 오른쪽은 그 순간의
-// 변수와 출력이다.
+// 변수와 터미널이다. 키보드로 친 글자도 터미널에 나온다.
 //
 // 단계는 손으로 적지 않는다. scripts/trace.sh가 programming-code의 예제를
 // 디버거로 실제 실행해 만든 기록(src/data/traces/)을 그대로 보여 준다.
@@ -30,7 +30,7 @@ interface Props {
   trace: { file: string; code: string; steps: Step[] };
   /** 슬라이드용: 글자와 칸을 키운다. */
   slide?: boolean;
-  /** 출력이 없는 프로그램이면 출력 칸을 숨긴다. */
+  /** 출력이 없는 프로그램이면 터미널 칸을 숨긴다. */
   output?: boolean;
 }
 const { trace, slide = false, output = true } = Astro.props;
@@ -58,7 +58,7 @@ const data = JSON.stringify(trace.steps);
       </section>
       {output && (
         <section>
-          <h4>출력</h4>
+          <h4>터미널</h4>
           <div class="ct-out" data-ct-out></div>
         </section>
       )}

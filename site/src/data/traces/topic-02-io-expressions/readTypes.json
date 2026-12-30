@@ -1,0 +1,225 @@
+{
+ "file": "src/topic-02-io-expressions/05_scanf_types/readTypes.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int month = 0;\n    int day = 0;\n    double height = 0.0;\n\n    printf(\"생일의 월과 일: \");\n    scanf(\"%d %d\", &month, &day);  // 빈칸이나 엔터로 나눠 친다\n\n    printf(\"키(cm): \");\n    scanf(\"%lf\", &height);  // double을 받을 때는 %lf\n\n    printf(\"%d월 %d일, %.1fcm\\n\", month, day, height);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "month",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "month",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "day",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "month",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "day",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "month",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "day",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "생일의 월과 일: "
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "month",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "day",
+       "type": "int",
+       "value": "14"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "생일의 월과 일: 3 14\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "month",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "day",
+       "type": "int",
+       "value": "14"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "생일의 월과 일: 3 14\n키(cm): "
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "month",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "day",
+       "type": "int",
+       "value": "14"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "172.5"
+      }
+     ]
+    }
+   ],
+   "out": "생일의 월과 일: 3 14\n키(cm): 172.5\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "month",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "day",
+       "type": "int",
+       "value": "14"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "172.5"
+      }
+     ]
+    }
+   ],
+   "out": "생일의 월과 일: 3 14\n키(cm): 172.5\n3월 14일, 172.5cm\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "month",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "day",
+       "type": "int",
+       "value": "14"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "172.5"
+      }
+     ]
+    }
+   ],
+   "out": "생일의 월과 일: 3 14\n키(cm): 172.5\n3월 14일, 172.5cm\n"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "file": "src/topic-02-io-expressions/06_scanf_char/readChar.c",
+ "code": "#include <stdio.h>\n\n// 일부러 남겨 둔 문제가 있다. 실행하면 등급을 칠 틈도 없이 끝난다.\n// 고친 것은 옆의 readCharFixed.c에 있다.\nint main(void) {\n    int score = 0;\n    char grade = '?';\n\n    printf(\"점수: \");\n    scanf(\"%d\", &score);\n\n    printf(\"등급: \");\n    scanf(\"%c\", &grade);\n\n    printf(\"[%d] [%c]\\n\", score, grade);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "grade",
+       "type": "char",
+       "value": "'?'"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "grade",
+       "type": "char",
+       "value": "'?'"
+      }
+     ]
+    }
+   ],
+   "out": "점수: "
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "95"
+      },
+      {
+       "name": "grade",
+       "type": "char",
+       "value": "'?'"
+      }
+     ]
+    }
+   ],
+   "out": "점수: 95\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "95"
+      },
+      {
+       "name": "grade",
+       "type": "char",
+       "value": "'?'"
+      }
+     ]
+    }
+   ],
+   "out": "점수: 95\n등급: "
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "95"
+      },
+      {
+       "name": "grade",
+       "type": "char",
+       "value": "'\\n'"
+      }
+     ]
+    }
+   ],
+   "out": "점수: 95\n등급: "
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "95"
+      },
+      {
+       "name": "grade",
+       "type": "char",
+       "value": "'\\n'"
+      }
+     ]
+    }
+   ],
+   "out": "점수: 95\n등급: [95] [\n]\n"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "95"
+      },
+      {
+       "name": "grade",
+       "type": "char",
+       "value": "'\\n'"
+      }
+     ]
+    }
+   ],
+   "out": "점수: 95\n등급: [95] [\n]\n"
+  }
+ ]
+}

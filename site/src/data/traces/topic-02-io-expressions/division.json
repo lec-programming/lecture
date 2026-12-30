@@ -1,0 +1,84 @@
+{
+ "file": "src/topic-02-io-expressions/08_division/division.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"7 / 2 = %d\\n\", 7 / 2);        // 정수끼리 나누면 정수\n    printf(\"7.0 / 2 = %f\\n\", 7.0 / 2);    // 한쪽이라도 실수면 실수\n    printf(\"7 / 2.0 = %f\\n\", 7 / 2.0);\n\n    double half = 1 / 2;  // 0을 먼저 구한 다음 넣는다\n    printf(\"half = %f\\n\", half);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "7 / 2 = 3\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "7 / 2 = 3\n7.0 / 2 = 3.500000\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "7 / 2 = 3\n7.0 / 2 = 3.500000\n7 / 2.0 = 3.500000\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "half",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "7 / 2 = 3\n7.0 / 2 = 3.500000\n7 / 2.0 = 3.500000\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "half",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "7 / 2 = 3\n7.0 / 2 = 3.500000\n7 / 2.0 = 3.500000\nhalf = 0.000000\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "half",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "7 / 2 = 3\n7.0 / 2 = 3.500000\n7 / 2.0 = 3.500000\nhalf = 0.000000\n"
+  }
+ ]
+}

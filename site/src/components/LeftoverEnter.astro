@@ -1,0 +1,56 @@
+---
+// scanf("%d")가 숫자만 읽고 엔터를 남겨, 다음 scanf("%c")가 그 엔터를 읽는 모습.
+// 주제 02의 교안과 슬라이드가 함께 쓴다. 06_scanf_char/readChar.c의 이야기다.
+import Flow from './Flow.astro';
+import FlowArrow from './FlowArrow.astro';
+import FlowCard from './FlowCard.astro';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+---
+
+<Flow
+  slide={slide}
+  height="9.6em"
+  label="95와 엔터를 치면 %d는 95만 읽고 엔터를 남긴다. 다음의 %c는 남아 있던 엔터를 읽는다"
+>
+  <FlowCard tone="model" title="키보드로 친 것" name="세 글자" note="엔터도 한 글자입니다">
+    <span class="keys"><kbd>9</kbd><kbd>5</kbd><kbd class="enter">엔터</kbd></span>
+  </FlowCard>
+  <FlowArrow label="숫자만 읽음" code="%d" />
+  <FlowCard tone="tool" title="score는 95" name="엔터가 남음" note="다음 scanf가 이어서 읽습니다">
+    <span class="keys"><kbd class="gone">9</kbd><kbd class="gone">5</kbd><kbd class="enter">엔터</kbd></span>
+  </FlowCard>
+  <FlowArrow label="한 글자 읽음" code="%c" />
+  <FlowCard tone="guard" title="grade는 엔터" name="칠 틈이 없음" note="이미 읽을 글자가 있었습니다">
+    <span class="keys"><kbd class="gone">9</kbd><kbd class="gone">5</kbd><kbd class="gone">엔터</kbd></span>
+  </FlowCard>
+</Flow>
+
+<style>
+  .keys {
+    display: flex;
+    justify-content: center;
+    gap: 0.4em;
+    padding-top: 0.9em;
+  }
+  kbd {
+    padding: 0.2em 0.6em;
+    border: 1px solid color-mix(in srgb, var(--aas-text) 35%, transparent);
+    border-bottom-width: 3px;
+    border-radius: 0.4em;
+    background: var(--aas-bg);
+    color: var(--aas-text);
+    font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
+    font-size: 1em;
+    line-height: 1.5;
+  }
+  .enter {
+    border-color: var(--aas-role-trace);
+  }
+  .gone {
+    opacity: 0.25;
+  }
+</style>

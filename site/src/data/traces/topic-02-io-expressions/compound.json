@@ -1,0 +1,134 @@
+{
+ "file": "src/topic-02-io-expressions/10_compound/compound.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int point = 10;\n\n    point += 5;  // point = point + 5\n    point -= 3;  // point = point - 3\n    point *= 4;  // point = point * 4\n    point /= 5;  // point = point / 5\n    point %= 6;  // point = point % 6\n\n    printf(\"point: %d\\n\", point);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "point",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "point",
+       "type": "int",
+       "value": "15"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "point",
+       "type": "int",
+       "value": "12"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "point",
+       "type": "int",
+       "value": "48"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "point",
+       "type": "int",
+       "value": "9"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "point",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "point",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "point: 3\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "point",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "point: 3\n"
+  }
+ ]
+}

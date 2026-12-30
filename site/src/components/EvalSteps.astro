@@ -1,0 +1,58 @@
+---
+// 식이 한 단계씩 계산되어 값이 되는 모습. 카드 하나가 식 하나다.
+//
+//   <EvalSteps cards={[
+//     { title: '괄호 없이', tone: 'model', steps: ['2 + [3 * 4]', '[2 + 12]', '14'] },
+//   ]} />
+//
+// 다음에 계산할 부분을 대괄호로 감싼다. 화면에는 대괄호 대신 밑줄이 보인다.
+// 마지막 줄은 결과이므로 굵게 쓴다.
+import Flow from './Flow.astro';
+import FlowCard from './FlowCard.astro';
+
+interface Card {
+  title: string;
+  tone: string;
+  steps: string[];
+  name?: string;
+  note?: string;
+}
+interface Props {
+  cards: Card[];
+  slide?: boolean;
+}
+const { cards, slide = false } = Astro.props;
+const most = Math.max(...cards.map((card) => card.steps.length));
+const split = (step: string) =>
+  step.split(/(\[[^\]]*\])/).filter(Boolean).map((text) => ({
+    text: text.replace(/^\[|\]$/g, ''),
+    next: text.startsWith('['),
+  }));
+---
+
+<Flow slide={slide} height={`${4.6 + most * 2.1}em`}>
+  {cards.map((card) => (
+    <FlowCard tone={card.tone} title={card.title} name={card.name} note={card.note} mono monoTitle={false} center>
+      {card.steps.map((step, i) => (
+        <span class:list={['step', i === card.steps.length - 1 && 'is-last']}>
+          {split(step).map((part) => (part.next ? <u>{part.text}</u> : part.text))}
+        </span>
+      ))}
+    </FlowCard>
+  ))}
+</Flow>
+
+<style>
+  .step {
+    font-size: 1.25em;
+    white-space: pre;
+    letter-spacing: 0;
+  }
+  .step u {
+    text-decoration: none;
+    border-bottom: 0.14em solid var(--aas-role-trace);
+  }
+  .is-last {
+    font-weight: 700;
+  }
+</style>

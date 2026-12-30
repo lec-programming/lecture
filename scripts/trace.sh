@@ -4,7 +4,8 @@
 #
 # 사용법 (저장소 루트에서):
 #   scripts/trace.sh topic-01-intro/03_variables/variables.c
-#   scripts/trace.sh topic-02-io-expressions/02_scanf/scanf.c "3 5"
+#   scripts/trace.sh topic-02-io-expressions/04_scanf/readAge.c 20
+#   scripts/trace.sh topic-02-io-expressions/06_scanf_char/readChar.c $'95\nA'
 #
 # 두 번째 인자는 키보드로 칠 내용이다. 결과는 site/src/data/traces/에 놓인다.
 # programming-code는 이 저장소 옆에서 찾는다. 다른 곳에 있으면 알려 준다.

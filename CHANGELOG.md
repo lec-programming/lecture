@@ -3,6 +3,21 @@
 이 저장소(강의 자료)의 변경 기록. 형식은
 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따른다.
 
+## [0.5.0] - 2026-12-30
+
+### Added
+
+- 주제 05 "함수" 강의 문서와 슬라이드 71장
+- 긴 `main`을 함수로 나누는 과정
+- 참고로 보는 디버거: codespace에서 `isPrimeWrong.c`를 따라간 실제 화면
+- 오리엔테이션에 AI를 쓸 때도 개념을 알아야 하는 까닭과, AI가 빠르게 바뀌고 있다는 이야기
+- `CodeTrace`가 함수를 부르고 값을 돌려받는 과정을 한 단계씩 보인다. 기다리는 함수와 실행 중인 함수의 변수를 나누어 그리고, 코드가 길면 함수와 `main`을 나란히 놓는다.
+- 화면 캡처에 번호를 붙이는 `Shot`, 디버거 단추 그림 `DebugIcon`, X 게시물을 불러오는 `XPost`와 `XPosts`
+
+### Fixed
+
+- 실행 중간에 변수 칸이 늘어나 슬라이드가 넘치던 것
+
 ## [0.4.0] - 2026-12-30
 
 ### Added
@@ -67,6 +82,7 @@
 - GitHub Release를 발행하면 GitHub Pages에 배포하는 워크플로
 - 수업계획서, 주제 목록, 작성 규칙과 스타일 검사 스크립트
 
+[0.5.0]: https://github.com/lec-programming/lecture/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/lec-programming/lecture/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/lec-programming/lecture/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/lec-programming/lecture/compare/v0.1.0...v0.2.0

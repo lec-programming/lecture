@@ -1,0 +1,215 @@
+{
+ "file": "src/topic-06-pointers/13_input/readAgeCount.c",
+ "code": "#include <stdio.h>\n\nint readAge(int* age) {\n    printf(\"나이: \");\n    int count = scanf(\"%d\", age);\n    return count == 1 && *age >= 0;\n}\n\nint main(void) {\n    int age = 0;\n\n    if (readAge(&age)) {\n        printf(\"%d살입니다.\\n\", age);\n    } else {\n        printf(\"잘못 쳤습니다.\\n\");\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    },
+    {
+     "name": "readAge",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int *",
+       "value": "0xfffffffffafc",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    },
+    {
+     "name": "readAge",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int *",
+       "value": "0xfffffffffafc",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "나이: "
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    },
+    {
+     "name": "readAge",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int *",
+       "value": "0xfffffffffafc",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffadc"
+      }
+     ]
+    }
+   ],
+   "out": "나이: abc\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    },
+    {
+     "name": "readAge",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int *",
+       "value": "0xfffffffffafc",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffadc"
+      }
+     ]
+    }
+   ],
+   "out": "나이: abc\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "나이: abc\n",
+   "returned": "0"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "나이: abc\n잘못 쳤습니다.\n"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "나이: abc\n잘못 쳤습니다.\n"
+  }
+ ]
+}

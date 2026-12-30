@@ -1,0 +1,423 @@
+{
+ "file": "src/topic-06-pointers/07_two_pointers/drawArrows.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 1;\n    int b = 2;\n    int* p = &a;\n    int* q = &b;\n\n    *p = *q + 5;\n    q = p;\n    *q = 10;\n    p = &b;\n    *p = *q;\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffaec"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      },
+      {
+       "name": "q",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "b"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "7",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      },
+      {
+       "name": "q",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "b"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "7",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      },
+      {
+       "name": "q",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      },
+      {
+       "name": "q",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "b"
+       }
+      },
+      {
+       "name": "q",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "b"
+       }
+      },
+      {
+       "name": "q",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "b"
+       }
+      },
+      {
+       "name": "q",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10 10\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "b"
+       }
+      },
+      {
+       "name": "q",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10 10\n"
+  }
+ ]
+}

@@ -1,0 +1,388 @@
+{
+ "file": "src/topic-03-control-flow/14_for_sum/sumWrong.c",
+ "code": "#include <stdio.h>\n\n// 1부터 5까지 더하려는 프로그램. 일부러 틀리게 두었다.\nint main(void) {\n    int sum = 0;\n\n    for (int i = 1; i <= 5; i++) {\n        sum = 0;\n        sum += i;\n    }\n    printf(\"합: %d\\n\", sum);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "i": "6"
+   }
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "합: 5\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "합: 5\n"
+  }
+ ]
+}

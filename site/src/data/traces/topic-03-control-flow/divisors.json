@@ -1,0 +1,393 @@
+{
+ "file": "src/topic-03-control-flow/16_for_if/divisors.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int number = 6;\n\n    for (int i = 1; i <= number; i++) {\n        if (number % i == 0) {\n            printf(\"%d\\n\", i);\n        }\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "1\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "1\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "1\n2\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "1\n2\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "1\n2\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "1\n2\n3\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": "1\n2\n3\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": "1\n2\n3\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "1\n2\n3\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "1\n2\n3\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": "1\n2\n3\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": "1\n2\n3\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": "1\n2\n3\n6\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": "1\n2\n3\n6\n",
+   "gone": {
+    "i": "7"
+   }
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": "1\n2\n3\n6\n"
+  }
+ ]
+}

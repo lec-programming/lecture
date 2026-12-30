@@ -10,6 +10,7 @@
 //
 // height: 카드 높이. 화살표가 카드 가운데에 오도록 함께 쓴다.
 // label: 그림 전체를 한 문장으로 읽어 줄 때만 넣는다. 넣으면 안쪽 글자는 읽지 않는다.
+// slot="below": 카드 줄 아래에 그릴 것 (LoopFlow의 되돌아가는 선)
 // 안쪽 치수는 모두 루트의 font-size에 대한 em이다.
 interface Props {
   slide?: boolean;
@@ -28,6 +29,7 @@ const { slide = false, height = '14.2em', label } = Astro.props;
   <div class="flow" aria-hidden={label ? 'true' : undefined}>
     <slot />
   </div>
+  <slot name="below" />
 </div>
 
 <style>

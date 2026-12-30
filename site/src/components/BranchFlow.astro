@@ -1,0 +1,82 @@
+---
+// 조건에 따라 갈라지는 모습. 왼쪽 카드가 조건, 오른쪽이 갈 수 있는 길이다.
+//
+//   <BranchFlow
+//     ask={{ title: '조건', code: 'rain >= 60' }}
+//     ways={[
+//       { label: '참', tone: 'eval', title: 'if의 중괄호 안', code: 'printf("우산");' },
+//       { label: '거짓', tone: 'guard', title: 'else의 중괄호 안', code: 'printf("맑음");' },
+//     ]} />
+import Flow from './Flow.astro';
+import FlowArrow from './FlowArrow.astro';
+import FlowCard from './FlowCard.astro';
+
+interface Props {
+  ask: { title: string; code: string };
+  ways: { label: string; tone: string; title: string; code: string }[];
+  slide?: boolean;
+}
+const { ask, ways, slide = false } = Astro.props;
+const row = 6.4; /* 길 하나의 높이(em) */
+const gap = 0.9;
+---
+
+<Flow slide={slide} height={`${ways.length * row + (ways.length - 1) * gap * 1.9}em`}>
+  <div class="ask">
+    <FlowCard tone="model" title={ask.title} mono monoTitle={false} center>
+      <span class="code">{ask.code}</span>
+    </FlowCard>
+  </div>
+  <div class="ways">
+    {ways.map((way) => (
+      <div class="way" style={`--flow-h:${row}em`}>
+        <FlowArrow label={way.label} />
+        <FlowCard tone={way.tone} title={way.title} mono monoTitle={false}>
+          <span class="code">{way.code}</span>
+        </FlowCard>
+      </div>
+    ))}
+  </div>
+</Flow>
+
+<style>
+  .ask {
+    display: flex;
+    flex: 1.15 1 0;
+    min-width: 0;
+  }
+  .ways {
+    display: flex;
+    flex: 2.1 1 0;
+    flex-direction: column;
+    gap: 0.8em;
+    min-width: 0;
+  }
+  .way {
+    display: flex;
+    gap: 0.9em;
+  }
+  .code {
+    white-space: pre;
+    letter-spacing: 0;
+  }
+  .ask .code {
+    padding-top: calc(var(--flow-h) / 2 - 4.2em);
+  }
+  @container (max-width: 640px) {
+    .ask .code {
+      padding-top: 0;
+    }
+    .ask,
+    .ways {
+      flex: none;
+      width: 100%;
+      justify-content: center;
+    }
+    .way {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+  }
+</style>

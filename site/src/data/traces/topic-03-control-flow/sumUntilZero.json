@@ -1,0 +1,400 @@
+{
+ "file": "src/topic-03-control-flow/11_sentinel/sumUntilZero.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int number = 0;\n    int sum = 0;\n\n    printf(\"수(0이면 끝): \");\n    scanf(\"%d\", &number);\n    while (number != 0) {\n        sum += number;\n        printf(\"수(0이면 끝): \");\n        scanf(\"%d\", &number);\n    }\n    printf(\"합: %d\\n\", sum);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): "
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n수(0이면 끝): "
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n수(0이면 끝): 5\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n수(0이면 끝): 5\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "8"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n수(0이면 끝): 5\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "8"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n수(0이면 끝): 5\n수(0이면 끝): "
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "8"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n수(0이면 끝): 5\n수(0이면 끝): 2\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "8"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n수(0이면 끝): 5\n수(0이면 끝): 2\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n수(0이면 끝): 5\n수(0이면 끝): 2\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n수(0이면 끝): 5\n수(0이면 끝): 2\n수(0이면 끝): "
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n수(0이면 끝): 5\n수(0이면 끝): 2\n수(0이면 끝): 0\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n수(0이면 끝): 5\n수(0이면 끝): 2\n수(0이면 끝): 0\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n수(0이면 끝): 5\n수(0이면 끝): 2\n수(0이면 끝): 0\n합: 10\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": "수(0이면 끝): 3\n수(0이면 끝): 5\n수(0이면 끝): 2\n수(0이면 끝): 0\n합: 10\n"
+  }
+ ]
+}

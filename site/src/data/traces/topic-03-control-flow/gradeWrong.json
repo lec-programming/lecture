@@ -1,0 +1,70 @@
+{
+ "file": "src/topic-03-control-flow/05_else_if/gradeWrong.c",
+ "code": "#include <stdio.h>\n\n// 일부러 순서를 틀리게 두었다. 고친 것은 옆의 grade.c에 있다.\nint main(void) {\n    int score = 95;\n\n    if (score >= 70) {\n        printf(\"C\\n\");\n    } else if (score >= 80) {\n        printf(\"B\\n\");\n    } else if (score >= 90) {\n        printf(\"A\\n\");\n    } else {\n        printf(\"F\\n\");\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "95"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "95"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "95"
+      }
+     ]
+    }
+   ],
+   "out": "C\n"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "95"
+      }
+     ]
+    }
+   ],
+   "out": "C\n"
+  }
+ ]
+}

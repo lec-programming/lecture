@@ -1,0 +1,86 @@
+{
+ "file": "src/topic-03-control-flow/05_else_if/grade.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int score = 85;\n\n    if (score >= 90) {\n        printf(\"A\\n\");\n    } else if (score >= 80) {\n        printf(\"B\\n\");\n    } else if (score >= 70) {\n        printf(\"C\\n\");\n    } else {\n        printf(\"F\\n\");\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "85"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "85"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "85"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "85"
+      }
+     ]
+    }
+   ],
+   "out": "B\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "85"
+      }
+     ]
+    }
+   ],
+   "out": "B\n"
+  }
+ ]
+}

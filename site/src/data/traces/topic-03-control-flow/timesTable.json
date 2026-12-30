@@ -1,0 +1,467 @@
+{
+ "file": "src/topic-03-control-flow/15_times_table/timesTable.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int dan = 0;\n\n    printf(\"몇 단? \");\n    scanf(\"%d\", &dan);\n\n    for (int i = 1; i <= 9; i++) {\n        printf(\"%d x %d = %d\\n\", dan, i, dan * i);\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "8"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "8"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "9"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "9"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n",
+   "gone": {
+    "i": "10"
+   }
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dan",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": "몇 단? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n"
+  }
+ ]
+}

@@ -1,0 +1,351 @@
+{
+ "file": "src/topic-03-control-flow/19_nested/pairs.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 1; i <= 2; i++) {\n        for (int j = 1; j <= 3; j++) {\n            printf(\"i: %d, j: %d\\n\", i, j);\n        }\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "j",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "j",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "i: 1, j: 1\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "j",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "i: 1, j: 1\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "j",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "i: 1, j: 1\ni: 1, j: 2\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "j",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "i: 1, j: 1\ni: 1, j: 2\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "j",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "i: 1, j: 1\ni: 1, j: 2\ni: 1, j: 3\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "i: 1, j: 1\ni: 1, j: 2\ni: 1, j: 3\n",
+   "gone": {
+    "j": "4"
+   }
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "i: 1, j: 1\ni: 1, j: 2\ni: 1, j: 3\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "j",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "i: 1, j: 1\ni: 1, j: 2\ni: 1, j: 3\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "j",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "i: 1, j: 1\ni: 1, j: 2\ni: 1, j: 3\ni: 2, j: 1\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "j",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "i: 1, j: 1\ni: 1, j: 2\ni: 1, j: 3\ni: 2, j: 1\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "j",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "i: 1, j: 1\ni: 1, j: 2\ni: 1, j: 3\ni: 2, j: 1\ni: 2, j: 2\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "j",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "i: 1, j: 1\ni: 1, j: 2\ni: 1, j: 3\ni: 2, j: 1\ni: 2, j: 2\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "j",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "i: 1, j: 1\ni: 1, j: 2\ni: 1, j: 3\ni: 2, j: 1\ni: 2, j: 2\ni: 2, j: 3\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "i: 1, j: 1\ni: 1, j: 2\ni: 1, j: 3\ni: 2, j: 1\ni: 2, j: 2\ni: 2, j: 3\n",
+   "gone": {
+    "j": "4"
+   }
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "i: 1, j: 1\ni: 1, j: 2\ni: 1, j: 3\ni: 2, j: 1\ni: 2, j: 2\ni: 2, j: 3\n",
+   "gone": {
+    "i": "3"
+   }
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "i: 1, j: 1\ni: 1, j: 2\ni: 1, j: 3\ni: 2, j: 1\ni: 2, j: 2\ni: 2, j: 3\n"
+  }
+ ]
+}

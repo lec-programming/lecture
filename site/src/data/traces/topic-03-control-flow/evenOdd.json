@@ -1,0 +1,102 @@
+{
+ "file": "src/topic-03-control-flow/04_if_else/evenOdd.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int number = 0;\n\n    printf(\"정수: \");\n    scanf(\"%d\", &number);\n\n    if (number % 2 == 0) {\n        printf(\"짝수입니다.\\n\");\n    } else {\n        printf(\"홀수입니다.\\n\");\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "정수: "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": "정수: 7\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": "정수: 7\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": "정수: 7\n홀수입니다.\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": "정수: 7\n홀수입니다.\n"
+  }
+ ]
+}

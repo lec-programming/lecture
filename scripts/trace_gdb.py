@@ -5,6 +5,7 @@
 한 단계는 "방금 실행한 줄"과 "그 뒤의 상태"다.
   line    방금 실행한 줄 번호
   frames  함수마다의 변수 (바깥 함수부터). 아직 선언하지 않은 변수는 넣지 않는다
+  gone    방금 사라진 변수의 마지막 값. 루프를 끝낸 for의 i가 얼마였는지 알려 준다
   out     지금까지 터미널에 보이는 글자. 키보드로 친 줄도 읽힌 순간에 끼워 넣는다
 """
 
@@ -41,8 +42,11 @@ def text_of(value):
     return str(value)
 
 
-def variables(frame, line):
+def variables(frame, line, before):
+    """before는 이 함수에서 방금 실행한 줄이다. 바깥 함수라면 None"""
     found = {}
+    # for의 변수는 선언한 줄로 되돌아와도 살아 있다. 아래쪽 줄에서 올라왔으면 되돌아온 것이다.
+    returned = before is not None and before > line
     block = frame.block()
     while block and not block.is_global and not block.is_static:
         for symbol in block:
@@ -51,7 +55,10 @@ def variables(frame, line):
             if symbol.name in found:
                 continue  # 안쪽 블록의 같은 이름이 바깥을 가린다
             if not symbol.is_argument and symbol.line >= line:
-                continue  # 아직 선언한 줄을 지나지 않았다
+                if not (returned and symbol.line == line):
+                    continue  # 아직 선언한 줄을 지나지 않았다
+            if frame == gdb.selected_frame():
+                places[symbol.name] = symbol.value(frame).address
             found[symbol.name] = {
                 "name": symbol.name,
                 "type": str(symbol.type),
@@ -67,6 +74,7 @@ def variables(frame, line):
     return ordered
 
 
+places = {}  # 지금 함수의 변수가 놓인 자리
 screen = ""  # 터미널에 보이는 글자
 printed = 0  # 그중 프로그램이 출력한 글자 수
 typed = 0  # 화면에 옮긴 입력의 바이트 수
@@ -93,15 +101,29 @@ def read_screen():
     return screen
 
 
-def snapshot():
+def snapshot(before):
     frames = []
     frame = gdb.selected_frame()
     while frame and frame.is_valid():
         sal = frame.find_sal()
         if sal.symtab and sal.symtab.filename.endswith(os.path.basename(SOURCE)):
-            frames.insert(0, {"name": frame.name(), "vars": variables(frame, sal.line)})
+            came_from = before if frame == gdb.selected_frame() else None
+            frames.insert(0, {"name": frame.name(), "vars": variables(frame, sal.line, came_from)})
         frame = frame.older()
     return frames, read_screen()
+
+
+def last_values(before, after):
+    """앞 단계에는 있었는데 사라진 변수의 마지막 값을 그 자리에서 읽는다.
+
+    for의 i는 조건이 거짓이 되는 순간 사라져서 변수 목록으로는 마지막 값을 알 수 없다.
+    최적화하지 않고 컴파일했으므로 그 자리에는 아직 값이 남아 있다.
+    """
+    if not before or len(before) != len(after) or before[-1]["name"] != after[-1]["name"]:
+        return {}
+    left = {v["name"] for v in after[-1]["vars"]}
+    names = [v["name"] for v in before[-1]["vars"] if v["name"] not in left]
+    return {name: text_of(places[name].dereference()) for name in names}
 
 
 def current_line():
@@ -132,8 +154,12 @@ while line is not None and len(steps) < MAX_STEPS:
     after = current_line()
     if after is None:
         break  # main이 끝났다. 마지막 닫는 중괄호는 단계로 세지 않는다
-    frames, out = snapshot()
-    steps.append({"line": line, "frames": frames, "out": out})
+    frames, out = snapshot(line)
+    step = {"line": line, "frames": frames, "out": out}
+    gone = last_values(steps[-1]["frames"] if steps else None, frames)
+    if gone:
+        step["gone"] = gone
+    steps.append(step)
     line = after
 
 with open(SOURCE, encoding="utf-8") as f:

@@ -1,0 +1,641 @@
+{
+ "file": "src/topic-03-control-flow/22_guess/guess.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int answer = 37;\n    int guess = 0;\n    int tries = 0;\n\n    while (guess != answer) {\n        printf(\"몇일까요? \");\n        scanf(\"%d\", &guess);\n        tries++;\n        if (guess < answer) {\n            printf(\"더 큽니다.\\n\");\n        } else if (guess > answer) {\n            printf(\"더 작습니다.\\n\");\n        }\n    }\n    printf(\"%d번 만에 맞혔습니다.\\n\", tries);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? "
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "50"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "50"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "50"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "50"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "50"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "50"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "50"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n몇일까요? "
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "25"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n몇일까요? 25\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "25"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n몇일까요? 25\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "25"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n몇일까요? 25\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "25"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n몇일까요? 25\n더 큽니다.\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "25"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n몇일까요? 25\n더 큽니다.\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "25"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n몇일까요? 25\n더 큽니다.\n몇일까요? "
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n몇일까요? 25\n더 큽니다.\n몇일까요? 37\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n몇일까요? 25\n더 큽니다.\n몇일까요? 37\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n몇일까요? 25\n더 큽니다.\n몇일까요? 37\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n몇일까요? 25\n더 큽니다.\n몇일까요? 37\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n몇일까요? 25\n더 큽니다.\n몇일까요? 37\n"
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n몇일까요? 25\n더 큽니다.\n몇일까요? 37\n3번 만에 맞혔습니다.\n"
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "37"
+      },
+      {
+       "name": "tries",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "몇일까요? 50\n더 작습니다.\n몇일까요? 25\n더 큽니다.\n몇일까요? 37\n3번 만에 맞혔습니다.\n"
+  }
+ ]
+}

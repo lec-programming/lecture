@@ -15,7 +15,8 @@ import sys
 
 def text_of(path: pathlib.Path) -> str:
     s = path.read_text(errors="ignore")
-    s = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", s, flags=re.S)
+    # 코드 안의 **는 강조가 아니라 글자다 (별 찍기의 출력 등).
+    s = re.sub(r"<(script|style|code)\b[^>]*>.*?</\1>", "", s, flags=re.S)
     return html.unescape(re.sub(r"<[^>]+>", " ", s))
 
 

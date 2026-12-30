@@ -1,0 +1,214 @@
+{
+ "file": "src/topic-03-control-flow/09_while/countdown.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 3;\n\n    while (n > 0) {\n        printf(\"%d\\n\", n);\n        n--;\n    }\n    printf(\"출발!\\n\");\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "3\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "3\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "3\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "3\n2\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "3\n2\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "3\n2\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "3\n2\n1\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "3\n2\n1\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "3\n2\n1\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "3\n2\n1\n출발!\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "3\n2\n1\n출발!\n"
+  }
+ ]
+}

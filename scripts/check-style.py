@@ -16,6 +16,7 @@
      제목·표 셀·프론트매터는 문장이 아니라 이름표이므로 검사에서 뺀다
   8) 붙은 코드 블록 — 빈 줄만 사이에 두고 이어지는 펜스 두 개. 명령과 출력의
      경계가 보이지 않으므로 `- 실행` / `- 결과` 같은 라벨을 사이에 둔다
+  9) 슬라이드 한 줄의 두 문장. 화면 폭에 따라 아무 데서나 꺾이므로 문장마다 줄을 나눈다
 
 코드 펜스(``` … ```, mermaid 포함)와 인라인 코드 스팬(`…`)은 검사에서 제외한다.
 위반이 있으면 목록을 출력하고 종료 코드 1을 반환한다.
@@ -168,6 +169,17 @@ def check_file(path: str) -> list[str]:
             problems.append(
                 f"{path}:{i}: 서술형인데 마침표가 없다 — 종결 형태로 판단한다 (불릿·카드도 동일)"
             )
+
+    # 9) 슬라이드의 한 줄에 문장이 둘 이상 이어진 경우 (표와 부제는 제외)
+    if "/slides/" in path:
+        # MDX 주석은 화면에 나오지 않으므로 줄 수만 남기고 지운다.
+        shown = re.sub(r"\{/\*.*?\*/\}", lambda m: "\n" * m.group(0).count("\n"), text, flags=re.S)
+        for i, line in enumerate(shown.split("\n"), 1):
+            s = line.strip()
+            if s.startswith(("|", "::")):
+                continue
+            if re.search(r"(다|요|까)[.?!]\)?(\*\*)?\s+\S", s):
+                problems.append(f"{path}:{i}: 한 줄에 문장이 둘. 문장 끝에 스페이스 2개를 넣고 줄을 나눈다")
 
     return problems
 

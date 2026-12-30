@@ -10,6 +10,7 @@ toc_open: false
 
 import Slide from 'stack-site-builder/components/Slide.astro';
 import CodeTrace from '@components/CodeTrace.astro';
+import CompileFlow from '@components/CompileFlow.astro';
 import variablesTrace from '@aas-data/traces/topic-01-intro/variables.json';
 import dataTypesTrace from '@aas-data/traces/topic-01-intro/dataTypes.json';
 
@@ -78,19 +79,12 @@ e8 e4 fe ff ff
 
 </Slide>
 
-<Slide>
+<Slide class="compact">
 
 ### 컴파일
-::sub[소스 코드를 실행 파일로 바꾸는 일]
+::sub[컴파일러가 소스 코드를 실행 파일로 바꿉니다]
 
-```mermaid
-flowchart LR
-    A("소스 코드<br/>hello.c") --> B("컴파일러<br/>gcc") --> C("실행 파일<br/>hello.out") --> D("실행<br/>Hello, world!")
-```
-
-- **소스 코드**: 사람이 쓰는 글
-- **컴파일러**: 소스 코드를 기계어로 바꾸는 프로그램
-- **실행 파일**: 컴퓨터가 바로 실행하는 파일
+<CompileFlow slide />
 
 </Slide>
 
@@ -228,7 +222,8 @@ gcc -o hello.out hello.c
 
 1. ▶ 버튼으로 실행합니다.
 2. 내 이름과 학과를 두 줄로 출력하게 고칩니다.
-3. `\n`을 지우고 실행해 봅니다. 무엇이 달라지나요?
+3. `\n`을 지우고 실행해 봅니다.  
+   무엇이 달라지나요?
 
 </Slide>
 
@@ -368,8 +363,10 @@ int age = 20;
 age = age + 1;
 ```
 
-1. **오른쪽을 먼저 계산합니다.** `21 + 1`은 22입니다.
-2. **결과를 왼쪽에 넣습니다.** 원래 있던 21은 사라집니다.
+1. **오른쪽을 먼저 계산합니다.**  
+   `21 + 1`은 22입니다.
+2. **결과를 왼쪽에 넣습니다.**  
+   원래 있던 21은 사라집니다.
 
 <br/>
 
@@ -441,7 +438,8 @@ printf("%d\n", age);
 ```
 
 - 정수를 담는 자리에는 정수만 들어갑니다.
-- 오류도 경고도 나오지 않습니다. 그래서 더 조심해야 합니다.
+- 오류도 경고도 나오지 않습니다.  
+  그래서 더 조심해야 합니다.
 
 </Slide>
 
@@ -449,8 +447,8 @@ printf("%d\n", age);
 
 ### 직접 해 보기 ②
 
-1. `variables.c`에서 `age = age + 1;`을 두 번 쓰면
-   `nextYear`는 얼마가 될까요? 짐작한 뒤 실행합니다.
+1. `variables.c`에서 `age = age + 1;`을 두 번 쓰면 `nextYear`는 얼마가 될까요?  
+   짐작한 뒤 실행합니다.
 2. 가로 7, 세로 3인 직사각형의 넓이를 구해 출력합니다.
    - 변수는 `width`, `height`, `area`
    - 곱셈은 `*`

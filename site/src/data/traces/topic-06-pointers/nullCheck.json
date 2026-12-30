@@ -1,6 +1,6 @@
 {
  "file": "src/topic-06-pointers/09_null/nullCheck.c",
- "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int *p = NULL;\n\n    if (p == NULL) {\n        printf(\"가리키는 곳이 없습니다.\\n\");\n    }\n    p = &age;\n    if (p != NULL) {\n        printf(\"%d\\n\", *p);\n    }\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int* p = NULL;\n\n    if (p == NULL) {\n        printf(\"가리키는 곳이 없습니다.\\n\");\n    }\n    p = &age;\n    if (p != NULL) {\n        printf(\"%d\\n\", *p);\n    }\n    return 0;\n}\n",
  "steps": [
   {
    "line": 4,

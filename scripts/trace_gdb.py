@@ -257,7 +257,7 @@ gdb.execute("call (int)setvbuf(*(void**)&stdin, 0, 2, 0)", to_string=True)
 with open(SOURCE, encoding="utf-8") as f:
     code = f.read().split("\n")
 # 포인터를 만들거나 주소를 출력하는가. scanf의 &만으로는 켜지 않는다.
-HAS_POINTERS = any(re.search(r"\b(int|double|char) \*\w+\s*[=;,)]|%p", text) for text in code)
+HAS_POINTERS = any(re.search(r"\b(int|double|char)\s*\*\s*\w+\s*[=;,)]|%p", text) for text in code)
 
 steps = []
 line = current_line()

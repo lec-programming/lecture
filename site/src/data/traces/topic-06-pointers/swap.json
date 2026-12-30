@@ -1,6 +1,6 @@
 {
  "file": "src/topic-06-pointers/11_swap/swap.c",
- "code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint main(void) {\n    int left = 5;\n    int right = 3;\n\n    swap(&left, &right);\n    printf(\"%d %d\\n\", left, right);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\nvoid swap(int* a, int* b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint main(void) {\n    int left = 5;\n    int right = 3;\n\n    swap(&left, &right);\n    printf(\"%d %d\\n\", left, right);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 10,

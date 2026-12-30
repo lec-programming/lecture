@@ -1,6 +1,6 @@
 {
  "file": "src/topic-06-pointers/10_change/addOne.c",
- "code": "#include <stdio.h>\n\nvoid addOne(int *number) {\n    *number = *number + 1;\n}\n\nint main(void) {\n    int score = 5;\n\n    addOne(&score);\n    printf(\"%d\\n\", score);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\nvoid addOne(int* number) {\n    *number = *number + 1;\n}\n\nint main(void) {\n    int score = 5;\n\n    addOne(&score);\n    printf(\"%d\\n\", score);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 8,

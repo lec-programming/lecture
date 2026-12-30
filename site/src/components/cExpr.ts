@@ -91,7 +91,7 @@ export function usedCells(trace: Trace, step: Step): Record<string, number[][]> 
   return owned.length ? Object.fromEntries(owned) : undefined;
 }
 
-/** 방금 실행한 코드가 `*p`로 따라간 포인터들. `int *p`와 곱셈의 별표는 세지 않는다. */
+/** 방금 실행한 코드가 `*p`로 따라간 포인터들. `int* p`와 곱셈의 별표는 세지 않는다. */
 export function followed(trace: Trace, step: Step): string[] | undefined {
   if (step.call) return undefined;
   const line = trace.code.split('\n')[step.line - 1] ?? '';

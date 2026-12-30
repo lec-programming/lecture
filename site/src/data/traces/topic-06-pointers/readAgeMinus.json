@@ -1,6 +1,6 @@
 {
  "file": "src/topic-06-pointers/13_input/readAge.c",
- "code": "#include <stdio.h>\n\nint readAge(int *age) {\n    printf(\"나이: \");\n    scanf(\"%d\", age);\n    return *age >= 0;\n}\n\nint main(void) {\n    int age = 0;\n\n    if (readAge(&age)) {\n        printf(\"%d살입니다.\\n\", age);\n    } else {\n        printf(\"잘못 쳤습니다.\\n\");\n    }\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\nint readAge(int* age) {\n    printf(\"나이: \");\n    scanf(\"%d\", age);\n    return *age >= 0;\n}\n\nint main(void) {\n    int age = 0;\n\n    if (readAge(&age)) {\n        printf(\"%d살입니다.\\n\", age);\n    } else {\n        printf(\"잘못 쳤습니다.\\n\");\n    }\n    return 0;\n}\n",
  "steps": [
   {
    "line": 10,

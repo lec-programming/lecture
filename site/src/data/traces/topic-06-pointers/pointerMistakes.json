@@ -1,6 +1,6 @@
 {
  "file": "src/topic-06-pointers/17_mistakes/pointerMistakes.c",
- "code": "#include <stdio.h>\n\nvoid splitMinutes(int total, int *hour, int *minute) {\n    *hour = total / 60;\n    *minute = total % 60;\n}\n\nvoid addCoins(int *coins, int amount) {\n    *coins = *coins + amount;\n}\n\nint main(void) {\n    int hour = 0;\n    int minute = 0;\n    int coins = 10;\n    int copy = coins;\n    int a = 1;\n    int b = 2;\n    int *p = &a;\n\n    splitMinutes(135, &minute, &hour);\n    printf(\"%d시간 %d분\\n\", hour, minute);\n    addCoins(&copy, 5);\n    printf(\"%d\\n\", coins);\n    *p = b;\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\nvoid splitMinutes(int total, int* hour, int* minute) {\n    *hour = total / 60;\n    *minute = total % 60;\n}\n\nvoid addCoins(int* coins, int amount) {\n    *coins = *coins + amount;\n}\n\nint main(void) {\n    int hour = 0;\n    int minute = 0;\n    int coins = 10;\n    int copy = coins;\n    int a = 1;\n    int b = 2;\n    int* p = &a;\n\n    splitMinutes(135, &minute, &hour);\n    printf(\"%d시간 %d분\\n\", hour, minute);\n    addCoins(&copy, 5);\n    printf(\"%d\\n\", coins);\n    *p = b;\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 13,

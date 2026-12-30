@@ -19,6 +19,7 @@ import increaseTrace from '@aas-data/traces/topic-06-pointers/increase.json';
 import namesTrace from '@aas-data/traces/topic-06-pointers/names.json';
 import nullCheckTrace from '@aas-data/traces/topic-06-pointers/nullCheck.json';
 import nullCrashTrace from '@aas-data/traces/topic-06-pointers/nullCrash.json';
+import oneLineTrace from '@aas-data/traces/topic-06-pointers/oneLine.json';
 import pointerTrace from '@aas-data/traces/topic-06-pointers/pointer.json';
 import pointerMistakesTrace from '@aas-data/traces/topic-06-pointers/pointerMistakes.json';
 import readAgeTrace from '@aas-data/traces/topic-06-pointers/readAge.json';
@@ -81,7 +82,8 @@ warning: format ‘%d’ expects argument of type ‘int *’, but argument 2 ha
 
 ## 포인터 \{#pointer}
 
-주소를 담는 변수를 [[pointer|포인터]]라고 합니다. 타입 뒤에 `*`를 붙여 만듭니다.
+주소를 담는 변수를 [[pointer|포인터]]라고 합니다. 타입 뒤에 `*`를 붙여 만듭니다. `int*`는
+"`int`의 포인터"라는 타입이고, 오류 메시지에는 `int *`로 띄어 나옵니다.
 
 <CodeTrace trace={pointerTrace} why={{ 7: 'age의 주소입니다', 8: 'p에 담긴 것도 같은 주소입니다', 9: 'p가 가리키는 곳으로 가서 값을 읽습니다' }} />
 
@@ -92,7 +94,7 @@ warning: format ‘%d’ expects argument of type ‘int *’, but argument 2 ha
 
 | 쓰는 곳 | 예 | 뜻 |
 | --- | --- | --- |
-| 변수를 만들 때 | `int *p = &age;` | `p`는 포인터입니다 |
+| 변수를 만들 때 | `int* p = &age;` | `p`는 포인터입니다 |
 | 만든 뒤에 | `*p` | `p`가 가리키는 곳으로 갑니다 |
 
 `*p`로 읽을 수도 있고 바꿀 수도 있습니다.
@@ -133,17 +135,26 @@ warning: value computed is not used [-Wunused-value]
 
 ### 타입 맞추기 \{#type}
 
-`int`를 가리키면 `int *`, `double`을 가리키면 `double *`입니다. `*p`를 읽을 때 몇 바이트를 어떻게 읽을지 타입으로
+`int`를 가리키면 `int*`, `double`을 가리키면 `double*`입니다. `*p`를 읽을 때 몇 바이트를 어떻게 읽을지 타입으로
 정하기 때문입니다. 맞지 않으면 오류가 납니다.
 
 ```console
 error: initialization of ‘int *’ from incompatible pointer type ‘double *’ [-Wincompatible-pointer-types]
-    5 |     int *p = &height;
+    5 |     int* p = &height;
       |              ^
 ```
 
-한 줄에 여럿을 만들 때는 별표가 이름마다 필요합니다. `int *a, b;`에서 `b`는 포인터가 아니라 `int`입니다. 한 줄에
-하나씩 만들면 헷갈리지 않습니다.
+### 별표를 붙이는 자리 \{#star}
+
+이 수업에서는 `p`의 타입이 `int*`라는 것이 바로 보이도록 `int* p`로 씁니다. 그런데 C에서 통상 쓰는 모양은 `int *p`입니다.
+교재나 AI가 만든 코드에서 자주 봅니다. 두 가지는 같은 뜻입니다.
+
+통상 `int *p`로 쓰는 까닭은, C에서 별표가 타입이 아니라 이름에 붙기 때문입니다. 한 줄에 둘을 만들어 보면 드러납니다.
+
+<CodeTrace trace={oneLineTrace} why={{ 5: 'a는 int 포인터, b는 int 변수입니다' }} />
+
+`int *a, b;`는 `int` 포인터 `a`와 `int` 변수 `b`를 만듭니다. `int* a, b;`로 써도 똑같아서 `b`까지 포인터로 잘못 읽기
+쉽습니다. 그래서 포인터는 **한 줄에 하나씩** 만듭니다.
 
 ### NULL \{#null}
 
@@ -172,7 +183,7 @@ error: initialization of ‘int *’ from incompatible pointer type ‘double *�
 | | 값을 넘기기 | 주소를 넘기기 |
 | --- | --- | --- |
 | 부르기 | `addOne(score)` | `addOne(&score)` |
-| 매개변수 | `int number` | `int *number` |
+| 매개변수 | `int number` | `int* number` |
 | 바꾸기 | `number = number + 1` | `*number = *number + 1` |
 | 부른 쪽 | 그대로 | 바뀝니다 |
 
@@ -271,7 +282,7 @@ warning: function returns address of local variable [-Wreturn-local-addr]
 | --- | --- |
 | `int p = &age;` | `makes integer from pointer` |
 | `swap(left, right);` | `makes pointer from integer` |
-| `double`의 주소를 `int *`에 넣음 | `incompatible pointer type` |
+| `double`의 주소를 `int*`에 넣음 | `incompatible pointer type` |
 | `int`에 `*`를 붙임 | `invalid type argument of unary` |
 | 주소를 `%d`로 출력 | `expects argument of type ‘int’` |
 
@@ -313,7 +324,7 @@ warning: function returns address of local variable [-Wreturn-local-addr]
 
 - 모두 모으기
 
-12. [`battle.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-06-pointers/16_battle/battle.c)에 체력을 채우는 `heal(int *hp, int amount)`를 넣으세요. 30을 넘지 않게 합니다.
+12. [`battle.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-06-pointers/16_battle/battle.c)에 체력을 채우는 `heal(int* hp, int amount)`를 넣으세요. 30을 넘지 않게 합니다.
 13. [`pointerMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-06-pointers/17_mistakes/pointerMistakes.c)의 세 실수를 고치세요.
 
 ## 정리 \{#summary}

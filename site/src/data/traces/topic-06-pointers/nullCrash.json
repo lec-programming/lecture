@@ -1,6 +1,6 @@
 {
  "file": "src/topic-06-pointers/09_null/nullCrash.c",
- "code": "#include <stdio.h>\n\nint main(void) {\n    int *p = NULL;\n\n    printf(\"시작\\n\");\n    printf(\"%d\\n\", *p);\n    printf(\"끝\\n\");\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int* p = NULL;\n\n    printf(\"시작\\n\");\n    printf(\"%d\\n\", *p);\n    printf(\"끝\\n\");\n    return 0;\n}\n",
  "steps": [
   {
    "line": 4,

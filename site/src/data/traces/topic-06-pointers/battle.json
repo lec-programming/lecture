@@ -1,6 +1,6 @@
 {
  "file": "src/topic-06-pointers/16_battle/battle.c",
- "code": "#include <stdio.h>\n\nvoid attack(int *hp, int damage) {\n    *hp = *hp - damage;\n    if (*hp < 0) {\n        *hp = 0;\n    }\n}\n\nint main(void) {\n    int player = 30;\n    int monster = 25;\n\n    while (player > 0 && monster > 0) {\n        attack(&monster, 10);\n        if (monster > 0) {\n            attack(&player, 8);\n        }\n        printf(\"나 %d, 몬스터 %d\\n\", player, monster);\n    }\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\nvoid attack(int* hp, int damage) {\n    *hp = *hp - damage;\n    if (*hp < 0) {\n        *hp = 0;\n    }\n}\n\nint main(void) {\n    int player = 30;\n    int monster = 25;\n\n    while (player > 0 && monster > 0) {\n        attack(&monster, 10);\n        if (monster > 0) {\n            attack(&player, 8);\n        }\n        printf(\"나 %d, 몬스터 %d\\n\", player, monster);\n    }\n    return 0;\n}\n",
  "steps": [
   {
    "line": 11,

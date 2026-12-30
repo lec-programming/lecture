@@ -1,6 +1,6 @@
 {
  "file": "src/topic-06-pointers/06_retarget/copyThrough.c",
- "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 1;\n    int b = 2;\n    int *p = &a;\n\n    *p = b;\n    *p = 20;\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 1;\n    int b = 2;\n    int* p = &a;\n\n    *p = b;\n    *p = 20;\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 4,

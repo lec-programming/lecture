@@ -1,6 +1,6 @@
 {
  "file": "src/topic-06-pointers/07_two_pointers/twoPointers.c",
- "code": "#include <stdio.h>\n\nint main(void) {\n    int coins = 1;\n    int *p = &coins;\n    int *q = p;\n\n    coins++;\n    printf(\"%d %d %d\\n\", coins, *p, *q);\n    *q = *q + 2;\n    printf(\"%d %d %d\\n\", coins, *p, *q);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int coins = 1;\n    int* p = &coins;\n    int* q = p;\n\n    coins++;\n    printf(\"%d %d %d\\n\", coins, *p, *q);\n    *q = *q + 2;\n    printf(\"%d %d %d\\n\", coins, *p, *q);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 4,

@@ -1,6 +1,6 @@
 {
  "file": "src/topic-06-pointers/08_increase/increase.c",
- "code": "#include <stdio.h>\n\nint main(void) {\n    int coins = 5;\n    int *p = &coins;\n\n    *p = *p + 1;\n    printf(\"%d\\n\", coins);\n    *p += 10;\n    printf(\"%d\\n\", coins);\n    (*p)++;\n    printf(\"%d\\n\", coins);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int coins = 5;\n    int* p = &coins;\n\n    *p = *p + 1;\n    printf(\"%d\\n\", coins);\n    *p += 10;\n    printf(\"%d\\n\", coins);\n    (*p)++;\n    printf(\"%d\\n\", coins);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 4,

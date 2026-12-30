@@ -1,6 +1,6 @@
 {
  "file": "src/topic-06-pointers/03_pointer/pointer.c",
- "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int *p = &age;\n\n    printf(\"%p\\n\", &age);\n    printf(\"%p\\n\", p);\n    printf(\"%d\\n\", *p);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int* p = &age;\n\n    printf(\"%p\\n\", &age);\n    printf(\"%p\\n\", p);\n    printf(\"%d\\n\", *p);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 4,

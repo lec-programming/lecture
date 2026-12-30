@@ -1,6 +1,6 @@
 {
  "file": "src/topic-06-pointers/05_names/names.c",
- "code": "#include <stdio.h>\n\nint main(void) {\n    int value = 50;\n    int *p = &value;\n\n    printf(\"value:  %d\\n\", value);\n    printf(\"&value: %p\\n\", &value);\n    printf(\"p:      %p\\n\", p);\n    printf(\"*p:     %d\\n\", *p);\n    printf(\"&p:     %p\\n\", &p);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int value = 50;\n    int* p = &value;\n\n    printf(\"value:  %d\\n\", value);\n    printf(\"&value: %p\\n\", &value);\n    printf(\"p:      %p\\n\", p);\n    printf(\"*p:     %d\\n\", *p);\n    printf(\"&p:     %p\\n\", &p);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 4,

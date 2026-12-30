@@ -205,7 +205,7 @@ export const glossary = {
   },
   pointer: {
     label: { ko: '포인터', en: 'Pointer' },
-    def: { ko: '주소를 담는 변수. `int *p = &age;`처럼 만들고, `*p`로 가리키는 곳의 값을 읽거나 바꾼다.' },
+    def: { ko: '주소를 담는 변수. `int* p = &age;`처럼 만들고, `*p`로 가리키는 곳의 값을 읽거나 바꾼다.' },
   },
   'null-pointer': {
     label: { ko: '널 포인터', en: 'Null pointer' },

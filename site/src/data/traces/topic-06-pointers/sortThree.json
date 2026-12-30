@@ -1,6 +1,6 @@
 {
  "file": "src/topic-06-pointers/14_order/sortThree.c",
- "code": "#include <stdio.h>\n\nvoid order(int *a, int *b) {\n    if (*a > *b) {\n        int temp = *a;\n        *a = *b;\n        *b = temp;\n    }\n}\n\nint main(void) {\n    int x = 30;\n    int y = 10;\n    int z = 20;\n\n    order(&x, &y);\n    order(&y, &z);\n    order(&x, &y);\n    printf(\"%d %d %d\\n\", x, y, z);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\nvoid order(int* a, int* b) {\n    if (*a > *b) {\n        int temp = *a;\n        *a = *b;\n        *b = temp;\n    }\n}\n\nint main(void) {\n    int x = 30;\n    int y = 10;\n    int z = 20;\n\n    order(&x, &y);\n    order(&y, &z);\n    order(&x, &y);\n    printf(\"%d %d %d\\n\", x, y, z);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 12,

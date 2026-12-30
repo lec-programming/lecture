@@ -403,7 +403,8 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
           /* 배열은 `int [5]`가 아니라 코드에 적는 대로 `int scores[5]`로 쓴다. */
           const [, type, size] = v.type.match(/^(.*?)\s*((?:\[\d*\])*)$/)!;
           const isPointer = v.type.endsWith('*');
-          label.append(make('span', isPointer ? 'ct-type is-pointer' : 'ct-type', type), make('span', 'ct-name', v.name + size));
+          /* 디버거는 `int *`로 적지만, 이 수업의 코드처럼 `int*`로 붙인다. */
+          label.append(make('span', 'ct-type', type.replace(' *', '*')), make('span', 'ct-name', v.name + size));
           const old = same?.vars.find((p) => p.name === v.name)?.value;
           const shown = v.of
             ? make('span', 'ct-of', `${frames[v.of.depth].name}의 ${v.of.name}`)
@@ -809,10 +810,6 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   }
   .aas-code-trace.has-address .ct-var {
     flex-wrap: nowrap;
-  }
-  /* `int *p`처럼 별표를 이름에 붙여 보인다. */
-  .aas-code-trace.has-address .ct-type.is-pointer {
-    margin-right: 0.1em;
   }
   .aas-code-trace.has-address.is-dense .ct-var {
     padding-block: 0.12em;

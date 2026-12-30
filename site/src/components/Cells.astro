@@ -12,8 +12,10 @@ interface Props {
   labels?: string[] | false;
   mark?: number[];
   small?: boolean;
+  /** 번호가 길 때(주소 등) 칸을 넓힌다 */
+  wide?: boolean;
 }
-const { values, labels, mark, small = false } = Astro.props;
+const { values, labels, mark, small = false, wide = false } = Astro.props;
 const isGrid = Array.isArray(values[0]);
 const rows = (isGrid ? values : [values]) as string[][];
 const name = (col: number) => (labels ? labels[col] : String(col));
@@ -21,7 +23,7 @@ const isMarked = (row: number, col: number) =>
   !!mark && (isGrid ? mark[0] === row && mark[1] === col : mark[0] === col);
 ---
 
-<div class:list={['cells', isGrid && 'is-grid', small && 'is-small']}>
+<div class:list={['cells', isGrid && 'is-grid', small && 'is-small', wide && 'is-wide']}>
   {rows.map((row, r) => (
     <div class="line">
       {isGrid && <span class="no">{r}</span>}
@@ -71,6 +73,9 @@ const isMarked = (row: number, col: number) =>
     border: 1px solid var(--aas-muted);
     background: var(--aas-bg);
     font-weight: 600;
+  }
+  .is-wide .box {
+    min-width: 4em;
   }
   .box.is-marked {
     position: relative;

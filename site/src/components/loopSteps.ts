@@ -12,6 +12,12 @@ export interface Variable {
   value: Value;
   /** 배열을 받은 매개변수면, 함께 쓰는 바깥 함수의 배열 */
   of?: { depth: number; name: string };
+  /** 포인터를 쓰는 프로그램에서, 변수가 놓인 주소 */
+  at?: string;
+  /** 포인터가 가리키는 변수 */
+  to?: { depth: number; name: string; index?: number };
+  /** 기다리는 함수의 변수라 한 줄에 모아 적는다. traceLayout.ts가 붙인다 */
+  rest?: boolean;
 }
 export interface Step {
   /** 함수가 돌려준 값. 그 함수의 `}` 단계에만 있다 */
@@ -30,6 +36,10 @@ export interface Step {
   note?: string;
   /** 한 줄을 계산하는 과정에서 몇 번째인가. CodeTrace의 work가 붙인다 */
   work?: number;
+  /** 이 줄에서 강제로 끝났다 */
+  crash?: boolean;
+  /** `*p`로 따라간 포인터의 이름. cExpr.ts의 followed가 찾는다 */
+  follows?: string[];
   /** 방금 쓴 배열의 칸. cExpr.ts의 usedCells가 찾는다 */
   cells?: Record<string, number[][]>;
 }

@@ -7,11 +7,17 @@
   frames  함수마다의 변수 (바깥 함수부터). 아직 선언하지 않은 변수는 넣지 않는다
   returned  함수를 끝내는 `}`를 실행했을 때, 그 함수가 돌려준 값
   gone    방금 사라진 변수의 마지막 값. 루프를 끝낸 for의 i가 얼마였는지 알려 준다
+  crash   이 줄에서 프로그램이 강제로 끝났다
   out     지금까지 터미널에 보이는 글자. 키보드로 친 줄도 읽힌 순간에 끼워 넣는다
+
+포인터를 쓰는 프로그램이면 변수마다 두 가지를 더 적는다.
+  at      변수가 놓인 주소
+  to      포인터가 가리키는 변수 (함수의 깊이, 이름, 배열이면 칸 번호)
 """
 
 import json
 import os
+import re
 
 import gdb
 
@@ -39,7 +45,7 @@ def text_of(value):
             return r"'\n'"
         return repr(chr(code)) if 32 <= code < 127 else str(int(value))
     if kind.code == gdb.TYPE_CODE_PTR:
-        return hex(int(value))
+        return hex(int(value)) if int(value) else "NULL"
     return str(value)
 
 
@@ -59,6 +65,33 @@ def owner_of(frame, value):
                 array = symbol.value(where)
                 if int(array.address) == int(value):
                     return depth, symbol.name, array
+            if block.function:
+                break
+            block = block.superblock
+    return None
+
+
+def target_of(frame, pointer):
+    """포인터가 가리키는 변수를 지금 함수와 부른 함수들에서 찾는다."""
+    chain = []
+    while frame and frame.is_valid() and frame.function():
+        chain.insert(0, frame)
+        frame = frame.older()
+    for depth, where in reversed(list(enumerate(chain))):
+        block = where.block()
+        while block and not block.is_global and not block.is_static:
+            for symbol in block:
+                if not symbol.is_variable and not symbol.is_argument:
+                    continue
+                value = symbol.value(where)
+                kind = value.type.strip_typedefs()
+                offset = int(pointer) - int(value.address)
+                if not 0 <= offset < kind.sizeof:
+                    continue
+                target = {"depth": depth, "name": symbol.name}
+                if kind.code == gdb.TYPE_CODE_ARRAY:
+                    target["index"] = offset // kind.target().sizeof
+                return target
             if block.function:
                 break
             block = block.superblock
@@ -89,6 +122,8 @@ def variables(frame, line, before):
                 "value": text_of(value),
                 "order": symbol.line,
             }
+            if HAS_POINTERS:
+                found[symbol.name]["at"] = hex(int(value.address))
             # 배열을 받은 매개변수는 주소가 아니라, 함께 쓰는 바깥 함수의 배열로 적는다.
             owner = symbol.is_argument and symbol.type.code == gdb.TYPE_CODE_PTR and owner_of(frame, value)
             if owner:
@@ -96,6 +131,10 @@ def variables(frame, line, before):
                 found[symbol.name].update(
                     type=f"{value.type.target()} []", value=text_of(array), of={"depth": depth, "name": name}
                 )
+            elif value.type.strip_typedefs().code == gdb.TYPE_CODE_PTR and int(value):
+                target = target_of(frame, value)
+                if target:
+                    found[symbol.name]["to"] = target
         if block.function:
             break
         block = block.superblock
@@ -194,6 +233,17 @@ def current_line():
     return None
 
 
+crashed = False
+
+
+def on_stop(event):
+    """강제로 끝나는 순간을 알아챈다."""
+    global crashed
+    if isinstance(event, gdb.SignalEvent) and event.stop_signal == "SIGSEGV":
+        crashed = True
+
+
+gdb.events.stop.connect(on_stop)
 gdb.execute("set pagination off")
 gdb.execute("set confirm off")
 gdb.execute("set disable-randomization on")
@@ -206,6 +256,8 @@ gdb.execute("call (int)setvbuf(*(void**)&stdin, 0, 2, 0)", to_string=True)
 
 with open(SOURCE, encoding="utf-8") as f:
     code = f.read().split("\n")
+# 포인터를 만들거나 주소를 출력하는가. scanf의 &만으로는 켜지 않는다.
+HAS_POINTERS = any(re.search(r"\b(int|double|char) \*\w+\s*[=;,)]|%p", text) for text in code)
 
 steps = []
 line = current_line()
@@ -215,6 +267,11 @@ while line is not None and len(steps) < MAX_STEPS:
     called_from = outer.find_sal().line if outer and here[0] else None
     returned = advance(line)
     after = current_line()
+    if crashed:
+        # 셸이 보여 주는 말까지 터미널에 적는다.
+        out = read_screen() + "Segmentation fault\n"
+        steps.append({"line": line, "frames": steps[-1]["frames"], "out": out, "crash": True})
+        break
     if after is None:
         break  # main이 끝났다. 마지막 닫는 중괄호는 단계로 세지 않는다
     # 이 함수에서 바로 앞에 실행한 줄. 함수에서 돌아왔으면 부른 줄이고, 막 들어왔으면 없다.

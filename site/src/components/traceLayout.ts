@@ -4,6 +4,19 @@ import type { Step, Trace, Variable } from './loopSteps';
 
 const isRow = (value: unknown) => Array.isArray(value) && !Array.isArray(value[0]);
 
+/** 기다리는 함수의 변수 가운데 한 줄에 모아 적을 것에 표를 한다. 배열은 함께 쓰는 함수가 바꿀 수
+    있고, 포인터가 가리키는 변수는 화살표가 닿아야 하므로 따로 그린다. */
+export function markRest(step: Step): Step['frames'] {
+  const targets = step.frames.flatMap((frame) => frame.vars.flatMap((v) => (v.to ? [`${v.to.depth}:${v.to.name}`] : [])));
+  return step.frames.map((frame, depth) => {
+    if (depth === step.frames.length - 1) return frame;
+    /* 포인터를 쓰는 프로그램에서 변수가 몇 개 안 되면, 부를 때마다 자리가 바뀌지 않게 모두 그린다. */
+    const all = frame.vars.length <= 4 && frame.vars.some((v) => v.at);
+    const rest = (v: Variable) => !!v.of || (!Array.isArray(v.value) && !all && !targets.includes(`${depth}:${v.name}`));
+    return { ...frame, vars: frame.vars.map((v) => ({ ...v, rest: rest(v) })) };
+  });
+}
+
 interface Look {
   /** 아래에 표나 결론이 붙었다 */
   tight: boolean;
@@ -16,8 +29,8 @@ interface Look {
 }
 
 /** 변수 한 줄의 높이 */
-function varHeight({ value, of }: Variable, { dense, longArrays }: Look): number {
-  const one = dense ? 1.85 : 2.2;
+function varHeight({ value, of, at }: Variable, { dense, longArrays }: Look): number {
+  const one = dense ? (at ? 2.1 : 1.85) : 2.2;
   if (of || !Array.isArray(value)) return one;
   if (!isRow(value)) return value.length * 2 + 1.4;
   return one + 1.1 + (longArrays ? 1.1 : 0);
@@ -26,8 +39,7 @@ function varHeight({ value, of }: Variable, { dense, longArrays }: Look): number
 /** 이 단계에서 변수들이 차지하는 높이 */
 function varsHeight(step: Step, look: Look): number {
   return step.frames.reduce((sum, frame, depth) => {
-    const waiting = depth < step.frames.length - 1;
-    const rows = frame.vars.filter((v) => !waiting || (Array.isArray(v.value) && !v.of));
+    const rows = frame.vars.filter((v) => !v.rest);
     return (
       sum +
       (step.frames.length > 1 ? 1.6 : 0) +

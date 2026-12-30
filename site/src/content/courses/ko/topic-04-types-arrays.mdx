@@ -19,6 +19,7 @@ import FlowCard from '@components/FlowCard.astro';
 import SeatLab from '@components/SeatLab.astro';
 import alphabetTrace from '@aas-data/traces/topic-04-types-arrays/alphabet.json';
 import arrayLengthTrace from '@aas-data/traces/topic-04-types-arrays/arrayLength.json';
+import arrayMistakesTrace from '@aas-data/traces/topic-04-types-arrays/arrayMistakes.json';
 import averageTempTrace from '@aas-data/traces/topic-04-types-arrays/averageTemp.json';
 import castAverageTrace from '@aas-data/traces/topic-04-types-arrays/castAverage.json';
 import centsTrace from '@aas-data/traces/topic-04-types-arrays/cents.json';
@@ -463,7 +464,12 @@ error: assignment to expression with array type
   12: [["'7'", '55 + 1', '글자 7의 번호입니다'], ["'7' + 1", '56', '8이 아니라 번호에 1을 더한 값입니다']],
 }} />
 
-배열에서 하는 실수까지 모으면 이렇습니다.
+나흘의 기온으로 둘째 날 기온, 합계, 가장 높은 기온을 구했습니다. 바라는 값은 차례로 -8, -17, -1인데 셋 다
+다릅니다.
+
+<CodeTrace trace={arrayMistakesTrace} why={{ 15: '번호는 0부터라 2번 칸은 셋째 날입니다', 16: 'i가 1부터라 0번 칸의 -3을 빠뜨렸습니다', 17: '0보다 높은 날이 없어 첫 값 0이 남았습니다' }} />
+
+지금까지의 실수를 모으면 이렇습니다.
 
 | 실수 | 이렇게 됩니다 |
 | --- | --- |

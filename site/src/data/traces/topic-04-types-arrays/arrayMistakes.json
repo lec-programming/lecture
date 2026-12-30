@@ -1,0 +1,566 @@
+{
+ "file": "src/topic-04-types-arrays/33_mistakes/arrayMistakes.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int temps[4] = {-3, -8, -1, -5};\n    int max = 0;\n    int sum = 0;\n\n    // 일부러 틀리게 두었다. 경고는 나오지 않는다.\n    for (int i = 1; i < 4; i++) {\n        sum = sum + temps[i];\n        if (temps[i] > max) {\n            max = temps[i];\n        }\n    }\n    printf(\"둘째 날 %d도\\n\", temps[2]);\n    printf(\"합계 %d도\\n\", sum);\n    printf(\"가장 높은 기온 %d도\\n\", max);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "-8"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "-8"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "-8"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "-9"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "-9"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "-9"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "-14"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "-14"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "-14"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "i": "4"
+   }
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "-14"
+      }
+     ]
+    }
+   ],
+   "out": "둘째 날 -1도\n"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "-14"
+      }
+     ]
+    }
+   ],
+   "out": "둘째 날 -1도\n합계 -14도\n"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "-14"
+      }
+     ]
+    }
+   ],
+   "out": "둘째 날 -1도\n합계 -14도\n가장 높은 기온 0도\n"
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [4]",
+       "value": [
+        "-3",
+        "-8",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "-14"
+      }
+     ]
+    }
+   ],
+   "out": "둘째 날 -1도\n합계 -14도\n가장 높은 기온 0도\n"
+  }
+ ]
+}

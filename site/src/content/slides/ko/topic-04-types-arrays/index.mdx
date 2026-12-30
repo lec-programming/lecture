@@ -21,6 +21,7 @@ import LoopTable from '@components/LoopTable.astro';
 import SeatLab from '@components/SeatLab.astro';
 import alphabetTrace from '@aas-data/traces/topic-04-types-arrays/alphabet.json';
 import arrayLengthTrace from '@aas-data/traces/topic-04-types-arrays/arrayLength.json';
+import arrayMistakesTrace from '@aas-data/traces/topic-04-types-arrays/arrayMistakes.json';
 import averageTempTrace from '@aas-data/traces/topic-04-types-arrays/averageTemp.json';
 import castAverageTrace from '@aas-data/traces/topic-04-types-arrays/castAverage.json';
 import centsTrace from '@aas-data/traces/topic-04-types-arrays/cents.json';
@@ -1288,12 +1289,20 @@ error: assignment to expression with array type
 <Slide class="compact">
 
 ### 자주 하는 실수: 배열
+::sub[바라는 값은 차례로 -8, -17, -1입니다]
+
+<CodeTrace trace={arrayMistakesTrace} slide why={{ 15: '번호는 0부터라 2번 칸은 셋째 날입니다', 16: 'i가 1부터라 0번 칸의 -3을 빠뜨렸습니다', 17: '0보다 높은 날이 없어 첫 값 0이 남았습니다' }} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 이런 실수도 있습니다
 
 | 실수 | 이렇게 됩니다 |
 | --- | --- |
 | `i <= 5`로 다섯 칸을 돎 | 없는 칸을 봅니다. 경고가 없습니다 |
 | 첫 값을 넣지 않음 | 무엇이 들어 있는지 모릅니다 |
-| `max = 0;`으로 시작 | 모두 음수일 때 틀립니다 |
 | `b = a;`로 복사 | 컴파일되지 않습니다 |
 | `grid[1, 2]`라고 씀 | `grid[1][2]`가 아닙니다. 경고가 나옵니다 |
 

@@ -21,6 +21,7 @@ import arithmeticTrace from '@aas-data/traces/topic-02-io-expressions/arithmetic
 import averageTrace from '@aas-data/traces/topic-02-io-expressions/average.json';
 import compoundTrace from '@aas-data/traces/topic-02-io-expressions/compound.json';
 import digitsTrace from '@aas-data/traces/topic-02-io-expressions/digits.json';
+import divisionMistakesTrace from '@aas-data/traces/topic-02-io-expressions/divisionMistakes.json';
 import divisionTrace from '@aas-data/traces/topic-02-io-expressions/division.json';
 import escapesTrace from '@aas-data/traces/topic-02-io-expressions/escapes.json';
 import formatTrace from '@aas-data/traces/topic-02-io-expressions/format.json';
@@ -662,6 +663,19 @@ printf("%d\n", korean + math / 2);
 <Slide class="compact">
 
 ### 자주 하는 실수
+::sub[바라는 값은 차례로 75.0, 27, 90입니다]
+
+<CodeTrace trace={divisionMistakesTrace} slide why={{ 7: '3 / 4가 이미 0입니다', 8: '/는 앞자리, 끝자리는 %입니다', 9: '100만 3으로 나누었습니다' }} work={{
+  7: [['3 / 4', '0 * 100.0', '정수끼리 나누어 0.75를 버립니다'], ['3 / 4 * 100.0', '0.0', '0에는 무엇을 곱해도 0입니다']],
+  8: [['year', '2027 / 100', 'year의 값을 가져옵니다'], ['year / 100', '20', '100으로 나눈 몫은 앞 두 자리입니다']],
+  9: [['100 / 3', '80 + 90 + 33', '나눗셈이 덧셈보다 먼저입니다'], ['80 + 90 + 100 / 3', '203', '더한 것을 나누지 않았습니다']],
+}} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 이런 실수도 있습니다
 
 | 실수 | 이렇게 됩니다 |
 | --- | --- |
@@ -669,8 +683,6 @@ printf("%d\n", korean + math / 2);
 | `double`을 `%f`로 입력받음 | 경고가 나오고, 엉뚱한 값이 들어갑니다 |
 | `%c` 앞에 빈칸을 안 넣음 | 남아 있던 엔터를 읽습니다 |
 | 숫자 자리에 글자를 침 | 변수가 바뀌지 않고, 처음 넣은 값이 남습니다 |
-| `1 / 2`가 0.5라고 생각함 | `0`이 됩니다 |
-| 평균에서 괄호를 빼먹음 | 마지막 값만 나눕니다 |
 | `0`으로 나눔 | 프로그램이 도중에 죽습니다 |
 
 </Slide>

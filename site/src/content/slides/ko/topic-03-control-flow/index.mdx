@@ -31,6 +31,7 @@ import doublingTrace from '@aas-data/traces/topic-03-control-flow/doubling.json'
 import entranceTrace from '@aas-data/traces/topic-03-control-flow/entrance.json';
 import evenOddTrace from '@aas-data/traces/topic-03-control-flow/evenOdd.json';
 import firstMultipleTrace from '@aas-data/traces/topic-03-control-flow/firstMultiple.json';
+import flowMistakesTrace from '@aas-data/traces/topic-03-control-flow/flowMistakes.json';
 import gradeTrace from '@aas-data/traces/topic-03-control-flow/grade.json';
 import gradeWrongTrace from '@aas-data/traces/topic-03-control-flow/gradeWrong.json';
 import guessTrace from '@aas-data/traces/topic-03-control-flow/guess.json';
@@ -863,6 +864,15 @@ for (int i = 0; i < 10; i += 2)
 <Slide class="compact">
 
 ### 자주 하는 실수
+::sub[바라는 값은 10과 4입니다]
+
+<CodeTrace trace={flowMistakesTrace} slide why={{ 9: '돌 때마다 0으로 되돌립니다', 13: 'i < 4라서 4를 더하지 않았습니다', 14: 'count = 0;은 루프 밖에 있어야 합니다' }} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 이런 실수도 있습니다
 
 | 실수 | 이렇게 됩니다 |
 | --- | --- |
@@ -870,8 +880,6 @@ for (int i = 0; i < 10; i += 2)
 | `if (…);` `for (…);`처럼 세미콜론을 붙임 | 중괄호 안이 조건과 상관없이 한 번 실행됩니다 |
 | `case`에 `break`를 안 씀 | 다음 `case`까지 실행됩니다 |
 | 조건을 바꾸는 줄이 없음 | 끝나지 않습니다. `Ctrl + C`로 멈춥니다 |
-| `sum = 0;`을 루프 안에 둠 | 마지막 것만 남습니다 |
-| `<`와 `<=`를 헷갈림 | 한 번 더 돌거나 덜 돕니다 |
 
 </Slide>
 

@@ -1,0 +1,442 @@
+{
+ "file": "src/topic-03-control-flow/23_mistakes/flowMistakes.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int sum = 0;\n    int count = 0;\n\n    // 일부러 틀리게 두었다. 경고는 나오지 않는다.\n    for (int i = 1; i < 4; i++) {\n        count = 0;\n        sum = sum + i;\n        count = count + 1;\n    }\n    printf(\"1부터 4까지의 합 %d\\n\", sum);\n    printf(\"더한 횟수 %d\\n\", count);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "i": "4"
+   }
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1부터 4까지의 합 6\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1부터 4까지의 합 6\n더한 횟수 1\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1부터 4까지의 합 6\n더한 횟수 1\n"
+  }
+ ]
+}

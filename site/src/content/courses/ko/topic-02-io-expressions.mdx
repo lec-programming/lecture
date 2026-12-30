@@ -21,6 +21,7 @@ import arithmeticTrace from '@aas-data/traces/topic-02-io-expressions/arithmetic
 import averageTrace from '@aas-data/traces/topic-02-io-expressions/average.json';
 import compoundTrace from '@aas-data/traces/topic-02-io-expressions/compound.json';
 import digitsTrace from '@aas-data/traces/topic-02-io-expressions/digits.json';
+import divisionMistakesTrace from '@aas-data/traces/topic-02-io-expressions/divisionMistakes.json';
 import divisionTrace from '@aas-data/traces/topic-02-io-expressions/division.json';
 import escapesTrace from '@aas-data/traces/topic-02-io-expressions/escapes.json';
 import formatTrace from '@aas-data/traces/topic-02-io-expressions/format.json';
@@ -422,6 +423,16 @@ hello.c:5:22: error: invalid operands to binary % (have ‘double’ and ‘int�
 소수점 아래까지 보고 싶으면 `correct * 100.0 / total`처럼 실수로 계산합니다.
 
 ## 자주 하는 실수 \{#mistakes}
+
+바라는 값은 차례로 75.0, 27, 90입니다. 경고 없이 빌드되지만 세 줄 모두 다른 값이 나옵니다.
+
+<CodeTrace trace={divisionMistakesTrace} why={{ 7: '3 / 4가 이미 0입니다', 8: '/는 앞자리, 끝자리는 %입니다', 9: '100만 3으로 나누었습니다' }} work={{
+  7: [['3 / 4', '0 * 100.0', '정수끼리 나누어 0.75를 버립니다'], ['3 / 4 * 100.0', '0.0', '0에는 무엇을 곱해도 0입니다']],
+  8: [['year', '2027 / 100', 'year의 값을 가져옵니다'], ['year / 100', '20', '100으로 나눈 몫은 앞 두 자리입니다']],
+  9: [['100 / 3', '80 + 90 + 33', '나눗셈이 덧셈보다 먼저입니다'], ['80 + 90 + 100 / 3', '203', '더한 것을 나누지 않았습니다']],
+}} />
+
+지금까지의 실수를 모으면 이렇습니다.
 
 | 실수 | 이렇게 됩니다 |
 | --- | --- |

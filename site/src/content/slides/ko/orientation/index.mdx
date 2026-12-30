@@ -15,6 +15,10 @@ import FlowCard from '@components/FlowCard.astro';
 import Pictures from '@components/Pictures.astro';
 import XPost from '@components/XPost.astro';
 import XPosts from '@components/XPosts.astro';
+import fountain2018 from '../../../../assets/ai-images/fountain-2018.jpg';
+import fountain2022 from '../../../../assets/ai-images/fountain-2022.jpg';
+import fountain2023 from '../../../../assets/ai-images/fountain-2023.jpg';
+import fountain2026 from '../../../../assets/ai-images/fountain-2026.jpg';
 import sign2015 from '../../../../assets/ai-images/sign-2015.png';
 import sign2022 from '../../../../assets/ai-images/sign-2022.jpg';
 import sign2023 from '../../../../assets/ai-images/sign-2023.jpg';
@@ -128,7 +132,7 @@ import text2026 from '../../../../assets/ai-images/text-2026.jpg';
   { src: sign2015, alt: '알아보기 힘든 붉은 얼룩 여섯 개', tone: 'guard', title: '2015년', name: 'alignDRAW', note: '붉은 얼룩입니다', credit: '퍼블릭 도메인', href: 'https://commons.wikimedia.org/wiki/File:AlignDRAW_-_Flying_stop_sign.png' },
   { src: sign2022, alt: '기둥에 달린 정지 표지판', tone: 'model', title: '2022년', name: 'DALL·E 2', note: '또렷하지만 날지 않습니다', credit: 'Yug, CC BY-SA 4.0, 잘라 냄', href: 'https://commons.wikimedia.org/wiki/File:Image_generator-A_stop_sign_is_flying_in_blue_skies-Dall-e2-03.png' },
   { src: sign2023, alt: '구름 사이에 솟은 정지 표지판', tone: 'tool', title: '2023년', name: 'DALL·E 3', note: '구름 속에 있습니다', credit: 'Yug, CC BY-SA 4.0, 잘라 냄', href: 'https://commons.wikimedia.org/wiki/File:Image_generator-A_stop_sign_is_flying_in_blue_skies-Dall-e3-02.png' },
-  { src: sign2026, alt: '흰 날개를 펴고 하늘을 나는 정지 표지판', tone: 'eval', title: '2026년', name: 'Nano Banana 3', note: '날개를 달고 납니다', credit: '강의용으로 직접 만듦' },
+  { src: sign2026, alt: '흰 날개를 펴고 하늘을 나는 정지 표지판', tone: 'eval', title: '2026년', name: 'Nano Banana 3', note: '날개를 달고 납니다', credit: '직접 만듦' },
 ]} />
 
 <br/>
@@ -140,12 +144,39 @@ import text2026 from '../../../../assets/ai-images/text-2026.jpg';
 
 <Slide class="compact">
 
+### 분수대에서 웃고 노는 사람들
+::sub[“A photo of people playing in a fountain and laughing.”을 AI 넷에게 똑같이 시켰습니다]
+
+<Pictures slide ratio="1 / 1" max="35vh" items={[
+  { src: fountain2018, alt: '사람의 다리와 얼굴이 뒤섞여 알아보기 힘든 그림', tone: 'guard', title: '2018년', name: 'AttnGAN', note: '사람인지 알기 어렵습니다', credit: '직접 만듦, 옛 AI 데모', href: 'https://huggingface.co/spaces/mediasynthesismuseum/attngan-coco-demo' },
+  { src: fountain2022, alt: '분수 앞에 뒤돌아선 사람들. 손과 다리의 모양이 어색하다', tone: 'model', title: '2022년', name: 'Stable Diffusion 1.5', note: '손과 다리가 이상합니다', credit: '직접 만듦, 옛 AI 데모', href: 'https://huggingface.co/spaces/mediasynthesismuseum/stable-diffusion-v1-5' },
+  { src: fountain2023, alt: '큰 분수대 안에 서 있는 세 사람. 얼굴이 흐릿하다', tone: 'tool', title: '2023년', name: 'Stable Diffusion XL', note: '얼굴이 흐릿합니다', credit: '직접 만듦, 옛 AI 데모', href: 'https://huggingface.co/spaces/mediasynthesismuseum/stable-diffusion-xl-base-1.0' },
+  { src: fountain2026, alt: '바닥 분수에서 물을 맞으며 크게 웃는 사람들', tone: 'eval', title: '2026년', name: 'Nano Banana 3', note: '웃는 얼굴이 보입니다', credit: '직접 만듦' },
+]} />
+
+- 여러 번 만들어 고른 것이 아니라, 모두 **처음 나온 그림**입니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 2026년 그림을 크게 보면
+::sub[이 사람들은 세상에 없습니다. 어색한 곳을 찾을 수 있나요?]
+
+<Pictures slide ratio="4 / 3" max="50vh" items={[
+  { src: fountain2026, alt: '바닥 분수에서 물을 맞으며 크게 웃는 사람들', tone: 'eval', title: '2026년 12월', name: 'Nano Banana 3' },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
 ### 못하던 것도 달라집니다
 ::sub[2년 반 전에는 글자를 제대로 쓰지 못했습니다]
 
 <Pictures slide ratio="4 / 3" max="34.5vh" items={[
   { src: text2024, alt: '말풍선 속 일본어가 읽을 수 없는 모양으로 뭉개진 만화', tone: 'guard', title: '2024년 6월', name: 'DALL·E 3', note: '일본어 같지만 없는 글자입니다', credit: 'Vulpomoto, 퍼블릭 도메인', href: 'https://commons.wikimedia.org/wiki/File:AI_tanuki_Japanese_text.jpg' },
-  { src: text2026, alt: '분필을 쥔 손이 칠판에 안녕하세요, 고급프로그래밍입니다라고 쓰는 사진', tone: 'eval', title: '2026년 12월', name: 'Nano Banana 3', note: '한글도 손도 자연스럽습니다', credit: '강의용으로 직접 만듦' },
+  { src: text2026, alt: '분필을 쥔 손이 칠판에 안녕하세요, 고급프로그래밍입니다라고 쓰는 사진', tone: 'eval', title: '2026년 12월', name: 'Nano Banana 3', note: '한글도 손도 자연스럽습니다', credit: '직접 만듦' },
 ]} />
 
 - Nano Banana도 2025년에 처음 나와 1년 남짓 만에 3이 되었습니다.

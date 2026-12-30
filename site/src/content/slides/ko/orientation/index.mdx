@@ -300,18 +300,37 @@ import text2026 from '../../../../assets/ai-images/text-2026.jpg';
 <Slide class="compact">
 
 ## AI 하나에 매이지 않습니다
-::sub[잘 쓰던 AI가 어느 날 끊기기도 합니다]
+::sub[잘 되던 AI가 갑자기 안 될 때가 있습니다]
 
 <Flow slide height="10.6em">
-  <FlowCard tone="model" title="2025년 6월" name="Windsurf 속의 Claude" note="AI로 코딩하는 도구입니다" center><span style="text-align:center">Claude를 만든 회사가<br/>닷새도 안 남기고 공급을 줄임<br/>[기사 ↗](https://techcrunch.com/2025/06/03/windsurf-says-anthropic-is-limiting-its-direct-access-to-claude-ai-models/)</span></FlowCard>
-  <FlowCard tone="tool" title="2026년 6월 18일" name="Gemini CLI" note="Google은 새 도구로 옮기라고 했습니다" center><span style="text-align:center">개인 사용자에게<br/>서비스를 끝냄<br/>[공지 ↗](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)</span></FlowCard>
-  <FlowCard tone="guard" title="2026년 12월 11일" name="GPT-5와 o3" note="이 AI를 부르던 프로그램은 고쳐야 했습니다" center><span style="text-align:center">OpenAI가 개발자용<br/>제공을 끝냄<br/>[공지 ↗](https://developers.openai.com/api/docs/deprecations)</span></FlowCard>
+  <FlowCard tone="model" title="2026년 12월 7일" name="Claude 장애" note="오후 4시 16분에 시작했습니다" center><span style="text-align:center">채팅도 코딩 도구도<br/>50분 넘게 오류<br/>[기록 ↗](https://status.claude.com/incidents/ghh37vs48662)</span></FlowCard>
+  <FlowCard tone="tool" title="2026년 12월 10일" name="ChatGPT 장애" note="사흘 뒤 저녁입니다" center><span style="text-align:center">웹의 ChatGPT와 Codex가<br/>한 시간쯤 오류<br/>[기록 ↗](https://uptimerobot.com/is-it-down/openai/2026-12-10/)</span></FlowCard>
+  <FlowCard tone="guard" title="그날이 마감이라면" name="다른 AI로 바꿉니다" note="그러려면 미리 준비해 두어야 합니다" center><span style="text-align:center">하나만 쓰면<br/>고쳐질 때까지<br/>기다립니다</span></FlowCard>
 </Flow>
 
 <br/>
 
-- 값이 오르거나, **다른 회사**에서 더 나은 AI가 나오기도 합니다.
-- 그때마다 처음부터 다시 시작할 수는 없습니다.
+- 두 AI가 멈춘 날이 서로 달라서, **바꿔 쓸 수 있으면** 하던 일을 이어 갑니다.
+- 2026년 6월의 Gemini CLI처럼 [개인 사용자 서비스가 아예 끝나기도](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) 합니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 더 나은 AI는 계속 나옵니다
+::sub[2026년 12월에는 열흘 사이에 세 회사가 새 AI를 내놓았습니다]
+
+<Flow slide height="7em">
+  <FlowCard tone="model" title="12월 11일" name="OpenAI" note="11월에 6.2가 나왔습니다" center><span>GPT-6.3 Astra</span></FlowCard>
+  <FlowCard tone="tool" title="12월 18일" name="Google" note="11월에 나온 Gemini Hydrogen의 다음입니다" center><span>Gemini Helium</span></FlowCard>
+  <FlowCard tone="eval" title="12월 21일" name="Anthropic" note="9월에 5.5가 나왔습니다" center><span>Claude Opus 5.6</span></FlowCard>
+</Flow>
+
+<br/>
+
+- 오늘 가장 좋은 AI가 **다음 달에도** 가장 좋을지는 모릅니다.
+- 더 나은 것이 나오면 **바로 갈아탈 수 있게** 해 둡니다.
+  - 하던 일과 쓰던 방법은 그대로 두고 AI만 바꿉니다.
 
 </Slide>
 
@@ -321,6 +340,24 @@ import text2026 from '../../../../assets/ai-images/text-2026.jpg';
 ::sub[드라이버에 빗대면 손잡이는 도구 틀, 날은 AI입니다]
 
 <SwapLab slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### AI를 바꿔 끼우는 도구
+::sub[한 회사의 AI에 묶이지 않는 도구를 고릅니다]
+
+<Flow slide height="10.6em">
+  <FlowCard tone="tool" title="Orca" name="여러 에이전트를 한곳에서" note="터미널에서 도는 에이전트면 됩니다" center><span style="text-align:center">Claude Code, Codex,<br/>OpenCode 등을 골라 띄움<br/>[orca.dev ↗](https://orca.dev)</span></FlowCard>
+  <FlowCard tone="trace" title="OpenCode" name="에이전트는 그대로, 모델만" note="여러 회사의 모델을 연결합니다" center><span style="text-align:center">`/models`를 치고<br/>쓸 모델을 고름<br/>[opencode.ai ↗](https://opencode.ai)</span></FlowCard>
+  <FlowCard tone="model" title="GitHub Copilot" name="수업에서 쓰는 도구" note="학생 플랜은 모델을 저절로 고릅니다" center><span style="text-align:center">OpenAI, Anthropic,<br/>Google 등의 모델을<br/>한 채팅 창에서</span></FlowCard>
+</Flow>
+
+<br/>
+
+- Orca와 OpenCode는 무료 **오픈소스**이고, 끼우는 AI의 요금은 따로 냅니다.
+- 도구 이름보다 **바꿔 끼울 수 있는지**를 봅니다.
 
 </Slide>
 

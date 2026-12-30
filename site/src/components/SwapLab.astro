@@ -11,9 +11,9 @@ interface Props {
 }
 const { slide = false } = Astro.props;
 const events = [
-  { id: 'stop', label: '쓰던 AI가 끊김' },
-  { id: 'price', label: '값이 두 배로 오름' },
+  { id: 'down', label: '갑자기 장애가 남' },
   { id: 'better', label: '더 나은 AI가 나옴' },
+  { id: 'price', label: '값이 두 배로 오름' },
 ];
 const kept = ['규칙', '설계 문서', '해 온 일'];
 const drivers = [
@@ -47,20 +47,20 @@ const drivers = [
 <script>
   /* 왼쪽 드라이버의 모습과, 양쪽에 보일 말 */
   const results: Record<string, { look: string; fixed: string; swap: string }> = {
-    stop: {
-      look: 'is-gone',
-      fixed: '안에 적어 둔 것도 함께 잃기 쉽습니다\n새 서비스에서 처음부터 다시 적습니다',
-      swap: '다른 AI를 끼우고 하던 일을 이어 갑니다',
+    down: {
+      look: 'is-down',
+      fixed: '고쳐질 때까지 기다립니다\n오늘이 마감이라도 할 수 있는 것이 없습니다',
+      swap: '다른 AI로 갈아 끼웁니다\n하던 일을 바로 이어 갑니다',
+    },
+    better: {
+      look: 'is-stuck',
+      fixed: '이 서비스에는 없는 AI입니다\n옮기려면 규칙부터 다시 적어야 합니다',
+      swap: '바로 끼워 보고, 더 나은지 직접 확인합니다\n손잡이에 둔 것은 그대로입니다',
     },
     price: {
       look: 'is-stuck',
       fixed: '옮기자니 다시 적을 것이 많습니다\n오른 값을 그냥 냅니다',
       swap: '값이 맞는 AI로 바꿉니다\n손잡이에 둔 것은 그대로입니다',
-    },
-    better: {
-      look: 'is-stuck',
-      fixed: '이 서비스에는 없는 AI입니다\n구경만 합니다',
-      swap: '바로 끼워 보고, 더 나은지 직접 확인합니다',
     },
   };
   const count = 4;
@@ -81,7 +81,7 @@ const drivers = [
     }
     function show(id: string | null) {
       const result = id ? results[id] : null;
-      driver('fixed').classList.remove('is-gone', 'is-stuck');
+      driver('fixed').classList.remove('is-down', 'is-stuck');
       if (result) driver('fixed').classList.add(result.look);
       say('fixed', result?.fixed ?? 'AI 1만 쓸 수 있습니다');
       say('swap', result?.swap ?? '지금은 AI 1을 끼워 쓰고 있습니다');

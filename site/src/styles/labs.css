@@ -737,10 +737,10 @@
   margin-left: 0.15em;
   animation: sw-in 0.45s ease-out;
 }
-.aas-locker .is-gone {
+.aas-locker .is-down {
   opacity: 0.35;
 }
-.aas-locker .is-gone :is(i, b) {
+.aas-locker .is-down .sw-bit {
   text-decoration: line-through;
 }
 .aas-locker .is-stuck .sw-handle {

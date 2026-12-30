@@ -1,0 +1,96 @@
+---
+// 대입 단추를 누르며 값이 복사되어 덮이는 것을 보는 데모(주제 01, 02).
+// swap을 주면 빈 자리 temp가 생기고, 두 값을 바꾸는 것이 목표가 된다.
+//
+//   <AssignLab slide />
+//   <AssignLab swap slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+import '../styles/play.css';
+
+interface Props {
+  swap?: boolean;
+  slide?: boolean;
+}
+const { swap = false, slide = false } = Astro.props;
+const names = swap ? ['a', 'b', 'temp'] : ['a', 'b'];
+const codes = swap ? ['a = b;', 'b = a;', 'temp = a;', 'a = temp;', 'temp = b;', 'b = temp;'] : ['a = b;', 'b = a;', 'a = a + 1;', 'b = a + b;'];
+---
+
+<div class:list={['aas-locker is-lab is-assign', slide && 'is-slide']} data-assign-lab={swap ? 'swap' : 'copy'}>
+  <div class="lk-bar">
+    <div class="lk-ways">
+      {codes.map((code) => <button type="button" class="lk-btn" data-pl-code={code}><code>{code}</code></button>)}
+    </div>
+    <button type="button" class="lk-btn" data-lk-reset>처음으로</button>
+  </div>
+  <div class="pl-body">
+    <div class="pl-vars">
+      {names.map((name) => <div data-pl-var={name}><code>{name}</code><b></b></div>)}
+    </div>
+    <pre class="pl-code" data-pl-lines></pre>
+    <p class="pl-say" data-pl-say aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+  import { josa } from './josa';
+
+  function setup(root: HTMLElement) {
+    const isSwap = root.dataset.assignLab === 'swap';
+    const boxes = [...root.querySelectorAll<HTMLElement>('[data-pl-var]')];
+    let values: Record<string, number | null> = {};
+    let lines: string[] = [];
+    let from = '';
+    let into = '';
+    const say = (text: string) => (root.querySelector('[data-pl-say]')!.textContent = text);
+    function draw() {
+      for (const box of boxes) {
+        const name = box.dataset.plVar!;
+        const paper = box.querySelector('b')!;
+        paper.textContent = values[name] === null ? '' : String(values[name]);
+        box.classList.toggle('is-from', name === from);
+        box.classList.toggle('is-into', name === into);
+      }
+      root.querySelector('[data-pl-lines]')!.textContent = lines.slice(-5).join('\n');
+      for (const button of root.querySelectorAll<HTMLButtonElement>('[data-pl-code]')) {
+        /* 아직 아무것도 넣지 않은 temp는 읽지 않는다. */
+        button.disabled = / temp;/.test(button.dataset.plCode!) && values.temp === null;
+      }
+    }
+    function reset() {
+      values = isSwap ? { a: 3, b: 7, temp: null } : { a: 3, b: 7 };
+      lines = ['int a = 3;', 'int b = 7;'];
+      from = into = '';
+      say(isSwap ? 'a를 7로, b를 3으로 만들어 보세요' : '오른쪽을 먼저 읽고, 왼쪽에 넣습니다');
+      draw();
+    }
+    function run(code: string) {
+      const [left, right] = code.replace(';', '').split(' = ');
+      const [first, second] = right.split(' + ');
+      const read = (part: string) => (/^\d+$/.test(part) ? Number(part) : values[part]!);
+      const value = read(first) + (second ? read(second) : 0);
+      const old = values[left];
+      values[left] = value;
+      lines.push(code);
+      from = second ? '' : first;
+      into = left;
+      const changed = old === null ? '비어 있던 자리입니다' : old === value ? '같은 값이라 달라진 것이 없습니다' : `있던 ${old}${josa(old, '은', '는')} 사라졌습니다`;
+      if (isSwap && values.a === 7 && values.b === 3) {
+        say(`바꾸었습니다. ${lines.length - 2}줄이 들었습니다`);
+      } else if (isSwap && ![3, 7].every((one) => Object.values(values).includes(one))) {
+        const lost = Object.values(values).includes(3) ? 7 : 3;
+        say(`${lost}${josa(lost, '이', '가')} 어디에도 남지 않았습니다. 처음부터 다시 해 보세요`);
+      } else if (second) {
+        say(`오른쪽을 먼저 계산하면 ${value}입니다. ${left}에 넣습니다. ${changed}`);
+      } else {
+        say(`${first}의 값 ${value}${josa(value, '을', '를')} 읽어 ${left}에 넣습니다. ${changed}`);
+      }
+      draw();
+    }
+    for (const button of root.querySelectorAll<HTMLElement>('[data-pl-code]')) button.addEventListener('click', () => run(button.dataset.plCode!));
+    root.querySelector('[data-lk-reset]')!.addEventListener('click', reset);
+    reset();
+  }
+  document.querySelectorAll<HTMLElement>('[data-assign-lab]').forEach(setup);
+</script>

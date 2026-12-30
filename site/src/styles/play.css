@@ -1,8 +1,11 @@
 /* 앞 주제의 눌러 보는 데모(ShareLab, FormatLab, LoopCount, SeatLab, CharTape, PaperCopy)의 모양.
    바깥 상자와 단추는 lockers.css, 두 칸 배치와 여백은 labs.css의 것을 쓴다. */
 /* 다른 데모보다 담는 것이 적어 슬라이드에서 글자를 키운다. */
-.aas-locker.is-slide:is(.is-share, .is-format, .is-count, .is-char, .is-paper) {
+.aas-locker.is-slide:is(.is-share, .is-format, .is-count, .is-char, .is-paper, .is-assign, .is-scan, .is-bulb, .is-range) {
   font-size: clamp(0.85rem, min(1.8vw, 3vh), 2rem);
+}
+.aas-locker.is-machine.is-slide {
+  font-size: clamp(0.85rem, min(1.65vw, 2.6vh), 1.8rem);
 }
 .aas-locker .pl-dials {
   display: flex;
@@ -204,6 +207,187 @@
     width: 2.1em;
   }
   .aas-locker .pl-rooms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* AssignLab, ScanLab: 이름표가 붙은 자리 */
+.aas-locker .pl-vars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+}
+.aas-locker .pl-vars > div {
+  display: grid;
+  justify-items: center;
+  gap: 0.4em;
+  min-width: 6em;
+  padding: 0.6em 0.9em 0.8em;
+  border: 1px solid color-mix(in srgb, var(--aas-muted) 60%, transparent);
+  border-radius: 0.5em;
+}
+.aas-locker .pl-vars b {
+  box-sizing: border-box;
+  min-width: 2.6em;
+  height: 2em;
+  padding: 0 0.5em;
+  border: 1px solid var(--aas-text);
+  background: var(--aas-bg);
+  font-family: var(--lk-mono);
+  font-size: 1.25em;
+  line-height: 1.9em;
+  text-align: center;
+}
+.aas-locker .pl-vars .is-from {
+  border-color: var(--aas-role-model);
+}
+.aas-locker .pl-vars .is-into b {
+  background: color-mix(in srgb, var(--aas-role-trace) 24%, transparent);
+}
+.aas-locker.is-assign .pl-code {
+  min-height: 9.7em;
+}
+.aas-locker.is-assign .pl-body {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+.aas-locker.is-assign .pl-say {
+  grid-column: 1 / -1;
+}
+.aas-locker .is-ages > * {
+  flex: 1 0 0;
+  width: auto;
+}
+
+/* ScanLab: 줄을 선 글자 */
+.aas-locker .is-queue {
+  min-height: 3em;
+  padding: 0.25em;
+  border-radius: 0.5em;
+  background: color-mix(in srgb, var(--aas-muted) 12%, transparent);
+}
+.aas-locker .is-queue .is-gone {
+  opacity: 0.28;
+}
+
+/* StarLab */
+.aas-locker .pl-stars {
+  display: grid;
+  grid-template-columns: 1.4em repeat(6, 2.1em);
+  align-items: center;
+  gap: 0.2em;
+}
+.aas-locker .pl-stars small {
+  text-align: center;
+}
+.aas-locker .pl-stars .pl-cells {
+  display: contents;
+}
+.aas-locker .pl-stars button {
+  width: 2.1em;
+  height: 2.1em;
+  cursor: pointer;
+}
+
+/* BulbLab */
+.aas-locker .pl-bulbs {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.5em;
+  max-width: 44em;
+}
+.aas-locker .pl-bulbs button {
+  display: grid;
+  justify-items: center;
+  gap: 0.25em;
+  padding: 0.6em 0 0.5em;
+  border: 1px solid color-mix(in srgb, var(--aas-muted) 60%, transparent);
+  border-radius: 0.5em;
+  background: var(--aas-bg);
+}
+.aas-locker .pl-bulbs i {
+  width: 1.7em;
+  height: 1.7em;
+  border: 1px solid var(--aas-muted);
+  border-radius: 50%;
+}
+.aas-locker .pl-bulbs [aria-pressed='true'] i {
+  border-color: var(--aas-role-trace);
+  background: var(--aas-role-trace);
+  box-shadow: 0 0 0.9em color-mix(in srgb, var(--aas-role-trace) 70%, transparent);
+}
+.aas-locker .pl-bulbs b {
+  font-family: var(--lk-mono);
+}
+.aas-locker .pl-bulbs .is-off {
+  opacity: 0.18;
+  cursor: default;
+}
+
+/* FuncMachine */
+.aas-locker .pl-machine {
+  display: grid;
+  grid-template-columns: minmax(6em, 1fr) minmax(0, 3.4fr) minmax(6em, 1fr);
+  align-items: stretch;
+  gap: 1em;
+}
+.aas-locker .pl-machine > div {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.4em;
+}
+.aas-locker .pl-tray {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 3.6em;
+  border: 1px dashed var(--aas-muted);
+  border-radius: 0.5em;
+}
+.aas-locker .pl-tray b {
+  padding: 0.3em 0.7em;
+  border: 1px solid var(--aas-text);
+  background: var(--aas-bg);
+  font-family: var(--lk-mono);
+  font-size: 1.2em;
+}
+.aas-locker [data-pl-out] b {
+  background: color-mix(in srgb, var(--aas-role-trace) 24%, transparent);
+}
+.aas-locker .pl-inside {
+  padding: 0.6em 0.9em 0.8em;
+  border: 1px solid var(--aas-role-eval);
+  border-radius: 0.5em;
+}
+.aas-locker.is-machine .pl-inside p {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin: 0;
+}
+.aas-locker .pl-inside output {
+  flex: 1;
+  min-height: 1.6em;
+  padding: 0.1em 0.8em;
+  border: 1px solid var(--aas-border);
+  border-radius: 0.3em;
+  background: var(--aas-bg);
+  font-family: var(--lk-mono);
+  line-height: 1.6;
+}
+@container (max-width: 40em) {
+  .aas-locker.is-assign .pl-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aas-locker .is-ages > * {
+    flex: 0 0 2.1em;
+  }
+  .aas-locker .pl-bulbs {
+    gap: 0.2em;
+  }
+  .aas-locker .pl-machine {
     grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -1,0 +1,137 @@
+---
+// 키보드로 친 글자가 줄을 서고 scanf가 앞에서부터 가져가는 데모(주제 02).
+//
+//   <ScanLab slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+import '../styles/play.css';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const typed = ['20', 'A', 'abc', '3 4'];
+const scans = [
+  { id: 'd', code: 'scanf("%d", &age);' },
+  { id: 'c', code: 'scanf("%c", &grade);' },
+  { id: 'sc', code: 'scanf(" %c", &grade);' },
+];
+---
+
+<div class:list={['aas-locker is-lab is-scan', slide && 'is-slide']} data-scan-lab>
+  <div class="lk-bar">
+    <div class="lk-ways">
+      <span>치기</span>
+      {typed.map((text) => <button type="button" class="lk-btn" data-pl-type={text}><code>{text}⏎</code></button>)}
+    </div>
+    <button type="button" class="lk-btn" data-lk-reset>처음으로</button>
+  </div>
+  <div class="pl-body">
+    <div class="lk-ways">
+      {scans.map(({ id, code }) => <button type="button" class="lk-btn" data-pl-scan={id}><code>{code}</code></button>)}
+    </div>
+    <div class="pl-cells is-queue" data-pl-cells aria-hidden="true"></div>
+    <div class="pl-vars">
+      <div data-pl-var="age"><code>int age</code><b></b></div>
+      <div data-pl-var="grade"><code>char grade</code><b></b></div>
+    </div>
+    <p class="pl-say" data-pl-say aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+  /* 한 줄에 보여 줄 칸 수. 넘으면 이미 가져간 앞쪽을 지운다. */
+  const room = 16;
+
+  function setup(root: HTMLElement) {
+    const types = [...root.querySelectorAll<HTMLButtonElement>('[data-pl-type]')];
+    let queue = '';
+    let taken = 0;
+    let age = 0;
+    let grade = '-';
+    let changed = '';
+    const show = (char: string) => (char === '\n' ? '⏎' : char === ' ' ? '␣' : char);
+    const isBlank = (char: string) => char === ' ' || char === '\n';
+    const skip = () => {
+      while (taken < queue.length && isBlank(queue[taken])) taken += 1;
+    };
+    const say = (text: string) => (root.querySelector('[data-pl-say]')!.textContent = text);
+    function draw() {
+      const cells = [...queue].map((char, i) => {
+        const cell = document.createElement('span');
+        cell.textContent = show(char);
+        cell.classList.toggle('is-gone', i < taken);
+        cell.classList.toggle('is-here', i === taken);
+        return cell;
+      });
+      root.querySelector('[data-pl-cells]')!.replaceChildren(...cells);
+      for (const [name, value] of [['age', String(age)], ['grade', grade === '\n' ? '\\n' : grade]]) {
+        const box = root.querySelector(`[data-pl-var=${name}]`)!;
+        box.querySelector('b')!.textContent = value;
+        box.classList.toggle('is-into', changed === name);
+      }
+      for (const button of types) button.disabled = queue.length - taken + button.dataset.plType!.length + 1 > room;
+    }
+    const doing: Record<string, () => void> = {
+      d() {
+        const before = taken;
+        skip();
+        if (taken === queue.length) return say('숫자가 올 때까지 기다립니다. 엔터와 빈칸은 건너뜁니다');
+        const number = /^[0-9]+/.exec(queue.slice(taken))?.[0];
+        if (!number) return say(`맨 앞이 ${show(queue[taken])}라는 글자라 가져가지 않습니다. age는 ${age} 그대로이고, 글자도 줄에 남습니다`);
+        const skipped = taken > before ? '엔터와 빈칸은 건너뛰고 ' : '';
+        taken += number.length;
+        age = Number(number);
+        changed = 'age';
+        say(`${skipped}숫자 ${number}까지만 가져갑니다${queue[taken] === '\n' ? '. 엔터는 줄에 남습니다' : ''}`);
+      },
+      c() {
+        if (taken === queue.length) return say('줄이 비어 있습니다. 한 글자를 칠 때까지 기다립니다');
+        grade = queue[taken];
+        taken += 1;
+        changed = 'grade';
+        say(grade === '\n' ? '맨 앞에 남아 있던 엔터를 가져갔습니다. 등급을 칠 틈이 없습니다' : `맨 앞의 한 글자 ${show(grade)}만 가져갑니다`);
+      },
+      sc() {
+        const before = taken;
+        skip();
+        if (taken === queue.length) return say('엔터와 빈칸은 버리고, 다른 글자를 칠 때까지 기다립니다');
+        grade = queue[taken];
+        const skipped = taken > before ? '엔터와 빈칸을 건너뛰고 ' : '';
+        taken += 1;
+        changed = 'grade';
+        say(`${skipped}글자 하나, ${grade}만 가져갑니다`);
+      },
+    };
+    function reset() {
+      queue = '';
+      taken = 0;
+      age = 0;
+      grade = '-';
+      changed = '';
+      say('먼저 무언가를 쳐 보세요. 엔터도 한 글자로 줄을 섭니다');
+      draw();
+    }
+    for (const button of types) {
+      button.addEventListener('click', () => {
+        queue += `${button.dataset.plType}\n`;
+        const over = Math.min(taken, Math.max(0, queue.length - room));
+        queue = queue.slice(over);
+        taken -= over;
+        changed = '';
+        say('친 글자가 줄 끝에 섰습니다. scanf는 맨 앞부터 가져갑니다');
+        draw();
+      });
+    }
+    for (const button of root.querySelectorAll<HTMLElement>('[data-pl-scan]')) {
+      button.addEventListener('click', () => {
+        changed = '';
+        doing[button.dataset.plScan!]();
+        draw();
+      });
+    }
+    root.querySelector('[data-lk-reset]')!.addEventListener('click', reset);
+    reset();
+  }
+  document.querySelectorAll<HTMLElement>('[data-scan-lab]').forEach(setup);
+</script>

@@ -278,7 +278,8 @@ algorithm-lecture의 같은 문서에서 가져와 이 과정에 맞게 고쳤�
 
 - **슬라이드의 인용문(`>`)은 AI에게 하는 부탁에만 쓴다.** `code.css`가 “AI에게” 이름표를 붙인다.
 - 앞 주제의 데모는 `FormatLab`(출력 칸), `ShareLab`(사탕 나누기), `LoopCount`(루프 횟수), `CharTape`(번호 줄),
-  `SeatLab`(극장 좌석), `PaperCopy`(종이 베껴 주기)이고 모양은 `play.css`에 모여 있다. 수를 바꾸는 줄은 `DialRow`,
+  `SeatLab`(극장 좌석), `PaperCopy`(종이 베껴 주기), `AssignLab`(값 옮겨 담기), `ScanLab`(줄 서는 글자),
+  `RangeLab`(누가 통과하나), `StarLab`(별 그림), `BulbLab`(전등과 비트), `FuncMachine`(자판기)이고 모양은 `play.css`에 모여 있다. 수를 바꾸는 줄은 `DialRow`,
   수 뒤의 조사는 `josa.ts`를 쓴다.
 - 실습의 데모는 `AskBuilder`(부탁 조각), `ChatOrAgent`(채팅과 에이전트), `PickQuiz`(하나씩 풀어 보는 문제),
   `CheckList`(점검표), `FlowLab`(브랜치에서 릴리스까지), `NextWord`(다음 낱말 고르기), `AgentLoop`(방 안의 모델),

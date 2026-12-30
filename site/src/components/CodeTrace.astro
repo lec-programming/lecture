@@ -20,11 +20,15 @@
 // 루프의 머리는 줄 전체가 아니라 부분을 짚는다. while은 조건, for는 시작, 조건, 다음으로(i++)다.
 // 나누는 일은 loopSteps.ts가 한다.
 //
+// 배열은 칸을 늘어놓고, 지금 실행한 줄이 쓰는 칸(`scores[i]`)에 테두리를 두른다. 없는
+// 칸이면 점선으로 그린다. 어느 칸인지는 cExpr.ts가 기록의 값으로 계산한다.
+//
 // 머리의 '폴더/파일'은 programming-code의 그 파일로 이어진다. 주소는 trace.file로 만든다.
 //
 // 색은 테마의 --aas-role-* 팔레트를 쓴다. 안쪽 치수는 모두 루트의 font-size에
 // 대한 em이라 그 값 하나로 전체 크기가 바뀐다.
 import { Code } from 'astro:components';
+import { usedCells } from './cExpr';
 import { splitLoops, type Trace } from './loopSteps';
 import LoopTable from './LoopTable.astro';
 import { loopTable, type TableSpec } from './loopTable';
@@ -41,19 +45,20 @@ interface Props {
 const { trace, slide = false, output = true, table } = Astro.props;
 const file = trace.file.split('/').slice(-2).join('/');
 const source = `https://github.com/lec-programming/programming-code/blob/main/${trace.file}`;
-const { steps } = splitLoops(trace);
+const steps = splitLoops(trace).steps.map((step) => ({ ...step, cells: usedCells(trace, step) }));
 const data = JSON.stringify(steps);
-const hasEnd = Astro.slots.has('default');
 const hasParts = steps.some((step) => step.part);
 // 슬라이드 한 장에 들어가는 것은 16줄쯤이다. 더 길면 코드 글자를 그만큼 줄인다.
-// 표를 붙이면 줄 간격을 좁혀 18.5줄쯤이 되고, 거기서 표의 줄만큼 덜어 낸다.
-const room = table ? 18.5 - (loopTable(trace, table).rows.length + 1) * 1.4 - 0.7 : 16;
+// 아래에 표나 결론을 붙이면 줄 간격을 좁혀 18.5줄쯤이 되고, 거기서 붙인 만큼 덜어 낸다.
+const hasEnd = Astro.slots.has('default');
+const foot = table ? (loopTable(trace, table).rows.length + 1) * 1.4 + 0.7 : 4.5;
+const room = table || hasEnd ? 18.5 - foot : 16;
 const fit = slide ? Math.min(1, room / trace.code.trimEnd().split('\n').length) : 1;
 // 변수를 쓰지 않는 프로그램이면 변수 칸을 숨긴다.
 const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.vars.length > 0));
 ---
 
-<div class:list={['aas-code-trace', slide && 'is-slide', table && 'has-table']} style={`--ct-fit:${fit.toFixed(3)}`} data-ct-steps={data}>
+<div class:list={['aas-code-trace', slide && 'is-slide', (table || hasEnd) && 'has-foot']} style={`--ct-fit:${fit.toFixed(3)}`} data-ct-steps={data}>
   <div class="ct-bar">
     <a class="ct-file" href={source} target="_blank" rel="noopener noreferrer">{file}</a>
     <div class="ct-controls">
@@ -61,6 +66,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
       <button type="button" class="ct-btn" data-ct-act="reset">처음으로</button>
       <button type="button" class="ct-btn" data-ct-act="back">이전</button>
       <button type="button" class="ct-btn ct-primary" data-ct-act="next">{hasParts ? '다음 실행' : '다음 줄 실행'}</button>
+      {steps.length > 20 && <button type="button" class="ct-btn" data-ct-act="end">끝까지</button>}
     </div>
   </div>
   <div class="ct-body">
@@ -98,20 +104,35 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     return el;
   };
 
-  /* 배열은 칸을 나란히, 나머지는 값 하나로 그린다. */
-  function drawValue(value: Value, before: Value | undefined): HTMLElement {
+  /* 배열은 칸을 나란히, 배열의 배열은 행과 열로, 나머지는 값 하나로 그린다.
+     used는 방금 쓴 칸의 번호들이다. */
+  function drawValue(value: Value, before: Value | undefined, used: number[][] = []): HTMLElement {
     if (!Array.isArray(value)) {
       const box = make('span', 'ct-value', value);
       if (before !== value) box.classList.add('is-changed');
       return box;
     }
+    const inside = (i: number) => used.filter((path) => path[0] === i).map((path) => path.slice(1));
+    const old = (i: number) => (Array.isArray(before) ? before[i] : undefined);
+    if (Array.isArray(value[0])) {
+      const grid = make('span', 'ct-grid');
+      value.forEach((item, i) => {
+        const row = make('span', 'ct-row');
+        row.append(make('span', 'ct-index', String(i)), drawValue(item, old(i), inside(i)));
+        grid.append(row);
+      });
+      return grid;
+    }
     const row = make('span', 'ct-array');
-    value.forEach((item, i) => {
+    const addCell = (box: HTMLElement, i: number) => {
       const cell = make('span', 'ct-cell');
-      cell.append(drawValue(item, Array.isArray(before) ? before[i] : undefined));
-      cell.append(make('span', 'ct-index', String(i)));
+      if (inside(i).length) cell.classList.add('is-used');
+      cell.append(box, make('span', 'ct-index', String(i)));
       row.append(cell);
-    });
+    };
+    value.forEach((item, i) => addCell(drawValue(item, old(i)), i));
+    /* 배열의 끝을 넘어 쓴 칸. 이 배열의 것이 아니므로 값을 적지 않는다. */
+    if (inside(value.length).length) addCell(make('span', 'ct-value is-outside', '?'), value.length);
     return row;
   }
 
@@ -142,6 +163,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     const count = root.querySelector<HTMLElement>('[data-ct-count]')!;
     const button = (name: string) =>
       root.querySelector<HTMLButtonElement>(`[data-ct-act="${name}"]`)!;
+    const toEnd = root.querySelector<HTMLButtonElement>('[data-ct-act="end"]');
     const board = root.querySelector<HTMLElement>('[data-lt]');
     const cells = [...root.querySelectorAll<HTMLElement>('[data-lt-from]')];
     /* 루프 머리의 부분들. 줄과 글자 위치로 찾는다. */
@@ -185,8 +207,11 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
         for (const v of frame.vars) {
           const row = make('div', 'ct-var');
           const label = make('span', 'ct-label');
-          label.append(make('span', 'ct-type', v.type), make('span', 'ct-name', v.name));
-          row.append(label, drawValue(v.value, same?.vars.find((p) => p.name === v.name)?.value));
+          /* 배열은 `int [5]`가 아니라 코드에 적는 대로 `int scores[5]`로 쓴다. */
+          const [, type, size] = v.type.match(/^(.*?)\s*((?:\[\d*\])*)$/)!;
+          label.append(make('span', 'ct-type', type), make('span', 'ct-name', v.name + size));
+          const old = same?.vars.find((p) => p.name === v.name)?.value;
+          row.append(label, drawValue(v.value, old, step?.cells?.[v.name]));
           box.append(row);
         }
         vars?.append(box);
@@ -222,6 +247,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
       button('reset').disabled = at < 0;
       button('back').disabled = at < 0;
       button('next').disabled = at >= steps.length - 1;
+      if (toEnd) toEnd.disabled = at >= steps.length - 1;
     }
 
     const go = (to: number) => {
@@ -231,6 +257,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     button('reset').addEventListener('click', () => go(-1));
     button('back').addEventListener('click', () => go(at - 1));
     button('next').addEventListener('click', () => go(at + 1));
+    toEnd?.addEventListener('click', () => go(steps.length - 1));
     draw();
 
     /* 종이에서는 단계를 넘길 수 없으므로 끝까지 실행한 모습을 찍고, 끝나면 되돌린다. */
@@ -461,9 +488,53 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     min-width: 2.4em;
     border-radius: 0;
   }
+  .aas-code-trace .ct-cell + .ct-cell .ct-value {
+    margin-left: -1px;
+  }
   .aas-code-trace .ct-index {
     font-size: 0.7em;
     color: var(--aas-muted);
+  }
+  /* 방금 쓴 칸은 테두리로, 값이 바뀐 칸은 색으로 알린다. 둘 다일 수 있다. */
+  .aas-code-trace .ct-cell.is-used .ct-value {
+    position: relative;
+    outline: 0.14em solid var(--aas-accent);
+    outline-offset: -0.07em;
+  }
+  .aas-code-trace .ct-cell.is-used .ct-index {
+    color: var(--aas-accent);
+    font-weight: 700;
+  }
+  .aas-code-trace .ct-value.is-outside {
+    border-style: dashed;
+    color: var(--aas-role-guard);
+    font-weight: 700;
+  }
+  .aas-code-trace .ct-cell.is-used .ct-value.is-outside {
+    outline: 0.14em dashed var(--aas-role-guard);
+  }
+  .aas-code-trace .ct-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15em;
+  }
+  .aas-code-trace .ct-row {
+    display: flex;
+    gap: 0.5em;
+    align-items: flex-start;
+  }
+  /* 자릿수가 달라도 위아래 칸이 맞게 폭을 고정한다. */
+  .aas-code-trace .ct-grid .ct-value {
+    width: 2.9em;
+    min-width: 0;
+    padding-inline: 0;
+  }
+  .aas-code-trace .ct-row > .ct-index {
+    line-height: 3;
+  }
+  /* 열 번호는 맨 아래 행에만 적는다. */
+  .aas-code-trace .ct-row:not(:last-child) .ct-cell .ct-index {
+    display: none;
   }
   .aas-code-trace .ct-out {
     margin: 0;
@@ -484,22 +555,22 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     background: color-mix(in srgb, var(--aas-role-trace) 30%, transparent);
     color: inherit;
   }
-  /* 표까지 한 장에 들어가도록 글자 크기보다 줄 간격과 여백을 먼저 줄인다. */
-  .aas-code-trace.is-slide.has-table .ct-code pre {
+  /* 표나 결론까지 한 장에 들어가도록 글자 크기보다 줄 간격과 여백을 먼저 줄인다. */
+  .aas-code-trace.is-slide.has-foot .ct-code pre {
     padding-block: 0.6em;
     line-height: 1.4;
   }
-  .aas-code-trace.is-slide.has-table .ct-state {
+  .aas-code-trace.is-slide.has-foot .ct-state {
     gap: 0.5em;
     padding-block: 0.6em;
   }
-  .aas-code-trace.is-slide.has-table .ct-state h4 {
+  .aas-code-trace.is-slide.has-foot .ct-state h4 {
     margin-bottom: 0.25em;
   }
-  .aas-code-trace.is-slide.has-table .ct-vars {
+  .aas-code-trace.is-slide.has-foot .ct-vars {
     min-height: 2em;
   }
-  .aas-code-trace.is-slide.has-table .ct-out {
+  .aas-code-trace.is-slide.has-foot .ct-out {
     padding-block: 0.35em;
     line-height: 1.4;
   }

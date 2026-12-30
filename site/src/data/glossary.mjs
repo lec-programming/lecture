@@ -155,4 +155,32 @@ export const glossary = {
     label: { ko: '2차원 배열', en: 'Two-dimensional array' },
     def: { ko: '행과 열로 된 배열. `grid[1][2]`는 1번 행의 2번 열이다.' },
   },
+  call: {
+    label: { ko: '호출', en: 'Call' },
+    def: { ko: '이름을 불러 함수를 실행하는 것. 함수가 끝나면 부른 자리로 돌아온다.' },
+  },
+  parameter: {
+    label: { ko: '매개변수', en: 'Parameter' },
+    def: { ko: '함수가 값을 받는 변수. 함수를 부를 때마다 새로 만들어진다.' },
+  },
+  argument: {
+    label: { ko: '인수', en: 'Argument' },
+    def: { ko: '함수를 부를 때 넣어 주는 값. 매개변수에 차례대로 들어간다.' },
+  },
+  'return-value': {
+    label: { ko: '반환값', en: 'Return value' },
+    def: { ko: '함수가 `return`으로 돌려주는 값. 부른 자리에 들어간다.' },
+  },
+  declaration: {
+    label: { ko: '선언', en: 'Declaration' },
+    def: { ko: '함수의 이름, 매개변수, 반환 타입을 먼저 알리는 줄. 본문 대신 세미콜론을 쓴다.' },
+  },
+  'local-variable': {
+    label: { ko: '지역 변수', en: 'Local variable' },
+    def: { ko: '함수 안에서 만든 변수. 그 함수 안에서만 쓰고, 함수가 끝나면 사라진다.' },
+  },
+  scope: {
+    label: { ko: '범위', en: 'Scope' },
+    def: { ko: '변수를 쓸 수 있는 곳. 만든 줄부터 그 변수를 둘러싼 중괄호가 닫힐 때까지다.' },
+  },
 };

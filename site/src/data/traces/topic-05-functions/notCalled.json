@@ -1,0 +1,36 @@
+{
+ "file": "src/topic-05-functions/02_not_called/notCalled.c",
+ "code": "#include <stdio.h>\n\nvoid sayHello(void) {\n    printf(\"안녕하세요.\\n\");\n}\n\nint main(void) {\n    printf(\"시작\\n\");\n    printf(\"끝\\n\");\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "시작\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "시작\n끝\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "시작\n끝\n"
+  }
+ ]
+}

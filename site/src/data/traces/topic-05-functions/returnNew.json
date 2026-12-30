@@ -1,0 +1,123 @@
+{
+ "file": "src/topic-05-functions/11_return_new/returnNew.c",
+ "code": "#include <stdio.h>\n\nint addOne(int number) {\n    return number + 1;\n}\n\nint main(void) {\n    int number = 5;\n\n    number = addOne(number);\n    printf(\"main: %d\\n\", number);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "name": "addOne",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "name": "addOne",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "returned": "6"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": "main: 6\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": "main: 6\n"
+  }
+ ]
+}

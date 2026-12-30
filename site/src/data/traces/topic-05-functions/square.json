@@ -1,0 +1,95 @@
+{
+ "file": "src/topic-05-functions/03_square/square.c",
+ "code": "#include <stdio.h>\n\nint square(int number) {\n    return number * number;\n}\n\nint main(void) {\n    int area = square(7);\n\n    printf(\"%d\\n\", area);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "square",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "square",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "area",
+       "type": "int",
+       "value": "49"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "returned": "49"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "area",
+       "type": "int",
+       "value": "49"
+      }
+     ]
+    }
+   ],
+   "out": "49\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "area",
+       "type": "int",
+       "value": "49"
+      }
+     ]
+    }
+   ],
+   "out": "49\n"
+  }
+ ]
+}

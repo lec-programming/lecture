@@ -1,0 +1,67 @@
+{
+ "file": "src/topic-05-functions/09_prototype/toCelsius.c",
+ "code": "#include <stdio.h>\n\ndouble toCelsius(double fahrenheit);\n\nint main(void) {\n    printf(\"%.1f\\n\", toCelsius(68));\n    return 0;\n}\n\ndouble toCelsius(double fahrenheit) {\n    return (fahrenheit - 32) * 5 / 9;\n}\n",
+ "steps": [
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "toCelsius",
+     "vars": [
+      {
+       "name": "fahrenheit",
+       "type": "double",
+       "value": "68"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "toCelsius",
+     "vars": [
+      {
+       "name": "fahrenheit",
+       "type": "double",
+       "value": "68"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "20.0\n",
+   "returned": "20"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "20.0\n"
+  }
+ ]
+}

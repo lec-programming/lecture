@@ -1,0 +1,1005 @@
+---
+title: "주제 05. 함수"
+description: "함수 만들고 부르기, 매개변수와 반환값, 선언, 지역 변수, 배열 넘기기, 함수로 나누기"
+date: "주제 05 · v1"
+order: 5
+transition: none
+toc_level: 3
+toc_open: false
+---
+
+import Slide from 'stack-site-builder/components/Slide.astro';
+import Cells from '@components/Cells.astro';
+import CodeTrace from '@components/CodeTrace.astro';
+import EvalSteps from '@components/EvalSteps.astro';
+import Flow from '@components/Flow.astro';
+import FlowArrow from '@components/FlowArrow.astro';
+import FlowCard from '@components/FlowCard.astro';
+import LoopTable from '@components/LoopTable.astro';
+import addBonusTrace from '@aas-data/traces/topic-05-functions/addBonus.json';
+import bmiTrace from '@aas-data/traces/topic-05-functions/bmi.json';
+import callMistakesTrace from '@aas-data/traces/topic-05-functions/callMistakes.json';
+import copyValueTrace from '@aas-data/traces/topic-05-functions/copyValue.json';
+import countPassedTrace from '@aas-data/traces/topic-05-functions/countPassed.json';
+import guessGameTrace from '@aas-data/traces/topic-05-functions/guessGame.json';
+import isPrimeTrace from '@aas-data/traces/topic-05-functions/isPrime.json';
+import isPrimeWrongTrace from '@aas-data/traces/topic-05-functions/isPrimeWrong.json';
+import leapYearTrace from '@aas-data/traces/topic-05-functions/leapYear.json';
+import leapYearFixedTrace from '@aas-data/traces/topic-05-functions/leapYearFixed.json';
+import letterOfTrace from '@aas-data/traces/topic-05-functions/letterOf.json';
+import notCalledTrace from '@aas-data/traces/topic-05-functions/notCalled.json';
+import printBarTrace from '@aas-data/traces/topic-05-functions/printBar.json';
+import printOrReturnTrace from '@aas-data/traces/topic-05-functions/printOrReturn.json';
+import returnNewTrace from '@aas-data/traces/topic-05-functions/returnNew.json';
+import squareTrace from '@aas-data/traces/topic-05-functions/square.json';
+import sumOfSquaresTrace from '@aas-data/traces/topic-05-functions/sumOfSquares.json';
+import threeBarsTrace from '@aas-data/traces/topic-05-functions/threeBars.json';
+import toCelsiusTrace from '@aas-data/traces/topic-05-functions/toCelsius.json';
+import twoClassesTrace from '@aas-data/traces/topic-05-functions/twoClasses.json';
+import visitTrace from '@aas-data/traces/topic-05-functions/visit.json';
+import voteChartTrace from '@aas-data/traces/topic-05-functions/voteChart.json';
+
+{/* 작성 규칙은 docs/writing-rules.md의 "슬라이드 규칙"을 따른다. 코드와 출력은
+    programming-code에서 실제로 돌린 것이다. 예제를 고치면 여기도 함께 고친다. */}
+
+<Slide class="cover">
+
+# 함수
+
+주제 05
+
+*고급프로그래밍*
+
+</Slide>
+
+<Slide>
+
+## 이번 주제에서 할 것
+
+1. 되풀이되는 코드에 **이름을 붙입니다.**
+2. 함수에 값을 **주고, 돌려받습니다.**
+3. 변수를 **어디까지** 쓸 수 있는지 봅니다.
+4. **배열**을 함수에 넘깁니다.
+5. 프로그램을 함수로 나누고 **하나씩 확인**합니다.
+
+</Slide>
+
+<Slide class="center">
+
+## 1. 함수란
+
+</Slide>
+
+<Slide class="compact">
+
+### 이미 써 본 함수
+::sub[이름을 부르면 정해진 일을 합니다]
+
+| 부른 모습 | 하는 일 |
+| --- | --- |
+| `printf("안녕\n")` | 화면에 출력합니다 |
+| `scanf("%d", &age)` | 키보드로 친 값을 변수에 담습니다 |
+| `fabs(-3.5)` | 부호를 뗀 크기 3.5를 줍니다 |
+
+<br/>
+
+- 안에서 어떻게 하는지 몰라도 **부를 수 있습니다.**
+- 이제 이런 함수를 **직접 만듭니다.**
+
+</Slide>
+
+<Slide class="compact">
+
+### 별 막대 세 개
+::sub[같은 루프가 세 번 나옵니다]
+
+<CodeTrace trace={threeBarsTrace} slide>
+
+별을 `#`으로 바꾸려면  
+**세 곳**을 고쳐야 합니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 이름을 붙여 한 번만 쓰기
+::sub[printBar를 세 번 부릅니다]
+
+<CodeTrace trace={printBarTrace} slide>
+
+막대를 그리는 코드는 하나입니다.  
+`#`으로 바꿀 때도 **한 곳**만 고칩니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 함수의 모양
+
+```c
+int square(int number) {
+    return number * number;
+}
+```
+
+| 자리 | 적은 것 | 뜻 |
+| --- | --- | --- |
+| 반환 타입 | `int` | 돌려줄 값의 타입 |
+| 이름 | `square` | 부를 때 쓰는 이름 |
+| 매개변수 | `int number` | 받을 값의 타입과 이름 |
+| 본문 | `{`부터 `}`까지 | 부르면 실행할 문장들 |
+
+</Slide>
+
+<Slide class="compact">
+
+### 부르면 갔다가 돌아옵니다
+::sub[`main`의 남은 줄은 그동안 기다립니다]
+
+<Flow slide height="9em">
+  <FlowCard tone="model" title="main" name="1. 부릅니다" note="여기서 잠시 멈춥니다" mono rows={[{ text: 'printBar(2);' }, { text: 'printBar(4);' }]} />
+  <FlowArrow label="호출" chip="length = 2" />
+  <FlowCard tone="eval" title="printBar" name="2. 본문을 실행합니다" note="마지막 중괄호까지 갑니다" mono rows={[{ text: 'for (…) { … }' }, { text: 'printf("\\n");' }]} />
+  <FlowArrow label="돌아옴" />
+  <FlowCard tone="model" title="main" name="3. 다음 줄로 갑니다" note="멈췄던 곳에서 이어집니다" mono rows={[{ text: 'printBar(2);' }, { text: 'printBar(4);' }]} />
+</Flow>
+
+</Slide>
+
+<Slide class="compact">
+
+### 만들기만 하면
+::sub[안녕하세요는 언제 나올까요?]
+
+<CodeTrace trace={notCalledTrace} slide>
+
+**부르지 않은 함수**는 실행되지 않습니다.  
+프로그램은 언제나 `main`에서 시작합니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 이름 짓기
+::sub[이름만 보고 하는 일을 알 수 있어야 합니다]
+
+| 함수가 하는 일 | 이름 | 예 |
+| --- | --- | --- |
+| 무엇인가 합니다 | 동사로 시작 | `printBar`, `countPassed` |
+| 값을 구합니다 | 구하는 값 | `square`, `bmi` |
+| 예, 아니오로 답합니다 | `is`로 시작 | `isPrime`, `isLeapYear` |
+
+<br/>
+
+`doWork`, `func1`처럼 하는 일을 알 수 없는 이름은 쓰지 않습니다.
+
+</Slide>
+
+<Slide>
+
+### 직접 해 보기 ①
+
+1. [`printBar.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/01_repeat/printBar.c)에서 별을 `#`으로 바꿉니다.  
+   몇 군데를 고쳤나요?
+2. `main`에서 길이가 1, 2, 3, 4, 5인 막대를 그립니다.  
+   루프로 하면 `printBar`를 한 번만 적어도 됩니다.
+3. [`notCalled.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/02_not_called/notCalled.c)에서 `sayHello`를 두 번 부릅니다.
+
+</Slide>
+
+<Slide class="center">
+
+## 2. 값을 주고받기
+
+</Slide>
+
+<Slide class="compact">
+
+### 값을 받아서 돌려주기
+::sub[7을 주면 무엇이 돌아올까요?]
+
+<CodeTrace trace={squareTrace} slide>
+
+`square(7)`이 있던 자리에 **49**가 들어갑니다.  
+그 값을 `area`에 넣습니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 들어가는 값과 나오는 값
+
+<Flow slide height="9em">
+  <FlowCard tone="model" title="main" name="인수(argument)" note="넣어 주는 값 7" mono center>
+    square(7)
+  </FlowCard>
+  <FlowArrow label="7" />
+  <FlowCard tone="eval" title="square" name="매개변수(parameter)" note="받는 변수 number" mono rows={[{ text: 'number = 7' }, { text: 'return 7 * 7;' }]} />
+  <FlowArrow label="49" />
+  <FlowCard tone="model" title="main" name="반환값(return value)" note="돌아온 값 49" mono center>
+    area = 49
+  </FlowCard>
+</Flow>
+
+<br/>
+
+부를 때마다 매개변수에 인수의 값이 들어갑니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 식 안에서 부르기
+::sub[두 번 부르고 더합니다]
+
+<CodeTrace trace={sumOfSquaresTrace} slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 부른 자리가 값으로 바뀝니다
+::sub[`square(3) + square(4)`]
+
+<EvalSteps slide cards={[
+  { title: 'sumOfSquares.c', tone: 'eval', name: '25', note: '하나씩 불러 값으로 바꾼 뒤 더합니다', steps: ['[square(3)] + square(4)', '9 + [square(4)]', '[9 + 16]', '25'] },
+]} />
+
+<br/>
+
+- 값이 들어갈 수 있는 자리에는 **함수를 부르는 식**도 들어갑니다.
+- `square(square(3))`처럼 겹쳐 부를 수도 있습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 값을 둘 받기
+::sub[체질량지수를 구하는데, 두 번째는 순서를 바꿨습니다]
+
+<CodeTrace trace={bmiTrace} slide>
+
+인수는 **적은 순서대로** 들어갑니다.  
+순서가 바뀌어도 경고가 없습니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 개수가 맞지 않으면
+::sub[`bmi(60)`이라고 불렀습니다]
+
+```console
+error: too few arguments to function ‘bmi’
+    8 |     printf("%.1f\n", bmi(60));
+      |                      ^~~
+note: declared here
+    3 | double bmi(double weight, double height) {
+      |        ^~~
+```
+
+- 개수가 다르면 컴파일되지 않습니다.
+- 타입이 다르면 **매개변수의 타입으로 바뀝니다.**  
+  `double weight`에 60을 주면 60.0이 됩니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### return에서 곧바로 돌아갑니다
+::sub[85점은 무엇일까요?]
+
+<CodeTrace trace={letterOfTrace} slide>
+
+`return 'B'`에서 함수가 **끝납니다.**  
+그래서 `else`가 없어도 C로 가지 않습니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 예, 아니오로 답하는 함수
+::sub[9는 소수일까요?]
+
+<CodeTrace trace={isPrimeTrace} slide>
+
+맞으면 1, 아니면 0을 돌려줍니다.  
+그래서 `if`의 조건에 **바로** 쓸 수 있습니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 틀린 곳 찾기
+::sub[9는 소수가 아닌데 1이 나옵니다]
+
+<CodeTrace trace={isPrimeWrongTrace} slide>
+
+2로 한 번 나눠 보고 **끝내 버렸습니다.**  
+끝까지 봐야 소수인 줄 압니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 언제 답을 알 수 있을까요
+::sub[isPrime(9)와 isPrime(7)]
+
+| 답 | 알 수 있는 때 | `return`의 자리 |
+| --- | --- | --- |
+| 소수가 **아니다** | 나누어떨어지는 수를 하나 찾았을 때 | 루프 **안** |
+| 소수가 **맞다** | 끝까지 봐도 없을 때 | 루프가 끝난 **뒤** |
+
+<br/>
+
+하나라도 있는지 묻는 함수는 모두 이 모양입니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 돌려줄 값이 없으면 void
+::sub[void는 비어 있다는 뜻입니다]
+
+| 함수 | 받는 값 | 돌려주는 값 |
+| --- | --- | --- |
+| `int square(int number)` | 있음 | 있음 |
+| `void printBar(int length)` | 있음 | 없음 |
+| `int readGuess(void)` | 없음 | 있음 |
+| `void sayHello(void)` | 없음 | 없음 |
+
+<br/>
+
+- 받는 값이 없어도 부를 때는 괄호를 씁니다.  
+  `sayHello();`
+
+</Slide>
+
+<Slide class="compact">
+
+### 출력과 return은 다릅니다
+::sub[세 번 불렀는데 두 줄만 나옵니다]
+
+<CodeTrace trace={printOrReturnTrace} slide>
+
+`return`은 화면에 아무것도 보이지 않습니다.  
+돌려받은 값은 **쓰지 않으면 버려집니다.**
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 보여 주기와 돌려주기
+
+| | `printSum(3, 4)` | `sum(3, 4)` |
+| --- | --- | --- |
+| 화면 | 7이 나옵니다 | 아무것도 나오지 않습니다 |
+| 돌려준 값 | 없습니다 | 7 |
+| 이어서 계산 | 할 수 없습니다 | `sum(3, 4) * 2` |
+
+<br/>
+
+- 계산하는 함수는 되도록 **값을 돌려줍니다.**
+- 출력은 부른 쪽에서 정합니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 없는 값을 담으려 하면
+::sub[`printSum`은 `void`입니다]
+
+```console
+error: void value not ignored as it ought to be
+    8 |     int total = printSum(3, 4);
+      |                 ^~~~~~~~
+```
+
+- 화면에 7이 보여도 **돌려준 값은 없습니다.**
+- 값이 필요하면 `return`이 있는 `sum`을 부릅니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### return을 빠뜨리면
+::sub[계산만 하고 돌려주지 않았습니다]
+
+```console
+warning: control reaches end of non-void function [-Wreturn-type]
+    5 | }
+      | ^
+```
+
+- 값을 돌려주겠다고 하고 그냥 끝났다는 뜻입니다.
+- 돌아온 값은 **정해져 있지 않습니다.**
+  - 우연히 맞는 값이 나오기도 합니다.
+- `if`마다 `return`을 썼다면, 아무 조건에도 걸리지 않을 때도 봅니다.
+
+</Slide>
+
+<Slide>
+
+### 직접 해 보기 ②
+
+1. 세제곱을 돌려주는 `cube`를 [`square.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/03_square/square.c)에 더합니다.  
+   `cube(3)`이 27이면 맞습니다.
+2. [`letterOf.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/06_early_return/letterOf.c)에 70점 이상은 C, 나머지는 F를 더합니다.
+3. [`isPrime.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/07_yes_or_no/isPrime.c)에 1을 넣어 봅니다.  
+   1은 소수가 아닌데, 어떻게 고칠까요?
+
+</Slide>
+
+<Slide class="center">
+
+## 3. 선언과 main
+
+</Slide>
+
+<Slide class="compact">
+
+### main 아래에 만들면
+::sub[`toCelsius`를 `main` 아래에 적었습니다]
+
+```console
+error: implicit declaration of function ‘toCelsius’
+       [-Wimplicit-function-declaration]
+    4 |     printf("%.1f\n", toCelsius(68));
+      |                      ^~~~~~~~~
+```
+
+- 컴파일러는 **위에서 아래로** 읽습니다.
+- 4번째 줄에서는 `toCelsius`가 무엇인지 아직 모릅니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 먼저 알려 주기
+::sub[첫 줄에 함수의 모양만 적었습니다]
+
+<CodeTrace trace={toCelsiusTrace} slide>
+
+이 줄을 **선언**이라고 합니다.  
+본문 대신 세미콜론을 씁니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 선언, 정의, 호출
+
+| | 모습 | 하는 일 |
+| --- | --- | --- |
+| 선언 | `double toCelsius(double fahrenheit);` | 이런 함수가 있다고 알립니다 |
+| 정의 | `double toCelsius(double fahrenheit) { … }` | 할 일을 적습니다 |
+| 호출 | `toCelsius(68)` | 실행합니다 |
+
+<br/>
+
+- 짧은 프로그램은 함수를 `main` **위에** 정의하면 됩니다.
+- 선언을 쓰면 `main`을 맨 위에 두고 읽을 수 있습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 선언만 하고 정의하지 않으면
+
+```console
+/usr/bin/ld: /tmp/cc6XeaGB.o: in function `main':
+/tmp/a/toCelsius.c:6:(.text+0x11): undefined reference to `toCelsius'
+collect2: error: ld returned 1 exit status
+```
+
+- 컴파일은 되고 **링크**에서 멈춥니다.
+- 이름의 철자가 달라도 이 오류가 나옵니다.
+- `undefined reference`가 보이면 **정의가 있는지** 봅니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 헤더에는 선언이 있습니다
+::sub[`#include`가 하던 일입니다]
+
+<Flow slide height="9em">
+  <FlowCard tone="tool" title="stdio.h" name="선언" note="printf라는 함수가 있습니다" mono rows={[{ text: 'int printf(…);' }, { text: 'int scanf(…);' }]} />
+  <FlowArrow label="#include" />
+  <FlowCard tone="model" title="square.c" name="호출" note="printf를 부를 수 있습니다" mono rows={[{ text: 'printf("%d", 49);' }]} />
+  <FlowArrow label="링크" />
+  <FlowCard tone="eval" title="라이브러리" name="정의" note="미리 컴파일되어 있습니다" monoTitle={false} mono center>
+    printf의 본문
+  </FlowCard>
+</Flow>
+
+</Slide>
+
+<Slide class="compact">
+
+### main도 함수입니다
+
+```c
+int main(void) {
+    return 0;
+}
+```
+
+- 받는 값이 없고, `int`를 돌려줍니다.
+- 우리가 부르지 않아도 **프로그램을 실행하면** 불립니다.
+- 0은 잘 끝났다는 뜻입니다.  
+  돌려준 값은 프로그램을 실행한 쪽이 받습니다.
+
+</Slide>
+
+<Slide class="center">
+
+## 4. 변수의 범위
+
+</Slide>
+
+<Slide class="compact">
+
+### 이름이 같은 변수
+::sub[main의 number는 몇이 될까요?]
+
+<CodeTrace trace={copyValueTrace} slide>
+
+`main`의 `number`는 **그대로 5**입니다.  
+이름이 같아도 다른 변수입니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 값만 복사해서 줍니다
+::sub[`addOne(number)`를 부른 순간]
+
+<Flow slide height="7em">
+  <FlowCard tone="model" title="main의 number" name="그대로 5" note="아무도 건드리지 않았습니다" monoTitle={false} mono center>
+    <Cells values={['5']} labels={false} />
+  </FlowCard>
+  <FlowArrow label="값을 복사" chip="5" />
+  <FlowCard tone="eval" title="addOne의 number" name="5에서 6으로" note="함수가 끝나면 사라집니다" monoTitle={false} mono center>
+    <Cells values={['6']} labels={false} />
+  </FlowCard>
+</Flow>
+
+<br/>
+
+함수 안에서 매개변수를 바꿔도 **부른 쪽은 바뀌지 않습니다.**
+
+</Slide>
+
+<Slide class="compact">
+
+### 바꾸고 싶으면 돌려받습니다
+::sub[돌려받은 값을 다시 넣습니다]
+
+<CodeTrace trace={returnNewTrace} slide>
+
+`addOne(number);`만 쓰면 바뀌지 않습니다.  
+**`number =`이 있어야** 바뀝니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 다른 함수의 변수는 보이지 않습니다
+::sub[`square` 안의 `result`를 `main`에서 썼습니다]
+
+```console
+error: ‘result’ undeclared (first use in this function)
+   10 |     printf("%d\n", result);
+      |                    ^~~~~~
+```
+
+- 함수 안에서 만든 변수를 **지역 변수**라고 합니다.
+- 만든 함수 안에서만 쓸 수 있습니다.
+- 다른 함수에 값을 주려면 인수로 넘기거나 `return`으로 돌려줍니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 부를 때마다 새로 만듭니다
+::sub[두 번째에는 2번째 방문이 나올까요?]
+
+<CodeTrace trace={visitTrace} slide>
+
+`count`는 함수가 끝날 때 **사라집니다.**  
+다시 부르면 0에서 시작합니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 블록 안에서 만든 변수
+::sub[루프가 끝난 뒤에 `i`를 썼습니다]
+
+```console
+error: ‘i’ undeclared (first use in this function)
+    7 |     printf("%d\n", i);
+      |                    ^
+```
+
+| 만든 곳 | 쓸 수 있는 곳 |
+| --- | --- |
+| 매개변수 | 그 함수 안 |
+| 함수 본문 | 만든 줄부터 함수의 끝까지 |
+| `for`의 괄호 안 | 그 루프 안 |
+| `if`나 루프의 중괄호 안 | 그 중괄호 안 |
+
+</Slide>
+
+<Slide class="compact">
+
+### 보이지 않아서 좋은 점
+
+- 함수마다 `i`나 `count`를 써도 **서로 섞이지 않습니다.**
+- 함수 하나를 볼 때 그 안만 보면 됩니다.
+- 무엇이 들어오고 나가는지 **첫 줄에** 다 적혀 있습니다.
+
+<br/>
+
+함수가 다른 함수의 변수를 직접 바꾸는 방법은 주제 06에서 다룹니다.
+
+</Slide>
+
+<Slide>
+
+### 직접 해 보기 ③
+
+1. [`copyValue.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/10_copy/copyValue.c)의 매개변수 이름을 `value`로 바꿉니다.  
+   결과가 달라질까요?
+2. [`returnNew.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/11_return_new/returnNew.c)에서 `addOne`을 세 번 불러 8을 만듭니다.
+3. [`visit.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/12_local/visit.c)에서 `count`를 매개변수로 받게 고칩니다.  
+   `visit(1)`, `visit(2)`로 부르면 1번째, 2번째가 나옵니다.
+
+</Slide>
+
+<Slide class="center">
+
+## 5. 배열 넘기기
+
+</Slide>
+
+<Slide class="compact">
+
+### 합격한 사람 세기
+::sub[배열과 칸 수를 함께 넘깁니다]
+
+<CodeTrace trace={countPassedTrace} slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 80점 이상일 때만 늘어납니다
+::sub[countPassed.c의 루프]
+
+<LoopTable trace={countPassedTrace} slide table={{ line: 6, at: ['i', 'scores[i]'], after: ['passed'] }} />
+
+끝까지 본 뒤에 `passed`를 돌려줍니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 대괄호를 쓰는 자리
+
+| 자리 | 코드 | 뜻 |
+| --- | --- | --- |
+| 매개변수 | `int scores[]` | 배열을 받습니다 |
+| 넘길 때 | `countPassed(scores, 4)` | 배열 **이름만** 씁니다 |
+| 한 칸 | `scores[2]` | `int` 하나입니다 |
+
+<br/>
+
+매개변수의 대괄호는 비워 둡니다.  
+칸이 몇 개인 배열이든 받을 수 있습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### scores[4]를 넘기면
+::sub[`int scores[]` 자리에 넣었습니다]
+
+```console
+error: passing argument 1 of ‘show’ makes pointer from integer
+       without a cast [-Wint-conversion]
+    9 |     show(scores[4], 4);
+      |          ~~~~~~^~~
+      |                |
+      |                int
+```
+
+- `scores[4]`는 배열이 아니라 **칸 하나**입니다.
+- `pointer`는 주제 06에서 배웁니다.  
+  지금은 배열을 받을 자리에 `int`를 주었다는 뜻으로 읽습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 칸 수도 함께 넘기는 까닭
+::sub[함수 안에서 `sizeof`로 구하려 했습니다]
+
+```console
+warning: ‘sizeof’ on array function parameter ‘scores’ will return
+         size of ‘int *’ [-Wsizeof-array-argument]
+    4 |     return sizeof(scores) / sizeof(scores[0]);
+      |                  ^
+```
+
+- 네 칸짜리 배열을 넘겼는데 **2**가 나왔습니다.
+- 함수는 배열이 **어디에 있는지만** 받습니다.  
+  몇 칸인지는 모릅니다.
+- 그래서 칸 수를 따로 넘깁니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 함수 하나로 두 반을
+::sub[칸 수가 달라도 같은 함수를 씁니다]
+
+<CodeTrace trace={twoClassesTrace} slide>
+
+부를 때마다 `scores`가 **다른 배열**을 가리킵니다.  
+루프를 두 번 쓰지 않았습니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 배열을 바꾸면
+::sub[main의 scores는 바뀔까요?]
+
+<CodeTrace trace={addBonusTrace} slide>
+
+`main`의 배열이 **바뀌었습니다.**  
+`return`이 없는데도 그렇습니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 변수와 배열은 다릅니다
+
+<Flow slide height="9em">
+  <FlowCard tone="guard" title="변수 하나" name="값을 복사해 줍니다" note="함수가 바꿔도 부른 쪽은 그대로" monoTitle={false} mono rows={[{ text: 'addOne(number)', }, { text: 'main은 5, addOne은 6' }]} />
+  <FlowCard tone="eval" title="배열" name="같은 배열을 함께 씁니다" note="함수가 바꾸면 부른 쪽도 바뀝니다" monoTitle={false} mono rows={[{ text: 'addBonus(scores, 3)' }, { text: '둘 다 75, 85, 95' }]} />
+</Flow>
+
+<br/>
+
+- 배열은 칸이 많아서 통째로 복사하지 않습니다.
+- 바꾸지 않을 함수라면 칸에 값을 넣지 않게 조심합니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 함수가 함수를 부릅니다
+::sub[투표 결과를 막대로 그립니다]
+
+<CodeTrace trace={voteChartTrace} slide>
+
+`printChart`가 `printBar`를 부릅니다.  
+가장 나중에 부른 함수가 **먼저** 끝납니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide>
+
+### 직접 해 보기 ④
+
+1. [`countPassed.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/13_array_parameter/countPassed.c)의 80을 매개변수 `cut`으로 받게 고칩니다.  
+   60점, 90점 이상도 셀 수 있습니다.
+2. [`addBonus.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/15_array_change/addBonus.c)에서 5점을 더해 100점이 넘으면 100으로 만듭니다.
+3. 배열의 모든 칸을 0으로 만드는 `clear`를 만듭니다.  
+   반환 타입은 무엇일까요?
+
+</Slide>
+
+<Slide class="center">
+
+## 6. 함수로 나누기
+
+</Slide>
+
+<Slide class="compact">
+
+### 숫자 맞히기를 나누면
+::sub[50, 20, 37을 차례로 쳤습니다]
+
+<CodeTrace trace={guessGameTrace} slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### main만 읽어도 보입니다
+::sub[guessGame.c의 main]
+
+```c
+int main(void) {
+    int answer = 37;
+    int guess = 0;
+
+    while (guess != answer) {
+        guess = readGuess();
+        printHint(answer, guess);
+    }
+    return 0;
+}
+```
+
+- **입력받고**, **알려 주고**, 맞힐 때까지 되풀이합니다.
+- 어떻게 하는지 궁금할 때만 그 함수를 봅니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 나누는 기준
+::sub[함수 하나에 일 하나]
+
+| 이럴 때 | 이렇게 합니다 |
+| --- | --- |
+| 같은 코드를 두 번 썼습니다 | 함수로 만들어 두 번 부릅니다 |
+| 하는 일을 말하는데 '그리고'가 나옵니다 | 둘로 나눕니다 |
+| 한 화면에 다 보이지 않습니다 | 덩어리마다 이름을 붙입니다 |
+
+<br/>
+
+처음부터 잘 나누지 않아도 됩니다.  
+돌아가게 만든 뒤에 나눠도 됩니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### AI에게 함수 하나를 부탁할 때
+::sub[함수의 첫 줄에 적을 것을 말해 줍니다]
+
+| 말해 줄 것 | 예 |
+| --- | --- |
+| 이름과 하는 일 | `isLeapYear`, 윤년인지 답합니다 |
+| 받는 값 | 연도, `int` 하나 |
+| 돌려줄 값 | 윤년이면 1, 아니면 0 |
+| 답을 아는 예 | 2024는 1, 2027은 0, 2100은 0 |
+
+<br/>
+
+프로그램 전체보다 함수 하나가 **확인하기 쉽습니다.**
+
+</Slide>
+
+<Slide class="compact">
+
+### 답을 아는 값으로 불러 봅니다
+::sub[바라는 값은 차례로 1, 0, 0입니다]
+
+<CodeTrace trace={leapYearTrace} slide>
+
+2024와 2027만 봤다면 **맞는 줄 알았을 것입니다.**  
+2100년은 4로 나누어떨어지지만 윤년이 아닙니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 고친 뒤 다시 부릅니다
+::sub[100으로 나누어떨어지는 해는 윤년이 아닙니다]
+
+<CodeTrace trace={leapYearFixedTrace} slide>
+
+400으로 나누어떨어지면 윤년입니다.  
+고친 뒤에는 **맞던 것도** 다시 봅니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 어떤 값으로 불러 볼까요
+
+| 넣을 값 | 답 | 고른 까닭 |
+| --- | --- | --- |
+| 2024 | 1 | 흔한 경우 |
+| 2027 | 0 | 반대의 경우 |
+| 2100 | 0 | 100으로 나누어떨어지는 **예외** |
+| 2000 | 1 | 400으로 나누어떨어지는 **예외의 예외** |
+
+<br/>
+
+- AI는 이 네 가지를 모두 확인했다고 **먼저 말해 주지 않을 수 있습니다.**
+- 예외가 있다는 것을 내가 알아야 물어볼 수 있습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 자주 하는 실수: 함수
+::sub[바라는 값은 차례로 6, 1500, 2.5입니다]
+
+<CodeTrace trace={callMistakesTrace} slide why={{ 20: 'addOne이 돌려준 6을 버렸습니다', 21: '낸 돈과 값의 순서가 바뀌었습니다', 23: '반환 타입이 int라 0.5를 버렸습니다' }} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 컴파일러가 알려 주는 실수
+
+| 실수 | 메시지에 나오는 말 |
+| --- | --- |
+| `square(int 7)`이라고 부름 | `expected expression before ‘int’` |
+| 정의에 세미콜론을 붙임 | `expected identifier or ‘(’ before ‘{’` |
+| 인수를 빠뜨림 | `too few arguments` |
+| `main` 아래에 정의하고 선언하지 않음 | `implicit declaration` |
+| 정의가 없음 | `undefined reference` |
+| `return`을 빠뜨림 | `control reaches end` |
+
+</Slide>
+
+<Slide>
+
+### 직접 해 보기 ⑤
+
+1. [`leapYearFixed.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/18_check/leapYearFixed.c)에 2000년을 확인하는 줄을 넣습니다.
+2. [`callMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/19_mistakes/callMistakes.c)의 세 실수를 고칩니다.  
+   6, 1500, 2.5가 나오면 맞습니다.
+3. [`guessGame.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/17_split/guessGame.c)가 몇 번 만에 맞혔는지 알려 주게 고칩니다.  
+   세는 변수는 어느 함수에 두어야 할까요?
+
+</Slide>
+
+<Slide>
+
+## 정리
+
+- 함수는 **받는 값, 하는 일, 돌려줄 값**으로 이루어집니다.
+- `return`은 값을 돌려주고 함수를 끝내며, 출력과는 다릅니다.
+- 변수는 값이 복사되고, 배열은 함께 씁니다.
+- 지역 변수는 만든 함수 안에서만 쓰고, 끝나면 사라집니다.
+- 함수 하나에 일 하나를 시키고, **답을 아는 값**으로 확인합니다.
+
+</Slide>

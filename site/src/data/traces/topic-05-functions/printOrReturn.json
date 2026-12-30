@@ -1,0 +1,198 @@
+{
+ "file": "src/topic-05-functions/08_print_or_return/printOrReturn.c",
+ "code": "#include <stdio.h>\n\nvoid printSum(int a, int b) {\n    printf(\"%d\\n\", a + b);\n}\n\nint sum(int a, int b) {\n    return a + b;\n}\n\nint main(void) {\n    printSum(3, 4);\n    sum(3, 4);\n    printf(\"%d\\n\", sum(3, 4) * 2);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "printSum",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "printSum",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": "7\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "7\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "sum",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": "7\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "sum",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": "7\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "7\n",
+   "returned": "7"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "sum",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": "7\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "sum",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": "7\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "7\n14\n",
+   "returned": "7"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "7\n14\n"
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "file": "src/topic-09-dynamic-memory/02_malloc/oneNumber.c",
+ "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int* p = malloc(sizeof(int));\n\n    *p = 7;\n    printf(\"%d\\n\", *p);\n    *p = *p + 1;\n    printf(\"%d\\n\", *p);\n    free(p);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "?",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "7",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "7\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "7",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "7\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "8",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "7\n8\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "8",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "7\n8\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "7\n8\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    }
+   ]
+  }
+ ]
+}

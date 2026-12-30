@@ -933,3 +933,230 @@
     padding-inline: 0.4em;
   }
 }
+
+/* LockerRent. 위는 관리실에서 빌리는 사물함 셋, 아래는 main의 쪽지 둘 */
+.aas-locker.is-rent .lk-scene {
+  justify-content: space-between;
+  gap: 2.9em;
+  padding-block: 0.6em;
+}
+.aas-locker .lk-office {
+  align-self: stretch;
+  border: 1px solid var(--aas-border);
+  border-radius: 0.5em;
+}
+.aas-locker .lk-office h4 {
+  margin: 0;
+  padding: 0.25em 0.8em;
+  border-bottom: 1px solid var(--aas-border);
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+.aas-locker.is-rent .lk-row {
+  justify-content: center;
+  gap: 2.2em;
+}
+.aas-locker.is-rent .lk-office .lk-row {
+  padding: 0.5em 0.5em 0.1em;
+}
+.aas-locker.is-rent .lk-locker {
+  width: 6.6em;
+  border: 0;
+  background: none;
+  text-align: center;
+}
+.aas-locker.is-rent .lk-top,
+.aas-locker.is-rent .lk-box {
+  border: 1px solid color-mix(in srgb, var(--aas-text) 45%, transparent);
+}
+.aas-locker.is-rent .lk-top {
+  justify-content: center;
+  border-bottom: 0;
+  border-radius: 0.4em 0.4em 0 0;
+  background: var(--aas-bg);
+}
+.aas-locker.is-rent .lk-box {
+  height: 3.1em;
+  perspective-origin: left;
+}
+.aas-locker.is-rent .is-open .lk-door {
+  transform: rotateY(-98deg);
+}
+.aas-locker.is-rent .is-none .lk-top,
+.aas-locker.is-rent .is-none .lk-box {
+  border-style: dashed;
+}
+.aas-locker.is-rent .is-none .lk-door {
+  opacity: 0.35;
+}
+.aas-locker.is-rent .is-none .lk-plate {
+  color: var(--aas-muted);
+  font-weight: 400;
+}
+.aas-locker .lk-tag {
+  color: var(--aas-muted);
+  font-size: 0.85em;
+  line-height: 1.8;
+}
+.aas-locker .is-lost .lk-tag,
+.aas-locker.is-rent .lk-memo.is-stale b {
+  color: var(--aas-role-guard);
+  font-weight: 700;
+}
+.aas-locker .is-lost .lk-plate {
+  border-color: var(--aas-role-guard);
+}
+.aas-locker.is-rent .lk-memo {
+  min-width: 8em;
+  min-height: 2.5em;
+}
+.aas-locker.is-rent .lk-memo.is-stale {
+  border-color: var(--aas-role-guard);
+  border-style: dashed;
+}
+.aas-locker .lk-arrow .is-stale path {
+  stroke: var(--aas-role-guard);
+  stroke-dasharray: 0.4em 0.35em;
+}
+.aas-locker.is-rent .lk-actions {
+  gap: 0.3em;
+  padding-block: 0.5em;
+}
+.aas-locker.is-rent .lk-log {
+  height: 6.4em;
+}
+.aas-locker.is-rent .lk-paper {
+  padding-block: 0.15em;
+}
+@container (max-width: 40em) {
+  .aas-locker.is-rent .lk-row {
+    gap: 1.2em;
+  }
+  .aas-locker.is-rent .lk-action {
+    grid-template-columns: 6.5em minmax(0, 1fr);
+  }
+  .aas-locker.is-rent .lk-btn.is-code {
+    padding-inline: 0.45em;
+    font-size: 0.82em;
+  }
+}
+
+/* ListLab. 값과 다음 번호가 적힌 종이를 이어 놓고, 가리키는 이름을 위에 붙인다. */
+.aas-locker.is-list .lk-body {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+}
+.aas-locker.is-list .lk-scene {
+  align-items: center;
+  justify-content: center;
+  padding: 0.6em 0.8em;
+}
+.aas-locker .lk-nodes {
+  display: grid;
+  grid-template-columns: repeat(3, 7em) 3.4em;
+  gap: 1.6em 2.4em;
+  padding-bottom: 1.8em;
+}
+.aas-locker .lk-node {
+  grid-row: 1;
+  transition: opacity 0.2s;
+}
+.aas-locker .lk-node.is-new {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  width: 7em;
+  margin-left: 7.9em;
+}
+.aas-locker .lk-node.is-out {
+  display: none;
+}
+.aas-locker .lk-node.is-wait {
+  visibility: hidden;
+}
+.aas-locker .lk-chips {
+  display: flex;
+  justify-content: center;
+  gap: 0.3em;
+  height: 1.9em;
+}
+.aas-locker.aas-locker .lk-chips code {
+  align-self: flex-start;
+  padding: 0 0.5em;
+  border: 1px solid var(--aas-accent);
+  border-radius: 0.25em;
+  color: var(--aas-accent);
+  font-size: 0.9em;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.aas-locker.aas-locker .lk-chips code.is-local {
+  border-color: var(--aas-role-eval);
+  color: var(--aas-role-eval);
+}
+.aas-locker.aas-locker .lk-chips code.is-hot {
+  box-shadow: 0 0 0 0.15em color-mix(in srgb, var(--aas-role-trace) 55%, transparent);
+}
+.aas-locker.is-list .lk-sheet {
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+}
+.aas-locker.is-list .lk-sheet .is-hot {
+  outline: 0.16em solid var(--aas-role-trace);
+  outline-offset: -0.08em;
+}
+.aas-locker.is-list .lk-sheet [data-lk-state] {
+  color: var(--aas-role-guard);
+  font-size: 0.72em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.aas-locker .is-freed .lk-sheet,
+.aas-locker .lk-node.is-lost .lk-sheet {
+  border-style: dashed;
+}
+.aas-locker .is-freed .lk-sheet {
+  opacity: 0.5;
+}
+.aas-locker .is-new .lk-chips {
+  justify-content: flex-start;
+}
+.aas-locker .lk-node.is-end {
+  display: flex;
+  flex-direction: column;
+  width: 3.4em;
+}
+@container (min-width: 40em) {
+  .aas-locker.is-list.is-slide .lk-scene {
+    font-size: min(1em, 1.6cqw);
+  }
+  .aas-locker.is-list.is-slide:not([data-lk-show='insert'], [data-lk-show='wrong']) .lk-scene {
+    padding-block: 1.6em 2em;
+    font-size: min(1.08em, 1.6cqw);
+  }
+}
+.aas-locker .is-end > b {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  border: 1px dashed color-mix(in srgb, var(--aas-text) 45%, transparent);
+  border-radius: 0.4em;
+  color: var(--aas-muted);
+  font-family: var(--lk-mono);
+  font-size: 0.9em;
+}
+.aas-locker .lk-arrow .is-hot {
+  stroke: var(--aas-role-trace);
+  stroke-width: 0.2em;
+}
+@container (max-width: 40em) {
+  .aas-locker.is-list .lk-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aas-locker.is-list .lk-scene {
+    padding-inline: 0;
+    font-size: min(1em, 2.95cqw);
+  }
+}
+
+.aas-locker.is-list .lk-code pre {
+  font-size: 0.78em;
+}

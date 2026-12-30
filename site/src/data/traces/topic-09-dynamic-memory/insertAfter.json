@@ -1,0 +1,1004 @@
+{
+ "file": "src/topic-09-dynamic-memory/12_insert/insertAfter.c",
+ "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n    int value;\n    struct Node* next;\n};\n\nvoid insertAfter(struct Node* prev, int value) {\n    struct Node* node = malloc(sizeof(struct Node));\n    node->value = value;\n    node->next = prev->next;\n    prev->next = node;\n}\n\nint main(void) {\n    struct Node last = {30, NULL};\n    struct Node first = {10, &last};\n\n    insertAfter(&first, 20);\n    for (struct Node* p = &first; p != NULL; p = p->next) {\n        printf(\"%d\\n\", p->value);\n    }\n    free(first.next);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffae8"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "last"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 20,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffae8"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "last"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "insertAfter",
+     "vars": [
+      {
+       "name": "prev",
+       "type": "struct Node *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "first"
+       }
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffaa4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffae8"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "last"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "insertAfter",
+     "vars": [
+      {
+       "name": "prev",
+       "type": "struct Node *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "first"
+       }
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "node",
+       "type": "struct Node *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Node",
+     "value": {
+      "value": "?",
+      "next": "?"
+     },
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffae8"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "last"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "insertAfter",
+     "vars": [
+      {
+       "name": "prev",
+       "type": "struct Node *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "first"
+       }
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "node",
+       "type": "struct Node *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Node",
+     "value": {
+      "value": "20",
+      "next": "?"
+     },
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffae8"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "last"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "insertAfter",
+     "vars": [
+      {
+       "name": "prev",
+       "type": "struct Node *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "first"
+       }
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "node",
+       "type": "struct Node *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Node",
+     "value": {
+      "value": "20",
+      "next": "0xfffffffffae8"
+     },
+     "at": "0xaaaaaaac12a0",
+     "links": {
+      "next": {
+       "depth": 0,
+       "name": "last"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xaaaaaaac12a0"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": -1,
+         "name": "#1"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "insertAfter",
+     "vars": [
+      {
+       "name": "prev",
+       "type": "struct Node *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "first"
+       }
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "node",
+       "type": "struct Node *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Node",
+     "value": {
+      "value": "20",
+      "next": "0xfffffffffae8"
+     },
+     "at": "0xaaaaaaac12a0",
+     "links": {
+      "next": {
+       "depth": 0,
+       "name": "last"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xaaaaaaac12a0"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": -1,
+         "name": "#1"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Node",
+     "value": {
+      "value": "20",
+      "next": "0xfffffffffae8"
+     },
+     "at": "0xaaaaaaac12a0",
+     "links": {
+      "next": {
+       "depth": 0,
+       "name": "last"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xaaaaaaac12a0"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": -1,
+         "name": "#1"
+        }
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Node *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "first"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Node",
+     "value": {
+      "value": "20",
+      "next": "0xfffffffffae8"
+     },
+     "at": "0xaaaaaaac12a0",
+     "links": {
+      "next": {
+       "depth": 0,
+       "name": "last"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xaaaaaaac12a0"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": -1,
+         "name": "#1"
+        }
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Node *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "first"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Node",
+     "value": {
+      "value": "20",
+      "next": "0xfffffffffae8"
+     },
+     "at": "0xaaaaaaac12a0",
+     "links": {
+      "next": {
+       "depth": 0,
+       "name": "last"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xaaaaaaac12a0"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": -1,
+         "name": "#1"
+        }
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Node *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Node",
+     "value": {
+      "value": "20",
+      "next": "0xfffffffffae8"
+     },
+     "at": "0xaaaaaaac12a0",
+     "links": {
+      "next": {
+       "depth": 0,
+       "name": "last"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xaaaaaaac12a0"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": -1,
+         "name": "#1"
+        }
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Node *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Node",
+     "value": {
+      "value": "20",
+      "next": "0xfffffffffae8"
+     },
+     "at": "0xaaaaaaac12a0",
+     "links": {
+      "next": {
+       "depth": 0,
+       "name": "last"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xaaaaaaac12a0"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": -1,
+         "name": "#1"
+        }
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Node *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "last"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Node",
+     "value": {
+      "value": "20",
+      "next": "0xfffffffffae8"
+     },
+     "at": "0xaaaaaaac12a0",
+     "links": {
+      "next": {
+       "depth": 0,
+       "name": "last"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xaaaaaaac12a0"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": -1,
+         "name": "#1"
+        }
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Node *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "last"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n30\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Node",
+     "value": {
+      "value": "20",
+      "next": "0xfffffffffae8"
+     },
+     "at": "0xaaaaaaac12a0",
+     "links": {
+      "next": {
+       "depth": 0,
+       "name": "last"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xaaaaaaac12a0"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": -1,
+         "name": "#1"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n30\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Node",
+     "value": {
+      "value": "20",
+      "next": "0xfffffffffae8"
+     },
+     "at": "0xaaaaaaac12a0",
+     "links": {
+      "next": {
+       "depth": 0,
+       "name": "last"
+      }
+     }
+    }
+   ],
+   "gone": {
+    "p": "NULL"
+   }
+  },
+  {
+   "line": 24,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xaaaaaaac12a0"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": -1,
+         "name": "#1"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n30\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Node",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 25,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "struct Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "first",
+       "type": "struct Node",
+       "value": {
+        "value": "10",
+        "next": "0xaaaaaaac12a0"
+       },
+       "at": "0xfffffffffad8",
+       "links": {
+        "next": {
+         "depth": -1,
+         "name": "#1"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n30\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Node",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    }
+   ]
+  }
+ ]
+}

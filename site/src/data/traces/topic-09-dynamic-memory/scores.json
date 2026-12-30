@@ -1,0 +1,787 @@
+{
+ "file": "src/topic-09-dynamic-memory/03_array/scores.c",
+ "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int count = 0;\n    int total = 0;\n\n    printf(\"몇 명? \");\n    scanf(\"%d\", &count);\n    int* scores = malloc(count * sizeof(int));\n\n    for (int i = 0; i < count; i++) {\n        scanf(\"%d\", &scores[i]);\n        total = total + scores[i];\n    }\n    printf(\"합 %d\\n\", total);\n    free(scores);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb0c"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb0c"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? "
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb0c"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "scores",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int [3]",
+     "value": [
+      "?",
+      "?",
+      "?"
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "scores",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int [3]",
+     "value": [
+      "?",
+      "?",
+      "?"
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "scores",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int [3]",
+     "value": [
+      "70",
+      "?",
+      "?"
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "70",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "scores",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int [3]",
+     "value": [
+      "70",
+      "?",
+      "?"
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "70",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "scores",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int [3]",
+     "value": [
+      "70",
+      "?",
+      "?"
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "70",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "scores",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int [3]",
+     "value": [
+      "70",
+      "80",
+      "?"
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "150",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "scores",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int [3]",
+     "value": [
+      "70",
+      "80",
+      "?"
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "150",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "scores",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int [3]",
+     "value": [
+      "70",
+      "80",
+      "?"
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "150",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "scores",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int [3]",
+     "value": [
+      "70",
+      "80",
+      "90"
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "240",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "scores",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int [3]",
+     "value": [
+      "70",
+      "80",
+      "90"
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "240",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "scores",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int [3]",
+     "value": [
+      "70",
+      "80",
+      "90"
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ],
+   "gone": {
+    "i": "3"
+   }
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "240",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "scores",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n합 240\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int [3]",
+     "value": [
+      "70",
+      "80",
+      "90"
+     ],
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "240",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "scores",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n합 240\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int [3]",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "total",
+       "type": "int",
+       "value": "240",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "scores",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": -1,
+        "name": "#1",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n합 240\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int [3]",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    }
+   ]
+  }
+ ]
+}

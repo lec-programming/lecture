@@ -1,6 +1,7 @@
 // 쪽지에서 사물함까지 가는 화살표의 길. 위로, 옆으로, 다시 위로 간다. 끝이 곧게 올라가야
 // 화살촉과 어긋나지 않는다.
-export function lockerArrow(scene: Element, memo: Element, locker: Element) {
+// 쪽지가 둘이면 lane으로 옆으로 가는 높이를 달리해 선이 겹치지 않게 한다.
+export function lockerArrow(scene: Element, memo: Element, locker: Element, lane = 0.75) {
   const base = scene.getBoundingClientRect();
   const from = memo.getBoundingClientRect();
   const to = locker.getBoundingClientRect();
@@ -9,7 +10,7 @@ export function lockerArrow(scene: Element, memo: Element, locker: Element) {
   const y1 = from.top - base.top - em * 0.25;
   const x2 = to.left + to.width / 2 - base.left;
   const y2 = to.bottom - base.top + em * 0.3;
-  const mid = y1 - em * 0.75;
+  const mid = y1 - em * lane;
   const side = Math.sign(x2 - x1);
   const r = Math.min(em * 0.6, Math.abs(x2 - x1) / 2);
   return {

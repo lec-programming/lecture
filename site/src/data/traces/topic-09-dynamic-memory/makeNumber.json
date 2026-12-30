@@ -1,0 +1,263 @@
+{
+ "file": "src/topic-09-dynamic-memory/05_lifetime/makeNumber.c",
+ "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint* makeNumber(int value) {\n    int* made = malloc(sizeof(int));\n\n    *made = value;\n    return made;\n}\n\nint main(void) {\n    int* p = makeNumber(7);\n\n    printf(\"%d\\n\", *p);\n    free(p);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "makeNumber",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "7",
+       "at": "0xfffffffffacc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "makeNumber",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "7",
+       "at": "0xfffffffffacc"
+      },
+      {
+       "name": "made",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "?",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "makeNumber",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "7",
+       "at": "0xfffffffffacc"
+      },
+      {
+       "name": "made",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "7",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "makeNumber",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "7",
+       "at": "0xfffffffffacc"
+      },
+      {
+       "name": "made",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "7",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "7",
+     "at": "0xaaaaaaac12a0"
+    }
+   ],
+   "returned": "0xaaaaaaac12a0"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "7\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "7",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "7\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "7\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    }
+   ]
+  }
+ ]
+}

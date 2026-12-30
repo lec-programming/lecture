@@ -1,0 +1,5375 @@
+{
+ "file": "src/topic-09-dynamic-memory/15_playlist/playlist.c",
+ "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nstruct Song {\n    char title[8];\n    struct Song* next;\n};\n\nstruct Song* addFront(struct Song* head, char* title) {\n    struct Song* song = malloc(sizeof(struct Song));\n    strcpy(song->title, title);\n    song->next = head;\n    return song;\n}\n\nvoid printAll(struct Song* head) {\n    for (struct Song* p = head; p != NULL; p = p->next) {\n        printf(\"%s \", p->title);\n    }\n    printf(\"\\n\");\n}\n\nvoid freeAll(struct Song* head) {\n    while (head != NULL) {\n        struct Song* next = head->next;\n        free(head);\n        head = next;\n    }\n}\n\nint main(void) {\n    struct Song* list = NULL;\n\n    list = addFront(list, \"Dawn\");\n    list = addFront(list, \"Blue\");\n    list = addFront(list, \"Apple\");\n    printAll(list);\n\n    list->next = addFront(list->next, \"Rain\");\n    printAll(list);\n    freeAll(list);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 33,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "NULL",
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 35,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "NULL",
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "NULL",
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d60",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "NULL",
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "NULL",
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d60",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "?",
+      "next": "?"
+     },
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "NULL",
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "NULL",
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d60",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "?"
+     },
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "NULL",
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "NULL",
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d60",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "NULL",
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "NULL",
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d60",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    }
+   ],
+   "returned": "0xaaaaaaac12a0"
+  },
+  {
+   "line": 36,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Blue"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Blue"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "?",
+      "next": "?"
+     },
+     "at": "0xaaaaaaac12c0"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Blue"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "?"
+     },
+     "at": "0xaaaaaaac12c0"
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Blue"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Blue"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ],
+   "returned": "0xaaaaaaac12c0"
+  },
+  {
+   "line": 37,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d70",
+       "at": "0xfffffffffac0",
+       "text": "Apple"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d70",
+       "at": "0xfffffffffac0",
+       "text": "Apple"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "?",
+      "next": "?"
+     },
+     "at": "0xaaaaaaac12e0"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d70",
+       "at": "0xfffffffffac0",
+       "text": "Apple"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "?"
+     },
+     "at": "0xaaaaaaac12e0"
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d70",
+       "at": "0xfffffffffac0",
+       "text": "Apple"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d70",
+       "at": "0xfffffffffac0",
+       "text": "Apple"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ],
+   "returned": "0xaaaaaaac12e0"
+  },
+  {
+   "line": 38,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple ",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple ",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue ",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue ",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn ",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn ",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ],
+   "gone": {
+    "p": "NULL"
+   }
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 40,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d78",
+       "at": "0xfffffffffac0",
+       "text": "Rain"
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d78",
+       "at": "0xfffffffffac0",
+       "text": "Rain"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac1300",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#4"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "?",
+      "next": "?"
+     },
+     "at": "0xaaaaaaac1300"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d78",
+       "at": "0xfffffffffac0",
+       "text": "Rain"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac1300",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#4"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "?"
+     },
+     "at": "0xaaaaaaac1300"
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d78",
+       "at": "0xfffffffffac0",
+       "text": "Rain"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac1300",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#4"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d78",
+       "at": "0xfffffffffac0",
+       "text": "Rain"
+      },
+      {
+       "name": "song",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac1300",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#4"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ],
+   "returned": "0xaaaaaaac1300"
+  },
+  {
+   "line": 41,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple ",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac1300",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#4"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple ",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac1300",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#4"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain ",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain ",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue ",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue ",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "p",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn ",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn ",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ],
+   "gone": {
+    "p": "NULL"
+   }
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 42,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 25,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "next",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac1300",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#4"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Apple\"",
+      "next": "0xaaaaaaac1300"
+     },
+     "at": "0xaaaaaaac12e0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#4"
+      }
+     }
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 27,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      },
+      {
+       "name": "next",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac1300",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#4"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 28,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac1300",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#4"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ],
+   "gone": {
+    "next": "0xaaaaaaac1300"
+   },
+   "goneTo": {
+    "next": {
+     "depth": -1,
+     "name": "#4"
+    }
+   }
+  },
+  {
+   "line": 25,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac1300",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#4"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac1300",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#4"
+       }
+      },
+      {
+       "name": "next",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Rain\"",
+      "next": "0xaaaaaaac12c0"
+     },
+     "at": "0xaaaaaaac1300",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 27,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac1300",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#4"
+       }
+      },
+      {
+       "name": "next",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac1300",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 28,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac1300",
+     "freed": true
+    }
+   ],
+   "gone": {
+    "next": "0xaaaaaaac12c0"
+   },
+   "goneTo": {
+    "next": {
+     "depth": -1,
+     "name": "#2"
+    }
+   }
+  },
+  {
+   "line": 25,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac1300",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "next",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac1300",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 27,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "next",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12c0",
+     "freed": true
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac1300",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 28,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12c0",
+     "freed": true
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac1300",
+     "freed": true
+    }
+   ],
+   "gone": {
+    "next": "0xaaaaaaac12a0"
+   },
+   "goneTo": {
+    "next": {
+     "depth": -1,
+     "name": "#1"
+    }
+   }
+  },
+  {
+   "line": 25,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12c0",
+     "freed": true
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac1300",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "next",
+       "type": "struct Song *",
+       "value": "NULL",
+       "at": "0xfffffffffad8"
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12c0",
+     "freed": true
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac1300",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 27,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "next",
+       "type": "struct Song *",
+       "value": "NULL",
+       "at": "0xfffffffffad8"
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12c0",
+     "freed": true
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac1300",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 28,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "NULL",
+       "at": "0xfffffffffac8"
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12c0",
+     "freed": true
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac1300",
+     "freed": true
+    }
+   ],
+   "gone": {
+    "next": "NULL"
+   }
+  },
+  {
+   "line": 25,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "freeAll",
+     "vars": [
+      {
+       "name": "head",
+       "type": "struct Song *",
+       "value": "NULL",
+       "at": "0xfffffffffac8"
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12c0",
+     "freed": true
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac1300",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 30,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12c0",
+     "freed": true
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac1300",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 43,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "struct Song *",
+       "value": "0xaaaaaaac12e0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Apple Blue Dawn \nApple Rain Blue Dawn \n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    },
+    {
+     "name": "#2",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12c0",
+     "freed": true
+    },
+    {
+     "name": "#3",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac12e0",
+     "freed": true
+    },
+    {
+     "name": "#4",
+     "type": "struct Song",
+     "value": "?",
+     "at": "0xaaaaaaac1300",
+     "freed": true
+    }
+   ]
+  }
+ ]
+}

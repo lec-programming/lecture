@@ -1,0 +1,115 @@
+{
+ "file": "src/topic-09-dynamic-memory/04_null/tooBig.c",
+ "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    long size = 1000000000000000;\n    char* p = malloc(size);\n\n    if (p == NULL) {\n        printf(\"빌리지 못했습니다\\n\");\n        return 1;\n    }\n    p[0] = 'A';\n    printf(\"%c\\n\", p[0]);\n    free(p);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "size",
+       "type": "long",
+       "value": "1000000000000000",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "size",
+       "type": "long",
+       "value": "1000000000000000",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "NULL",
+       "at": "0xfffffffffb00"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "size",
+       "type": "long",
+       "value": "1000000000000000",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "NULL",
+       "at": "0xfffffffffb00"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "size",
+       "type": "long",
+       "value": "1000000000000000",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "NULL",
+       "at": "0xfffffffffb00"
+      }
+     ]
+    }
+   ],
+   "out": "빌리지 못했습니다\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "size",
+       "type": "long",
+       "value": "1000000000000000",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "NULL",
+       "at": "0xfffffffffb00"
+      }
+     ]
+    }
+   ],
+   "out": "빌리지 못했습니다\n"
+  }
+ ]
+}

@@ -1,0 +1,412 @@
+{
+ "file": "src/topic-09-dynamic-memory/01_fixed/fixed.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int scores[5] = {0};\n    int count = 0;\n\n    printf(\"몇 명? \");\n    scanf(\"%d\", &count);\n    if (count > 5) {\n        printf(\"다섯 명까지만 됩니다\\n\");\n        return 1;\n    }\n    for (int i = 0; i < count; i++) {\n        scanf(\"%d\", &scores[i]);\n    }\n    printf(\"쓰지 않은 칸 %d개\\n\", 5 - count);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? "
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "70",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "70",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "70",
+        "80",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "70",
+        "80",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "70",
+        "80",
+        "90",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "70",
+        "80",
+        "90",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n",
+   "gone": {
+    "i": "3"
+   }
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "70",
+        "80",
+        "90",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n쓰지 않은 칸 2개\n"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "70",
+        "80",
+        "90",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "몇 명? 3 70 80 90\n쓰지 않은 칸 2개\n"
+  }
+ ]
+}

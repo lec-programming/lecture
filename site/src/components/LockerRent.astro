@@ -1,0 +1,237 @@
+---
+// 동적 메모리를 관리실에서 빌리는 사물함으로 만져 보는 데모(주제 09). 사물함은 malloc으로 빌린
+// 메모리, 쪽지는 포인터 p와 q이다. 쪽지를 잃어버리면 반납할 수 없고, 반납한 사물함은 열면 안 된다.
+//
+//   <LockerRent slide />
+import '../styles/lockers.css';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const lockers = ['41번', '42번', '43번'];
+const actions = [
+  { label: '빌리기', codes: ['p = malloc(sizeof(int));'] },
+  { label: '열어서 넣기', codes: ['*p = 7;', '*p = 8;'] },
+  { label: '열어 읽기', codes: ['*p', '*q'] },
+  { label: '번호 옮겨 적기', codes: ['q = p;', 'p = q;'] },
+  { label: '번호 지우기', codes: ['p = NULL;', 'q = NULL;'] },
+  { label: '반납하기', codes: ['free(p);', 'free(q);'] },
+  { label: '끝내기', codes: ['return 0;'] },
+];
+---
+
+<div class:list={['aas-locker is-rent', slide && 'is-slide']} data-locker-rent>
+  <div class="lk-bar">
+    <span data-lk-sum></span>
+    <button type="button" class="lk-btn" data-lk-reset>처음으로</button>
+  </div>
+  <div class="lk-body">
+    <div class="lk-scene" data-lk-scene>
+      <div class="lk-office">
+        <h4>관리실의 사물함</h4>
+        <div class="lk-row">
+          {lockers.map((no, i) => (
+            <div class="lk-locker" data-lk-locker={i}>
+              <div class="lk-top"><span class="lk-plate">{no}</span></div>
+              <div class="lk-box">
+                <span class="lk-paper" data-lk-paper></span>
+                <span class="lk-door"><i></i></span>
+              </div>
+              <span class="lk-tag" data-lk-tag></span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="lk-row">
+        {['p', 'q'].map((name) => (
+          <div class="lk-memo" data-lk-memo={name}><code>{name}</code><b></b></div>
+        ))}
+      </div>
+      <svg class="lk-arrow" aria-hidden="true" data-lk-arrow>{['p', 'q'].map(() => <g><path></path><path></path></g>)}</svg>
+    </div>
+    <div class="lk-actions">
+      {actions.map(({ label, codes }) => (
+        <div class="lk-action">
+          <span>{label}</span>
+          <div>{codes.map((code) => <button type="button" class="lk-btn is-code" data-lk-do={code}>{code}</button>)}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="lk-foot">
+    <div class="lk-log" data-lk-log tabindex="0" role="log" aria-label="지금까지 한 일을 C로 쓴 것"></div>
+    <div class="lk-say" aria-live="polite"><b data-lk-say></b><span data-lk-mean></span></div>
+  </div>
+</div>
+
+<script>
+  import { lockerArrow } from './lockerArrow';
+  import { writeLog } from './lockerLog';
+
+  interface Locker {
+    no: string;
+    /** 빌려서 쓰는 중 */
+    mine: boolean;
+    /** 한 번 빌렸다가 돌려줌 */
+    back: boolean;
+    value: number | null;
+  }
+  type Name = 'p' | 'q';
+
+  function setup(root: HTMLElement) {
+    const get = <T extends Element = HTMLElement>(name: string) => root.querySelector<T>(`[data-lk-${name}]`)!;
+    const boxes = [...root.querySelectorAll<HTMLElement>('[data-lk-locker]')];
+    const memos = [...root.querySelectorAll<HTMLElement>('[data-lk-memo]')];
+    const lines: string[] = [];
+    let lockers: Locker[] = [];
+    /** 쪽지에 적힌 사물함. NULL이면 -1 */
+    let at: Record<Name, number> = { p: -1, q: -1 };
+    let open = -1;
+    let changed = false;
+    let looked = '';
+    /** 강제로 끝났거나 return했다 */
+    let over = false;
+
+    const say = (text: string, mean: string) => {
+      get('say').textContent = text;
+      get('mean').textContent = mean;
+    };
+    const isLost = (i: number) => lockers[i].mine && at.p !== i && at.q !== i;
+    const isStale = (name: Name) => at[name] >= 0 && !lockers[at[name]].mine;
+
+    function arrows() {
+      [...get('arrow').querySelectorAll('g')].forEach((group, i) => {
+        const name = memos[i].dataset.lkMemo as Name;
+        const drawn = at[name] < 0 ? { line: '', head: '' } : lockerArrow(get('scene'), memos[i], boxes[at[name]], i ? 1.7 : 0.8);
+        const paths = group.querySelectorAll('path');
+        paths[0].setAttribute('d', drawn.line);
+        paths[1].setAttribute('d', drawn.head);
+        group.classList.toggle('is-stale', isStale(name));
+      });
+    }
+
+    function draw() {
+      lockers.forEach((k, i) => {
+        boxes[i].classList.toggle('is-none', !k.mine);
+        boxes[i].classList.toggle('is-open', open === i);
+        boxes[i].classList.toggle('is-changed', open === i && changed);
+        boxes[i].classList.toggle('is-lost', isLost(i));
+        boxes[i].querySelector('[data-lk-paper]')!.textContent = k.value === null || !k.mine ? '?' : String(k.value);
+        boxes[i].querySelector('[data-lk-tag]')!.textContent = isLost(i) ? '반납할 수 없음' : k.mine ? '빌림' : k.back ? '반납함' : '비어 있음';
+      });
+      for (const memo of memos) {
+        const name = memo.dataset.lkMemo as Name;
+        memo.querySelector('b')!.textContent = at[name] < 0 ? 'NULL' : lockers[at[name]].no;
+        memo.classList.toggle('is-empty', at[name] < 0);
+        memo.classList.toggle('is-stale', isStale(name));
+        memo.classList.toggle('is-looked', looked === name);
+      }
+      const mine = lockers.filter((k) => k.mine).length;
+      const lost = lockers.filter((_, i) => isLost(i)).length;
+      get('sum').textContent = `빌린 사물함 ${mine}개, 잃어버린 사물함 ${lost}개`;
+      root.querySelectorAll<HTMLButtonElement>('[data-lk-do]').forEach((button) => (button.disabled = over));
+      writeLog(get('log'), lines, 2);
+      arrows();
+    }
+
+    function reset() {
+      lockers = boxes.map((box) => ({ no: box.querySelector('.lk-plate')!.textContent!, mine: false, back: false, value: null }));
+      at = { p: -1, q: -1 };
+      open = -1;
+      looked = '';
+      over = false;
+      lines.splice(0, lines.length, 'int* p = NULL;', 'int* q = NULL;');
+      say('사물함을 하나 빌려 봅니다', '빌린 사물함에는 이름이 없어서 번호로만 찾아갑니다');
+      draw();
+    }
+
+    function run(code: string) {
+      open = -1;
+      changed = false;
+      looked = '';
+      const put = code.match(/^\*p = (\d+);$/);
+      const read = code.match(/^\*([pq])$/);
+      const copy = code.match(/^([pq]) = ([pq]);$/);
+      const clear = code.match(/^([pq]) = NULL;$/);
+      const give = code.match(/^free\(([pq])\);$/);
+      const lostBefore = lockers.filter((_, i) => isLost(i)).length;
+      let out = '';
+
+      /** 쪽지를 고친 뒤, 아무도 번호를 모르는 사물함이 생겼으면 그 말을 한다. */
+      const write = (name: Name, to: number, text: string, mean: string) => {
+        const was = at[name];
+        at[name] = to;
+        looked = name;
+        if (lockers.filter((_, i) => isLost(i)).length > lostBefore) {
+          say(`${lockers[was].no}을 아는 쪽지가 없어졌습니다`, '찾아갈 수도 반납할 수도 없습니다. 메모리 누수입니다');
+        } else say(text, mean);
+      };
+      const crash = (text: string, mean: string, message: string) => {
+        over = true;
+        out = message;
+        say(text, mean);
+      };
+      const use = (put ? 'p' : (read ?? give)?.[1]) as Name | undefined;
+
+      if (code.startsWith('p = malloc')) {
+        const i = lockers.findIndex((k) => !k.mine);
+        if (i < 0) write('p', -1, '빌릴 사물함이 없어 NULL을 돌려줍니다', '그래서 malloc 다음에는 NULL인지 확인합니다');
+        else {
+          const again = lockers[i].back && at.q === i;
+          lockers[i] = { ...lockers[i], mine: true, value: null };
+          write('p', i, `${lockers[i].no} 사물함을 빌리고, 번호를 p에 적습니다`, again ? 'q가 적어 둔 옛 번호와 같은 사물함이 되었습니다' : '안에는 아직 아무것도 넣지 않았습니다');
+        }
+      } else if (copy) {
+        const [to, from] = [copy[1], copy[2]] as Name[];
+        const no = at[from] < 0 ? 'NULL' : lockers[at[from]].no;
+        write(to, at[from], `${to}에도 ${no}이라고 적습니다`, '쪽지가 두 장이고, 사물함은 그대로입니다');
+      } else if (clear) {
+        const name = clear[1] as Name;
+        write(name, -1, `${name}에 적힌 번호를 지웁니다`, '사물함에는 아무 일도 없습니다');
+      } else if (code === 'return 0;') {
+        const left = lockers.filter((k) => k.mine).length;
+        over = true;
+        say(left ? `사물함 ${left}개를 반납하지 않고 끝났습니다` : '모두 반납하고 끝났습니다', left ? '운영체제가 거두지만, 오래 도는 프로그램이면 계속 쌓입니다' : 'malloc 한 번에 free 한 번이면 됩니다');
+      } else if (use) {
+        const k = lockers[at[use]];
+        looked = use;
+        if (!k) {
+          if (give) say('NULL을 반납하면 아무 일도 하지 않습니다', '번호를 지워 두면 두 번 반납해도 안전합니다');
+          else crash('NULL을 따라가 강제로 끝났습니다', '번호가 적혀 있지 않은 쪽지입니다', 'Segmentation fault');
+        } else if (give && !k.mine) {
+          crash('같은 사물함을 두 번 반납해 강제로 끝났습니다', '한 번 빌렸으면 한 번만 반납합니다', 'double free detected');
+        } else if (give) {
+          k.mine = false;
+          k.back = true;
+          k.value = null;
+          say(`${k.no} 사물함을 반납합니다`, '쪽지의 번호는 그대로 남아 있어서, 이제 따라가면 안 됩니다');
+        } else if (!k.mine) {
+          open = at[use];
+          out = put ? '' : '알 수 없는 값';
+          say(`이미 반납한 ${k.no}을 열었습니다`, '다른 곳에서 쓰고 있을 수 있어서 무슨 일이 생길지 모릅니다');
+        } else if (put) {
+          k.value = Number(put[1]);
+          open = at[use];
+          changed = true;
+          say(`${k.no} 사물함에 ${k.value}을 넣습니다`, '이름 대신 p를 따라가서 넣었습니다');
+        } else {
+          open = at[use];
+          out = k.value === null ? '쓰레기 값' : String(k.value);
+          say(k.value === null ? '아직 아무것도 넣지 않았습니다' : `${k.no}을 열어 ${k.value}을 읽습니다`, k.value === null ? '빌린 사물함은 비워 주지 않습니다. 넣고 나서 읽습니다' : `*${use}는 ${use}에 적힌 번호의 사물함입니다`);
+        }
+      }
+      lines.push((read ? `printf("%d\\n", ${code});` : code) + (out ? ` // ${out}` : ''));
+      draw();
+    }
+
+    for (const button of root.querySelectorAll<HTMLElement>('[data-lk-do]')) {
+      button.addEventListener('click', () => run(button.dataset.lkDo!));
+    }
+    root.querySelector('[data-lk-reset]')!.addEventListener('click', reset);
+    reset();
+    new ResizeObserver(arrows).observe(get('scene'));
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-locker-rent]').forEach(setup);
+</script>

@@ -1,0 +1,165 @@
+{
+ "file": "src/topic-01-intro/03_variables/variables.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;  // 선언하면서 값을 넣는다 (초기화)\n    printf(\"age: %d\\n\", age);\n\n    age = 21;  // 새 값을 넣으면 예전 값은 사라진다\n    printf(\"age: %d\\n\", age);\n\n    age = age + 1;  // 오른쪽을 먼저 계산하고, 그 결과를 왼쪽에 넣는다\n    printf(\"age: %d\\n\", age);\n\n    int nextYear = age + 1;  // 다른 변수의 값으로 계산해도 된다\n    printf(\"age: %d, nextYear: %d\\n\", age, nextYear);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      }
+     ]
+    }
+   ],
+   "out": "age: 20\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "21"
+      }
+     ]
+    }
+   ],
+   "out": "age: 20\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "21"
+      }
+     ]
+    }
+   ],
+   "out": "age: 20\nage: 21\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "22"
+      }
+     ]
+    }
+   ],
+   "out": "age: 20\nage: 21\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "22"
+      }
+     ]
+    }
+   ],
+   "out": "age: 20\nage: 21\nage: 22\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "22"
+      },
+      {
+       "name": "nextYear",
+       "type": "int",
+       "value": "23"
+      }
+     ]
+    }
+   ],
+   "out": "age: 20\nage: 21\nage: 22\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "22"
+      },
+      {
+       "name": "nextYear",
+       "type": "int",
+       "value": "23"
+      }
+     ]
+    }
+   ],
+   "out": "age: 20\nage: 21\nage: 22\nage: 22, nextYear: 23\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "22"
+      },
+      {
+       "name": "nextYear",
+       "type": "int",
+       "value": "23"
+      }
+     ]
+    }
+   ],
+   "out": "age: 20\nage: 21\nage: 22\nage: 22, nextYear: 23\n"
+  }
+ ]
+}

@@ -132,5 +132,9 @@ const color = (role: string) => `--tone:var(--aas-role-${role})`;
     .card {
       height: auto;
     }
+    /* 긴 코드 줄은 잘리지 않고 옆으로 밀어 볼 수 있게 한다. */
+    .body {
+      overflow-x: auto;
+    }
   }
 </style>

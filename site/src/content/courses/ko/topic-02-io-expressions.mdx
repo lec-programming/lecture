@@ -28,7 +28,7 @@ import readTypesTrace from '@aas-data/traces/topic-02-io-expressions/readTypes.j
 
 `printf`는 글자 사이에 값을 끼워 넣어 출력합니다.
 
-- [`src/topic-02-io-expressions/01_printf/printValues.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/01_printf/printValues.c)
+- [`01_printf/printValues.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/01_printf/printValues.c)
 
 ```c
 #include <stdio.h>
@@ -95,7 +95,7 @@ hello.c:5:17: warning: format ‘%d’ expects a matching ‘int’ argument [-W
 
 `%`와 글자 사이에 숫자를 넣어 모양을 정합니다.
 
-- [`src/topic-02-io-expressions/02_format/format.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/02_format/format.c)
+- [`02_format/format.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/02_format/format.c)
 
 ```c
 double pi = 3.141592653;
@@ -131,7 +131,7 @@ printf("[%6.2f]\n", pi);
 줄 바꿈이나 큰따옴표는 큰따옴표 안에 그대로 넣을 수 없습니다. 역슬래시(`\`)로 시작하는
 [[escape-sequence|이스케이프 문자]]를 씁니다.
 
-- [`src/topic-02-io-expressions/03_escapes/escapes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/03_escapes/escapes.c)
+- [`03_escapes/escapes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/03_escapes/escapes.c)
 
 ```c
 printf("한 줄\n두 줄\n");             // \n: 줄 바꿈
@@ -155,7 +155,8 @@ C:\work
 두 글자로 쓰지만 컴퓨터에게는 **한 글자**입니다. `%%`는 이스케이프 문자가 아니라 `printf`의
 규칙입니다. `%`가 특별한 뜻으로 쓰이기 때문에 두 번 씁니다.
 
-한글 키보드에서는 역슬래시가 `₩`로 보일 수 있습니다. 같은 키입니다.
+한글 키보드에서는 역슬래시 키에 `₩`가 그려져 있습니다. 맥에서는 영문 입력으로 바꾸고 쳐야
+`\`가 나옵니다.
 
 ## 입력: scanf \{#scanf}
 
@@ -232,7 +233,7 @@ Segmentation fault
 
 `%c` 앞에 빈칸을 하나 넣으면 고쳐집니다. 남아 있는 엔터와 빈칸을 건너뛰라는 뜻입니다.
 
-- [`src/topic-02-io-expressions/06_scanf_char/readCharFixed.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/06_scanf_char/readCharFixed.c)
+- [`06_scanf_char/readCharFixed.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/06_scanf_char/readCharFixed.c)
 
 ```c
 scanf(" %c", &grade);  // %c 앞의 빈칸: 남아 있는 엔터와 빈칸을 건너뛴다
@@ -282,7 +283,7 @@ scanf(" %c", &grade);  // %c 앞의 빈칸: 남아 있는 엔터와 빈칸을 �
 
 `+`처럼 계산을 시키는 기호를 [[operator|연산자]]라고 합니다.
 
-- [`src/topic-02-io-expressions/07_arithmetic/arithmetic.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/07_arithmetic/arithmetic.c)
+- [`07_arithmetic/arithmetic.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/07_arithmetic/arithmetic.c)
 
 ```c
 int a = 17;
@@ -398,7 +399,7 @@ hello.c:5:22: error: invalid operands to binary % (have ‘double’ and ‘int�
 
 입력, 계산, 출력을 모두 쓰는 프로그램입니다.
 
-- [`src/topic-02-io-expressions/13_temperature/temperature.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/13_temperature/temperature.c)
+- [`13_temperature/temperature.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/13_temperature/temperature.c)
 
 ```c
 #include <stdio.h>

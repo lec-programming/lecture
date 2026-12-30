@@ -1,0 +1,199 @@
+---
+// swap에 값을 줄 때와 주소를 줄 때를 사물함으로 견주는 데모(주제 06). 종이를 베껴 주면 받은 쪽의
+// 종이만 바뀌고, 사물함 번호를 알려 주면 main의 사물함이 바뀐다.
+//
+//   <LockerSwap byValue={swapCopyTrace} byAddress={swapTrace} slide />
+//
+// 코드는 실행 기록에서 가져온다. 단계와 값은 두 기록의 순서와 같다.
+import { Code } from 'astro:components';
+import '../styles/lockers.css';
+import type { Trace } from './loopSteps';
+
+interface Props {
+  byValue: Trace;
+  byAddress: Trace;
+  slide?: boolean;
+}
+const { byValue, byAddress, slide = false } = Astro.props;
+/* 첫 줄의 #include와 끝의 return 0;을 빼고 swap과 main만 보인다. */
+const cut = ({ code }: Trace) =>
+  code
+    .trimEnd()
+    .split('\n')
+    .filter((line) => !line.startsWith('#') && line.trim() !== 'return 0;')
+    .join('\n')
+    .trim();
+const ways = [
+  { id: 'value', name: '종이 베껴 주기', call: 'swap(left, right)', code: cut(byValue) },
+  { id: 'address', name: '사물함 번호 알려 주기', call: 'swap(&left, &right)', code: cut(byAddress) },
+];
+const lockers = [
+  { name: 'left', no: '21번', value: 5 },
+  { name: 'right', no: '22번', value: 3 },
+];
+---
+
+<div class:list={['aas-locker is-swap', slide && 'is-slide']} data-locker-swap>
+  <div class="lk-bar">
+    <div class="lk-ways" role="group" aria-label="swap에 주는 것">
+      {ways.map((way) => (
+        <button type="button" class="lk-btn" data-lk-way={way.id} aria-pressed="false">{way.name} <code>{way.call}</code></button>
+      ))}
+    </div>
+    <div class="lk-controls">
+      <span data-lk-count aria-live="polite"></span>
+      <button type="button" class="lk-btn" data-lk-act="reset">처음으로</button>
+      <button type="button" class="lk-btn" data-lk-act="back">이전</button>
+      <button type="button" class="lk-btn is-main" data-lk-act="next">다음 줄 실행</button>
+    </div>
+  </div>
+  <div class="lk-body">
+    <div class="lk-code">
+      {ways.map((way) => <div data-lk-code={way.id}><Code code={way.code} lang="c" /></div>)}
+    </div>
+    <div class="lk-scene" data-lk-scene>
+      <section class="lk-frame is-main-frame">
+        <h4>main()의 사물함</h4>
+        <div class="lk-cols">
+          {lockers.map((k) => (
+            <div class="lk-locker is-open" data-lk-locker={k.name}>
+              <div class="lk-top"><code>{k.name}</code><span class="lk-plate">{k.no}</span></div>
+              <div class="lk-box">
+                <span class="lk-paper" data-lk-paper>{k.value}</span>
+                <span class="lk-door"><i></i></span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section class="lk-frame is-swap-frame" data-lk-frame>
+        <h4>swap()이 받은 것</h4>
+        <div class="lk-cols">
+          {['a', 'b', 'temp'].map((name) => (
+            <div class="lk-slip" data-lk-slip={name}><code>{name}</code><b></b></div>
+          ))}
+        </div>
+      </section>
+      <svg class="lk-arrow" aria-hidden="true">
+        {['a', 'b'].map((name) => <g data-lk-arrow={name}><path></path><path></path></g>)}
+      </svg>
+    </div>
+  </div>
+  <div class="lk-say" aria-live="polite"><b data-lk-say></b><span data-lk-mean></span></div>
+</div>
+
+<script>
+  import { lockerArrow } from './lockerArrow';
+
+  interface Step {
+    /** 지금 실행한 줄에 들어 있는 글자 */
+    line: string;
+    left: number;
+    right: number;
+    /** 문이 열린 사물함 */
+    open: string[];
+    /** 방금 바뀐 것 */
+    changed?: string;
+    a?: string;
+    b?: string;
+    temp?: string;
+    say: string;
+    mean: string;
+  }
+
+  const start: Step = {
+    line: 'int right',
+    left: 5,
+    right: 3,
+    open: ['left', 'right'],
+    say: 'left에는 5, right에는 3이 들어 있습니다',
+    mean: '맞바꾼 뒤에는 3과 5가 되어야 합니다',
+  };
+  const ways: Record<string, Step[]> = {
+    value: [
+      start,
+      { line: 'swap(left', left: 5, right: 3, open: [], a: '5', b: '3', say: '종이에 적힌 5와 3을 베껴 줍니다', mean: 'a와 b에 값이 복사됩니다' },
+      { line: 'int temp', left: 5, right: 3, open: [], a: '5', b: '3', temp: '5', changed: 'temp', say: '베낀 5를 temp에 적어 둡니다', mean: '사물함은 열지 않습니다' },
+      { line: 'a = b;', left: 5, right: 3, open: [], a: '3', b: '3', temp: '5', changed: 'a', say: '베낀 종이 a를 3으로 고칩니다', mean: '사물함은 열지 않습니다' },
+      { line: 'b = temp;', left: 5, right: 3, open: [], a: '3', b: '5', temp: '5', changed: 'b', say: '베낀 종이 b를 5로 고칩니다', mean: 'a와 b는 맞바뀌었습니다' },
+      { line: 'printf', left: 5, right: 3, open: ['left', 'right'], say: '사물함을 열어 보면 5와 3 그대로입니다', mean: 'swap이 끝나면 a, b, temp는 사라집니다' },
+    ],
+    address: [
+      start,
+      { line: 'swap(&left', left: 5, right: 3, open: [], a: '21번', b: '22번', say: '사물함 번호 21번과 22번을 알려 줍니다', mean: 'a와 b에 주소가 담깁니다' },
+      { line: 'int temp', left: 5, right: 3, open: ['left'], a: '21번', b: '22번', temp: '5', changed: 'temp', say: '21번 사물함을 열어 5를 temp에 적어 둡니다', mean: '*a는 left입니다' },
+      { line: '*a = *b;', left: 3, right: 3, open: ['left', 'right'], a: '21번', b: '22번', temp: '5', changed: 'left', say: '22번의 3을 보고 21번의 종이를 고칩니다', mean: 'left가 3이 됩니다' },
+      { line: '*b = temp;', left: 3, right: 5, open: ['right'], a: '21번', b: '22번', temp: '5', changed: 'right', say: '적어 둔 5로 22번의 종이를 고칩니다', mean: 'right가 5가 됩니다' },
+      { line: 'printf', left: 3, right: 5, open: ['left', 'right'], say: '사물함을 열어 보면 3과 5로 바뀌었습니다', mean: 'swap이 끝나 쪽지는 사라져도 사물함의 종이는 바뀐 그대로입니다' },
+    ],
+  };
+
+  function setup(root: HTMLElement) {
+    const get = (name: string, value?: string) =>
+      root.querySelector<HTMLElement>(value === undefined ? `[data-lk-${name}]` : `[data-lk-${name}="${value}"]`)!;
+    const button = (act: string) => root.querySelector<HTMLButtonElement>(`[data-lk-act="${act}"]`)!;
+    const scene = get('scene');
+    let way = 'value';
+    let at = 0;
+
+    function arrows() {
+      const step = ways[way][at];
+      for (const [slip, name] of [['a', 'left'], ['b', 'right']]) {
+        const [line, head] = get('arrow', slip).querySelectorAll('path');
+        const drawn = way === 'address' && step.a ? lockerArrow(scene, get('slip', slip), get('locker', name)) : { line: '', head: '' };
+        line.setAttribute('d', drawn.line);
+        head.setAttribute('d', drawn.head);
+      }
+    }
+
+    function draw() {
+      const steps = ways[way];
+      const step = steps[at];
+      for (const el of root.querySelectorAll<HTMLElement>('[data-lk-way]')) el.setAttribute('aria-pressed', String(el.dataset.lkWay === way));
+      for (const el of root.querySelectorAll<HTMLElement>('[data-lk-code]')) {
+        el.hidden = el.dataset.lkCode !== way;
+        /* swap의 a = b;는 앞의 별표까지 맞추어 찾는다. */
+        for (const line of el.querySelectorAll('.line')) line.classList.toggle('is-now', !el.hidden && line.textContent!.trim().startsWith(step.line));
+      }
+      for (const name of ['left', 'right'] as const) {
+        const el = get('locker', name);
+        el.classList.toggle('is-open', step.open.includes(name));
+        el.classList.toggle('is-changed', step.changed === name);
+        el.querySelector('[data-lk-paper]')!.textContent = String(step[name]);
+      }
+      for (const name of ['a', 'b', 'temp'] as const) {
+        const el = get('slip', name);
+        el.classList.toggle('is-off', !step[name]);
+        el.classList.toggle('is-changed', step.changed === name);
+        el.classList.toggle('is-number', way === 'address' && name !== 'temp');
+        el.querySelector('b')!.textContent = step[name] ?? '';
+      }
+      get('frame').classList.toggle('is-off', !step.a);
+      get('say').textContent = step.say;
+      get('mean').textContent = step.mean;
+      get('count').textContent = `${at} / ${steps.length - 1}`;
+      button('reset').disabled = at === 0;
+      button('back').disabled = at === 0;
+      button('next').disabled = at === steps.length - 1;
+      arrows();
+    }
+
+    const go = (to: number) => {
+      at = Math.max(0, Math.min(ways[way].length - 1, to));
+      draw();
+    };
+    for (const el of root.querySelectorAll<HTMLElement>('[data-lk-way]')) {
+      el.addEventListener('click', () => {
+        way = el.dataset.lkWay!;
+        go(0);
+      });
+    }
+    button('reset').addEventListener('click', () => go(0));
+    button('back').addEventListener('click', () => go(at - 1));
+    button('next').addEventListener('click', () => go(at + 1));
+    draw();
+    new ResizeObserver(arrows).observe(scene);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-locker-swap]').forEach(setup);
+</script>

@@ -19,6 +19,7 @@ import compareTrace from '@aas-data/traces/topic-03-control-flow/compare.json';
 import countTrace from '@aas-data/traces/topic-03-control-flow/count.json';
 import countDigitsTrace from '@aas-data/traces/topic-03-control-flow/countDigits.json';
 import countDigitsDoTrace from '@aas-data/traces/topic-03-control-flow/countDigitsDo.json';
+import countDigitsDoManyTrace from '@aas-data/traces/topic-03-control-flow/countDigitsDoMany.json';
 import countDigitsZeroTrace from '@aas-data/traces/topic-03-control-flow/countDigitsZero.json';
 import countdownTrace from '@aas-data/traces/topic-03-control-flow/countdown.json';
 import daysInMonthTrace from '@aas-data/traces/topic-03-control-flow/daysInMonth.json';
@@ -499,6 +500,15 @@ while (n > 0) {
 ::sub[do는 적어도 한 번은 실행합니다]
 
 <CodeTrace trace={countDigitsDoTrace} slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 이번에는 2027
+::sub[while은 조건을 5번 확인했는데, do는 몇 번일까요?]
+
+<CodeTrace trace={countDigitsDoManyTrace} slide />
 
 </Slide>
 

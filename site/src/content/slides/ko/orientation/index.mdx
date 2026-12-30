@@ -147,7 +147,7 @@ import FlowCard from '@components/FlowCard.astro';
     { text: '제출', value: '필수' },
   ]} />
   <FlowArrow label="모두 갖추면" />
-  <FlowCard tone="eval" title="출석" name="출석 만점" note="결석 감점이 없습니다" rows={[
+  <FlowCard tone="eval" title="출석" name="출석 만점" note="결석을 모두 출석으로 인정합니다" rows={[
     { text: '출석 점수', value: '5%' },
   ]} />
 </Flow>
@@ -160,6 +160,9 @@ import FlowCard from '@components/FlowCard.astro';
 
 실제 수업시수의 1/3 이상을 결석하면  
 시험 결과와 관계없이 F 또는 NP를 받습니다.
+
+15분 발표를 한 학생은 예외입니다.  
+결석을 모두 출석으로 인정합니다.
 
 </Slide>
 
@@ -187,6 +190,7 @@ import FlowCard from '@components/FlowCard.astro';
 | 기말고사 | 6월 21일 월요일 15:00-16:50 |
 
 - 시험에서는 AI를 쓸 수 없습니다.
+  - AI 글래스 같은 기기도 쓸 수 없습니다.
 - 외국인 학생을 위해 AI 번역을 활용한 번역을 제공합니다.
 
 </Slide>
@@ -197,9 +201,6 @@ import FlowCard from '@components/FlowCard.astro';
 
 - **과제와 프로젝트에서는 전면 허용합니다.**
   - 어디에 어떻게 썼는지 보고서에 적습니다.
-- **시험에서는 쓸 수 없습니다.**
-  - 시험은 성적의 55%입니다.
-  - AI가 써 준 코드도 스스로 설명할 수 있어야 합니다.
 
 </Slide>
 
@@ -214,6 +215,10 @@ import FlowCard from '@components/FlowCard.astro';
 | 5월 5일 수요일 | 휴강 (어린이날) |
 | 6월 9일 수요일, 14일 월요일 | 5월 휴강 **보강** |
 | 6월 16일 수요일 | 수업 없음 (기말시험 기간) |
+
+<br/>
+
+학과 사정에 따라 휴강과 보강이 더 있을 수 있습니다.
 
 </Slide>
 

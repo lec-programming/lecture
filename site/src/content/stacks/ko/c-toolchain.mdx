@@ -1,0 +1,25 @@
+---
+name: C
+category: toolchain
+description: 이 수업에서 배우는 언어. 컨테이너 안의 gcc로 컴파일합니다
+website: https://gcc.gnu.org/
+language: C
+license: GPL-3.0
+pricing: ["open-source"]
+tags: ["gcc", "gdb", "C"]
+related: ["codespaces"]
+---
+
+[[compiler|컴파일러]]로 gcc 14.2를 씁니다. Codespaces 안에 들어 있어 따로 설치하지
+않습니다.
+
+`.c` 파일을 열고 **▶ 버튼**을 누르면 컴파일과 실행이 함께 됩니다. 터미널에서는 이렇게
+합니다.
+
+```sh
+gcc -o hello.out hello.c
+./hello.out
+```
+
+프로그램을 한 줄씩 멈춰 가며 보고 싶으면 `F5`를 누릅니다. 디버거 gdb가 변수의 값을
+보여 줍니다.

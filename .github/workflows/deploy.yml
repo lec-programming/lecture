@@ -1,4 +1,5 @@
-# 강의 사이트 배포: main에 push되면 site/를 빌드해서 GitHub Pages에 올린다.
+# 강의 사이트 배포: GitHub Release를 발행하면 그 태그의 site/를 빌드해서 GitHub Pages에
+# 올린다. main이나 태그를 push하는 것만으로는 배포되지 않는다.
 #
 # 사이트가 저장소 루트가 아니라 site/ 아래 있으므로, pnpm·node 캐시·아티팩트
 # 경로가 전부 site/를 가리킨다. 공개 페이지 주소는
@@ -8,13 +9,15 @@
 # 이 저장소는 공개이므로 private(수강생 전용) 콘텐츠는 쓰지 않는다.
 # 암호화된 본문이라도 소스 저장소가 공개면 안전하지 않다(테마 README 참고).
 #
-# 저장소 설정: Settings > Pages > Source를 "GitHub Actions"로 둬야 동작한다.
+# 저장소 설정 둘이 필요하다.
+# - Settings > Pages > Source: "GitHub Actions"
+# - Settings > Environments > github-pages: 배포할 수 있는 태그로 v* 를 허용
 name: Deploy to GitHub Pages
 
 on:
-  push:
-    branches: [main]
-  workflow_dispatch: # 수동 실행 (설정 변경 후 재배포 등)
+  release:
+    types: [published]
+  workflow_dispatch: # 수동 재배포. 브랜치가 아니라 태그를 골라 실행한다
 
 permissions:
   contents: read

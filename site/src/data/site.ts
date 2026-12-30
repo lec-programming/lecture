@@ -58,6 +58,12 @@ export const site = {
         description: { ko: 'GitHub 계정 만들기부터<br>Codespaces에서 첫 프로그램 실행까지' },
         tags: ['Codespaces', 'GitHub'],
       },
+      {
+        href: '/article/demos/',
+        name: { ko: '눌러 보는 데모' },
+        description: { ko: '물음을 고르고 단추를 눌러 보는 그림<br>사물함, 자판기, 전등으로 다시 봅니다' },
+        tags: ['복습'],
+      },
     ],
     cta: {
       title: { ko: '예제 코드는 별도 저장소에 있습니다' },

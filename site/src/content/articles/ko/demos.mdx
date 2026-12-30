@@ -1,0 +1,92 @@
+---
+title: 눌러 보는 데모 모음
+description: 값을 바꾸고 단추를 눌러 보는 그림을 주제별로 모은 목록. 헷갈릴 때 이 표에서 물음을 찾습니다
+date: 2026-12-31
+category: guide
+tags: ["데모", "복습"]
+---
+
+강의 문서에는 **직접 눌러 보는 그림**이 있습니다. 헷갈리는 것이 있으면 아래에서 비슷한 물음을 찾아 누르세요.
+답을 먼저 짐작하고 눌러 보면 더 오래 남습니다.
+
+## 주제 01. 소개와 C 기초 \{#intro}
+
+| 물음 | 어디에 |
+| --- | --- |
+| `a = b;`라고 쓰면 `b`는 비게 될까요? | [`=`는 같다는 뜻이 아닙니다](/course/topic-01-intro/#assign) |
+
+## 주제 02. 입출력과 표현식 \{#io}
+
+| 물음 | 어디에 |
+| --- | --- |
+| `%6.2f`는 몇 칸을 쓸까요? | [자리 수와 너비](/course/topic-02-io-expressions/#format) |
+| `20`을 치고 누른 엔터는 어디로 갈까요? | [엔터가 남아 있다](/course/topic-02-io-expressions/#leftover) |
+| 사탕 7개를 2명에게 나누면 `7 / 2`와 `7 % 2`는? | [몫과 나머지](/course/topic-02-io-expressions/#remainder) |
+| 두 변수의 값을 바꾸려면 몇 줄이 필요할까요? | [두 변수의 값 바꾸기](/course/topic-02-io-expressions/#swap) |
+
+## 주제 03. 선택문과 루프 \{#flow}
+
+| 물음 | 어디에 |
+| --- | --- |
+| `13 <= age <= 18`은 누구를 통과시킬까요? | [범위는 둘로 나눠 씁니다](/course/topic-03-control-flow/#range) |
+| `i <= 5`로 바꾸면 몇 번 돌까요? | [몇 번 도는가](/course/topic-03-control-flow/#off-by-one) |
+| 조건 하나로 어떤 그림이 나올까요? | [루프 안의 루프](/course/topic-03-control-flow/#nested-loop) |
+
+## 주제 04. 기본 타입과 배열 \{#types}
+
+| 물음 | 어디에 |
+| --- | --- |
+| 전등 네 개로 적을 수 있는 가장 큰 수는? | [정수](/course/topic-04-types-arrays/#integer) |
+| `Z`에 1을 더하면 무엇이 나올까요? | [문자](/course/topic-04-types-arrays/#char) |
+| 2행 1열은 메모리에서 몇 번 칸일까요? | [2차원 배열](/course/topic-04-types-arrays/#grid) |
+
+## 주제 05. 함수 \{#functions}
+
+| 물음 | 어디에 |
+| --- | --- |
+| `return`과 `printf`는 무엇이 다를까요? | [출력과 return](/course/topic-05-functions/#print-or-return) |
+| 함수 안에서 1을 더하면 `main`의 값도 바뀔까요? | [변수의 범위](/course/topic-05-functions/#scope) |
+
+## 주제 06. 포인터 \{#pointers}
+
+| 물음 | 어디에 |
+| --- | --- |
+| `p`, `*p`, `&age`는 각각 무엇일까요? | [포인터](/course/topic-06-pointers/#pointer) |
+| 번호를 넘기면 왜 값이 바뀔까요? | [맞바꾸기](/course/topic-06-pointers/#swap) |
+
+## 주제 07. 포인터와 배열, 문자열 \{#strings}
+
+| 물음 | 어디에 |
+| --- | --- |
+| `p + 1`은 어디를 가리킬까요? | [포인터로 배열 걷기](/course/topic-07-arrays-strings/#walk) |
+| `'\0'`을 지우면 어디까지 읽을까요? | [문자열](/course/topic-07-arrays-strings/#string) |
+
+## 주제 08. 구조체 \{#structs}
+
+| 물음 | 어디에 |
+| --- | --- |
+| `.`일까요, `->`일까요? | [구조체 배열](/course/topic-08-structs/#array) |
+| 구조체를 넘기면 원본이 바뀔까요? | [함수에 넘기기](/course/topic-08-structs/#function) |
+
+## 주제 09. 동적 메모리와 연결 리스트 \{#memory}
+
+| 물음 | 어디에 |
+| --- | --- |
+| 빌린 메모리의 번호를 잃어버리면? | [메모리 빌리기](/course/topic-09-dynamic-memory/#malloc) |
+| 가운데에 하나를 끼우려면 무엇부터 이을까요? | [넣고, 빼고, 돌려주기](/course/topic-09-dynamic-memory/#edit) |
+
+## AI 에이전트 실습 \{#labs}
+
+| 물음 | 어디에 |
+| --- | --- |
+| 채팅과 에이전트는 무엇이 다를까요? | [채팅과 에이전트](/course/lab-01-ai-agent/#agent) |
+| 무엇을 적어야 바라는 것이 나올까요? | [작은 일 맡기기](/course/lab-01-ai-agent/#ask) |
+| 브랜치는 언제 만들고 언제 합칠까요? | [GitHub Flow](/course/lab-02-design-release/#github-flow) |
+| 언어 모델은 다음 낱말을 어떻게 고를까요? | [다음 낱말 고르기](/course/lab-03-agent-workflow/#next-word) |
+| 에이전트는 어떻게 파일을 읽고 고칠까요? | [방 안의 모델](/course/lab-03-agent-workflow/#loop) |
+| 대화가 길어지면 왜 앞의 말을 놓칠까요? | [책상은 좁습니다](/course/lab-03-agent-workflow/#context) |
+| 1분에 무엇을 몇 초씩 보여 줄까요? | [1분 영상](/course/lab-04-finish/#film) |
+
+## 다시 보기: C 총정리 \{#review}
+
+주제 01부터 09까지를 문제로 훑어보려면 [C 총정리](/course/review-c/)를 봅니다. 하나씩 고르면 까닭이 나옵니다.

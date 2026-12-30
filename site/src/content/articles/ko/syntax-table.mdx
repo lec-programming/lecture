@@ -1,0 +1,120 @@
+---
+title: 하고 싶은 일로 찾는 C 문법
+description: 하려는 일은 아는데 어떻게 쓰는지 생각나지 않을 때 찾아보는 표
+date: 2026-12-31
+category: guide
+tags: ["문법", "복습"]
+---
+
+하려는 일은 아는데 쓰는 법이 생각나지 않을 때 찾아보세요. 외우려고 만든 표가 아닙니다. 몇 번 찾아 쓰다 보면 손에 익습니다.
+
+`…`는 내가 채울 자리입니다. 오른쪽 링크를 누르면 실행되는 예제와 설명이 있습니다.
+
+## 만들고 넣기 \{#variable}
+
+| 하고 싶은 일 | 쓰는 법 | 설명 |
+| --- | --- | --- |
+| 정수를 담을 변수 만들기 | `int age = 20;` | [주제 01](/course/topic-01-intro/#declare) |
+| 실수를 담을 변수 만들기 | `double height = 172.5;` | [주제 01](/course/topic-01-intro/#types) |
+| 글자 하나를 담을 변수 만들기 | `char grade = 'A';` | [주제 01](/course/topic-01-intro/#types) |
+| 21억이 넘는 정수 담기 | `long long views = 3000000000;` | [주제 04](/course/topic-04-types-arrays/#integer) |
+| 값 바꾸기 | `age = 21;` | [주제 01](/course/topic-01-intro/#assign) |
+| 3만큼 늘리기 | `age += 3;` | [주제 02](/course/topic-02-io-expressions/#compound) |
+| 두 변수 맞바꾸기 | `int temp = a; a = b; b = temp;` | [주제 02](/course/topic-02-io-expressions/#swap) |
+
+## 보여 주고 받기 \{#io}
+
+| 하고 싶은 일 | 쓰는 법 | 설명 |
+| --- | --- | --- |
+| 정수 출력하기 | `printf("%d\n", age);` | [주제 02](/course/topic-02-io-expressions/#printf) |
+| 소수점 아래 한 자리까지 출력하기 | `printf("%.1f\n", height);` | [주제 02](/course/topic-02-io-expressions/#format) |
+| 정수 입력받기 | `scanf("%d", &age);` | [주제 02](/course/topic-02-io-expressions/#scanf) |
+| 실수 입력받기 | `scanf("%lf", &height);` | [주제 02](/course/topic-02-io-expressions/#scanf-types) |
+| 글자 하나 입력받기 | `scanf(" %c", &grade);` | [주제 02](/course/topic-02-io-expressions/#leftover) |
+| 낱말 하나 입력받기 | `scanf("%7s", word);` | [주제 07](/course/topic-07-arrays-strings/#handle) |
+| 제대로 입력했는지 확인하기 | `if (scanf("%d", &age) != 1) { … }` | [주제 02](/course/topic-02-io-expressions/#check-input) |
+
+## 계산하기 \{#math}
+
+| 하고 싶은 일 | 쓰는 법 | 설명 |
+| --- | --- | --- |
+| 나눈 몫과 나머지 구하기 | `n / 10`과 `n % 10` | [주제 02](/course/topic-02-io-expressions/#remainder) |
+| 소수점까지 나누기 | `(double) sum / count` | [주제 04](/course/topic-04-types-arrays/#cast) |
+| 짝수인지 묻기 | `n % 2 == 0` | [주제 03](/course/topic-03-control-flow/#compare) |
+| 13 이상 18 이하인지 묻기 | `age >= 13 && age <= 18` | [주제 03](/course/topic-03-control-flow/#range) |
+| 소문자를 대문자로 바꾸기 | `letter - 'a' + 'A'` | [주제 04](/course/topic-04-types-arrays/#upper) |
+
+## 고르고 되풀이하기 \{#control}
+
+| 하고 싶은 일 | 쓰는 법 | 설명 |
+| --- | --- | --- |
+| 하나를 고르기 | `if (age >= 19) { … } else { … }` | [주제 03](/course/topic-03-control-flow/#else) |
+| 0부터 n - 1까지 돌기 | `for (int i = 0; i < n; i++) { … }` | [주제 03](/course/topic-03-control-flow/#for) |
+| 조건이 맞는 동안 돌기 | `while (n > 0) { … }` | [주제 03](/course/topic-03-control-flow/#while) |
+| 적어도 한 번은 하기 | `do { … } while (n > 0);` | [주제 03](/course/topic-03-control-flow/#do) |
+| 루프 끝내기 | `break;` | [주제 03](/course/topic-03-control-flow/#break-continue) |
+| 이번만 건너뛰기 | `continue;` | [주제 03](/course/topic-03-control-flow/#break-continue) |
+
+## 배열 \{#array}
+
+| 하고 싶은 일 | 쓰는 법 | 설명 |
+| --- | --- | --- |
+| 칸 다섯 개를 0으로 만들기 | `int scores[5] = {0};` | [주제 04](/course/topic-04-types-arrays/#array-init) |
+| 첫 칸에 넣기 | `scores[0] = 90;` | [주제 04](/course/topic-04-types-arrays/#array) |
+| 칸 수 재기 | `sizeof(scores) / sizeof(scores[0])` | [주제 04](/course/topic-04-types-arrays/#define) |
+| 한 칸씩 입력받기 | `scanf("%d", &scores[i]);` | [주제 04](/course/topic-04-types-arrays/#array-input) |
+| 3행 4열 만들기 | `int seats[3][4] = {0};` | [주제 04](/course/topic-04-types-arrays/#grid) |
+
+칸 번호는 0부터입니다. 다섯 칸이면 0번부터 4번까지입니다. `sizeof`로 칸 수를 재는 방법은 배열을 만든 함수 안에서만 맞습니다.
+
+## 함수 \{#function}
+
+| 하고 싶은 일 | 쓰는 법 | 설명 |
+| --- | --- | --- |
+| 값을 돌려주는 함수 만들기 | `int square(int n) { return n * n; }` | [주제 05](/course/topic-05-functions/#shape) |
+| 돌려주지 않는 함수 만들기 | `void hello(void) { printf("Hi\n"); }` | [주제 05](/course/topic-05-functions/#print-or-return) |
+| 돌려받은 값 담기 | `int area = square(3);` | [주제 05](/course/topic-05-functions/#values) |
+| main 아래에 만들 함수 알려 두기 | `int square(int n);` | [주제 05](/course/topic-05-functions/#declaration) |
+| 배열을 받는 함수 만들기 | `int sum(int scores[], int length) { … }` | [주제 05](/course/topic-05-functions/#array) |
+
+## 포인터 \{#pointer}
+
+| 하고 싶은 일 | 쓰는 법 | 설명 |
+| --- | --- | --- |
+| 변수의 주소 얻기 | `&age` | [주제 06](/course/topic-06-pointers/#address) |
+| 주소를 담을 포인터 만들기 | `int* p = &age;` | [주제 06](/course/topic-06-pointers/#pointer) |
+| 포인터가 가리키는 값 읽기 | `int copy = *p;` | [주제 06](/course/topic-06-pointers/#pointer) |
+| 포인터가 가리키는 값 바꾸기 | `*p = 21;` | [주제 06](/course/topic-06-pointers/#two-assignments) |
+| 아무 데도 가리키지 않게 하기 | `p = NULL;` | [주제 06](/course/topic-06-pointers/#null) |
+
+## 문자열 \{#string}
+
+| 하고 싶은 일 | 쓰는 법 | 설명 |
+| --- | --- | --- |
+| 문자열 만들기 | `char word[8] = "cat";` | [주제 07](/course/topic-07-arrays-strings/#string) |
+| 길이 재기 | `int length = strlen(word);` | [주제 07](/course/topic-07-arrays-strings/#length) |
+| 같은지 견주기 | `strcmp(word, "cat") == 0` | [주제 07](/course/topic-07-arrays-strings/#compare) |
+| 복사하기 | `strcpy(copy, word);` | [주제 07](/course/topic-07-arrays-strings/#copy) |
+| 끝까지 한 글자씩 돌기 | `for (int i = 0; word[i] != '\0'; i++) { … }` | [주제 07](/course/topic-07-arrays-strings/#letters) |
+
+`strlen`, `strcmp`, `strcpy`를 쓰려면 파일 맨 위에 `#include <string.h>`를 적습니다. 복사할 때는 받는 배열이 충분히 길어야
+합니다.
+
+## 구조체와 메모리 \{#struct}
+
+| 하고 싶은 일 | 쓰는 법 | 설명 |
+| --- | --- | --- |
+| 구조체 만들기 | `struct Point { int x; int y; };` | [주제 08](/course/topic-08-structs/#define) |
+| 구조체 변수 만들기 | `struct Point p = {3, 4};` | [주제 08](/course/topic-08-structs/#define) |
+| 칸 하나 읽기 | `p.x` | [주제 08](/course/topic-08-structs/#define) |
+| 포인터로 칸 하나 읽기 | `p->x` | [주제 08](/course/topic-08-structs/#pointer) |
+| int n칸 빌리기 | `int* a = malloc(n * sizeof(int));` | [주제 09](/course/topic-09-dynamic-memory/#array) |
+| 빌리지 못했는지 확인하기 | `if (a == NULL) { return 1; }` | [주제 09](/course/topic-09-dynamic-memory/#null) |
+| 돌려주기 | `free(a);` | [주제 09](/course/topic-09-dynamic-memory/#free) |
+
+`malloc`과 `free`를 쓰려면 파일 맨 위에 `#include <stdlib.h>`를 적습니다.
+
+## 그래도 안 되면 \{#stuck}
+
+- 영어로 메시지가 나오면 [컴파일러 메시지 사전](/article/compiler-messages/)에 붙여 넣습니다.
+- 값이 왜 그렇게 되는지 모르겠으면 [눌러 보는 데모](/article/demos/)에서 비슷한 물음을 찾습니다.

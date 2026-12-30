@@ -15,6 +15,8 @@ import FlowCard from '@components/FlowCard.astro';
 import Pictures from '@components/Pictures.astro';
 import XPost from '@components/XPost.astro';
 import XPosts from '@components/XPosts.astro';
+import festival2026 from '../../../../assets/ai-images/festival-2026.jpg';
+import festivalTent from '../../../../assets/ai-images/festival-tent.jpg';
 import fountain2018 from '../../../../assets/ai-images/fountain-2018.jpg';
 import fountain2022 from '../../../../assets/ai-images/fountain-2022.jpg';
 import fountain2023 from '../../../../assets/ai-images/fountain-2023.jpg';
@@ -160,12 +162,21 @@ import text2026 from '../../../../assets/ai-images/text-2026.jpg';
 
 <Slide class="compact">
 
-### 2026년 그림을 크게 보면
-::sub[이 사람들은 세상에 없습니다. 어색한 곳을 찾을 수 있나요?]
+### 한글 현수막도 부탁하면
+::sub[한국 사람들이 노는 모습과 “여름 분수 축제”라고 쓴 현수막을 부탁했습니다]
 
-<Pictures slide ratio="4 / 3" max="50vh" items={[
-  { src: fountain2026, alt: '바닥 분수에서 물을 맞으며 크게 웃는 사람들', tone: 'eval', title: '2026년 12월', name: 'Nano Banana 3' },
-]} />
+<Pictures slide ratio="16 / 9" max="46vh" items={[
+  { src: festival2026, alt: '바닥 분수에서 웃고 노는 한국 사람들. 뒤에 여름 분수 축제라고 쓴 현수막이 걸려 있다', tone: 'eval', title: '2026년 12월', name: 'Nano Banana 3', note: '이 사람들도, 이 축제도 세상에 없습니다' },
+]}>
+
+- 부탁한 현수막은 **정확합니다.**
+- 그런데 왼쪽 천막을 키워 보면
+
+<img src={festivalTent.src} width={festivalTent.width} height={festivalTent.height} alt="천막에 한글처럼 생겼지만 읽을 수 없는 글자가 쓰여 있다" />
+
+- 한글 같지만 **말이 안 됩니다.**
+
+</Pictures>
 
 </Slide>
 

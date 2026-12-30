@@ -5,6 +5,7 @@
 //     { src: y2015, alt: '…', tone: 'guard', title: '2015년', name: 'alignDRAW', note: '…',
 //       credit: '퍼블릭 도메인', href: 'https://commons.wikimedia.org/wiki/…' },
 //   ]} />
+//   <Pictures slide items={[…]}>글이나 확대한 그림</Pictures>   그림 오른쪽에 함께 놓는다
 //
 // 저작권이 없거나 CC 라이선스인 그림, 직접 만든 그림만 넣는다. credit에 만든 사람과 라이선스를
 // 적고 href로 원본을 잇는다. 비율(ratio)은 모두 같게 맞춰 자르고, 넘치면 가운데를 보인다.
@@ -26,9 +27,10 @@ interface Props {
   max?: string;
 }
 const { items, slide = false, ratio = '3 / 2', max = '40vh' } = Astro.props;
+const hasSide = Astro.slots.has('default');
 ---
 
-<div class:list={['pictures', slide && 'is-slide']} style={`--ratio:${ratio};--max:${max};--n:${items.length}`}>
+<div class:list={['pictures', slide && 'is-slide', hasSide && 'has-side']} style={`--ratio:${ratio};--max:${max};--n:${items.length}`}>
   {
     items.map(({ src, alt, tone, title, name, note, credit, href }) => (
       <figure style={`--tone:var(--aas-role-${tone})`}>
@@ -47,6 +49,13 @@ const { items, slide = false, ratio = '3 / 2', max = '40vh' } = Astro.props;
       </figure>
     ))
   }
+  {
+    hasSide && (
+      <div class="side">
+        <slot />
+      </div>
+    )
+  }
 </div>
 
 <style>
@@ -62,6 +71,19 @@ const { items, slide = false, ratio = '3 / 2', max = '40vh' } = Astro.props;
     justify-content: center;
     margin: 4vh 0 0;
     font-size: clamp(0.8rem, min(1.42vw, 2.5vh), 1.7rem);
+  }
+  .pictures.is-slide.has-side {
+    grid-template-columns: repeat(var(--n), minmax(0, calc(var(--max) * (var(--ratio))))) minmax(17em, 1fr);
+    gap: 1.8em;
+    align-items: center;
+  }
+  .side :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    border: 1px solid var(--aas-border) !important;
+    border-radius: 0.6em;
   }
   figure {
     min-width: 0;

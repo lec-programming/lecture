@@ -22,6 +22,8 @@ export interface Step {
   kind?: 'start' | 'condition' | 'next';
   /** 줄 끝에 붙이는 말 */
   note?: string;
+  /** 한 줄을 계산하는 과정에서 몇 번째인가. CodeTrace의 work가 붙인다 */
+  work?: number;
   /** 방금 쓴 배열의 칸. cExpr.ts의 usedCells가 찾는다 */
   cells?: Record<string, number[][]>;
 }

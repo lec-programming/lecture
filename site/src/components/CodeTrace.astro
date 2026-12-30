@@ -19,6 +19,11 @@
 //   <CodeTrace trace={trace} slide why={{ 4: '정수끼리 나누었습니다', 5: '실수가 섞였습니다' }} />
 //       줄마다 까닭을 적는다. 그 줄을 실행하면 아래에 줄 번호와 함께 나타난다.
 //
+//   <CodeTrace trace={trace} slide work={{ 9: [['0.1 + 0.2', '0.30000000000000004 == 0.3', '먼저 더합니다'], …] }} />
+//       한 줄을 계산하는 과정을 나누어 보인다. 줄 번호마다 [짚을 부분, 그 순간의 식, 설명]을
+//       차례로 적는다. 출력은 마지막 과정에서 나온다. 식의 값은 C로 출력해 확인한 것만 적는다.
+//       why와 함께 쓰면 까닭은 과정이 끝난 뒤에 모아 보인다. table과는 함께 쓰지 않는다.
+//
 // 루프의 머리는 줄 전체가 아니라 부분을 짚는다. while은 조건, for는 시작, 조건, 다음으로(i++)다.
 // 나누는 일은 loopSteps.ts가 한다.
 //
@@ -45,11 +50,40 @@ interface Props {
   table?: TableSpec;
   /** 줄 번호마다 그런 결과가 나온 까닭. 실행하지 않는 줄을 적으면 빌드가 멈춘다. */
   why?: Record<number, string>;
+  /** 줄 번호마다 계산 과정. [짚을 부분, 그 순간의 식, 설명] */
+  work?: Record<number, [part: string, expr: string, note: string][]>;
 }
-const { trace, slide = false, output = true, table, why } = Astro.props;
+const { trace, slide = false, output = true, table, why, work = {} } = Astro.props;
 const file = trace.file.split('/').slice(-2).join('/');
 const source = `https://github.com/lec-programming/programming-code/blob/main/${trace.file}`;
-const steps = splitLoops(trace).steps.map((step) => ({ ...step, cells: usedCells(trace, step) }));
+const codeLines = trace.code.split('\n');
+const partOf = (line: number, text: string): [number, number] => {
+  const code = codeLines[line - 1] ?? '';
+  const from = code.indexOf(text);
+  if (from < 0 || code.indexOf(text, from + 1) >= 0) {
+    throw new Error(`${file}: ${line}번째 줄에 "${text}"가 없거나 여러 번 나옵니다.`);
+  }
+  return [from, from + text.length];
+};
+if (table && Object.keys(work).length) throw new Error(`${file}: table과 work는 함께 쓸 수 없습니다.`);
+const steps = splitLoops(trace).steps.flatMap((step, i, all) => {
+  const whole = { ...step, cells: usedCells(trace, step) };
+  const stages = work[step.line];
+  if (!stages) return [whole];
+  return stages.map(([part], k) => ({
+    ...whole,
+    part: partOf(step.line, part),
+    note: undefined,
+    work: k,
+    out: k < stages.length - 1 ? (all[i - 1]?.out ?? '') : step.out,
+  }));
+});
+const works = Object.entries(work).map(([line, stages]) => {
+  if (!steps.some((step) => step.line === Number(line))) {
+    throw new Error(`${file}: ${line}번째 줄은 실행되지 않아 과정을 붙일 수 없습니다.`);
+  }
+  return { line, stages };
+});
 const data = JSON.stringify(steps);
 const hasParts = steps.some((step) => step.part);
 // 슬라이드 한 장에 들어가는 것은 16줄쯤이다. 더 길면 코드 글자를 그만큼 줄인다.
@@ -61,10 +95,12 @@ const reasons = Object.entries(why ?? {}).map(([line, text]) => {
   return { line, text, from };
 });
 const whyRows = Math.ceil(reasons.length / 2);
-const hasFoot = !!table || hasEnd || reasons.length > 0;
+const workRows = Math.max(0, ...works.map(({ stages }) => stages.length));
+const noteRows = Math.max(whyRows, workRows);
+const hasFoot = !!table || hasEnd || noteRows > 0;
 const foot =
   (table ? (loopTable(trace, table).rows.length + 1) * 1.4 + 0.7 : hasEnd ? 4.5 : 0) +
-  (whyRows ? whyRows * 1.5 + 1 : 0);
+  (noteRows ? noteRows * 1.5 + 1 : 0);
 const room = hasFoot ? 18.5 - foot : 16;
 const fit = slide ? Math.min(1, room / trace.code.trimEnd().split('\n').length) : 1;
 // 변수를 쓰지 않는 프로그램이면 변수 칸을 숨긴다.
@@ -101,12 +137,21 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   </div>
   {hasFoot && (
     <div class="ct-foot">
-      {whyRows > 0 && (
-        <ul class="ct-why" style={`--ct-why-rows:${whyRows}`}>
-          {reasons.map(({ line, text, from }) => (
-            <li data-ct-why={from}><span>{line}줄</span>{text}</li>
+      {noteRows > 0 && (
+        <div class="ct-notes">
+          {whyRows > 0 && (
+            <ul class="ct-why" style={`--ct-why-rows:${whyRows}`} data-ct-reasons>
+              {reasons.map(({ line, text, from }) => (
+                <li data-ct-why={from}><span>{line}줄</span>{text}</li>
+              ))}
+            </ul>
+          )}
+          {works.map(({ line, stages }) => (
+            <ol class="ct-work" data-ct-work={line}>
+              {stages.map(([, expr, text]) => <li><code>{expr}</code><span>{text}</span></li>)}
+            </ol>
           ))}
-        </ul>
+        </div>
       )}
       {table && <LoopTable trace={trace} table={table} inside />}
       {hasEnd && <div class="ct-end" data-ct-end><slot /></div>}
@@ -181,6 +226,8 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     const out = root.querySelector<HTMLElement>('[data-ct-out]');
     const end = root.querySelector<HTMLElement>('[data-ct-end]');
     const reasons = [...root.querySelectorAll<HTMLElement>('[data-ct-why]')];
+    const reasonList = root.querySelector<HTMLElement>('[data-ct-reasons]');
+    const works = [...root.querySelectorAll<HTMLElement>('[data-ct-work]')];
     const count = root.querySelector<HTMLElement>('[data-ct-count]')!;
     const button = (name: string) =>
       root.querySelector<HTMLButtonElement>(`[data-ct-act="${name}"]`)!;
@@ -191,10 +238,12 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     const parts = new Map<string, HTMLElement>();
     const partKey = (step: Step) => `${step.line}:${step.part![0]}`;
     for (const step of steps) {
-      if (!step.part || parts.has(partKey(step))) continue;
+      if (!step.part || step.work !== undefined || parts.has(partKey(step))) continue;
       parts.set(partKey(step), wrapPart(lines[step.line - 1], ...step.part));
     }
     const note = make('span', 'ct-note');
+    /* 계산 과정에서 짚는 부분은 서로 겹치므로(0.1 + 0.2 다음에 전체) 단계마다 새로 감싼다. */
+    let workPart: HTMLElement | undefined;
     let at = -1; /* -1은 아직 아무 줄도 실행하지 않은 상태 */
 
     function draw() {
@@ -206,7 +255,12 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
       });
       parts.forEach((el) => el.classList.remove('is-now'));
       note.remove();
-      if (step?.part) {
+      workPart?.replaceWith(...workPart.childNodes);
+      workPart = undefined;
+      if (step?.part && step.work !== undefined) {
+        workPart = wrapPart(lines[step.line - 1], ...step.part);
+        workPart.classList.add('is-now');
+      } else if (step?.part) {
         parts.get(partKey(step))!.classList.add('is-now');
         note.textContent = step.note ?? '';
         lines[step.line - 1].append(note);
@@ -263,6 +317,15 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
         if (at < 0) board.scrollLeft = 0;
         else if (right > edge) board.scrollLeft += right - edge + 8;
       }
+      /* 계산하는 동안은 그 줄의 과정을, 나머지 단계에서는 모아 둔 까닭을 보인다. */
+      for (const list of works) {
+        const isNow = step?.work !== undefined && Number(list.dataset.ctWork) === step.line;
+        list.classList.toggle('is-later', !isNow);
+        [...list.children].forEach((row, i) => {
+          row.classList.toggle('is-later', !isNow || i > step!.work!);
+        });
+      }
+      reasonList?.classList.toggle('is-later', step?.work !== undefined);
       for (const reason of reasons) {
         reason.classList.toggle('is-later', Number(reason.dataset.ctWhy) > at);
       }
@@ -609,6 +672,49 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     max-width: 100%;
     border-top: 0;
   }
+  /* 까닭과 계산 과정은 한자리에 겹쳐 두고 번갈아 보인다. 그래서 높이가 바뀌지 않는다. */
+  .aas-code-trace .ct-notes {
+    flex: 1 1 100%;
+    display: grid;
+    min-width: 0;
+  }
+  .aas-code-trace .ct-notes > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  .aas-code-trace .ct-foot .ct-work {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-content: start;
+    align-items: baseline;
+    column-gap: 1.6em;
+    margin: 0;
+    padding: 0.6em 1.4em;
+    list-style: none;
+  }
+  .aas-code-trace .ct-foot .ct-work li {
+    display: contents;
+    font-size: 1.05em;
+  }
+  .aas-code-trace .ct-foot .ct-work li code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--aas-text);
+    font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
+    font-size: 1.05em;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  .aas-code-trace .ct-foot .ct-work li span {
+    color: var(--aas-muted);
+    font-size: 1em;
+    line-height: 1.6;
+  }
+  .aas-code-trace .ct-why.is-later li,
+  .aas-code-trace .ct-work li.is-later > * {
+    visibility: hidden;
+  }
   /* 줄마다 적은 까닭. 위에서 아래로 채우고 다음 열로 간다. */
   .aas-code-trace .ct-foot .ct-why {
     flex: 1 1 100%;
@@ -646,6 +752,12 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   @media (max-width: 720px) {
     .aas-code-trace .ct-foot .ct-why {
       display: block;
+    }
+    .aas-code-trace .ct-foot .ct-work {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .aas-code-trace .ct-foot .ct-work li code {
+      overflow-wrap: anywhere;
     }
   }
   .aas-code-trace .ct-end {

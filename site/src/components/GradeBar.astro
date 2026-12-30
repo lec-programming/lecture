@@ -1,0 +1,128 @@
+---
+// 평가 비율을 막대 하나로 보여 준다. 막대의 칸 너비가 곧 비중이고, 아래 카드가
+// 묶음마다 합계와 설명을 적는다. 묶음의 합계는 items에서 계산한다.
+//
+//   <GradeBar groups={[
+//     { name: '시험', tone: 'guard', note: '…', items: [{ label: '중간고사', value: 20 }] },
+//   ]} />
+//
+// tone은 테마의 --aas-role-* 이름이다. 안쪽 치수는 루트 font-size에 대한 em이다.
+interface Group {
+  name: string;
+  tone: string;
+  note: string;
+  items: { label: string; value: number }[];
+}
+interface Props {
+  groups: Group[];
+}
+const { groups } = Astro.props;
+const sum = (group: Group) => group.items.reduce((total, item) => total + item.value, 0);
+const all = groups.reduce((total, group) => total + sum(group), 0);
+if (all !== 100) throw new Error(`GradeBar: 비중의 합이 100이 아니다 (${all})`);
+---
+
+<div class="grade-bar">
+  <div class="bar">
+    {groups.map((group) => group.items.map((item) => (
+      <div
+        class:list={['seg', item.value < 10 && 'is-narrow']}
+        style={`flex:${item.value} 1 0;--tone:var(--aas-role-${group.tone})`}
+      >
+        <span class="label">{item.label}</span>
+        <span class="value">{item.value}%</span>
+      </div>
+    )))}
+  </div>
+  <ul class="cards">
+    {groups.map((group) => (
+      <li style={`--tone:var(--aas-role-${group.tone})`}>
+        <span class="name">{group.name}</span>
+        <span class="total">{sum(group)}%</span>
+        <span class="note">{group.note}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .grade-bar {
+    font-size: clamp(0.8rem, 2.5vh, 1.5rem);
+    width: 100%;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .bar {
+    display: flex;
+    gap: 0.25em;
+    margin-bottom: 1.6em;
+  }
+  .seg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 6em;
+    border-radius: 0.4em;
+    border-top: 0.35em solid var(--tone);
+    background: color-mix(in srgb, var(--tone) 18%, transparent);
+    white-space: nowrap;
+  }
+  .label {
+    font-weight: 600;
+  }
+  .value {
+    font-size: 1.3em;
+    font-weight: 700;
+  }
+  .is-narrow .label {
+    font-size: 0.8em;
+  }
+  .is-narrow .value {
+    font-size: 1em;
+  }
+  .grade-bar .cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.8em;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .grade-bar .cards li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    gap: 0.4em 0.5em;
+    margin: 0;
+    padding: 0.8em 1em;
+    border-radius: 0.5em;
+    border-left: 0.35em solid var(--tone);
+    background: color-mix(in srgb, var(--tone) 10%, transparent);
+  }
+  .name,
+  .total {
+    font-weight: 700;
+  }
+  .note {
+    grid-column: 1 / -1;
+    font-size: 0.85em;
+    color: var(--aas-muted);
+    white-space: pre-line;
+  }
+  @media (max-width: 640px) {
+    /* 좁은 칸의 이름과 비중은 아래 카드에 있으므로 막대에서는 색만 남긴다. */
+    .is-narrow span {
+      display: none;
+    }
+    .label {
+      font-size: 0.75em;
+      text-align: center;
+      white-space: normal;
+    }
+    .grade-bar .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

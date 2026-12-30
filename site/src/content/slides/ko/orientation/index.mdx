@@ -9,7 +9,8 @@ toc_open: false
 ---
 
 import Slide from 'stack-site-builder/components/Slide.astro';
-import GradeChart from '@components/GradeChart.astro';
+import AbsenceScale from '@components/AbsenceScale.astro';
+import GradeBar from '@components/GradeBar.astro';
 import SemesterMap from '@components/SemesterMap.astro';
 
 {/* 날짜, 비중, 진도의 기준은 docs/syllabus.md다. 출석 감점 규칙은 이 덱과
@@ -75,27 +76,22 @@ import SemesterMap from '@components/SemesterMap.astro';
 ### 평가 비율
 ::sub[절대평가입니다]
 
-<div class="aas-grade-layout">
-
-<GradeChart legend={false} size="clamp(150px, 34vh, 300px)" items={[
-  { label: '중간고사', value: 20, color: 'var(--aas-role-model)' },
-  { label: '기말고사', value: 35, color: 'var(--aas-role-eval)' },
-  { label: '과제1', value: 5, color: 'var(--aas-role-trace)' },
-  { label: '과제2', value: 5, color: 'var(--aas-role-source)' },
-  { label: '개인 프로젝트', value: 30, color: 'var(--aas-role-tool)' },
-  { label: '출석', value: 5, color: 'var(--aas-role-guard)' },
+<GradeBar groups={[
+  { name: '시험', tone: 'guard', note: '중간고사 4월 26일\n기말고사 6월 21일', items: [
+    { label: '중간고사', value: 20 },
+    { label: '기말고사', value: 35 },
+  ] },
+  { name: '과제', tone: 'model', note: '배달비 계산기\n공부 시간 기록장', items: [
+    { label: '과제1', value: 5 },
+    { label: '과제2', value: 5 },
+  ] },
+  { name: '개인 프로젝트', tone: 'tool', note: '설계와 완성\n두 번 제출', items: [
+    { label: '개인 프로젝트', value: 30 },
+  ] },
+  { name: '출석', tone: 'eval', note: '6시수까지\n감점 없음', items: [
+    { label: '출석', value: 5 },
+  ] },
 ]} />
-
-| 항목 | 비중 |
-| --- | --- |
-| <span class="aas-grade-chart-swatch" style="display:inline-block;margin-right:0.5em;background:var(--aas-role-model)" />중간고사 | 20% |
-| <span class="aas-grade-chart-swatch" style="display:inline-block;margin-right:0.5em;background:var(--aas-role-eval)" />기말고사 | 35% |
-| <span class="aas-grade-chart-swatch" style="display:inline-block;margin-right:0.5em;background:var(--aas-role-trace)" />과제1 | 5% |
-| <span class="aas-grade-chart-swatch" style="display:inline-block;margin-right:0.5em;background:var(--aas-role-source)" />과제2 | 5% |
-| <span class="aas-grade-chart-swatch" style="display:inline-block;margin-right:0.5em;background:var(--aas-role-tool)" />개인 프로젝트 | 30% |
-| <span class="aas-grade-chart-swatch" style="display:inline-block;margin-right:0.5em;background:var(--aas-role-guard)" />출석 | 5% |
-
-</div>
 
 </Slide>
 
@@ -104,12 +100,7 @@ import SemesterMap from '@components/SemesterMap.astro';
 ### 출석은 시수로 셉니다
 ::sub[월요일 7·8교시는 2시수, 수요일 8교시는 1시수입니다]
 
-| 한 학기 결석 | 감점 |
-| --- | --- |
-| **6시수까지** | 없음 |
-| 7시수 | 총점에서 0.25점 |
-| 8시수 | 총점에서 0.5점 |
-| 10시수 | 총점에서 1점 |
+<AbsenceScale free={6} step={0.25} shown={10} />
 
 <br/>
 

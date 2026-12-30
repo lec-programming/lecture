@@ -1,0 +1,133 @@
+/* 컴파일러 메시지 사전(MessageFinder)의 모양. 바깥 상자와 단추는 lockers.css의 것을 쓴다. */
+.ms-finder [hidden] {
+  display: none;
+}
+.ms-finder p {
+  margin: 0;
+  word-break: keep-all;
+}
+.ms-finder .ms-ask {
+  display: grid;
+  gap: 0.7em;
+  padding: 1em 1.1em;
+  border-bottom: 1px solid var(--aas-border);
+}
+.ms-finder label {
+  font-size: 0.95em;
+  word-break: keep-all;
+}
+.ms-finder textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.7em 0.9em;
+  border: 1px solid color-mix(in srgb, var(--aas-muted) 40%, transparent);
+  border-radius: 0.5em;
+  background: var(--aas-bg);
+  color: var(--aas-text);
+  font-family: var(--lk-mono);
+  font-size: 0.9em;
+  line-height: 1.5;
+  resize: vertical;
+}
+.ms-finder textarea:focus-visible {
+  outline: 2px solid var(--aas-accent);
+  outline-offset: 1px;
+}
+.ms-finder .ms-doing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+}
+.ms-finder .ms-doing p {
+  margin-left: 0.4em;
+  color: var(--aas-muted);
+  font-size: 0.9em;
+}
+.ms-finder .ms-group {
+  padding: 1.1em 1.1em 0.4em;
+  color: var(--aas-muted);
+  font-size: 0.9em;
+  font-weight: 600;
+}
+/* 글의 details가 받는 상자 모양을 없애고 줄로만 나눈다. */
+.ms-finder.aas-locker details {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--aas-border);
+  border-radius: 0;
+  background: none;
+}
+.ms-finder.aas-locker [data-ms-found] details:first-child {
+  border-top: 0;
+}
+.ms-finder summary {
+  display: grid;
+  gap: 0.2em;
+  margin: 0;
+  padding: 0.65em 1.1em;
+  color: var(--aas-text);
+  cursor: pointer;
+  list-style: none;
+}
+.ms-finder summary::-webkit-details-marker {
+  display: none;
+}
+.ms-finder summary:hover b,
+.ms-finder details[open] summary b {
+  color: var(--aas-accent);
+}
+.ms-finder summary:focus-visible {
+  outline: 2px solid var(--aas-accent);
+  outline-offset: -2px;
+}
+.ms-finder.aas-locker summary code {
+  color: var(--aas-muted);
+  font-size: 0.82em;
+  font-weight: 400;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ms-finder .ms-body {
+  display: grid;
+  gap: 0.8em;
+  padding: 0.2em 1.1em 1.1em;
+}
+.ms-finder .ms-codes {
+  display: grid;
+  gap: 0.8em;
+}
+.ms-finder .ms-codes > div {
+  min-width: 0;
+}
+.ms-finder .ms-codes span {
+  color: var(--aas-muted);
+  font-size: 0.85em;
+}
+.ms-finder.aas-locker pre {
+  margin: 0.25em 0 0;
+  padding: 0.7em 0;
+  border-radius: 0.5em;
+  background: #24292e;
+  color: #e1e4e8;
+  font-size: 0.88em;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+.ms-finder.aas-locker pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 0 1em;
+  white-space: pre;
+}
+.ms-finder.aas-locker pre code.is-changed {
+  background: rgb(255 183 77 / 18%) !important;
+}
+@container (min-width: 40em) {
+  .ms-finder .ms-codes {
+    grid-template-columns: 1fr 1fr;
+  }
+}

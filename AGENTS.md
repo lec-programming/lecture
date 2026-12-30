@@ -50,4 +50,14 @@ python3 scripts/check-bold-leaks.py site/dist
 git flow를 쓴다. `develop`에서 `feature/*`를 따고 한 커밋에는 한 가지 주제만 담는다.
 `main`에는 직접 커밋하지 않는다. 커밋 메시지 제목은 영어 명령형 한 줄
 
+**사이트는 GitHub Release를 발행할 때만 배포된다.** `main`에 push해도 바뀌지 않는다.
+
+1. `git flow release start vX.Y.Z`
+2. `CHANGELOG.md`와 `site/package.json`의 버전을 올리고 커밋한다.
+3. `git flow release finish vX.Y.Z` (`main`과 `develop`에 머지하고 태그를 단다)
+4. `git push origin main develop vX.Y.Z`
+5. `gh release create vX.Y.Z --verify-tag --title "…" --notes-file …`을 하면 배포가 시작된다.
+
+태그만 올리고 5번을 빠뜨리면 사이트가 바뀌지 않는다.
+
 **시험 문제, 과제 정답, 개인정보, 성적, 이전 PDF 원본은 커밋하지 않는다.**

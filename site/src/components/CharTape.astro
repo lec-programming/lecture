@@ -1,0 +1,106 @@
+---
+// 글자의 번호를 더하고 빼며 아스키 코드의 줄을 걷는 데모(주제 04).
+//
+//   <CharTape slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+import '../styles/play.css';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const steps = [
+  { code: 'c = c + 1;', by: 1 },
+  { code: 'c = c - 1;', by: -1 },
+  { code: "c = c - 'A' + 'a';", by: 32 },
+  { code: "c = c - 'a' + 'A';", by: -32 },
+];
+const starts = ['A', 'Z', 'g', '7'];
+---
+
+<div class:list={['aas-locker is-lab is-char', slide && 'is-slide']} data-char-tape>
+  <div class="lk-bar">
+    <div class="lk-ways">
+      {steps.map(({ code, by }) => <button type="button" class="lk-btn" data-pl-by={by} data-pl-do={code}><code>{code}</code></button>)}
+    </div>
+    <div class="lk-ways">
+      {starts.map((char) => <button type="button" class="lk-btn" data-pl-start={char} aria-label={`${char}에서 시작`}><code>'{char}'</code></button>)}
+    </div>
+  </div>
+  <div class="pl-body">
+    <div class="pl-cells is-tape" data-pl-cells aria-hidden="true"></div>
+    <pre class="pl-code" data-pl-code></pre>
+    <p class="pl-say" data-pl-say aria-live="polite"></p>
+  </div>
+</div>
+
+<style is:global>
+  .aas-locker .is-tape {
+    flex-wrap: nowrap;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .aas-locker .is-tape > * {
+    flex: none;
+    height: 3.4em;
+    line-height: 1.2;
+  }
+  .aas-locker .is-tape small {
+    font-size: 0.75em;
+    font-weight: 400;
+  }
+</style>
+
+<script>
+  /* 눈에 보이는 글자의 번호. 32는 빈칸이다. */
+  const first = 32;
+  const last = 126;
+  const kindOf = (code: number) =>
+    code >= 65 && code <= 90 ? '대문자' : code >= 97 && code <= 122 ? '소문자' : code >= 48 && code <= 57 ? '숫자 글자' : '기호';
+
+  function setup(root: HTMLElement) {
+    const moves = [...root.querySelectorAll<HTMLButtonElement>('[data-pl-by]')];
+    let code = 65;
+    let did = '';
+    const show = (at: number) => (at === 32 ? '빈칸' : String.fromCharCode(at));
+    function draw() {
+      const cells = [];
+      for (let at = code - 5; at <= code + 5; at += 1) {
+        const cell = document.createElement('span');
+        const no = document.createElement('small');
+        no.textContent = String(at);
+        const isShown = at >= first && at <= last;
+        cell.append(isShown ? show(at) : '', no);
+        cell.classList.toggle('is-on', at === code);
+        cell.style.visibility = isShown ? '' : 'hidden';
+        cells.push(cell);
+      }
+      root.querySelector('[data-pl-cells]')!.replaceChildren(...cells);
+      for (const move of moves) {
+        const by = Number(move.dataset.plBy);
+        move.disabled = by === 32 ? kindOf(code) !== '대문자' : by === -32 ? kindOf(code) !== '소문자' : code + by < first || code + by > last;
+      }
+      root.querySelector('[data-pl-code]')!.textContent = `${did || "char c = 'A';"}\nprintf("%c %d", c, c);  →  ${code === 32 ? ' ' : show(code)} ${code}`;
+      const kind = kindOf(code);
+      root.querySelector('[data-pl-say]')!.textContent =
+        kind === '기호' ? '글자 줄을 벗어나면 기호가 나옵니다. Z 다음은 a가 아닙니다' : kind === '숫자 글자' ? `글자 '${show(code)}'의 번호는 ${code}입니다. 수 ${show(code)}가 아닙니다` : `${kind}입니다. 같은 글자의 대문자와 소문자는 언제나 32 떨어져 있습니다`;
+    }
+    for (const move of moves) {
+      move.addEventListener('click', () => {
+        code += Number(move.dataset.plBy);
+        did = move.dataset.plDo!;
+        draw();
+      });
+    }
+    for (const start of root.querySelectorAll<HTMLElement>('[data-pl-start]')) {
+      start.addEventListener('click', () => {
+        code = start.dataset.plStart!.charCodeAt(0);
+        did = `char c = '${start.dataset.plStart}';`;
+        draw();
+      });
+    }
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>('[data-char-tape]').forEach(setup);
+</script>

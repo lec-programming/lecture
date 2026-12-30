@@ -1,0 +1,61 @@
+---
+// 사탕을 접시에 나누어 담으며 몫과 나머지를 보는 데모(주제 02).
+//
+//   <ShareLab slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+import '../styles/play.css';
+import DialRow from './DialRow.astro';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+---
+
+<div class:list={['aas-locker is-lab is-share', slide && 'is-slide']} data-share-lab>
+  <div class="lk-bar">
+    <DialRow dials={[{ id: 'candy', label: '사탕', min: 0, max: 20, value: 7 }, { id: 'people', label: '사람', min: 1, max: 6, value: 2 }]} />
+  </div>
+  <div class="pl-body">
+    <div class="pl-plates">
+      {[1, 2, 3, 4, 5, 6].map((no) => <div data-pl-plate><small>{no}번</small><span></span></div>)}
+      <div class="is-left" data-pl-left><small>남은 것</small><span></span></div>
+    </div>
+    <pre class="pl-code" data-pl-code></pre>
+    <p class="pl-say" data-pl-say aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+  import { setupDials } from './dials';
+  import { josa } from './josa';
+
+  function setup(root: HTMLElement) {
+    const plates = [...root.querySelectorAll<HTMLElement>('[data-pl-plate]')];
+    const left = root.querySelector('[data-pl-left] span')!;
+    const fill = (box: Element, count: number) => box.replaceChildren(...Array.from({ length: count }, () => document.createElement('i')));
+    const strong = (text: string) => {
+      const b = document.createElement('b');
+      b.textContent = text;
+      return b;
+    };
+    const dials = setupDials(root, draw);
+    function draw() {
+      const candy = dials.candy.value;
+      const people = dials.people.value;
+      const each = Math.floor(candy / people);
+      const rest = candy % people;
+      plates.forEach((plate, i) => {
+        plate.classList.toggle('is-off', i >= people);
+        fill(plate.querySelector('span')!, i < people ? each : 0);
+      });
+      fill(left, rest);
+      root.querySelector('[data-pl-code]')!.replaceChildren(`${candy} / ${people}  →  `, strong(String(each)), `     ${candy} % ${people}  →  `, strong(String(rest)));
+      root.querySelector('[data-pl-say]')!.textContent =
+        rest === 0 ? `딱 나누어떨어집니다. ${candy}${josa(candy, '은', '는')} ${people}의 배수입니다` : each === 0 ? '한 사람에 하나씩도 줄 수 없어 몫이 0입니다. 사탕은 모두 남습니다' : `남은 ${rest}개를 쪼개지 않습니다. ${people}명에 ${each}개씩, 그리고 ${rest}개: ${people} * ${each} + ${rest} = ${candy}`;
+    }
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>('[data-share-lab]').forEach(setup);
+</script>

@@ -1,0 +1,71 @@
+---
+// for의 처음 값, 비교, 끝 값, 걸음을 바꾸며 몇 번 도는지 보는 데모(주제 03).
+//
+//   <LoopCount slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+import '../styles/play.css';
+import DialRow from './DialRow.astro';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const last = 13;
+---
+
+<div class:list={['aas-locker is-lab is-count', slide && 'is-slide']} data-loop-count>
+  <div class="lk-bar">
+    <DialRow dials={[{ id: 'from', label: '처음', min: 0, max: 5, value: 0 }, { id: 'to', label: '끝', min: 1, max: 10, value: 5 }, { id: 'step', label: '걸음', min: 1, max: 3, value: 1 }]} />
+    <div class="lk-ways">
+      <button type="button" class="lk-btn" data-pl-sign="<" aria-pressed="true"><code>&lt;</code></button>
+      <button type="button" class="lk-btn" data-pl-sign="<=" aria-pressed="false"><code>&lt;=</code></button>
+    </div>
+  </div>
+  <div class="pl-body">
+    <pre class="pl-code" data-pl-code></pre>
+    <div class="pl-cells" aria-hidden="true">{Array.from({ length: last + 1 }, (_, i) => <span data-pl-cell>{i}</span>)}</div>
+    <p class="pl-say" data-pl-say aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+  import { setupDials } from './dials';
+  import { josa } from './josa';
+
+  function setup(root: HTMLElement) {
+    const cells = [...root.querySelectorAll<HTMLElement>('[data-pl-cell]')];
+    const signs = [...root.querySelectorAll<HTMLButtonElement>('[data-pl-sign]')];
+    let sign = '<';
+    const dials = setupDials(root, draw);
+    function draw() {
+      const from = dials.from.value;
+      const to = dials.to.value;
+      const step = dials.step.value;
+      const seen: number[] = [];
+      let i = from;
+      for (; sign === '<' ? i < to : i <= to; i += step) seen.push(i);
+      cells.forEach((cell, no) => {
+        cell.classList.toggle('is-on', seen.includes(no));
+        cell.classList.toggle('is-stop', no === i);
+      });
+      for (const button of signs) button.setAttribute('aria-pressed', String(button.dataset.plSign === sign));
+      const grow = step === 1 ? 'i++' : `i += ${step}`;
+      root.querySelector('[data-pl-code]')!.textContent = `for (int i = ${from}; i ${sign} ${to}; ${grow})`;
+      const count = document.createElement('b');
+      count.textContent = `${seen.length}번`;
+      root.querySelector('[data-pl-say]')!.replaceChildren(
+        count,
+        seen.length ? ` 돕니다. i가 ${i}${josa(i, '이', '가')} 되면 ${i} ${sign} ${to}${josa(to, '이', '가')} 거짓이라 멈춥니다` : ` 돕니다. 처음부터 ${i} ${sign} ${to}${josa(to, '이', '가')} 거짓이라 한 번도 하지 않습니다`,
+      );
+    }
+    for (const button of signs) {
+      button.addEventListener('click', () => {
+        sign = button.dataset.plSign!;
+        draw();
+      });
+    }
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>('[data-loop-count]').forEach(setup);
+</script>

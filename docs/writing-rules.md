@@ -277,6 +277,9 @@ algorithm-lecture의 같은 문서에서 가져와 이 과정에 맞게 고쳤�
   - 한 줄에 들어가는 문장은 중간에서 나누지 않는다.
 
 - **슬라이드의 인용문(`>`)은 AI에게 하는 부탁에만 쓴다.** `code.css`가 “AI에게” 이름표를 붙인다.
+- 앞 주제의 데모는 `FormatLab`(출력 칸), `ShareLab`(사탕 나누기), `LoopCount`(루프 횟수), `CharTape`(번호 줄),
+  `SeatLab`(극장 좌석), `PaperCopy`(종이 베껴 주기)이고 모양은 `play.css`에 모여 있다. 수를 바꾸는 줄은 `DialRow`,
+  수 뒤의 조사는 `josa.ts`를 쓴다.
 - 실습의 데모는 `AskBuilder`(부탁 조각), `ChatOrAgent`(채팅과 에이전트), `PickQuiz`(하나씩 풀어 보는 문제),
   `CheckList`(점검표), `FlowLab`(브랜치에서 릴리스까지), `NextWord`(다음 낱말 고르기), `AgentLoop`(방 안의 모델),
   `DeskLab`(책상과 벽), `MinuteFilm`(1분 영상)이고 모양은 `labs.css`에 모여 있다.

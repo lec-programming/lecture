@@ -1,0 +1,209 @@
+/* 앞 주제의 눌러 보는 데모(ShareLab, FormatLab, LoopCount, SeatLab, CharTape, PaperCopy)의 모양.
+   바깥 상자와 단추는 lockers.css, 두 칸 배치와 여백은 labs.css의 것을 쓴다. */
+/* 다른 데모보다 담는 것이 적어 슬라이드에서 글자를 키운다. */
+.aas-locker.is-slide:is(.is-share, .is-format, .is-count, .is-char, .is-paper) {
+  font-size: clamp(0.85rem, min(1.8vw, 3vh), 2rem);
+}
+.aas-locker .pl-dials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 1.6em;
+}
+.aas-locker .pl-dial {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.aas-locker .pl-dial b {
+  min-width: 2.2em;
+  font-family: var(--lk-mono);
+  font-size: 1.1em;
+  text-align: center;
+}
+.aas-locker .pl-dial .lk-btn {
+  min-width: 2em;
+}
+.aas-locker .pl-body {
+  display: grid;
+  gap: 0.9em;
+  padding: 1em 1.1em 1.1em;
+}
+.aas-locker.aas-locker .pl-code {
+  margin: 0;
+  padding: 0.6em 1em;
+  border-radius: 0.5em;
+  background: #24292e;
+  color: #e1e4e8;
+  font-family: var(--lk-mono);
+  font-size: 1em;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+.aas-locker .pl-code b {
+  color: #ffb74d;
+}
+.aas-locker.is-lab .pl-say {
+  min-height: 1.5em;
+  word-break: keep-all;
+}
+.aas-locker .pl-say b {
+  color: var(--aas-accent);
+}
+.aas-locker .pl-say .is-wrong {
+  color: var(--aas-role-guard);
+}
+
+/* 한 칸씩 늘어선 상자 */
+.aas-locker .pl-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em;
+}
+.aas-locker .pl-cells > * {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 2.5em;
+  height: 2.5em;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--aas-muted) 60%, transparent);
+  border-radius: 0.3em;
+  background: var(--aas-bg);
+  color: inherit;
+  font-family: var(--lk-mono);
+  font-size: 1em;
+}
+.aas-locker .pl-cells .is-on {
+  border-color: var(--aas-role-trace);
+  background: color-mix(in srgb, var(--aas-role-trace) 24%, transparent);
+  font-weight: 700;
+}
+.aas-locker .pl-cells .is-here {
+  outline: 0.16em solid var(--aas-accent);
+  outline-offset: 0.08em;
+}
+.aas-locker .pl-cells .is-stop {
+  border-style: dashed;
+  border-color: var(--aas-role-guard);
+  color: var(--aas-role-guard);
+}
+
+/* ShareLab */
+.aas-locker .pl-plates {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) 1.3fr;
+  gap: 0.5em;
+}
+.aas-locker .pl-plates > div {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 7.4em;
+  padding: 0.4em 0.5em;
+  border: 1px solid color-mix(in srgb, var(--aas-muted) 60%, transparent);
+  border-radius: 0.5em;
+  background: var(--aas-bg);
+}
+.aas-locker .pl-plates > .is-off {
+  visibility: hidden;
+}
+.aas-locker .pl-plates > .is-left {
+  grid-column: 7;
+  border-style: dashed;
+  border-color: var(--aas-role-guard);
+}
+.aas-locker .pl-plates small {
+  font-family: inherit;
+}
+.aas-locker .pl-plates span {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 0.25em;
+}
+.aas-locker .pl-plates i {
+  width: 0.95em;
+  height: 0.95em;
+  border-radius: 50%;
+  background: var(--aas-role-trace);
+}
+.aas-locker .pl-plates .is-left i {
+  background: var(--aas-role-guard);
+}
+
+/* SeatLab */
+.aas-locker .pl-seats {
+  display: grid;
+  grid-template-columns: 3.2em repeat(4, 3em);
+  align-items: center;
+  gap: 0.35em;
+  justify-content: start;
+}
+.aas-locker .pl-seats small {
+  text-align: center;
+}
+.aas-locker .pl-seats .pl-cells {
+  display: contents;
+}
+.aas-locker .pl-seats button {
+  width: 3em;
+  height: 2.6em;
+  cursor: pointer;
+}
+
+/* PaperCopy */
+.aas-locker .pl-rooms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1em;
+}
+.aas-locker .pl-rooms > div {
+  min-height: 7em;
+  padding: 0.6em 0.9em 0.9em;
+  border: 1px solid var(--aas-role-model);
+  border-radius: 0.5em;
+  transition: opacity 0.2s;
+}
+.aas-locker .pl-rooms > div + div {
+  border-color: var(--aas-role-eval);
+}
+.aas-locker .pl-rooms > .is-gone {
+  border-style: dashed;
+  opacity: 0.35;
+}
+.aas-locker .pl-paper {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin-top: 0.7em;
+}
+.aas-locker .pl-paper b {
+  min-width: 2.6em;
+  padding: 0.35em 0.5em;
+  border: 1px solid var(--aas-text);
+  background: var(--aas-bg);
+  font-family: var(--lk-mono);
+  font-size: 1.25em;
+  text-align: center;
+}
+.aas-locker .pl-paper b.is-new {
+  background: color-mix(in srgb, var(--aas-role-trace) 24%, transparent);
+}
+@container (max-width: 40em) {
+  .aas-locker .pl-plates {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .aas-locker .pl-plates > .is-off {
+    display: none;
+  }
+  .aas-locker .pl-plates > .is-left {
+    grid-column: 1 / -1;
+    min-height: 4em;
+  }
+  .aas-locker .pl-cells > * {
+    width: 2.1em;
+  }
+  .aas-locker .pl-rooms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

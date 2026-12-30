@@ -1,6 +1,6 @@
 ---
 // 카드 사이의 화살표. 위에는 하는 일(label), 아래에는 명령(code)이나
-// 짧은 조건(chip)을 적는다. Flow 안에서 쓴다.
+// 짧은 조건(chip)을 적는다. label이 비어도 자리는 남겨 옆 화살표와 높이를 맞춘다. Flow 안에서 쓴다.
 interface Props {
   label: string;
   code?: string;
@@ -10,7 +10,7 @@ const { label, code, chip } = Astro.props;
 ---
 
 <div class="step">
-  <b>{label}</b>
+  <b>{label || '\u00a0'}</b>
   <span class="arrow"></span>
   {code && <code>{code}</code>}
   {chip && <span class="chip">{chip}</span>}

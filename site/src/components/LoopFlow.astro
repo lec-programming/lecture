@@ -1,0 +1,99 @@
+---
+// 루프가 도는 모습. 카드가 차례로 이어지고, 아래 선이 앞의 카드로 되돌아간다.
+//
+//   <LoopFlow
+//     cards={[
+//       { title: '조건', tone: 'model', code: ['n > 0'], name: '더 할까', note: '거짓이면 나갑니다' },
+//       { title: '할 일', tone: 'eval', code: ['printf(…);', 'n--;'], name: '한 번 실행' },
+//     ]}
+//     arrows={['참']} back={{ from: 1, to: 0, label: '조건을 다시 묻습니다' }} />
+//
+// back의 from과 to는 카드 번호(0부터)다.
+import Flow from './Flow.astro';
+import FlowArrow from './FlowArrow.astro';
+import FlowCard from './FlowCard.astro';
+
+interface Props {
+  cards: { title: string; tone: string; code: string[]; name?: string; note?: string }[];
+  arrows: string[];
+  back: { from: number; to: number; label: string };
+  slide?: boolean;
+}
+const { cards, arrows, back, slide = false } = Astro.props;
+const most = Math.max(...cards.map((card) => card.code.length));
+/* Flow의 배치와 같은 셈이다. 화살표 7em과 양옆 틈 0.9em을 빼고 카드가 나눠 갖는다. */
+const between = 8.8;
+const n = cards.length;
+const card = `((100% - ${(n - 1) * between}em) / ${n})`;
+const left = `calc(${back.to} * (${card} + ${between}em) + ${card} / 2)`;
+const width = `calc(${back.from - back.to} * (${card} + ${between}em))`;
+---
+
+<Flow slide={slide} height={`${4.8 + most * 2}em`}>
+  {cards.map((item, i) => (
+    <>
+      <FlowCard tone={item.tone} title={item.title} name={item.name} note={item.note} mono monoTitle={false} center>
+        {item.code.map((line) => <span class="line">{line}</span>)}
+      </FlowCard>
+      {i < n - 1 && <FlowArrow label={arrows[i]} />}
+    </>
+  ))}
+  <div slot="below" class="back" style={`--left:${left};--width:${width}`}><b>{back.label}</b></div>
+</Flow>
+
+<style>
+  .line {
+    font-size: 1.15em;
+    white-space: pre;
+    letter-spacing: 0;
+  }
+  .back {
+    position: relative;
+    height: 2.4em;
+    margin: 0.7em 0 0.8em var(--left);
+    width: var(--width);
+    border: solid var(--aas-role-trace);
+    border-width: 0 0.2em 0.2em;
+    border-radius: 0 0 0.8em 0.8em;
+    text-align: center;
+  }
+  .back::before {
+    content: '';
+    position: absolute;
+    left: -0.42em;
+    top: -0.1em;
+    width: 0.65em;
+    height: 0.65em;
+    border: solid var(--aas-role-trace);
+    border-width: 0.2em 0 0 0.2em;
+    transform: rotate(45deg);
+  }
+  .back b {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    padding: 0 0.7em;
+    transform: translate(-50%, 55%);
+    background: var(--aas-bg);
+    white-space: nowrap;
+  }
+  @container (max-width: 640px) {
+    .back {
+      width: auto;
+      height: auto;
+      margin: 0.6em 0 0;
+      border: 0;
+    }
+    .back::before {
+      display: none;
+    }
+    .back b {
+      position: static;
+      transform: none;
+    }
+    .back b::before {
+      content: '↑ ';
+      color: var(--aas-role-trace);
+    }
+  }
+</style>

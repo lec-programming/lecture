@@ -2,7 +2,7 @@ import { buildTree, type Category } from 'stack-site-builder/lib/category-tree';
 
 /**
  * `courses` 컬렉션의 분류 체계. C 주제 9개와 실습 4개를 성격별로 묶는다.
- * 주차(진도)와는 다른 축이다. 대응표는 docs/course-plan.md 참고
+ * 주차(진도)와는 다른 축이다. 대응표는 docs/topics.md 참고
  */
 export const courseCategories: Category[] = [
   {

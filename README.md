@@ -18,7 +18,7 @@ make dev
 ```plaintext
 .
 ├── site/      # 강의 사이트 (교안, 슬라이드, 안내 글, 용어집)
-├── docs/      # 수업계획서, 운영 계획, 과제 명세, 작성 규칙
+├── docs/      # 수업계획서, 주제 목록, 작성 규칙
 ├── scripts/   # 스타일 검사, 실행 기록 추출
 ├── Makefile
 └── docker-compose.yml
@@ -26,8 +26,7 @@ make dev
 
 | 문서 | 내용 |
 | --- | --- |
-| [docs/course-plan.md](docs/course-plan.md) | 진도표, 시험 범위, 프로젝트, 주제 목록 |
-| [docs/assignments.md](docs/assignments.md) | 과제 명세 |
+| [docs/topics.md](docs/topics.md) | 주제 번호와 슬러그 |
 | [docs/syllabus.md](docs/syllabus.md) | 학교에 등록한 수업계획서 |
 | [docs/source-materials.md](docs/source-materials.md) | 이전 슬라이드와 새 주제의 대응 |
 | [docs/writing-rules.md](docs/writing-rules.md) | 글과 슬라이드 작성 규칙 |

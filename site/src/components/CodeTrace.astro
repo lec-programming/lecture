@@ -10,6 +10,12 @@
 //   <CodeTrace trace={trace} slide />   슬라이드 (크게)
 //   <CodeTrace trace={trace} table={{ line: 6, at: ['n'], out: true }} />
 //       루프면 아래에 표를 붙인다. 쓰는 법은 LoopTable.astro에 있다.
+//   <CodeTrace trace={trace} slide table={…}>
+//
+//   결론 한두 문장
+//
+//   </CodeTrace>
+//       끝까지 실행하면 표 옆에(표가 없거나 화면이 좁으면 아래에) 결론이 나타난다.
 //
 // 루프의 머리는 줄 전체가 아니라 부분을 짚는다. while은 조건, for는 시작, 조건, 다음으로(i++)다.
 // 나누는 일은 loopSteps.ts가 한다.
@@ -37,6 +43,7 @@ const file = trace.file.split('/').slice(-2).join('/');
 const source = `https://github.com/lec-programming/programming-code/blob/main/${trace.file}`;
 const { steps } = splitLoops(trace);
 const data = JSON.stringify(steps);
+const hasEnd = Astro.slots.has('default');
 const hasParts = steps.some((step) => step.part);
 // 슬라이드 한 장에 들어가는 것은 16줄쯤이다. 더 길면 코드 글자를 그만큼 줄인다.
 // 표를 붙이면 줄 간격을 좁혀 18.5줄쯤이 되고, 거기서 표의 줄만큼 덜어 낸다.
@@ -73,7 +80,12 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
       )}
     </div>
   </div>
-  {table && <LoopTable trace={trace} table={table} inside />}
+  {(table || hasEnd) && (
+    <div class="ct-foot">
+      {table && <LoopTable trace={trace} table={table} inside />}
+      {hasEnd && <div class="ct-end" data-ct-end><slot /></div>}
+    </div>
+  )}
 </div>
 
 <script>
@@ -126,6 +138,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     const pre = root.querySelector<HTMLElement>('.ct-code pre')!;
     const vars = root.querySelector<HTMLElement>('[data-ct-vars]');
     const out = root.querySelector<HTMLElement>('[data-ct-out]');
+    const end = root.querySelector<HTMLElement>('[data-ct-end]');
     const count = root.querySelector<HTMLElement>('[data-ct-count]')!;
     const button = (name: string) =>
       root.querySelector<HTMLButtonElement>(`[data-ct-act="${name}"]`)!;
@@ -204,6 +217,8 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
         if (at < 0) board.scrollLeft = 0;
         else if (right > edge) board.scrollLeft += right - edge + 8;
       }
+      /* 결론은 자리만 잡아 두었다가 끝까지 실행하면 보인다. */
+      end?.classList.toggle('is-later', at < steps.length - 1);
       button('reset').disabled = at < 0;
       button('back').disabled = at < 0;
       button('next').disabled = at >= steps.length - 1;
@@ -487,6 +502,34 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   .aas-code-trace.is-slide.has-table .ct-out {
     padding-block: 0.35em;
     line-height: 1.4;
+  }
+  .aas-code-trace .ct-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    border-top: 1px solid var(--aas-border);
+  }
+  .aas-code-trace .ct-foot .aas-loop-table.is-inside {
+    min-width: 0;
+    max-width: 100%;
+    border-top: 0;
+  }
+  .aas-code-trace .ct-end {
+    flex: 1 1 20em;
+    min-width: 0;
+    padding: 0.7em 1.4em;
+  }
+  .aas-code-trace .ct-end.is-later {
+    visibility: hidden;
+  }
+  .aas-code-trace .ct-end.ct-end :is(p, strong, code) {
+    font-size: 1em;
+  }
+  .aas-code-trace .ct-end.ct-end p {
+    margin: 0;
+    color: var(--aas-text);
+    font-size: 1.1em;
+    line-height: 1.7;
   }
   @media (max-width: 720px) {
     .aas-code-trace .ct-body {

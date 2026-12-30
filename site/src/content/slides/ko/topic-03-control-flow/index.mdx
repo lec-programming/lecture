@@ -790,7 +790,12 @@ for (int i = 0; i < 10; i += 2)
 ### break는 어디까지 나갈까요
 ::sub[루프가 둘인데 break는 하나입니다]
 
-<CodeTrace trace={breakNestedTrace} slide table={{ line: 5, at: ['i', 'j'] }} />
+<CodeTrace trace={breakNestedTrace} slide table={{ line: 5, at: ['i', 'j'] }}>
+
+`break`는 **자기를 감싼 가장 안쪽 루프 하나만** 끝냅니다.  
+바깥쪽 루프는 `i++`로 가서 계속 돕니다.
+
+</CodeTrace>
 
 </Slide>
 

@@ -9,6 +9,7 @@ toc_open: false
 ---
 
 import Slide from 'stack-site-builder/components/Slide.astro';
+import AsciiTable from '@components/AsciiTable.astro';
 import Cells from '@components/Cells.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
@@ -461,8 +462,8 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2
 
 <Slide class="compact">
 
-### 글자마다 번호가 있습니다
-::sub[아스키 코드(ASCII)라고 합니다]
+### 아스키 코드(ASCII)
+::sub[글자마다 정해진 번호가 있습니다]
 
 <Flow slide height="9em">
   <FlowCard tone="model" title="대문자" name="65부터" note="A부터 Z까지 이어집니다">
@@ -480,6 +481,18 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2
 
 번호를 외울 필요는 없습니다.  
 코드에는 65 대신 `'A'`라고 씁니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 아스키 코드 표
+::sub[화면에 보이는 글자는 32번부터 126번까지입니다]
+
+<AsciiTable slide />
+
+0번부터 31번까지는 보이지 않는 글자입니다.  
+`'\n'`은 10번입니다.
 
 </Slide>
 
@@ -547,8 +560,8 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2
 
 <CodeTrace trace={upperOtherTrace} slide>
 
-바꿔도 되는 글자인지 **먼저 확인**합니다.  
-범위는 `'a' <= letter && letter <= 'z'`로 묻습니다.
+`'7'`은 55번이라 `'a'`(97번)와 `'z'`(122번) 사이에 없습니다.  
+바꿔도 되는 글자인지 **먼저 확인**합니다.
 
 </CodeTrace>
 

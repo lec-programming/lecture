@@ -9,6 +9,7 @@ hours: "5:00"
 slides: ["topic-04-types-arrays"]
 ---
 
+import AsciiTable from '@components/AsciiTable.astro';
 import Cells from '@components/Cells.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
@@ -183,6 +184,10 @@ C만의 문제가 아닙니다. CPU 칩이 실수를 이렇게 처리합니다. 
 | 빈칸 | 32 | |
 | `'\n'` | 10 | |
 
+화면에 보이는 글자는 32번부터 126번까지입니다. 0번부터 31번까지는 줄바꿈처럼 보이지 않는 글자입니다.
+
+<AsciiTable />
+
 번호를 외울 필요는 없습니다. 코드에는 65 대신 `'A'`라고 씁니다. 번호가 이어져 있어서 루프로 셀 수도
 있습니다.
 
@@ -205,7 +210,8 @@ C만의 문제가 아닙니다. CPU 칩이 실수를 이렇게 처리합니다. 
   { title: 'b를 넣으면', tone: 'tool', name: 'B', note: 'A에서 한 칸 뒤입니다', steps: ["['b' - 'a'] + 'A'", "[1 + 'A']", '66'] },
 ]} />
 
-소문자가 아닌 글자를 바꾸면 엉뚱한 글자가 되므로 먼저 확인합니다.
+소문자가 아닌 글자를 바꾸면 엉뚱한 글자가 되므로 먼저 확인합니다. `'7'`은 55번이라 `'a'`(97번)와
+`'z'`(122번) 사이에 없습니다.
 
 작은따옴표 자리에 큰따옴표를 쓰면 컴파일되지 않습니다. 큰따옴표는 글자가 여럿 이어진 문자열입니다.
 

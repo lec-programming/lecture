@@ -10,6 +10,7 @@ slides: ["topic-06-pointers"]
 ---
 
 import CodeTrace from '@components/CodeTrace.astro';
+import LockerDemo from '@components/LockerDemo.astro';
 import addOneTrace from '@aas-data/traces/topic-06-pointers/addOne.json';
 import addressTrace from '@aas-data/traces/topic-06-pointers/address.json';
 import arrayAddressTrace from '@aas-data/traces/topic-06-pointers/arrayAddress.json';
@@ -129,6 +130,11 @@ warning: format ‘%d’ expects argument of type ‘int *’, but argument 2 ha
 | 번호를 쪽지에 적기 | `int* p = &age;` | 그 주소를 담아 둡니다 |
 | 그 번호의 사물함을 열어 읽기 | `*p` | 따라가서 값을 봅니다 |
 | 열어서 종이를 고치기 | `*p = 21;` | 따라가서 값을 바꿉니다 |
+
+아래에서 직접 눌러 봅시다. 번호표를 누르면 쪽지에 번호가 적히고, 쪽지를 누르면 그 번호의 사물함이 열립니다. 한 일은 C 코드로
+쌓입니다. `p = &height;` 다음에 `*p = 180;`을 누르면 어느 종이가 바뀔까요?
+
+<LockerDemo />
 
 이름이 비슷한 다섯 가지를 한꺼번에 출력해 봅시다. 어느 것이 서로 같을까요?
 

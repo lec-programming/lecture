@@ -14,6 +14,7 @@ import CodeTrace from '@components/CodeTrace.astro';
 import Flow from '@components/Flow.astro';
 import FlowArrow from '@components/FlowArrow.astro';
 import FlowCard from '@components/FlowCard.astro';
+import LockerDemo from '@components/LockerDemo.astro';
 import LoopTable from '@components/LoopTable.astro';
 import addOneTrace from '@aas-data/traces/topic-06-pointers/addOne.json';
 import addressTrace from '@aas-data/traces/topic-06-pointers/address.json';
@@ -437,6 +438,15 @@ int* p = &age;
 <br/>
 
 - 헷갈리면 `&`는 **번호 보기**, `*`는 **그 번호의 사물함 열기**로 읽어 봅니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 사물함을 직접 열어 봅시다
+::sub[`p = &height;` 다음에 `*p = 180;`이면 어느 종이가 바뀔까요?]
+
+<LockerDemo slide />
 
 </Slide>
 

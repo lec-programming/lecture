@@ -274,7 +274,7 @@ if (age >= 65);
 ## 루프: for \{#for}
 
 몇 번 할지 알 때는 `for`가 읽기 쉽습니다. 세는 변수를 만들고, 확인하고, 늘리는 일이 한
-줄에 모입니다.
+줄에 모입니다. 한 줄이지만 한꺼번에 실행되지 않습니다. 어느 부분이 언제 실행되는지 보세요.
 
 <CodeTrace trace={countTrace} table={{ line: 4, at: ['i'], out: true }} />
 
@@ -283,7 +283,7 @@ if (age >= 65);
     { title: '시작', tone: 'tool', code: ['int i = 1'], name: '맨 처음 한 번', note: '세는 변수' },
     { title: '조건', tone: 'model', code: ['i <= 5'], name: '매번 묻기', note: '거짓이면 끝' },
     { title: '할 일', tone: 'eval', code: ['printf(…);'], name: '중괄호 안', note: '참일 때만' },
-    { title: '다음', tone: 'guard', code: ['i++'], name: '끝날 때마다', note: '할 일 다음' },
+    { title: '다음으로', tone: 'guard', code: ['i++'], name: '끝날 때마다', note: '할 일 다음' },
   ]}
   arrows={['', '참', '']}
   back={{ from: 3, to: 1, label: '조건을 다시 묻습니다' }} />

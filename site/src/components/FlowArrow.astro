@@ -1,0 +1,82 @@
+---
+// 카드 사이의 화살표. 위에는 하는 일(label), 아래에는 명령(code)이나
+// 짧은 조건(chip)을 적는다. Flow 안에서 쓴다.
+interface Props {
+  label: string;
+  code?: string;
+  chip?: string;
+}
+const { label, code, chip } = Astro.props;
+---
+
+<div class="step">
+  <b>{label}</b>
+  <span class="arrow"></span>
+  {code && <code>{code}</code>}
+  {chip && <span class="chip">{chip}</span>}
+</div>
+
+<style>
+  /* 화살표가 카드 높이의 가운데에 오도록 카드와 같은 높이를 쓴다. */
+  .step {
+    flex: 0 0 7em;
+    height: var(--flow-h);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55em;
+  }
+  .step b {
+    font-size: 1.1em;
+  }
+  .step code,
+  .step .chip {
+    padding: 0.15em 0.5em;
+    border: 0;
+    border-radius: 0.4em;
+    background: var(--aas-tint);
+    color: var(--aas-text);
+    font-size: 0.88em;
+    white-space: nowrap;
+  }
+  .step code {
+    font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
+  }
+  .arrow {
+    position: relative;
+    width: 100%;
+    height: 0.2em;
+    border-radius: 1em;
+    background: var(--aas-role-trace);
+  }
+  .arrow::after {
+    content: '';
+    position: absolute;
+    right: -0.1em;
+    top: 50%;
+    width: 0.65em;
+    height: 0.65em;
+    border: solid var(--aas-role-trace);
+    border-width: 0.2em 0.2em 0 0;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  @container (max-width: 640px) {
+    .step {
+      flex: none;
+      height: auto;
+      flex-direction: row;
+      padding: 0.5em 0;
+    }
+    .arrow {
+      width: 0.2em;
+      height: 2.4em;
+    }
+    .arrow::after {
+      right: 50%;
+      top: auto;
+      bottom: 0;
+      transform: translateX(50%) rotate(135deg);
+    }
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+// 그림의 바깥 틀. 카드(FlowCard)와 화살표(FlowArrow)를 가로로 늘어놓고, 좁은 화면에서는
+// 위에서 아래로 놓는다. 교안과 슬라이드의 그림은 이 셋으로 그려 모양을 맞춘다.
+//
+//   <Flow slide height="9em">
+//     <FlowCard tone="model" title="hello.c" name="소스 코드" note="사람이 쓰는 글" mono>…</FlowCard>
+//     <FlowArrow label="컴파일" code="gcc" />
+//     <FlowCard tone="guard" title="시험" rows={[{ text: '중간고사', value: '20%' }]} />
+//   </Flow>
+//
+// height: 카드 높이. 화살표가 카드 가운데에 오도록 함께 쓴다.
+// label: 그림 전체를 한 문장으로 읽어 줄 때만 넣는다. 넣으면 안쪽 글자는 읽지 않는다.
+// 안쪽 치수는 모두 루트의 font-size에 대한 em이다.
+interface Props {
+  slide?: boolean;
+  height?: string;
+  label?: string;
+}
+const { slide = false, height = '14.2em', label } = Astro.props;
+---
+
+<div
+  class:list={['flow-figure', slide && 'is-slide']}
+  style={`--flow-h:${height}`}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+>
+  <div class="flow" aria-hidden={label ? 'true' : undefined}>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .flow-figure {
+    font-size: 0.86rem;
+    margin: 1.8rem 0;
+    container-type: inline-size;
+  }
+  .flow-figure.is-slide {
+    font-size: clamp(0.8rem, min(1.42vw, 2.5vh), 1.7rem);
+    margin: 6vh 0 0;
+  }
+  .flow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.9em;
+  }
+  @container (max-width: 640px) {
+    .flow {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>

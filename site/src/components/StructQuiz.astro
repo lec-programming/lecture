@@ -1,0 +1,185 @@
+---
+// 구조체 배열을 표로 놓고 칸마다 C로 어떻게 쓰는지 보는 데모(주제 08). 칸을 누르면 배열로 쓴 식과
+// 포인터 p로 쓴 식이 나온다. '문제 풀기'에서는 반대로 식을 보고 칸을 찾는다.
+//
+//   <StructQuiz slide />
+//
+// 값은 party.c와 같다.
+import '../styles/lockers.css';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const members = ['name', 'hp', 'attack'];
+const party = [
+  ['slime', '30', '5'],
+  ['bat', '12', '3'],
+  ['wolf', '45', '9'],
+];
+---
+
+<div class:list={['aas-locker', 'is-quiz', slide && 'is-slide']} data-struct-quiz>
+  <div class="lk-bar">
+    <div class="lk-ways" role="group" aria-label="하는 방법">
+      <button type="button" class="lk-btn" data-lk-mode="look" aria-pressed="true">둘러보기</button>
+      <button type="button" class="lk-btn" data-lk-mode="quiz" aria-pressed="false">문제 풀기</button>
+    </div>
+    <div class="lk-controls">
+      <span>쪽지 <code>p</code> 옮기기</span>
+      <button type="button" class="lk-btn is-code" data-lk-p="-1">p--;</button>
+      <button type="button" class="lk-btn is-code" data-lk-p="1">p++;</button>
+    </div>
+  </div>
+  <div class="lk-body">
+    <div class="lk-cards">
+      <div class="lk-head"><code>party</code>{members.map((m) => <code>{m}</code>)}</div>
+      {party.map((card, i) => (
+        <div class="lk-card" data-lk-card>
+          <span class="lk-here" data-lk-here><code>p</code> →</span>
+          <button type="button" class="lk-no" data-lk-cell={`${i}`} aria-label={`${i}번 카드 전체`}>{i}</button>
+          {card.map((value, k) => (
+            <button type="button" data-lk-cell={`${i}.${members[k]}`}>{value}</button>
+          ))}
+        </div>
+      ))}
+      <p>번호를 누르면 카드 한 장, 칸을 누르면 멤버 하나입니다</p>
+    </div>
+    <dl class="lk-forms" data-lk-forms></dl>
+  </div>
+  <div class="lk-say" aria-live="polite"><b data-lk-say></b><span data-lk-mean></span></div>
+</div>
+
+<script>
+  const GOAL = 5;
+
+  function setup(root: HTMLElement) {
+    const get = (name: string) => root.querySelector<HTMLElement>(`[data-lk-${name}]`)!;
+    const cells = [...root.querySelectorAll<HTMLElement>('[data-lk-cell]')];
+    const here = [...root.querySelectorAll<HTMLElement>('[data-lk-here]')];
+    const modes = [...root.querySelectorAll<HTMLElement>('[data-lk-mode]')];
+    const valueOf = (key: string) => cells.find((c) => c.dataset.lkCell === key)!.textContent!;
+
+    let mode = 'look';
+    let p = 0;
+    let picked = '1.hp';
+    let answer = '';
+    let asked = '';
+    let solved = 0;
+    let wrong = '';
+    let isDone = false;
+
+    const say = (text: string, mean: string) => {
+      get('say').textContent = text;
+      get('mean').textContent = mean;
+    };
+    const sign = (by: number) => (by < 0 ? `p - ${-by}` : `p + ${by}`);
+
+    /* 칸 하나를 C로 쓰는 방법들. 앞의 것이 배열, 뒤의 것이 포인터 p로 쓴 것이다. */
+    function forms(key: string): string[][] {
+      const [row, member] = key.split('.');
+      const i = Number(row);
+      const by = i - p;
+      if (!member) return [[`party[${i}]`], by === 0 ? ['*p', 'p[0]'] : [`*(${sign(by)})`, `p[${by}]`]];
+      return [[`party[${i}].${member}`], by === 0 ? [`p->${member}`, `(*p).${member}`] : [`(${sign(by)})->${member}`, `p[${by}].${member}`]];
+    }
+
+    function ask() {
+      const keys = cells.map((c) => c.dataset.lkCell!).filter((key) => key !== answer && key.includes('.'));
+      answer = keys[Math.floor(Math.random() * keys.length)];
+      const all = forms(answer).flat();
+      asked = all[Math.floor(Math.random() * all.length)];
+      wrong = '';
+      isDone = false;
+    }
+
+    function row(title: string, codes: string[]) {
+      const dt = document.createElement('dt');
+      dt.textContent = title;
+      const dd = document.createElement('dd');
+      dd.append(
+        ...codes.map((text) => {
+          const code = document.createElement('code');
+          code.textContent = text;
+          return code;
+        }),
+      );
+      return [dt, dd];
+    }
+
+    function draw() {
+      const isQuiz = mode === 'quiz';
+      modes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lkMode === mode)));
+      here.forEach((el, i) => el.classList.toggle('is-off', i !== p));
+      for (const cell of cells) {
+        const key = cell.dataset.lkCell!;
+        const isOn = isQuiz ? isDone && key === answer : key === picked || (!picked.includes('.') && key.startsWith(`${picked}.`));
+        cell.classList.toggle('is-on', isOn);
+        cell.classList.toggle('is-wrong', isQuiz && key === wrong);
+      }
+      root.querySelectorAll<HTMLButtonElement>('[data-lk-p]').forEach((b) => {
+        const to = p + Number(b.dataset.lkP);
+        b.disabled = to < 0 || to >= here.length || (isQuiz && !isDone);
+      });
+      const list = get('forms');
+      if (isQuiz) {
+        list.replaceChildren(...row('이 식은 어느 칸인가요?', [asked]), ...row('맞힌 문제', [`${solved} / ${GOAL}`]));
+        list.classList.add('is-asking');
+        return;
+      }
+      list.classList.remove('is-asking');
+      const [array, pointer] = forms(picked);
+      const [i, member] = picked.split('.');
+      const type = !member ? 'struct Monster' : member === 'name' ? 'char [8]' : 'int';
+      list.replaceChildren(...row('배열로', array), ...row('쪽지 p로', pointer), ...row('타입', [type]));
+      if (member) say(`${i}번 카드의 ${member} 칸이고, 값은 ${valueOf(picked)}입니다`, p === Number(i) ? 'p가 이 카드를 가리키므로 화살표를 바로 씁니다' : 'p에서 몇 장 떨어졌는지 세고 나서 멤버를 고릅니다');
+      else say(`${i}번 카드 한 장 전체입니다`, '다른 카드에 통째로 넣거나 함수에 넘길 수 있습니다');
+    }
+
+    function choose(key: string) {
+      if (mode === 'look') {
+        picked = key;
+      } else if (isDone) {
+        ask();
+        say('식을 읽고 칸을 누릅니다', `쪽지 p는 ${p}번 카드를 가리킵니다`);
+      } else if (key === answer) {
+        solved++;
+        isDone = true;
+        wrong = '';
+        const isLast = solved >= GOAL;
+        say(isLast ? '다섯 문제를 모두 맞혔습니다' : '맞았습니다', `${asked}의 값은 ${valueOf(answer)}입니다. 아무 칸이나 누르면 다음 문제입니다`);
+        if (isLast) solved = 0;
+      } else {
+        wrong = key;
+        const [i, member] = answer.split('.');
+        const [row] = key.split('.');
+        const isPointer = asked.includes('p[') || asked.includes('p ') || asked.includes('p-') || asked.includes('*p');
+        say('다시 봅시다', row === i ? `카드는 맞습니다. ${member} 칸을 찾습니다` : isPointer && !asked.startsWith('party') ? `쪽지 p가 가리키는 ${p}번 카드부터 셉니다` : '대괄호 안의 번호가 카드의 번호입니다');
+      }
+      draw();
+    }
+
+    cells.forEach((cell) => cell.addEventListener('click', () => choose(cell.dataset.lkCell!)));
+    root.querySelectorAll<HTMLElement>('[data-lk-p]').forEach((b) =>
+      b.addEventListener('click', () => {
+        p += Number(b.dataset.lkP);
+        draw();
+      }),
+    );
+    modes.forEach((b) =>
+      b.addEventListener('click', () => {
+        mode = b.dataset.lkMode!;
+        if (mode === 'quiz') {
+          solved = 0;
+          p = 1;
+          ask();
+          say('식을 읽고 칸을 누릅니다', `쪽지 p는 ${p}번 카드를 가리킵니다`);
+        }
+        draw();
+      }),
+    );
+    draw();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-struct-quiz]').forEach(setup);
+</script>

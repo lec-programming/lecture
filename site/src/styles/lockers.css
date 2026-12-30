@@ -746,3 +746,190 @@
     transition: none;
   }
 }
+
+/* StructQuiz. 구조체 배열을 카드 세 줄로 놓고, 오른쪽에 C로 쓴 식을 보인다. */
+.aas-locker .lk-cards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 1em;
+}
+.aas-locker .lk-cards p {
+  margin: 0.3em 0 0;
+  color: var(--aas-muted);
+  font-size: 0.85em;
+}
+.aas-locker .lk-head,
+.aas-locker .lk-card {
+  display: grid;
+  grid-template-columns: 2.6em 3em repeat(3, 6em);
+  align-items: center;
+}
+.aas-locker .lk-head {
+  color: var(--aas-muted);
+  font-size: 0.9em;
+  grid-template-columns: 6.22em repeat(3, 6.667em);
+  text-align: center;
+}
+.aas-locker .lk-card button {
+  height: 2.5em;
+  margin-left: -1px;
+  border: 1px solid color-mix(in srgb, var(--aas-text) 45%, transparent);
+  background: #fff;
+  color: #2b2b31;
+  font-family: var(--lk-mono);
+  font-weight: 700;
+}
+.aas-locker .lk-card .lk-no {
+  border-radius: 0.4em 0 0 0.4em;
+  background: var(--aas-panel);
+  color: var(--aas-text);
+}
+.aas-locker .lk-card button:last-child {
+  border-radius: 0 0.4em 0.4em 0;
+}
+.aas-locker .lk-card button:hover {
+  background: color-mix(in srgb, var(--aas-accent) 14%, #fff);
+}
+.aas-locker .lk-card .is-on {
+  position: relative;
+  outline: 0.16em solid var(--aas-role-trace);
+  outline-offset: -0.08em;
+}
+.aas-locker .lk-card .is-wrong {
+  position: relative;
+  outline: 0.16em dashed var(--aas-role-guard);
+  outline-offset: -0.08em;
+}
+.aas-locker .lk-here {
+  color: var(--aas-accent);
+  font-weight: 700;
+}
+.aas-locker .lk-here.is-off {
+  visibility: hidden;
+}
+.aas-locker .lk-forms {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: 1em 0.6em;
+  margin: 0;
+  padding: 1em 1.2em;
+  border-left: 1px solid var(--aas-border);
+}
+.aas-locker .lk-forms dt {
+  color: var(--aas-muted);
+  font-size: 0.95em;
+  font-weight: 400;
+}
+.aas-locker .lk-forms dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.6em;
+  margin: 0;
+  padding: 0;
+}
+.aas-locker.aas-locker .lk-forms code {
+  font-size: 1.25em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.aas-locker .lk-forms.is-asking {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.3em;
+}
+.aas-locker.aas-locker .lk-forms.is-asking dd:first-of-type code {
+  margin-bottom: 0.6em;
+  color: var(--aas-accent);
+  font-size: 1.7em;
+}
+.aas-locker.is-quiz > .lk-say {
+  min-height: 4.2em;
+  border-top: 1px solid var(--aas-border);
+}
+
+/* CardPass. 사물함 속의 카드와, 함수가 받은 베낀 카드나 번호 쪽지 */
+.aas-locker .lk-pass {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4em;
+  min-height: 6.3em;
+  padding: 0.6em 1em;
+}
+.aas-locker .lk-sheet {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 16em;
+  border: 1px solid color-mix(in srgb, var(--aas-text) 45%, transparent);
+  border-radius: 0.4em;
+  background: #fff;
+  color: #2b2b31;
+}
+.aas-locker .lk-sheet .lk-top {
+  grid-column: 1 / -1;
+  padding-block: 0.2em;
+  border-bottom: 1px solid color-mix(in srgb, #2b2b31 30%, transparent);
+}
+.aas-locker .lk-sheet .lk-top span:not(.lk-plate) {
+  font-size: 0.85em;
+}
+.aas-locker .lk-sheet .lk-plate {
+  background: #f1f1f4;
+  color: #2b2b31;
+}
+.aas-locker .lk-sheet p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 0.15em 0.3em;
+  font-family: var(--lk-mono);
+  font-size: 1em;
+  line-height: 1.4;
+}
+.aas-locker.aas-locker .lk-sheet p code {
+  color: #6b6b76;
+  font-size: 0.8em;
+}
+.aas-locker .lk-sheet p + p {
+  border-left: 1px solid color-mix(in srgb, #2b2b31 20%, transparent);
+}
+.aas-locker .lk-sheet.is-copy {
+  border-style: dashed;
+}
+.aas-locker .lk-sheet.is-changed [data-lk-row='hp'] {
+  outline: 0.16em solid var(--aas-role-trace);
+  outline-offset: -0.08em;
+}
+.aas-locker .lk-sheet.is-off,
+.aas-locker.is-card .lk-slip.is-off {
+  opacity: 0.25;
+}
+.aas-locker .is-gone {
+  display: none;
+}
+@container (max-width: 40em) {
+  .aas-locker .lk-head,
+  .aas-locker .lk-card {
+    grid-template-columns: 2.4em 2em repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .aas-locker .lk-cards {
+    padding-inline: 0.5em;
+  }
+  .aas-locker .lk-head {
+    grid-template-columns: 4.89em repeat(3, minmax(0, 1fr));
+  }
+  .aas-locker .lk-forms {
+    border-top: 1px solid var(--aas-border);
+    border-left: 0;
+  }
+  .aas-locker .lk-pass {
+    gap: 0.8em;
+    padding-inline: 0.4em;
+  }
+}

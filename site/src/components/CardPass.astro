@@ -1,0 +1,175 @@
+---
+// 구조체를 함수에 넘길 때 카드를 베껴 주는 것과 사물함 번호를 알려 주는 것을 견주는 데모(주제 08).
+// LockerSwap과 같은 방식으로 한 줄씩 넘긴다.
+//
+//   <CardPass byValue={hitCopyTrace} byAddress={hitTrace} slide />
+//
+// 코드는 실행 기록에서 가져온다. 단계와 값은 두 기록의 순서와 같다.
+import { Code } from 'astro:components';
+import '../styles/lockers.css';
+import type { Trace } from './loopSteps';
+
+interface Props {
+  byValue: Trace;
+  byAddress: Trace;
+  slide?: boolean;
+}
+const { byValue, byAddress, slide = false } = Astro.props;
+/* 구조체의 양식과 #include, return 0;을 빼고 hit와 main만 보인다. */
+const cut = ({ code }: Trace) =>
+  code
+    .replace(/struct Monster {[^}]*};\n/, '')
+    .split('\n')
+    .filter((line) => !line.startsWith('#') && line.trim() !== 'return 0;')
+    .join('\n')
+    .trim();
+const ways = [
+  { id: 'value', name: '카드 베껴 주기', call: 'hit(slime, 8)', code: cut(byValue) },
+  { id: 'address', name: '사물함 번호 알려 주기', call: 'hit(&slime, 8)', code: cut(byAddress) },
+];
+const members = [
+  ['name', 'slime'],
+  ['hp', '30'],
+  ['attack', '5'],
+];
+---
+
+<div class:list={['aas-locker is-swap is-card', slide && 'is-slide']} data-card-pass>
+  <div class="lk-bar">
+    <div class="lk-ways" role="group" aria-label="hit에 주는 것">
+      {ways.map((way) => (
+        <button type="button" class="lk-btn" data-lk-way={way.id} aria-pressed="false">{way.name} <code>{way.call}</code></button>
+      ))}
+    </div>
+    <div class="lk-controls">
+      <span data-lk-count aria-live="polite"></span>
+      <button type="button" class="lk-btn" data-lk-act="reset">처음으로</button>
+      <button type="button" class="lk-btn" data-lk-act="back">이전</button>
+      <button type="button" class="lk-btn is-main" data-lk-act="next">다음 줄 실행</button>
+    </div>
+  </div>
+  <div class="lk-body">
+    <div class="lk-code">
+      {ways.map((way) => <div data-lk-code={way.id}><Code code={way.code} lang="c" /></div>)}
+    </div>
+    <div class="lk-scene" data-lk-scene>
+      <section class="lk-frame is-main-frame">
+        <h4>main()의 사물함</h4>
+        <div class="lk-pass">
+          <div class="lk-sheet" data-lk-main>
+            <div class="lk-top"><code>slime</code><span class="lk-plate">31번</span></div>
+            {members.map(([name, value]) => <p data-lk-row={name}><code>{name}</code><b>{value}</b></p>)}
+          </div>
+        </div>
+      </section>
+      <section class="lk-frame is-swap-frame" data-lk-frame>
+        <h4>hit()가 받은 것</h4>
+        <div class="lk-pass">
+          <div class="lk-sheet is-copy" data-lk-copy>
+            <div class="lk-top"><code>target</code><span>베낀 카드</span></div>
+            {members.map(([name, value]) => <p data-lk-row={name}><code>{name}</code><b>{value}</b></p>)}
+          </div>
+          <div class="lk-slip is-number" data-lk-memo><code>target</code><b>31번</b></div>
+          <div class="lk-slip" data-lk-damage><code>damage</code><b>8</b></div>
+        </div>
+      </section>
+      <svg class="lk-arrow" aria-hidden="true" data-lk-arrow><path></path><path></path></svg>
+    </div>
+  </div>
+  <div class="lk-say" aria-live="polite"><b data-lk-say></b><span data-lk-mean></span></div>
+</div>
+
+<script>
+  import { lockerArrow } from './lockerArrow';
+
+  interface Step {
+    /** 지금 실행한 줄에 들어 있는 글자 */
+    line: string;
+    hp: number;
+    /** 베낀 카드의 체력. 없으면 아직 받지 않았다 */
+    copy?: number;
+    memo?: boolean;
+    changed?: 'main' | 'copy';
+    say: string;
+    mean: string;
+  }
+
+  const start: Step = { line: 'struct Monster slime', hp: 30, say: 'slime의 카드에 체력 30이 적혀 있습니다', mean: '8만큼 맞으면 22가 되어야 합니다' };
+  const ways: Record<string, Step[]> = {
+    value: [
+      start,
+      { line: 'hit(slime', hp: 30, copy: 30, say: '카드를 통째로 베껴 줍니다', mean: '멤버가 셋이면 셋 모두 복사됩니다' },
+      { line: 'target.hp', hp: 30, copy: 22, changed: 'copy', say: '베낀 카드의 체력을 22로 고칩니다', mean: '사물함 속의 카드는 건드리지 않습니다' },
+      { line: 'printf', hp: 30, say: '사물함을 열어 보면 30 그대로입니다', mean: 'hit가 끝나면 베낀 카드는 사라집니다' },
+    ],
+    address: [
+      start,
+      { line: 'hit(&slime', hp: 30, memo: true, say: '31번이라는 번호만 적어 줍니다', mean: 'target에는 slime의 주소가 들어갑니다' },
+      { line: 'target->hp', hp: 22, memo: true, changed: 'main', say: '31번 사물함을 열어 카드의 체력을 고칩니다', mean: 'target->hp는 slime의 hp입니다' },
+      { line: 'printf', hp: 22, say: '사물함을 열어 보면 22로 바뀌었습니다', mean: '번호가 적힌 쪽지만 사라집니다' },
+    ],
+  };
+
+  function setup(root: HTMLElement) {
+    const get = <T extends Element = HTMLElement>(name: string) => root.querySelector<T>(`[data-lk-${name}]`)!;
+    const act = (name: string) => root.querySelector<HTMLButtonElement>(`[data-lk-act="${name}"]`)!;
+    const tabs = [...root.querySelectorAll<HTMLElement>('[data-lk-way]')];
+    const codes = [...root.querySelectorAll<HTMLElement>('[data-lk-code]')];
+    let way = 'value';
+    let at = 0;
+
+    function arrow() {
+      const paths = [...get<SVGElement>('arrow').querySelectorAll('path')];
+      const drawn = ways[way][at].memo ? lockerArrow(get('scene'), get('memo'), get('main')) : { line: '', head: '' };
+      paths[0].setAttribute('d', drawn.line);
+      paths[1].setAttribute('d', drawn.head);
+    }
+
+    function draw() {
+      const steps = ways[way];
+      const step = steps[at];
+      tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.lkWay === way)));
+      for (const code of codes) {
+        code.hidden = code.dataset.lkCode !== way;
+        for (const line of code.querySelectorAll('.line')) line.classList.toggle('is-now', line.textContent!.trim().startsWith(step.line));
+      }
+      const main = get('main');
+      const copy = get('copy');
+      main.querySelector('[data-lk-row=hp] b')!.textContent = String(step.hp);
+      main.classList.toggle('is-changed', step.changed === 'main');
+      copy.querySelector('[data-lk-row=hp] b')!.textContent = String(step.copy ?? 30);
+      copy.classList.toggle('is-changed', step.changed === 'copy');
+      const isIn = step.copy !== undefined || !!step.memo;
+      copy.classList.toggle('is-gone', way !== 'value');
+      copy.classList.toggle('is-off', step.copy === undefined);
+      get('memo').classList.toggle('is-gone', way !== 'address');
+      get('memo').classList.toggle('is-off', !step.memo);
+      get('damage').classList.toggle('is-off', !isIn);
+      get('frame').classList.toggle('is-off', !isIn);
+      get('say').textContent = step.say;
+      get('mean').textContent = step.mean;
+      get('count').textContent = `${at + 1} / ${steps.length}`;
+      act('reset').disabled = act('back').disabled = at === 0;
+      act('next').disabled = at === steps.length - 1;
+      arrow();
+    }
+
+    const go = (to: number) => {
+      at = Math.max(0, Math.min(ways[way].length - 1, to));
+      draw();
+    };
+    act('reset').addEventListener('click', () => go(0));
+    act('back').addEventListener('click', () => go(at - 1));
+    act('next').addEventListener('click', () => go(at + 1));
+    tabs.forEach((tab) =>
+      tab.addEventListener('click', () => {
+        way = tab.dataset.lkWay!;
+        go(0);
+      }),
+    );
+    draw();
+    new ResizeObserver(arrow).observe(get('scene'));
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-card-pass]').forEach(setup);
+</script>

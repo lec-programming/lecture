@@ -678,3 +678,96 @@
     gap: 0;
   }
 }
+
+/* SwapLab */
+.aas-locker.is-swap-ai.is-slide {
+  font-size: clamp(0.85rem, min(1.75vw, 2.9vh), 2rem);
+}
+.aas-locker .sw-driver {
+  display: flex;
+  align-items: center;
+  margin: 1.6em 0 1.4em;
+}
+.aas-locker .sw-handle {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 0.35em;
+  max-width: 13em;
+  padding: 0.8em 1.1em;
+  border: 2px solid color-mix(in srgb, var(--aas-text) 55%, transparent);
+  border-radius: 1.4em 0.8em 0.8em 1.4em;
+  background: var(--aas-bg);
+}
+.aas-locker .sw-handle i {
+  padding: 0.1em 0.5em;
+  border: 1px solid var(--aas-border);
+  border-radius: 0.3em;
+  background: var(--aas-panel);
+  font-style: normal;
+  text-align: center;
+}
+.aas-locker .sw-shaft {
+  flex: 0 1 4em;
+  height: 0.9em;
+  border: 2px solid color-mix(in srgb, var(--aas-text) 55%, transparent);
+  border-left: 0;
+  background: color-mix(in srgb, var(--aas-muted) 30%, var(--aas-bg));
+}
+.aas-locker .sw-bit {
+  flex: none;
+  box-sizing: border-box;
+  width: 5.6em;
+  padding: 0.25em 1.4em 0.25em 0.6em;
+  background: var(--sw-color, var(--aas-role-model));
+  color: var(--aas-bg);
+  clip-path: polygon(0 0, 76% 0, 100% 36%, 100% 64%, 76% 100%, 0 100%);
+  text-align: center;
+  white-space: nowrap;
+}
+.aas-locker .sw-bit[data-number='2'] {
+  --sw-color: var(--aas-role-tool);
+}
+.aas-locker .sw-bit[data-number='3'] {
+  --sw-color: var(--aas-role-eval);
+}
+.aas-locker .sw-bit[data-number='4'] {
+  --sw-color: var(--aas-role-guard);
+}
+.aas-locker .is-swap .sw-bit {
+  margin-left: 0.15em;
+  animation: sw-in 0.45s ease-out;
+}
+.aas-locker .is-gone {
+  opacity: 0.35;
+}
+.aas-locker .is-gone :is(i, b) {
+  text-decoration: line-through;
+}
+.aas-locker .is-stuck .sw-handle {
+  border-style: dashed;
+}
+.aas-locker.is-lab .sw-say {
+  min-height: 3em;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+@keyframes sw-in {
+  from {
+    transform: translateX(2.5em);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aas-locker .is-swap .sw-bit {
+    animation: none;
+  }
+}
+@container (max-width: 34em) {
+  .aas-locker.is-swap-ai .lb-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aas-locker.is-swap-ai .lb-two > section + section {
+    border-top: 1px solid var(--aas-border);
+    border-left: 0;
+  }
+}

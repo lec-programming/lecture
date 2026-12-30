@@ -13,6 +13,7 @@ import Flow from '@components/Flow.astro';
 import FlowArrow from '@components/FlowArrow.astro';
 import FlowCard from '@components/FlowCard.astro';
 import Pictures from '@components/Pictures.astro';
+import SwapLab from '@components/SwapLab.astro';
 import XPost from '@components/XPost.astro';
 import XPosts from '@components/XPosts.astro';
 import festival2026 from '../../../../assets/ai-images/festival-2026.jpg';
@@ -293,6 +294,53 @@ import text2026 from '../../../../assets/ai-images/text-2026.jpg';
 - 둘은 **같은 실수**입니다.
 - 안 되던 일은 새 AI가 나오면 **다시 해 봅니다.**
 - 잘한다는 말도 그대로 믿지 않고 **직접 확인합니다.**
+
+</Slide>
+
+<Slide class="compact">
+
+## AI 하나에 매이지 않습니다
+::sub[잘 쓰던 AI가 어느 날 끊기기도 합니다]
+
+<Flow slide height="10.6em">
+  <FlowCard tone="model" title="2025년 6월" name="Windsurf 속의 Claude" note="AI로 코딩하는 도구입니다" center><span style="text-align:center">Claude를 만든 회사가<br/>닷새도 안 남기고 공급을 줄임<br/>[기사 ↗](https://techcrunch.com/2025/06/03/windsurf-says-anthropic-is-limiting-its-direct-access-to-claude-ai-models/)</span></FlowCard>
+  <FlowCard tone="tool" title="2026년 6월 18일" name="Gemini CLI" note="Google은 새 도구로 옮기라고 했습니다" center><span style="text-align:center">개인 사용자에게<br/>서비스를 끝냄<br/>[공지 ↗](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)</span></FlowCard>
+  <FlowCard tone="guard" title="2026년 12월 11일" name="GPT-5와 o3" note="이 AI를 부르던 프로그램은 고쳐야 했습니다" center><span style="text-align:center">OpenAI가 개발자용<br/>제공을 끝냄<br/>[공지 ↗](https://developers.openai.com/api/docs/deprecations)</span></FlowCard>
+</Flow>
+
+<br/>
+
+- 값이 오르거나, **다른 회사**에서 더 나은 AI가 나오기도 합니다.
+- 그때마다 처음부터 다시 시작할 수는 없습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 손잡이는 두고 날만 바꿉니다
+::sub[드라이버에 빗대면 손잡이는 도구 틀, 날은 AI입니다]
+
+<SwapLab slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 갈아 끼울 수 있게 해 두려면
+::sub[중요한 것은 AI 서비스가 아니라 내 저장소에 둡니다]
+
+| | 매이는 방법 | 갈아 끼우는 방법 |
+| --- | --- | --- |
+| 도구 | 한 회사의 AI만 쓰는 도구 | **여러 회사의 AI**를 바꿔 쓰는 도구 |
+| 지킬 규칙 | 서비스의 설정 화면에 적기 | 저장소의 `AGENTS.md`에 적기 |
+| 정한 내용 | 채팅에만 남기기 | 설계 문서와 이슈에 적기 |
+| AI를 부르는 코드 | 프로그램 곳곳에 쓰기 | **함수 하나**에 모아 두기 |
+
+<br/>
+
+- 도구 틀도 사라질 수 있어서 규칙과 기록은 **파일로** 남깁니다.
+- 바꾼 AI는 다르게 일합니다.  
+  같은 일을 시켜 보고 **결과를 다시 확인합니다.**
 
 </Slide>
 

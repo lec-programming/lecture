@@ -286,7 +286,7 @@ algorithm-lecture의 같은 문서에서 가져와 이 과정에 맞게 고쳤�
 - 교안에 데모를 더하면 모음 글 `articles/ko/demos.mdx`에도 물음 한 줄과 링크를 더한다.
 - 실습의 데모는 `AskBuilder`(부탁 조각), `ChatOrAgent`(채팅과 에이전트), `PickQuiz`(하나씩 풀어 보는 문제),
   `CheckList`(점검표), `FlowLab`(브랜치에서 릴리스까지), `NextWord`(다음 낱말 고르기), `AgentLoop`(방 안의 모델),
-  `DeskLab`(책상과 벽), `MinuteFilm`(1분 영상)이고 모양은 `labs.css`에 모여 있다.
+  `DeskLab`(책상과 벽), `MinuteFilm`(1분 영상), `SwapLab`(날을 갈아 끼우는 드라이버, 오리엔테이션)이고 모양은 `labs.css`에 모여 있다.
   슬라이드에서는 `slide`를 붙인다.
 - 눌러 보는 화면 설계는 `site/public/labs/`에 HTML 한 장으로 두고 `Screen`으로 띄운다.
 

@@ -1,0 +1,173 @@
+{
+ "file": "src/topic-02-io-expressions/01_printf/printValues.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    double height = 172.5;\n    char blood = 'A';\n\n    printf(\"나이는 %d살입니다.\\n\", age);\n\n    // 값이 여럿이면 앞에서부터 차례로 들어간다.\n    printf(\"키는 %fcm, 혈액형은 %c형입니다.\\n\", height, blood);\n\n    // 계산한 값을 바로 넣어도 된다.\n    printf(\"3년 뒤에는 %d살입니다.\\n\", age + 3);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "172.5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "172.5"
+      },
+      {
+       "name": "blood",
+       "type": "char",
+       "value": "'A'"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "172.5"
+      },
+      {
+       "name": "blood",
+       "type": "char",
+       "value": "'A'"
+      }
+     ]
+    }
+   ],
+   "out": "나이는 20살입니다.\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "172.5"
+      },
+      {
+       "name": "blood",
+       "type": "char",
+       "value": "'A'"
+      }
+     ]
+    }
+   ],
+   "out": "나이는 20살입니다.\n키는 172.500000cm, 혈액형은 A형입니다.\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "172.5"
+      },
+      {
+       "name": "blood",
+       "type": "char",
+       "value": "'A'"
+      }
+     ]
+    }
+   ],
+   "out": "나이는 20살입니다.\n키는 172.500000cm, 혈액형은 A형입니다.\n3년 뒤에는 23살입니다.\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      },
+      {
+       "name": "height",
+       "type": "double",
+       "value": "172.5"
+      },
+      {
+       "name": "blood",
+       "type": "char",
+       "value": "'A'"
+      }
+     ]
+    }
+   ],
+   "out": "나이는 20살입니다.\n키는 172.500000cm, 혈액형은 A형입니다.\n3년 뒤에는 23살입니다.\n"
+  }
+ ]
+}

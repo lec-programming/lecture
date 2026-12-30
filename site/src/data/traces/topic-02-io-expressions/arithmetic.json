@@ -1,0 +1,169 @@
+{
+ "file": "src/topic-02-io-expressions/07_arithmetic/arithmetic.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 17;\n    int b = 5;\n\n    printf(\"%d + %d = %d\\n\", a, b, a + b);\n    printf(\"%d - %d = %d\\n\", a, b, a - b);\n    printf(\"%d * %d = %d\\n\", a, b, a * b);\n    printf(\"%d / %d = %d\\n\", a, b, a / b);   // 몫\n    printf(\"%d %% %d = %d\\n\", a, b, a % b);  // 나머지\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "17"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "17"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "17"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "17 + 5 = 22\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "17"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "17 + 5 = 22\n17 - 5 = 12\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "17"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "17 + 5 = 22\n17 - 5 = 12\n17 * 5 = 85\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "17"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "17 + 5 = 22\n17 - 5 = 12\n17 * 5 = 85\n17 / 5 = 3\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "17"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "17 + 5 = 22\n17 - 5 = 12\n17 * 5 = 85\n17 / 5 = 3\n17 % 5 = 2\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "17"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "17 + 5 = 22\n17 - 5 = 12\n17 * 5 = 85\n17 / 5 = 3\n17 % 5 = 2\n"
+  }
+ ]
+}

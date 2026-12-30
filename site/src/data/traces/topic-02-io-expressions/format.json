@@ -1,0 +1,134 @@
+{
+ "file": "src/topic-02-io-expressions/02_format/format.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    double pi = 3.141592653;\n\n    // 소수점 아래 자리 수. 마지막 자리에서 반올림한다.\n    printf(\"%f\\n\", pi);\n    printf(\"%.2f\\n\", pi);\n    printf(\"%.0f\\n\", pi);\n\n    // 너비. 빈자리를 채워 오른쪽 끝을 맞춘다.\n    printf(\"[%6d]\\n\", 42);\n    printf(\"[%6d]\\n\", 1234);\n    printf(\"[%6.2f]\\n\", pi);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      }
+     ]
+    }
+   ],
+   "out": "3.141593\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      }
+     ]
+    }
+   ],
+   "out": "3.141593\n3.14\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      }
+     ]
+    }
+   ],
+   "out": "3.141593\n3.14\n3\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      }
+     ]
+    }
+   ],
+   "out": "3.141593\n3.14\n3\n[    42]\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      }
+     ]
+    }
+   ],
+   "out": "3.141593\n3.14\n3\n[    42]\n[  1234]\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      }
+     ]
+    }
+   ],
+   "out": "3.141593\n3.14\n3\n[    42]\n[  1234]\n[  3.14]\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      }
+     ]
+    }
+   ],
+   "out": "3.141593\n3.14\n3\n[    42]\n[  1234]\n[  3.14]\n"
+  }
+ ]
+}

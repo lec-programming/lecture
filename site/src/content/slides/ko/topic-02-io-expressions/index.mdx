@@ -13,13 +13,21 @@ import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
 import LeftoverEnter from '@components/LeftoverEnter.astro';
 import PrintfFill from '@components/PrintfFill.astro';
+import arithmeticTrace from '@aas-data/traces/topic-02-io-expressions/arithmetic.json';
 import compoundTrace from '@aas-data/traces/topic-02-io-expressions/compound.json';
 import divisionTrace from '@aas-data/traces/topic-02-io-expressions/division.json';
+import escapesTrace from '@aas-data/traces/topic-02-io-expressions/escapes.json';
+import formatTrace from '@aas-data/traces/topic-02-io-expressions/format.json';
 import incrementTrace from '@aas-data/traces/topic-02-io-expressions/increment.json';
 import minutesTrace from '@aas-data/traces/topic-02-io-expressions/minutes.json';
+import precedenceTrace from '@aas-data/traces/topic-02-io-expressions/precedence.json';
+import printValuesTrace from '@aas-data/traces/topic-02-io-expressions/printValues.json';
 import readAgeTrace from '@aas-data/traces/topic-02-io-expressions/readAge.json';
+import readAgeTextTrace from '@aas-data/traces/topic-02-io-expressions/readAgeText.json';
 import readCharTrace from '@aas-data/traces/topic-02-io-expressions/readChar.json';
+import readCharFixedTrace from '@aas-data/traces/topic-02-io-expressions/readCharFixed.json';
 import readTypesTrace from '@aas-data/traces/topic-02-io-expressions/readTypes.json';
+import temperatureTrace from '@aas-data/traces/topic-02-io-expressions/temperature.json';
 
 {/* 작성 규칙은 docs/writing-rules.md의 "슬라이드 규칙"을 따른다. 코드와 출력은
     programming-code에서 실제로 돌린 것이다. 예제를 고치면 여기도 함께 고친다. */}
@@ -54,25 +62,9 @@ import readTypesTrace from '@aas-data/traces/topic-02-io-expressions/readTypes.j
 <Slide class="compact">
 
 ### 글자 사이에 값 끼워 넣기
-::sub[[01_printf/printValues.c](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/01_printf/printValues.c)]
+::sub[줄마다 무엇이 나올지 먼저 짐작합니다]
 
-```c
-int age = 20;
-double height = 172.5;
-char blood = 'A';
-
-printf("나이는 %d살입니다.\n", age);
-printf("키는 %fcm, 혈액형은 %c형입니다.\n", height, blood);
-printf("3년 뒤에는 %d살입니다.\n", age + 3);
-```
-
-- 결과
-
-```console
-나이는 20살입니다.
-키는 172.500000cm, 혈액형은 A형입니다.
-3년 뒤에는 23살입니다.
-```
+<CodeTrace trace={printValuesTrace} slide />
 
 </Slide>
 
@@ -127,7 +119,15 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has 
 <Slide class="compact">
 
 ### 자리 수와 너비 정하기
-::sub[[02_format/format.c](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/02_format/format.c)]
+::sub[줄마다 무엇이 나올지 먼저 짐작합니다]
+
+<CodeTrace trace={formatTrace} slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 모양을 정하는 숫자 읽기
 
 | 코드 | 결과 | 뜻 |
 | --- | --- | --- |
@@ -147,18 +147,9 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has 
 <Slide class="compact">
 
 ### 그대로 칠 수 없는 글자
-::sub[[03_escapes/escapes.c](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/03_escapes/escapes.c)]
+::sub[역슬래시와 함께 두 글자로 쓰지만 한 글자입니다]
 
-| 쓰는 것 | 나오는 것 | 예 | 결과 |
-| --- | --- | --- | --- |
-| `\n` | 줄 바꿈 | `"한 줄\n두 줄"` | 두 줄로 나옵니다 |
-| `\t` | 탭 | `"이름\t학과"` | `이름    학과` |
-| `\"` | 큰따옴표 | `"\"안녕\""` | `"안녕"` |
-| `\\` | 역슬래시 | `"C:\\work"` | `C:\work` |
-
-<br/>
-
-두 글자로 쓰지만 **한 글자**입니다.
+<CodeTrace trace={escapesTrace} slide />
 
 </Slide>
 
@@ -278,42 +269,18 @@ Segmentation fault
 <Slide class="compact">
 
 ### 빈칸 하나로 고칩니다
-::sub[[06_scanf_char/readCharFixed.c](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/06_scanf_char/readCharFixed.c)]
+::sub[%d와 %lf는 저절로 건너뛰므로 %c만 조심하면 됩니다]
 
-```c
-scanf(" %c", &grade);
-```
-
-`%c` 앞의 빈칸은 **남아 있는 엔터와 빈칸을 건너뛰라**는 뜻입니다.
-
-- 결과
-
-```console
-점수: 95
-등급: A
-[95] [A]
-```
-
-- `%d`와 `%lf`는 저절로 건너뜁니다.
-- `%c`만 조심하면 됩니다.
+<CodeTrace trace={readCharFixedTrace} slide />
 
 </Slide>
 
 <Slide class="compact">
 
 ### 숫자 자리에 글자를 치면
+::sub[abc를 치면 age는 얼마가 될까요?]
 
-- [`readAge.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/04_scanf/readAge.c)에 `abc`를 쳤을 때
-
-```console
-나이: abc
-0살이군요.
-10년 뒤에는 10살입니다.
-```
-
-- `%d`가 읽을 숫자가 없어서 아무것도 넣지 않습니다.
-- 그래서 `age`에는 처음 넣은 `0`이 남습니다.
-- **초기화하지 않았다면** 무엇이 나올지 알 수 없습니다.
+<CodeTrace trace={readAgeTextTrace} slide />
 
 </Slide>
 
@@ -359,19 +326,9 @@ printf("%d\n", age + 3);
 <Slide class="compact">
 
 ### 산술 연산자 다섯
-::sub[[07_arithmetic/arithmetic.c](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/07_arithmetic/arithmetic.c)]
+::sub[17 / 5는 얼마일까요?]
 
-| 연산자 | 하는 일 | 예 | 값 |
-| --- | --- | --- | --- |
-| `+` | 더하기 | `17 + 5` | 22 |
-| `-` | 빼기 | `17 - 5` | 12 |
-| `*` | 곱하기 | `17 * 5` | 85 |
-| `/` | 나누기 | `17 / 5` | **3** |
-| `%` | 나머지 | `17 % 5` | 2 |
-
-<br/>
-
-`17 / 5`는 3.4가 아니라 **3**입니다.
+<CodeTrace trace={arithmeticTrace} slide />
 
 </Slide>
 
@@ -467,8 +424,16 @@ b = a;
 
 <Slide class="compact">
 
+### 무엇을 먼저 계산할까요
+::sub[줄마다 먼저 짐작하고 눌러 봅니다]
+
+<CodeTrace trace={precedenceTrace} slide />
+
+</Slide>
+
+<Slide class="compact">
+
 ### 곱셈과 나눗셈이 먼저입니다
-::sub[[12_precedence/precedence.c](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/12_precedence/precedence.c)]
 
 <EvalSteps slide cards={[
   { title: '괄호 없이', tone: 'model', name: '곱셈이 먼저', note: '덧셈보다 순위가 높습니다', steps: ['2 + [3 * 4]', '[2 + 12]', '14'] },
@@ -518,24 +483,9 @@ printf("%d\n", korean + math / 2);
 <Slide class="compact">
 
 ### 섭씨를 화씨로
-::sub[[13_temperature/temperature.c](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/13_temperature/temperature.c)]
+::sub[입력, 계산, 출력을 모두 씁니다]
 
-```c
-double celsius = 0.0;
-
-printf("섭씨 온도: ");
-scanf("%lf", &celsius);
-
-double fahrenheit = celsius * 9.0 / 5.0 + 32.0;
-printf("화씨 온도: %.1f\n", fahrenheit);
-```
-
-- 결과
-
-```console
-섭씨 온도: 25
-화씨 온도: 77.0
-```
+<CodeTrace trace={temperatureTrace} slide />
 
 </Slide>
 
@@ -559,6 +509,7 @@ printf("화씨 온도: %.1f\n", fahrenheit);
 | `scanf`에서 `&`를 빼먹음 | 경고가 나오고, 실행하면 죽습니다 |
 | `double`을 `%f`로 입력받음 | 경고가 나오고, 엉뚱한 값이 들어갑니다 |
 | `%c` 앞에 빈칸을 안 넣음 | 남아 있던 엔터를 읽습니다 |
+| 숫자 자리에 글자를 침 | 변수가 바뀌지 않고, 처음 넣은 값이 남습니다 |
 | `1 / 2`가 0.5라고 생각함 | `0`이 됩니다 |
 | 평균에서 괄호를 빼먹음 | 마지막 값만 나눕니다 |
 | `0`으로 나눔 | 프로그램이 도중에 죽습니다 |

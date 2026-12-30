@@ -195,4 +195,24 @@ export const glossary = {
     label: { ko: '호출 스택', en: 'Call stack' },
     def: { ko: '지금 실행 중인 함수와 그 함수를 부르고 기다리는 함수들의 목록. 맨 위가 실행 중인 함수다.' },
   },
+  memory: {
+    label: { ko: '메모리', en: 'Memory' },
+    def: { ko: '프로그램이 실행되는 동안 변수와 배열을 담아 두는 곳. 바이트마다 주소가 있다.' },
+  },
+  address: {
+    label: { ko: '주소', en: 'Address' },
+    def: { ko: '변수가 메모리의 어디에 있는지 나타내는 번호. `&`를 붙여 구하고 `%p`로 출력한다.' },
+  },
+  pointer: {
+    label: { ko: '포인터', en: 'Pointer' },
+    def: { ko: '주소를 담는 변수. `int* p = &age;`처럼 만들고, `*p`로 가리키는 곳의 값을 읽거나 바꾼다.' },
+  },
+  'null-pointer': {
+    label: { ko: '널 포인터', en: 'Null pointer' },
+    def: { ko: '아무 데도 가리키지 않는 포인터. `NULL`을 넣어 만든다. 따라가면 프로그램이 강제로 끝난다.' },
+  },
+  'segmentation-fault': {
+    label: { ko: '세그멘테이션 오류', en: 'Segmentation fault' },
+    def: { ko: '쓸 수 없는 주소를 읽거나 쓰려고 해서 프로그램이 강제로 끝나는 것.' },
+  },
 };

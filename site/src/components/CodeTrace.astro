@@ -27,8 +27,15 @@
 // 루프의 머리는 줄 전체가 아니라 부분을 짚는다. while은 조건, for는 시작, 조건, 다음으로(i++)다.
 // 나누는 일은 loopSteps.ts가 한다.
 //
-// 함수를 부르면 부른 부분, 돌려줄 값, 받은 값을 차례로 짚고, 함수마다 변수를 따로 보인다.
+// 함수를 부르면 부른 부분, 돌려줄 값, 받은 값을 차례로 짚고, 함수마다 색이 다른 상자에 변수를 담는다.
 // 나누는 일은 callSteps.ts가 한다. 배열을 받은 매개변수는 어느 함수의 배열인지만 적는다.
+//
+// 포인터는 가리키는 변수까지 화살표로 잇는다. 변수마다 주소의 끝 네 자리를 함께 적고, 이 줄에서
+// `*p`로 따라간 변수에는 테두리를 두른다. 주소와 가리키는 곳은 기록에 들어 있다.
+//
+// 이름 옆에는 `int 변수`, `int 포인터`라고 적어 구분한다. 포인터는 화살표와 같은 색이다. 칸이
+// 좁으면 표의 글을 줄이고, 더 좁으면 포인터에만 남긴다. 코드 속의 변수 이름도 int 변수는 테두리로,
+// 포인터는 채워서 표시한다(varMarks.ts). 주소가 있는 기록(주제 06)에만 나온다.
 //
 // 배열은 칸을 늘어놓고, 지금 실행한 줄이 쓰는 칸(`scores[i]`)에 테두리를 두른다. 없는
 // 칸이면 점선으로 그린다. 어느 칸인지는 cExpr.ts가 기록의 값으로 계산한다.
@@ -38,12 +45,13 @@
 // 색은 테마의 --aas-role-* 팔레트를 쓴다. 안쪽 치수는 모두 루트의 font-size에
 // 대한 em이라 그 값 하나로 전체 크기가 바뀐다.
 import { Code } from 'astro:components';
-import { usedCells } from './cExpr';
+import { followed, usedCells } from './cExpr';
 import { splitSteps } from './callSteps';
 import type { Trace } from './loopSteps';
 import LoopTable from './LoopTable.astro';
 import { loopTable, type TableSpec } from './loopTable';
-import { mainStart, stateHeight, widest } from './traceLayout';
+import { mainStart, markRest, stateHeight, widest } from './traceLayout';
+import { varMarks } from './varMarks';
 
 interface Props {
   trace: Trace;
@@ -71,8 +79,13 @@ const partOf = (line: number, text: string): [number, number] => {
   return [from, from + text.length];
 };
 if (table && Object.keys(work).length) throw new Error(`${file}: table과 work는 함께 쓸 수 없습니다.`);
-const steps = splitSteps(trace).steps.flatMap((step, i, all) => {
-  const whole = { ...step, cells: usedCells(trace, step) };
+let steps = splitSteps(trace).steps.flatMap((step, i, all) => {
+  const whole = {
+    ...step,
+    cells: usedCells(trace, step),
+    follows: followed(trace, step),
+    note: step.crash ? '여기서 강제로 끝남' : step.note,
+  };
   const stages = work[step.line];
   if (!stages) return [whole];
   return stages.map(([part], k) => ({
@@ -89,7 +102,6 @@ const works = Object.entries(work).map(([line, stages]) => {
   }
   return { line, stages };
 });
-const data = JSON.stringify(steps);
 const hasParts = steps.some((step) => step.part);
 // 슬라이드 한 장에 들어가는 것은 16줄쯤이다. 더 길면 코드 글자를 그만큼 줄인다.
 // 아래에 표나 결론을 붙이면 줄 간격을 좁혀 18.5줄쯤이 되고, 거기서 붙인 만큼 덜어 낸다.
@@ -114,7 +126,7 @@ const foot =
 const room = hasFoot ? 18.5 - foot : 16;
 const total = trace.code.trimEnd().split('\n').length;
 // 함수가 여럿이라 글자가 너무 작아지면 함수들은 왼쪽, main은 오른쪽에 나란히 놓는다.
-const from = slide && room / total < 0.8 ? mainStart(trace) : 0;
+const from = slide && room / total < 0.82 ? mainStart(trace) : 0;
 // 왼쪽 열의 너비는 줄 번호와 여백 6글자를 더한 것이다. 한 장에 가로로 92글자쯤 들어간다.
 const left = from ? widest(trace, steps, 1, from - 1) + 6 : 0;
 const fit = !slide
@@ -133,20 +145,33 @@ const isRow = (value: unknown) => Array.isArray(value) && !Array.isArray(value[0
 const frames = trace.steps.flatMap((step) => step.frames.map((frame) => frame.vars.filter((v) => isRow(v.value) && !v.of)));
 const lineHeight = hasFoot ? 1.4 : 1.6;
 const hasArrays = frames.some((rows) => rows.length > 1);
+const hasAddress = trace.steps.some((step) => step.frames.some((frame) => frame.vars.some((v) => v.at)));
 const longest = Math.max(0, ...frames.flat().map((v) => v.value.length));
 const arrays = hasArrays && (longest > 5 ? 'has-arrays has-long-arrays' : 'has-arrays');
+const marks = {
+  preprocess(_code: string, options: { decorations?: unknown[] }) {
+    options.decorations = [...(options.decorations ?? []), ...varMarks(trace)];
+  },
+};
+const transformers = [...(from ? [place] : []), ...(hasAddress ? [marks] : [])];
 // 변수 칸이 가장 길 때의 높이를 미리 잡아 두고, 코드보다 길어지면 그만큼 글자를 줄인다.
 const space = room * 0.86 * lineHeight + (hasFoot ? 1.2 : 1.8);
-const dense = slide && steps.some((step) => step.frames.length > 1);
+const hasCalls = steps.some((step) => step.frames.length > 1);
+const dense = slide && hasCalls;
 const outLines = output ? Math.max(slide ? 2 : 3, ...steps.map((step) => step.out.replace(/\n$/, '').split('\n').length)) : 0;
-const tallest = stateHeight(steps, { tight: hasFoot, dense, longArrays: hasArrays && longest > 5, outLines });
+const look = { article: !slide, tight: slide && hasFoot, dense, longArrays: hasArrays && longest > 5, outLines };
+// 기다리는 함수의 변수도 하나씩 칸으로 그린다. 그러면 글자가 너무 작아질 때만 한 줄에 모은다.
+const drawn = [4, 0].map((few) => steps.map((step) => ({ ...step, frames: markRest(step, few) })));
+steps = !slide || space / stateHeight(drawn[0], look) >= 0.8 ? drawn[0] : drawn[1];
+const data = JSON.stringify(steps);
+const tallest = stateHeight(steps, look) + (hasAddress ? 0.3 : 0);
 const stateFit = slide ? Math.min(1, space / tallest) : 1;
 const layout = `--ct-fit:${fit.toFixed(3)};--ct-state-fit:${stateFit.toFixed(3)};--ct-state:${tallest.toFixed(1)}em;--ct-out-lines:${outLines};--ct-left:${left.toFixed(1)}ch`;
 // 변수를 쓰지 않는 프로그램이면 변수 칸을 숨긴다.
 const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.vars.length > 0));
 ---
 
-<div class:list={['aas-code-trace', slide && 'is-slide', hasFoot && 'has-foot', from && 'is-side', dense && 'is-dense', arrays]} style={layout} data-ct-steps={data}>
+<div class:list={['aas-code-trace', slide && 'is-slide', hasFoot && 'has-foot', from && 'is-side', dense && 'is-dense', hasCalls && 'has-calls', hasAddress && 'has-address', arrays]} style={layout} data-ct-steps={data}>
   <div class="ct-bar">
     <a class="ct-file" href={source} target="_blank" rel="noopener noreferrer">{file}</a>
     <div class="ct-controls">
@@ -158,11 +183,11 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     </div>
   </div>
   <div class="ct-body">
-    <div class="ct-code"><Code code={trace.code.trimEnd()} lang="c" transformers={from ? [place] : []} /></div>
+    <div class="ct-code"><Code code={trace.code.trimEnd()} lang="c" transformers={transformers} /></div>
     <div class="ct-state">
       {hasVars && (
         <section>
-          <h4>변수</h4>
+          <h4>변수{hasAddress && <small>회색 글자는 주소의 끝 네 자리</small>}</h4>
           <div class="ct-vars" data-ct-vars></div>
         </section>
       )}
@@ -207,6 +232,9 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     el.textContent = text;
     return el;
   };
+
+  /* 주소는 길고 앞부분이 거의 같아서 끝 네 자리만 보인다. */
+  const short = (address: string) => (address === 'NULL' ? address : `…${address.slice(-4)}`);
 
   /* 배열은 칸을 나란히, 배열의 배열은 행과 열로, 나머지는 값 하나로 그린다.
      used는 방금 쓴 칸의 번호들이다. */
@@ -257,6 +285,56 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     return box;
   }
 
+  const SVG = 'http://www.w3.org/2000/svg';
+
+  /* 포인터 상자의 오른쪽에서 가리키는 상자의 오른쪽으로 화살표를 잇는다. 같은 변수를
+     가리키면 끝이 한 점으로 모인다. 위쪽 변수로 가는 것일수록 바깥으로 돌아 남의 화살촉을 지나지 않는다. */
+  function drawArrows(vars: HTMLElement, step: Step | undefined, boxes: Map<string, HTMLElement>) {
+    const top = (step?.frames.length ?? 0) - 1;
+    const pointers = (step?.frames ?? []).flatMap((frame, depth) =>
+      frame.vars.flatMap((v) => (v.to && !v.rest ? [{ v, depth, to: v.to }] : [])),
+    );
+    if (!pointers.length) return;
+    const em = parseFloat(getComputedStyle(vars).fontSize);
+    const base = vars.getBoundingClientRect();
+    const svg = document.createElementNS(SVG, 'svg');
+    svg.classList.add('ct-arrows');
+    svg.setAttribute('aria-hidden', 'true');
+    const links = pointers.flatMap(({ v, depth, to }) => {
+      const from = boxes.get(`${depth}:${v.name}`);
+      const whole = boxes.get(`${to.depth}:${to.name}`);
+      const target = to.index === undefined ? whole : whole?.querySelectorAll<HTMLElement>('.ct-cell .ct-value')[to.index];
+      if (!from || !target) return [];
+      const a = from.getBoundingClientRect();
+      const b = target.getBoundingClientRect();
+      const isUsed = depth === top && !!step?.follows?.includes(v.name);
+      if (isUsed) target.classList.add('is-followed');
+      return [{
+        isUsed,
+        x1: a.right - base.left,
+        y1: a.top - base.top + a.height / 2,
+        x2: b.right - base.left + 0.15 * em,
+        y2: b.top - base.top + b.height / 2,
+      }];
+    });
+    links.sort((a, b) => b.y2 - a.y2 || a.y1 - b.y1);
+    const paths = links.map(({ isUsed, x1, y1, x2, y2 }, i) => {
+      const bend = Math.max(x1, x2) + (1.1 + 0.75 * i) * em * 1.25;
+      const path = document.createElementNS(SVG, 'path');
+      const head = 0.42 * em;
+      /* 화살촉 길이만큼은 곧게 들어가야 선과 화살촉의 방향이 맞는다. */
+      path.setAttribute(
+        'd',
+        `M${x1} ${y1} C${bend} ${y1} ${bend} ${y2} ${x2 + head} ${y2} L${x2} ${y2} M${x2 + head} ${y2 - head * 0.75} L${x2} ${y2} L${x2 + head} ${y2 + head * 0.75}`,
+      );
+      if (isUsed) path.classList.add('is-used');
+      return path;
+    });
+    /* 지금 따라가는 화살표가 다른 것에 가리지 않게 맨 위에 그린다. */
+    svg.append(...paths.filter((_, i) => !links[i].isUsed), ...paths.filter((_, i) => links[i].isUsed));
+    vars.append(svg);
+  }
+
   function setup(root: HTMLElement) {
     const steps: Step[] = JSON.parse(root.dataset.ctSteps ?? '[]');
     const lines = [...root.querySelectorAll<HTMLElement>('.ct-code .line')];
@@ -284,6 +362,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
       lines.forEach((el, i) => {
         el.classList.toggle('is-now', step?.line === i + 1);
         el.classList.toggle('is-split', step?.line === i + 1 && !!step.part);
+        el.classList.toggle('is-crash', step?.line === i + 1 && !!step.crash);
       });
       note.remove();
       part?.replaceWith(...part.childNodes);
@@ -311,24 +390,29 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
 
       const frames = step?.frames ?? [];
       vars?.replaceChildren();
+      const boxes = new Map<string, HTMLElement>();
       frames.forEach((frame, depth) => {
-        const box = make('div', 'ct-frame');
-        if (frames.length > 1) {
-          const isNow = depth === frames.length - 1;
-          const name = make('div', 'ct-frame-name', `${frame.name}()`);
-          if (isNow) box.classList.add('is-running');
-          else name.append(make('span', '', '기다리는 중'));
-          box.append(name);
+        /* 함수마다 색이 다른 상자에 그 함수의 변수를 담는다. */
+        const card = make('div', `ct-frame is-depth-${Math.min(depth, 2)}`);
+        const box = make('div', 'ct-frame-body');
+        if (root.classList.contains('has-calls')) {
+          const name = make('div', 'ct-frame-name', `${frame.name}()의 변수`);
+          if (frames.length > 1) {
+            const isNow = depth === frames.length - 1;
+            if (isNow) card.classList.add('is-running');
+            name.append(make('span', '', isNow ? '실행 중' : '기다리는 중'));
+          }
+          card.append(name);
         }
+        card.append(box);
         /* 같은 깊이의 같은 함수일 때만 앞 단계와 견준다. */
         const same = prev?.frames[depth]?.name === frame.name ? prev.frames[depth] : undefined;
-        /* 기다리는 함수의 값은 한 줄에 모아 적는다. 배열은 함께 쓰는 함수가 바꿀 수 있어 그대로 둔다. */
-        const waiting = depth < frames.length - 1;
+        /* 기다리는 함수의 값은 한 줄에 모아 적는다. 무엇을 모을지는 traceLayout.ts가 정한다. */
         const rest = make('div', 'ct-rest');
         for (const v of frame.vars) {
-          if (waiting && (v.of || !Array.isArray(v.value))) {
-            const item = make('span', '', `${v.name} `);
-            item.append(make('b', '', v.of ? `${frames[v.of.depth].name}의 ${v.of.name}` : String(v.value)));
+          if (v.rest) {
+            const item = make('span', v.type.endsWith('*') ? 'is-pointer' : '', `${v.name} `);
+            item.append(make('b', '', v.of ? `${frames[v.of.depth].name}의 ${v.of.name}` : v.type.endsWith('*') ? short(String(v.value)) : String(v.value)));
             rest.append(item);
             continue;
           }
@@ -336,24 +420,39 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
           const label = make('span', 'ct-label');
           /* 배열은 `int [5]`가 아니라 코드에 적는 대로 `int scores[5]`로 쓴다. */
           const [, type, size] = v.type.match(/^(.*?)\s*((?:\[\d*\])*)$/)!;
-          label.append(make('span', 'ct-type', type), make('span', 'ct-name', v.name + size));
+          const isPointer = v.type.endsWith('*');
+          /* 디버거는 `int *`로 적지만, 이 수업의 코드처럼 `int*`로 붙인다. */
+          label.append(make('span', 'ct-type', type.replace(' *', '*')), make('span', 'ct-name', v.name + size));
           const old = same?.vars.find((p) => p.name === v.name)?.value;
-          row.append(
-            label,
-            v.of
-              ? make('span', 'ct-of', `${frames[v.of.depth].name}의 ${v.of.name}`)
-              : drawValue(v.value, old, step?.cells?.[`${depth}:${v.name}`]),
-          );
+          const shown = v.of
+            ? make('span', 'ct-of', `${frames[v.of.depth].name}의 ${v.of.name}`)
+            : drawValue(v.value, old, step?.cells?.[`${depth}:${v.name}`]);
+          if (isPointer) shown.textContent = short(String(v.value));
+          boxes.set(`${depth}:${v.name}`, shown);
+          row.append(label);
+          /* 포인터를 쓰는 프로그램에서는 값을 담는 변수인지 주소를 담는 포인터인지 이름 옆에 적는다.
+             배열은 칸이 보이므로 적지 않는다. */
+          if (root.classList.contains('has-address') && !size) {
+            const kind = make('span', 'ct-kind');
+            kind.append(make('span', '', `${type.replace(/\s*\*$/, '')} `), isPointer ? '포인터' : '변수');
+            label.append(kind);
+            row.classList.toggle('is-pointer', isPointer);
+          }
+          if (v.at) row.append(make('span', 'ct-at', short(v.at)));
+          row.append(shown);
           box.append(row);
         }
         if (rest.childNodes.length) box.append(rest);
-        vars?.append(box);
+        if (!frame.vars.length && root.classList.contains('has-calls')) box.append(make('span', 'ct-none', '없음'));
+        vars?.append(card);
       });
-      if (!frames.some((f) => f.vars.length)) {
+      if (!frames.some((f) => f.vars.length) && !(frames.length && root.classList.contains('has-calls'))) {
         /* 루프가 끝나면 그 안에서 만든 변수는 사라진다. */
         const gone = steps.slice(0, Math.max(at, 0)).some((s) => s.frames.some((f) => f.vars.length));
         vars?.append(make('p', 'ct-empty', gone ? '지금은 없음' : '아직 없음'));
       }
+
+      if (vars) drawArrows(vars, step, boxes);
 
       if (out) {
         const before = prev?.out ?? '';
@@ -404,6 +503,15 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     button('next').addEventListener('click', () => go(at + 1));
     toEnd?.addEventListener('click', () => go(steps.length - 1));
     draw();
+    /* 화살표의 자리는 글자 크기와 폭에 따라 달라진다. */
+    if (vars && root.classList.contains('has-address')) {
+      let width = 0;
+      new ResizeObserver(([entry]) => {
+        if (Math.abs(entry.contentRect.width - width) < 1) return;
+        width = entry.contentRect.width;
+        draw();
+      }).observe(vars);
+    }
 
     /* 종이에서는 단계를 넘길 수 없으므로 끝까지 실행한 모습을 찍고, 끝나면 되돌린다. */
     let kept = at;
@@ -490,6 +598,10 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   .aas-code-trace .ct-code {
     min-width: 0;
   }
+  /* 테마가 복사 버튼을 붙이려고 pre를 감싼 상자. 높이를 이어 주어야 배경이 아래까지 찬다. */
+  .aas-code-trace .ct-code > .aas-copyhost {
+    height: 100%;
+  }
   .aas-code-trace .ct-code pre {
     margin: 0;
     height: 100%;
@@ -574,13 +686,14 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     display: flex;
     flex-direction: column;
     gap: 1em;
+    box-sizing: border-box;
     min-width: 0;
+    /* 가장 긴 단계의 높이를 미리 잡아 두어, 단계를 넘겨도 아래가 밀리지 않게 한다. */
+    min-height: var(--ct-state);
     padding: 0.9em;
     border-left: 1px solid var(--aas-border);
   }
   .aas-code-trace.is-slide .ct-state {
-    box-sizing: border-box;
-    min-height: var(--ct-state);
     font-size: calc(1em * var(--ct-state-fit, 1));
   }
   .aas-code-trace .ct-state h4 {
@@ -598,9 +711,27 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     color: var(--aas-muted);
   }
   .aas-code-trace .ct-frame + .ct-frame {
-    margin-top: 0.7em;
-    padding-top: 0.7em;
-    border-top: 1px dashed var(--aas-border);
+    margin-top: 0.5em;
+  }
+  /* 함수마다 상자 하나. main은 파란색, 부른 함수는 초록색, 거기서 또 부르면 보라색이다. */
+  .aas-code-trace.has-calls .ct-frame {
+    --tone: var(--aas-role-model);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--tone) 55%, var(--aas-border));
+    border-radius: 0.6em;
+  }
+  .aas-code-trace.has-calls .ct-frame.is-depth-1 {
+    --tone: var(--aas-role-eval);
+  }
+  .aas-code-trace.has-calls .ct-frame.is-depth-2 {
+    --tone: var(--aas-role-tool);
+  }
+  .aas-code-trace.has-calls .ct-frame-body {
+    padding: 0.25em 0.7em;
+  }
+  .aas-code-trace .ct-none {
+    color: var(--aas-muted);
+    font-size: 0.82em;
   }
   .aas-code-trace .ct-frame-name,
   .aas-code-trace .ct-label,
@@ -609,16 +740,17 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
   }
   .aas-code-trace .ct-frame-name {
+    display: flex;
+    gap: 1em;
+    padding: 0.25em 0.9em;
+    background: color-mix(in srgb, var(--tone) 14%, transparent);
+    color: var(--aas-text);
     font-size: 0.8em;
-    margin-bottom: 0.3em;
-    color: var(--aas-muted);
-  }
-  .aas-code-trace .ct-frame.is-running .ct-frame-name {
-    color: var(--aas-role-trace);
     font-weight: 700;
   }
   .aas-code-trace .ct-frame-name span {
-    margin-left: 0.8em;
+    color: var(--aas-muted);
+    font-weight: 400;
     font-family: var(--aas-font-sans, inherit);
     font-size: 0.95em;
   }
@@ -640,7 +772,15 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     font-size: 0.82em;
     color: var(--aas-muted);
   }
+  .aas-code-trace .ct-frame.is-running .ct-frame-name span {
+    color: var(--aas-role-trace);
+    font-weight: 700;
+  }
   .aas-code-trace .ct-rest b {
+    padding: 0.1em 0.5em;
+    border: 1px solid var(--aas-border);
+    border-radius: 0.4em;
+    background: var(--aas-bg);
     color: var(--aas-text);
   }
   .aas-code-trace .ct-var {
@@ -671,24 +811,172 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     font-size: 0.9em;
     text-align: center;
   }
+  /* 포인터는 화살표와 같은 색으로, 담긴 것이 값이 아니라 주소임을 보인다. */
+  .aas-code-trace .ct-kind {
+    display: inline-block;
+    margin-left: 0.8em;
+    padding: 0 0.55em;
+    border: 1px solid color-mix(in srgb, var(--aas-muted) 55%, transparent);
+    border-radius: 1em;
+    color: var(--aas-text);
+    font-family: var(--aas-font-sans, inherit);
+    font-size: 0.8em;
+    line-height: 1.55;
+    white-space: nowrap;
+  }
+  .aas-code-trace .is-pointer .ct-kind {
+    border-color: var(--aas-accent);
+    background: var(--aas-accent);
+    color: var(--aas-bg);
+    font-weight: 700;
+  }
+  /* 코드 속의 변수 이름도 같은 모양으로 구분한다. 글자 자리가 밀리지 않게 여백 대신 그림자를 쓴다. */
+  .aas-code-trace .ct-mark {
+    border-radius: 0.2em;
+  }
+  .aas-code-trace .ct-mark:empty {
+    display: none;
+  }
+  .aas-code-trace .ct-mark.is-plain {
+    box-shadow: 0 0 0 0.09em rgb(255 255 255 / 45%);
+  }
+  /* &age는 변수가 아니라 포인터 값이다. 포인터 변수와 같은 색을 쓰되 채우지 않는다. */
+  .aas-code-trace .ct-mark.is-address {
+    background: rgb(109 99 214 / 38%);
+    box-shadow: 0 0 0 0.14em #a79ff5;
+  }
+  .aas-code-trace .ct-mark.is-address .ct-mark.is-plain {
+    box-shadow: none;
+  }
+  .aas-code-trace .ct-mark.is-pointer {
+    background: #6d63d6;
+    /* 앞의 *를 덮지 않게 위아래로만 넓힌다. */
+    box-shadow: 0 0.1em 0 #6d63d6, 0 -0.1em 0 #6d63d6;
+  }
+  .aas-code-trace .ct-mark.is-address,
+  .aas-code-trace .ct-mark.is-address span,
+  .aas-code-trace .ct-mark.is-pointer,
+  .aas-code-trace .ct-mark.is-pointer span {
+    color: #fff !important;
+    font-weight: 700;
+  }
+  .aas-code-trace .is-pointer .ct-type {
+    color: var(--aas-accent);
+    font-weight: 700;
+  }
+  .aas-code-trace .is-pointer > .ct-value,
+  .aas-code-trace .ct-rest .is-pointer b {
+    border-color: var(--aas-accent);
+    color: var(--aas-accent);
+  }
   .aas-code-trace .ct-value.is-changed {
     border-color: var(--aas-role-trace);
     background: color-mix(in srgb, var(--aas-role-trace) 20%, var(--aas-bg));
     font-weight: 700;
   }
+  /* 포인터를 쓰는 프로그램. 상자의 오른쪽에 화살표가 지나갈 자리를 비운다. */
+  .aas-code-trace.has-address .ct-vars {
+    position: relative;
+    container-type: inline-size;
+  }
+  .aas-code-trace.has-address .ct-label {
+    white-space: nowrap;
+  }
+  /* 칸이 좁으면 타입을 빼고, 더 좁으면 포인터에만 표를 남기고 간격을 줄인다. */
+  @container (max-width: 20em) {
+    .aas-code-trace .ct-kind > span {
+      display: none;
+    }
+  }
+  @container (max-width: 23em) {
+    .aas-code-trace.has-calls .ct-kind > span {
+      display: none;
+    }
+  }
+  .aas-code-trace.has-address .ct-frame-body {
+    padding-right: 3em;
+  }
+  @container (max-width: 20em) {
+    .aas-code-trace.has-address .ct-frame-body {
+      padding-inline: 0.4em 2em;
+    }
+    .aas-code-trace.has-address .ct-var {
+      column-gap: 0.3em;
+    }
+    .aas-code-trace.has-address .ct-type {
+      margin-right: 0.3em;
+    }
+    .aas-code-trace .ct-var:not(.is-pointer) .ct-kind {
+      display: none;
+    }
+    .aas-code-trace .ct-kind.ct-kind {
+      margin-left: 0.4em;
+      padding-inline: 0.4em;
+    }
+  }
+  .aas-code-trace .ct-state h4 small {
+    margin-left: 1em;
+    font-size: 0.95em;
+    font-weight: 400;
+  }
+  .aas-code-trace .ct-at {
+    margin-left: auto;
+    white-space: nowrap;
+    color: var(--aas-muted);
+    font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
+    font-size: 0.78em;
+  }
+  .aas-code-trace.has-address .ct-var {
+    flex-wrap: nowrap;
+  }
+  .aas-code-trace.has-address.is-dense .ct-var {
+    padding-block: 0.12em;
+  }
+  .aas-code-trace.has-address .ct-var > .ct-value {
+    min-width: 3.7em;
+    padding-inline: 0.35em;
+    white-space: nowrap;
+  }
+  .aas-code-trace .ct-value.is-followed {
+    outline: 0.13em solid var(--aas-role-trace);
+    outline-offset: -0.07em;
+  }
+  .aas-code-trace .ct-arrows {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .aas-code-trace .ct-arrows path {
+    fill: none;
+    stroke: var(--aas-accent);
+    stroke-width: 0.13em;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .aas-code-trace .ct-arrows path.is-used {
+    stroke: var(--aas-role-trace);
+    stroke-width: 0.2em;
+  }
+  .aas-code-trace .ct-code pre.astro-code .line.is-crash {
+    border-left-color: var(--aas-role-guard);
+    background: color-mix(in srgb, var(--aas-role-guard) 30%, transparent);
+  }
+  .aas-code-trace .ct-code .line.is-crash .ct-note {
+    color: #ff9aa8;
+  }
   .aas-code-trace .ct-array {
     display: flex;
     flex-wrap: wrap;
   }
-  .aas-code-trace.has-arrays .ct-frame {
+  .aas-code-trace.has-arrays .ct-frame-body {
     display: grid;
     grid-template-columns: 1fr max-content;
     gap: 0.4em 0.8em;
     align-items: center;
     padding-block: 0.2em;
-  }
-  .aas-code-trace.has-arrays .ct-frame-name {
-    grid-column: 1 / -1;
   }
   .aas-code-trace.has-arrays .ct-var {
     display: contents;
@@ -786,11 +1074,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   .aas-code-trace.is-dense .ct-var {
     padding: 0;
   }
-  .aas-code-trace.is-dense .ct-frame + .ct-frame {
-    margin-top: 0.5em;
-    padding-top: 0.5em;
-  }
-  .aas-code-trace.is-dense.has-arrays .ct-frame {
+  .aas-code-trace.is-dense.has-arrays .ct-frame-body {
     row-gap: 0.15em;
   }
   /* 표나 결론까지 한 장에 들어가도록 글자 크기보다 줄 간격과 여백을 먼저 줄인다. */

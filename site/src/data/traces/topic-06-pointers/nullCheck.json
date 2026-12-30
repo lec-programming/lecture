@@ -1,0 +1,200 @@
+{
+ "file": "src/topic-06-pointers/09_null/nullCheck.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int* p = NULL;\n\n    if (p == NULL) {\n        printf(\"가리키는 곳이 없습니다.\\n\");\n    }\n    p = &age;\n    if (p != NULL) {\n        printf(\"%d\\n\", *p);\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "NULL",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "NULL",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "NULL",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "가리키는 곳이 없습니다.\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "가리키는 곳이 없습니다.\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "가리키는 곳이 없습니다.\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "가리키는 곳이 없습니다.\n20\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "가리키는 곳이 없습니다.\n20\n"
+  }
+ ]
+}

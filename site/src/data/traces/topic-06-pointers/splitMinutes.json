@@ -1,0 +1,277 @@
+{
+ "file": "src/topic-06-pointers/12_two_results/splitMinutes.c",
+ "code": "#include <stdio.h>\n\nvoid splitMinutes(int total, int* hour, int* minute) {\n    *hour = total / 60;\n    *minute = total % 60;\n}\n\nint main(void) {\n    int hour = 0;\n    int minute = 0;\n\n    splitMinutes(135, &hour, &minute);\n    printf(\"%d시간 %d분\\n\", hour, minute);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "splitMinutes",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "135",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "hour",
+       "type": "int *",
+       "value": "0xfffffffffafc",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "hour"
+       }
+      },
+      {
+       "name": "minute",
+       "type": "int *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "minute"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "splitMinutes",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "135",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "hour",
+       "type": "int *",
+       "value": "0xfffffffffafc",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "hour"
+       }
+      },
+      {
+       "name": "minute",
+       "type": "int *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "minute"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "splitMinutes",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "135",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "hour",
+       "type": "int *",
+       "value": "0xfffffffffafc",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "hour"
+       }
+      },
+      {
+       "name": "minute",
+       "type": "int *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "minute"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    }
+   ],
+   "out": "2시간 15분\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    }
+   ],
+   "out": "2시간 15분\n"
+  }
+ ]
+}

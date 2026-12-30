@@ -1,0 +1,155 @@
+{
+ "file": "src/topic-06-pointers/03_pointer/oneLine.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int value = 5;\n    int *a = &value, b = 3;\n\n    printf(\"%d\\n\", *a);\n    printf(\"%d\\n\", b);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb00"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "value"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "value"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    }
+   ],
+   "out": "5\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "value"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    }
+   ],
+   "out": "5\n3\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "value"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    }
+   ],
+   "out": "5\n3\n"
+  }
+ ]
+}

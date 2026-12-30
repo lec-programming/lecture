@@ -628,7 +628,7 @@ error: initialization of ‘char’ from ‘char *’ makes integer from pointer
 ::sub[계산할 때 저절로 바뀝니다]
 
 <Flow slide height="7em">
-  <FlowCard tone="tool" title="char" name="글자" note="계산할 때 int가 됩니다" mono center><span>'A'</span></FlowCard>
+  <FlowCard tone="tool" title="char" name="글자" note="계산할 때는 int" mono center><span>'A'</span></FlowCard>
   <FlowArrow label="" code="" />
   <FlowCard tone="model" title="int" name="정수" mono center><span>65</span></FlowCard>
   <FlowArrow label="" code="" />
@@ -888,8 +888,7 @@ warning: ‘a’ is used uninitialized [-Wuninitialized]
 
 <CodeTrace trace={constantSizeTrace} slide table={{ line: 8, at: ['i'], after: ['sum'] }}>
 
-인원이 바뀌면  
-**맨 위 한 줄**만 고칩니다.
+인원이 바뀌면 **맨 위 한 줄**만 고칩니다.
 
 </CodeTrace>
 

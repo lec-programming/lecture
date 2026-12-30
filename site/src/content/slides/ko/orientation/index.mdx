@@ -12,8 +12,22 @@ import Slide from 'stack-site-builder/components/Slide.astro';
 import Flow from '@components/Flow.astro';
 import FlowArrow from '@components/FlowArrow.astro';
 import FlowCard from '@components/FlowCard.astro';
+import Pictures from '@components/Pictures.astro';
 import XPost from '@components/XPost.astro';
 import XPosts from '@components/XPosts.astro';
+import festival2026 from '../../../../assets/ai-images/festival-2026.jpg';
+import festivalPhoto from '../../../../assets/ai-images/festival-photo.jpg';
+import festivalTent from '../../../../assets/ai-images/festival-tent.jpg';
+import fountain2018 from '../../../../assets/ai-images/fountain-2018.jpg';
+import fountain2022 from '../../../../assets/ai-images/fountain-2022.jpg';
+import fountain2023 from '../../../../assets/ai-images/fountain-2023.jpg';
+import fountain2026 from '../../../../assets/ai-images/fountain-2026.jpg';
+import sign2015 from '../../../../assets/ai-images/sign-2015.png';
+import sign2022 from '../../../../assets/ai-images/sign-2022.jpg';
+import sign2023 from '../../../../assets/ai-images/sign-2023.jpg';
+import sign2026 from '../../../../assets/ai-images/sign-2026.jpg';
+import text2024 from '../../../../assets/ai-images/text-2024.jpg';
+import text2026 from '../../../../assets/ai-images/text-2026.jpg';
 
 {/* 날짜, 비중, 진도의 기준은 docs/syllabus.md다. 출석 감점 규칙은 이 덱과
     소개 페이지(pages/ko/about.mdx) 두 곳에 있으므로 함께 고친다. */}
@@ -38,6 +52,69 @@ import XPosts from '@components/XPosts.astro';
 - **AI 에이전트와 GitHub로 내 프로그램을 만듭니다.**
   - 주제와 언어는 자유입니다.
   - 완성한 프로그램은 GitHub에 공개합니다.
+
+</Slide>
+
+<Slide class="compact">
+
+## AI로 어디까지 해 보셨나요
+::sub[AI로 무엇이든 다 한다고들 합니다]
+
+- AI에게 **무엇을** 시켜 보았나요?
+- AI로 앱이나 프로그램을 **만들어 본 적**이 있나요?
+- 그 프로그램을 지금도 **쓰고** 있나요?
+
+</Slide>
+
+<Slide class="compact">
+
+### 제가 혼자 만든 프로젝트입니다
+::sub[서대문구와 마포구를 실제 지도로 지은 3D 화면입니다]
+
+<Pictures slide ratio="16 / 9" max="42vh" items={[
+  { video: 'https://landview-twin.github.io/media/hero.mp4', poster: 'https://landview-twin.github.io/media/hero.jpg', alt: '서대문구와 마포구를 3D로 지은 landview 화면', tone: 'tool', title: 'landview', name: '건물 4만 8천여 채', note: '사람과 차가 저마다 움직입니다', credit: '지도 © OpenStreetMap contributors, 건물 브이월드', href: 'https://landview-twin.github.io/' },
+]}>
+
+- 브라우저에서 돌아갑니다.
+- 걷고 운전할 수 있습니다.
+- **얼마나 걸렸을까요?**
+
+<br/>
+
+[소개 페이지 ↗](https://landview-twin.github.io/)
+
+</Pictures>
+
+</Slide>
+
+<Slide class="compact">
+
+### 열흘쯤 걸렸습니다
+::sub[AI와 함께 혼자서 만들었습니다]
+
+<Flow slide height="7em">
+  <FlowCard tone="model" title="걸린 시간" name="순수 작업일" note="실제로 일한 날만 셌습니다" center><span>10일쯤</span></FlowCard>
+  <FlowCard tone="tool" title="함께 쓴 AI" name="2026년 11월과 12월" note="그때 쓰던 AI입니다" center><span>Claude Opus 5.5</span></FlowCard>
+  <FlowCard tone="eval" title="지금 한다면" name="더 짧아질 것입니다" note="새 AI가 계속 나옵니다" center><span>GPT-6 Astra 등</span></FlowCard>
+</Flow>
+
+<br/>
+
+- 몇 년 전이라면 혼자서는 **엄두를 내기 어려운** 크기입니다.
+- 그래도 무엇을 만들지는 **사람이 정합니다.**
+
+</Slide>
+
+<Slide class="compact">
+
+### 이번에는 여러분 차례입니다
+::sub[개인 프로젝트는 AI로 프로그램 만들기입니다]
+
+- 방금 본 것만큼 **크지 않아도 됩니다.**
+- **내가 쓸** 간단한 프로그램이면 충분합니다.
+  - 할 일 목록, 용돈 기록장, 사진 이름을 한꺼번에 바꾸는 도구
+- 완성하면 GitHub에 **오픈소스**로 공개합니다.
+  - 누구나 코드를 보고 쓸 수 있습니다.
 
 </Slide>
 
@@ -109,6 +186,152 @@ import XPosts from '@components/XPosts.astro';
   { id: '2074204365121077700', title: '2026년 7월 7일' },
   { id: '2074814988389359691', title: '2026년 7월 8일' },
 ]} />
+
+</Slide>
+
+<Slide class="compact">
+
+## 같은 문장, 다른 해
+::sub[“정지 표지판이 파란 하늘을 날고 있다”를 영어로 똑같이 시켰습니다]
+
+<Pictures slide items={[
+  { src: sign2015, alt: '알아보기 힘든 붉은 얼룩 여섯 개', tone: 'guard', title: '2015년', name: 'alignDRAW', note: '붉은 얼룩입니다', credit: '퍼블릭 도메인', href: 'https://commons.wikimedia.org/wiki/File:AlignDRAW_-_Flying_stop_sign.png' },
+  { src: sign2022, alt: '기둥에 달린 정지 표지판', tone: 'model', title: '2022년', name: 'DALL·E 2', note: '또렷하지만 날지 않습니다', credit: 'Yug, CC BY-SA 4.0, 잘라 냄', href: 'https://commons.wikimedia.org/wiki/File:Image_generator-A_stop_sign_is_flying_in_blue_skies-Dall-e2-03.png' },
+  { src: sign2023, alt: '구름 사이에 솟은 정지 표지판', tone: 'tool', title: '2023년', name: 'DALL·E 3', note: '구름 속에 있습니다', credit: 'Yug, CC BY-SA 4.0, 잘라 냄', href: 'https://commons.wikimedia.org/wiki/File:Image_generator-A_stop_sign_is_flying_in_blue_skies-Dall-e3-02.png' },
+  { src: sign2026, alt: '흰 날개를 펴고 하늘을 나는 정지 표지판', tone: 'eval', title: '2026년', name: 'Nano Banana 3', note: '날개를 달고 납니다', credit: '직접 만듦' },
+]} />
+
+<br/>
+
+- 시킨 문장은 “A stop sign is flying in blue skies.”이고, 해는 그 AI가 **나온 해**입니다.
+- 2015년 그림만 보았다면 “AI는 그림을 못 그린다”고 했을 것입니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 분수대에서 웃고 노는 사람들
+::sub[“A photo of people playing in a fountain and laughing.”을 AI 넷에게 똑같이 시켰습니다]
+
+<Pictures slide ratio="1 / 1" max="35vh" items={[
+  { src: fountain2018, alt: '사람의 다리와 얼굴이 뒤섞여 알아보기 힘든 그림', tone: 'guard', title: '2018년', name: 'AttnGAN', note: '사람인지 알기 어렵습니다', credit: '직접 만듦, 옛 AI 데모', href: 'https://huggingface.co/spaces/mediasynthesismuseum/attngan-coco-demo' },
+  { src: fountain2022, alt: '분수 앞에 뒤돌아선 사람들. 손과 다리의 모양이 어색하다', tone: 'model', title: '2022년', name: 'Stable Diffusion 1.5', note: '손과 다리가 이상합니다', credit: '직접 만듦, 옛 AI 데모', href: 'https://huggingface.co/spaces/mediasynthesismuseum/stable-diffusion-v1-5' },
+  { src: fountain2023, alt: '큰 분수대 안에 서 있는 세 사람. 얼굴이 흐릿하다', tone: 'tool', title: '2023년', name: 'Stable Diffusion XL', note: '얼굴이 흐릿합니다', credit: '직접 만듦, 옛 AI 데모', href: 'https://huggingface.co/spaces/mediasynthesismuseum/stable-diffusion-xl-base-1.0' },
+  { src: fountain2026, alt: '바닥 분수에서 물을 맞으며 크게 웃는 사람들', tone: 'eval', title: '2026년', name: 'Nano Banana 3', note: '웃는 얼굴이 보입니다', credit: '직접 만듦' },
+]} />
+
+- 여러 번 만들어 고른 것이 아니라, 모두 **처음 나온 그림**입니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 한글 현수막도 부탁하면
+::sub[한국 사람들이 노는 모습과 “여름 분수 축제”라고 쓴 현수막을 부탁했습니다]
+
+<Pictures slide ratio="16 / 9" max="46vh" items={[
+  { src: festival2026, alt: '바닥 분수에서 웃고 노는 한국 사람들. 뒤에 여름 분수 축제라고 쓴 현수막이 걸려 있다', tone: 'eval', title: '2026년 12월', name: 'Nano Banana 3', note: '이 사람들도, 이 축제도 세상에 없습니다' },
+]}>
+
+- 부탁한 현수막은 **정확합니다.**
+- 그런데 왼쪽 천막을 키워 보면
+
+<img src={festivalTent.src} width={festivalTent.width} height={festivalTent.height} alt="천막에 한글처럼 생겼지만 읽을 수 없는 글자가 쓰여 있다" />
+
+- 한글 같지만 **말이 안 됩니다.**
+
+</Pictures>
+
+</Slide>
+
+<Slide class="compact">
+
+### 진짜 사진처럼 부탁하면
+::sub[같은 축제를 사진기자가 찍은 것처럼 다시 부탁했습니다]
+
+<Pictures slide ratio="16 / 9" max="46vh" items={[
+  { src: festivalPhoto, alt: '해 질 무렵 역광 속에서 바닥 분수를 맞으며 웃는 가족과 아이들. 물방울이 빛나고 젖은 바닥에 햇빛이 비친다', tone: 'eval', title: '2026년 12월', name: 'Nano Banana 3', note: '카메라로 찍은 것이 아닙니다' },
+]}>
+
+- “실사 같은 빛 반사로”<br/>→ **거의 그대로**
+- 사진 용어로 새로 부탁
+  - 해가 뒤에 있는 **역광**
+  - 뒤가 흐린 **얕은 심도**
+  - 1/1000초에 멈춘 물방울
+- **용어를 알면** 정확히 시킵니다.
+
+</Pictures>
+
+</Slide>
+
+<Slide class="compact">
+
+### 못하던 것도 달라집니다
+::sub[2년 반 전에는 글자를 제대로 쓰지 못했습니다]
+
+<Pictures slide ratio="4 / 3" max="34.5vh" items={[
+  { src: text2024, alt: '말풍선 속 일본어가 읽을 수 없는 모양으로 뭉개진 만화', tone: 'guard', title: '2024년 6월', name: 'DALL·E 3', note: '일본어 같지만 없는 글자입니다', credit: 'Vulpomoto, 퍼블릭 도메인', href: 'https://commons.wikimedia.org/wiki/File:AI_tanuki_Japanese_text.jpg' },
+  { src: text2026, alt: '분필을 쥔 손이 칠판에 안녕하세요, 고급프로그래밍입니다라고 쓰는 사진', tone: 'eval', title: '2026년 12월', name: 'Nano Banana 3', note: '한글도 손도 자연스럽습니다', credit: '직접 만듦' },
+]} />
+
+- Nano Banana도 2025년에 처음 나와 1년 남짓 만에 3이 되었습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### “AI 그림은 별로야”
+::sub[언제, 어떤 AI를 보고 한 말인가요?]
+
+<Flow slide height="8em">
+  <FlowCard tone="model" title="초등학생의 그림을 보고" name="초등학생이 그린 것입니다" note="사람마다, 나이마다 다릅니다" center><span style="text-align:center">“사람은 그림을 못 그린다”</span></FlowCard>
+  <FlowCard tone="tool" title="예전 AI의 그림을 보고" name="그 AI가 그린 것입니다" note="AI마다, 나온 때마다 다릅니다" center><span style="text-align:center">“AI는 그림을 못 그린다”</span></FlowCard>
+</Flow>
+
+<br/>
+
+- 둘은 **같은 실수**입니다.
+- 안 되던 일은 새 AI가 나오면 **다시 해 봅니다.**
+- 잘한다는 말도 그대로 믿지 않고 **직접 확인합니다.**
+
+</Slide>
+
+<Slide class="compact">
+
+## AI로 창업을 한다면
+::sub[내가 만드는 것이 빅테크의 기능 하나가 되지는 않을까요?]
+
+<Flow slide height="8em">
+  <FlowCard tone="model" title="전에는" name="회사 하나의 제품" note="여러 스타트업이 만들었습니다" center><span style="text-align:center">말로 컴퓨터를<br/>쓰는 도구</span></FlowCard>
+  <FlowArrow label="" code="" />
+  <FlowCard tone="tool" title="2026년 12월" name="ChatGPT의 기능 하나" note="말하면 컴퓨터를 조작합니다" center><span style="text-align:center">OpenAI가<br/>Skydive를 공개</span></FlowCard>
+  <FlowArrow label="" code="" />
+  <FlowCard tone="guard" title="그다음은" name="남다른 것이 있어야 합니다" note="빅테크가 이미 하고 있습니다" center><span style="text-align:center">같은 일만 하면<br/>투자받기 어려워집니다</span></FlowCard>
+</Flow>
+
+<br/>
+
+- 시작하기 전에 **빅테크가 기능 하나로 넣을 수 있는지** 꼭 따져 봅니다.
+- 넣을 수 있다면, 그들이 **쉽게 따라 하지 못할 것**을 찾습니다.
+  - 한 분야의 깊은 지식, 나만 가진 자료, 직접 만나는 고객
+
+</Slide>
+
+<Slide class="compact">
+
+### 게임도 마찬가지입니다
+::sub[공개한 영상과 데모를 보고 AI로 베끼는 일이 이어졌습니다]
+
+<Flow slide height="10.6em">
+  <FlowCard tone="model" title="2026년 3월" name="회전하는 테트리스" note="만드는 중인 짧은 영상이었습니다" center><span style="text-align:center">영상을 올리고<br/>네 시간 뒤 복제<br/>[기사 ↗](https://www.inven.co.kr/webzine/news/?news=323499)</span></FlowCard>
+  <FlowCard tone="tool" title="2026년 10월" name="스푸키친" note="국내 개발자 두 명이 만듭니다" center><span style="text-align:center">베낀다는 제보에<br/>데모 공개를 중단<br/>[기사 ↗](https://www.inven.co.kr/webzine/news/?news=322319)</span></FlowCard>
+  <FlowCard tone="guard" title="2026년 12월" name="SPGP" note="혼자 5년 동안 만든 게임입니다" center><span style="text-align:center">30분쯤 만에 복제해<br/>무료로 공개<br/>[기사 ↗](https://www.inven.co.kr/webzine/news/?news=323499)</span></FlowCard>
+</Flow>
+
+<br/>
+
+- 겉으로 보이는 것은 AI로 **금방 따라 만듭니다.**
+- **무엇을 언제 공개할지**도 미리 정해야 합니다.
 
 </Slide>
 

@@ -1,0 +1,153 @@
+---
+// 그림 몇 장을 카드에 담아 나란히 놓고 견준다. 카드의 모양은 FlowCard를 따른다.
+//
+//   <Pictures slide items={[
+//     { src: y2015, alt: '…', tone: 'guard', title: '2015년', name: 'alignDRAW', note: '…',
+//       credit: '퍼블릭 도메인', href: 'https://commons.wikimedia.org/wiki/…' },
+//   ]} />
+//   <Pictures slide items={[…]}>글이나 확대한 그림</Pictures>   그림 오른쪽에 함께 놓는다
+//   { video: 'https://…/hero.mp4', poster: 'https://…/hero.jpg', alt: '…', … }   src 대신 직접 만든 영상
+//
+// 저작권이 없거나 CC 라이선스인 그림, 직접 만든 그림만 넣는다. credit에 만든 사람과 라이선스를
+// 적고 href로 원본을 잇는다. 비율(ratio)은 모두 같게 맞춰 자르고, 넘치면 가운데를 보인다.
+import type { ImageMetadata } from 'astro';
+interface Props {
+  items: {
+    src?: ImageMetadata;
+    /** 영상 주소. 소리 없이 누르면 재생한다. */
+    video?: string;
+    poster?: string;
+    alt: string;
+    tone: string;
+    title: string;
+    name: string;
+    note?: string;
+    credit?: string;
+    href?: string;
+  }[];
+  slide?: boolean;
+  ratio?: string;
+  /** 슬라이드에서 그림 한 장의 최대 높이 */
+  max?: string;
+}
+const { items, slide = false, ratio = '3 / 2', max = '40vh' } = Astro.props;
+const hasSide = Astro.slots.has('default');
+---
+
+<div class:list={['pictures', slide && 'is-slide', hasSide && 'has-side']} style={`--ratio:${ratio};--max:${max};--n:${items.length}`}>
+  {
+    items.map(({ src, video, poster, alt, tone, title, name, note, credit, href }) => (
+      <figure style={`--tone:var(--aas-role-${tone})`}>
+        <div class="card">
+          <div class="head">
+            <span class="dot" />
+            {title}
+          </div>
+          {src && <img src={src.src} width={src.width} height={src.height} alt={alt} />}
+          {video && <video src={video} poster={poster} aria-label={alt} controls muted loop playsinline preload="none" />}
+        </div>
+        <figcaption>
+          <strong>{name}</strong>
+          {note && <span>{note}</span>}
+          {credit && <small>{href ? <a href={href}>{credit} ↗</a> : credit}</small>}
+        </figcaption>
+      </figure>
+    ))
+  }
+  {
+    hasSide && (
+      <div class="side">
+        <slot />
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .pictures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1em;
+    margin: 1.8rem 0;
+    font-size: 0.86rem;
+  }
+  .pictures.is-slide {
+    grid-template-columns: repeat(var(--n), minmax(0, calc(var(--max) * (var(--ratio)))));
+    justify-content: center;
+    margin: 4vh 0 0;
+    font-size: clamp(0.8rem, min(1.42vw, 2.5vh), 1.7rem);
+  }
+  .pictures.is-slide.has-side {
+    grid-template-columns: repeat(var(--n), minmax(0, calc(var(--max) * (var(--ratio))))) minmax(23em, 1fr);
+    gap: 1.8em;
+    align-items: center;
+  }
+  .side :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    border: 1px solid var(--aas-border) !important;
+    border-radius: 0.6em;
+  }
+  figure {
+    min-width: 0;
+    margin: 0;
+    text-align: center;
+  }
+  .card {
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--tone) 55%, var(--aas-border));
+    border-radius: 0.8em;
+    box-shadow: 0 0.5em 1.4em color-mix(in srgb, var(--tone) 14%, transparent);
+  }
+  .head {
+    display: flex;
+    gap: 0.5em;
+    align-items: center;
+    padding: 0.55em 0.9em;
+    background: color-mix(in srgb, var(--tone) 14%, transparent);
+    font-weight: 700;
+  }
+  .dot {
+    flex: none;
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: var(--tone);
+  }
+  .pictures :is(img, video) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border: 0 !important;
+    border-radius: 0;
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+  }
+  figcaption {
+    margin-top: 0.8em;
+    font-size: inherit;
+    color: inherit;
+  }
+  figcaption > * {
+    display: block;
+  }
+  figcaption strong {
+    font-size: 1.15em;
+  }
+  figcaption span {
+    margin-top: 0.2em;
+    font-size: 0.95em;
+    color: var(--aas-muted);
+  }
+  figcaption small {
+    margin-top: 0.3em;
+    font-size: 0.78em;
+    color: var(--aas-muted);
+  }
+  figcaption small a {
+    color: inherit;
+  }
+</style>

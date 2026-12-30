@@ -1,0 +1,898 @@
+{
+ "file": "src/topic-06-pointers/14_order/sortThree.c",
+ "code": "#include <stdio.h>\n\nvoid order(int* a, int* b) {\n    if (*a > *b) {\n        int temp = *a;\n        *a = *b;\n        *b = temp;\n    }\n}\n\nint main(void) {\n    int x = 30;\n    int y = 10;\n    int z = 20;\n\n    order(&x, &y);\n    order(&y, &z);\n    order(&x, &y);\n    printf(\"%d %d %d\\n\", x, y, z);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb0c"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "x"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "y"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "x"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "y"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "x"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "y"
+       }
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffaec"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "x"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "y"
+       }
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffaec"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "x"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "y"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "temp": "30"
+   }
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "y"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "z"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "y"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "z"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "y"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "z"
+       }
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffaec"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "y"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "z"
+       }
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffaec"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "y"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "z"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "temp": "30"
+   }
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "x"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "y"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "x"
+       }
+      },
+      {
+       "name": "b",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "y"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    }
+   ],
+   "out": "10 20 30\n"
+  },
+  {
+   "line": 20,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "x",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "y",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb08"
+      },
+      {
+       "name": "z",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    }
+   ],
+   "out": "10 20 30\n"
+  }
+ ]
+}

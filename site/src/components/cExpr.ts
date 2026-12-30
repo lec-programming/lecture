@@ -90,3 +90,13 @@ export function usedCells(trace: Trace, step: Step): Record<string, number[][]> 
   });
   return owned.length ? Object.fromEntries(owned) : undefined;
 }
+
+/** 방금 실행한 코드가 `*p`로 따라간 포인터들. `int* p`와 곱셈의 별표는 세지 않는다. */
+export function followed(trace: Trace, step: Step): string[] | undefined {
+  if (step.call) return undefined;
+  const line = trace.code.split('\n')[step.line - 1] ?? '';
+  const code = (step.part ? line.slice(...step.part) : line).replace(/"(?:\\.|[^"\\])*"/g, '""').replace(/\/\/.*$/, '');
+  const pointers = new Set(step.frames.at(-1)!.vars.filter((v) => v.to).map((v) => v.name));
+  const names = [...code.matchAll(/(return\s*|[^\w\s)\]]\s*|^\s*)\*(\w+)/g)].map((m) => m[2]).filter((name) => pointers.has(name));
+  return names.length ? [...new Set(names)] : undefined;
+}

@@ -1,0 +1,138 @@
+{
+ "file": "src/topic-06-pointers/02_address/address.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int height = 175;\n\n    printf(\"%d\\n\", age);\n    printf(\"%p\\n\", &age);\n    printf(\"%p\\n\", &height);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb0c"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "height",
+       "type": "int",
+       "value": "175",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "height",
+       "type": "int",
+       "value": "175",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "20\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "height",
+       "type": "int",
+       "value": "175",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "20\n0xfffffffffb0c\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "height",
+       "type": "int",
+       "value": "175",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "20\n0xfffffffffb0c\n0xfffffffffb08\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "height",
+       "type": "int",
+       "value": "175",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "20\n0xfffffffffb0c\n0xfffffffffb08\n"
+  }
+ ]
+}

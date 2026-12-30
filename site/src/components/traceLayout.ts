@@ -4,7 +4,22 @@ import type { Step, Trace, Variable } from './loopSteps';
 
 const isRow = (value: unknown) => Array.isArray(value) && !Array.isArray(value[0]);
 
+/** 기다리는 함수의 변수 가운데 한 줄에 모아 적을 것에 표를 한다. 배열은 함께 쓰는 함수가 바꿀 수
+    있고, 포인터가 가리키는 변수는 화살표가 닿아야 하므로 따로 그린다. */
+export function markRest(step: Step, few = 4): Step['frames'] {
+  const targets = step.frames.flatMap((frame) => frame.vars.flatMap((v) => (v.to ? [`${v.to.depth}:${v.to.name}`] : [])));
+  return step.frames.map((frame, depth) => {
+    if (depth === step.frames.length - 1) return frame;
+    /* 변수가 몇 개 안 되면 모두 따로 그려, 부른 함수의 변수와 견주어 보기 쉽게 한다. */
+    const all = frame.vars.length <= few;
+    const rest = (v: Variable) => !!v.of || (!Array.isArray(v.value) && !all && !targets.includes(`${depth}:${v.name}`));
+    return { ...frame, vars: frame.vars.map((v) => ({ ...v, rest: rest(v) })) };
+  });
+}
+
 interface Look {
+  /** 슬라이드가 아니라 교안이다. 줄 사이가 조금 더 넓다 */
+  article: boolean;
   /** 아래에 표나 결론이 붙었다 */
   tight: boolean;
   /** 함수가 여럿이라 변수 칸을 촘촘하게 그린다 */
@@ -16,8 +31,8 @@ interface Look {
 }
 
 /** 변수 한 줄의 높이 */
-function varHeight({ value, of }: Variable, { dense, longArrays }: Look): number {
-  const one = dense ? 1.85 : 2.2;
+function varHeight({ value, of, at }: Variable, { article, dense, longArrays }: Look): number {
+  const one = article ? 2.45 : dense ? (at ? 2.1 : 1.85) : 2.2;
   if (of || !Array.isArray(value)) return one;
   if (!isRow(value)) return value.length * 2 + 1.4;
   return one + 1.1 + (longArrays ? 1.1 : 0);
@@ -26,14 +41,16 @@ function varHeight({ value, of }: Variable, { dense, longArrays }: Look): number
 /** 이 단계에서 변수들이 차지하는 높이 */
 function varsHeight(step: Step, look: Look): number {
   return step.frames.reduce((sum, frame, depth) => {
-    const waiting = depth < step.frames.length - 1;
-    const rows = frame.vars.filter((v) => !waiting || (Array.isArray(v.value) && !v.of));
+    const rows = frame.vars.filter((v) => !v.rest);
     return (
       sum +
-      (step.frames.length > 1 ? 1.6 : 0) +
-      (depth > 0 ? 1 : 0) +
+      /* 함수마다 머리와 여백이 있는 상자 하나 */
+      (step.frames.length > 1 ? 2.25 : 0) +
+      (depth > 0 ? 0.5 : 0) +
       rows.reduce((height, v) => height + varHeight(v, look), 0) +
-      (frame.vars.length > rows.length ? 1.7 : 0)
+      /* 변수가 없으면 '없음'이라고 적는 줄 */
+      (step.frames.length > 1 && !frame.vars.length ? 1.6 : 0) +
+      (frame.vars.length > rows.length ? 1.9 : 0)
     );
   }, 0);
 }

@@ -1,0 +1,272 @@
+{
+ "file": "src/topic-06-pointers/07_two_pointers/twoPointers.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int coins = 1;\n    int* p = &coins;\n    int* q = p;\n\n    coins++;\n    printf(\"%d %d %d\\n\", coins, *p, *q);\n    *q = *q + 2;\n    printf(\"%d %d %d\\n\", coins, *p, *q);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffaec"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      },
+      {
+       "name": "q",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      },
+      {
+       "name": "q",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      },
+      {
+       "name": "q",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "2 2 2\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      },
+      {
+       "name": "q",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "2 2 2\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      },
+      {
+       "name": "q",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "2 2 2\n4 4 4\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      },
+      {
+       "name": "q",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "2 2 2\n4 4 4\n"
+  }
+ ]
+}

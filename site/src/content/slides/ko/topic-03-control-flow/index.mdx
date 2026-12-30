@@ -564,10 +564,10 @@ while (n > 0) {
 
 <LoopFlow slide
   cards={[
-    { title: '시작', tone: 'tool', code: ['int i = 1'], name: '맨 처음 한 번', note: '세는 변수를 만듭니다' },
+    { title: '시작', tone: 'tool', code: ['int i = 1'], name: '맨 처음 한 번', note: '변수를 만듭니다' },
     { title: '조건', tone: 'model', code: ['i <= 5'], name: '매번 묻기', note: '거짓이면 나갑니다' },
     { title: '할 일', tone: 'eval', code: ['printf(…);'], name: '중괄호 안', note: '참일 때만' },
-    { title: '다음으로', tone: 'guard', code: ['i++'], name: '한 번 끝날 때마다', note: '할 일 다음입니다' },
+    { title: '다음으로', tone: 'guard', code: ['i++'], name: '끝날 때마다', note: '할 일 다음입니다' },
   ]}
   arrows={['', '참', '']}
   back={{ from: 3, to: 1, label: '조건을 다시 묻습니다' }} />

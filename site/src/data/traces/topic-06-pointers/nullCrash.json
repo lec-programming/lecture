@@ -1,0 +1,58 @@
+{
+ "file": "src/topic-06-pointers/09_null/nullCrash.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int* p = NULL;\n\n    printf(\"시작\\n\");\n    printf(\"%d\\n\", *p);\n    printf(\"끝\\n\");\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "NULL",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "NULL",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "시작\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "NULL",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "시작\nSegmentation fault\n",
+   "crash": true
+  }
+ ]
+}

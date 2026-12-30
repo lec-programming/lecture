@@ -1,0 +1,255 @@
+{
+ "file": "src/topic-06-pointers/15_array_address/arrayAddress.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int scores[3] = {80, 95, 70};\n\n    printf(\"%p\\n\", scores);\n    for (int i = 0; i < 3; i++) {\n        printf(\"%d: %p\\n\", i, &scores[i]);\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ],
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ],
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffaf0\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ],
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffaf0\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ],
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffaf0\n0: 0xfffffffffaf0\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ],
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffaf0\n0: 0xfffffffffaf0\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ],
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffaf0\n0: 0xfffffffffaf0\n1: 0xfffffffffaf4\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ],
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffaf0\n0: 0xfffffffffaf0\n1: 0xfffffffffaf4\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ],
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffaf0\n0: 0xfffffffffaf0\n1: 0xfffffffffaf4\n2: 0xfffffffffaf8\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ],
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffaf0\n0: 0xfffffffffaf0\n1: 0xfffffffffaf4\n2: 0xfffffffffaf8\n",
+   "gone": {
+    "i": "3"
+   }
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ],
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffaf0\n0: 0xfffffffffaf0\n1: 0xfffffffffaf4\n2: 0xfffffffffaf8\n"
+  }
+ ]
+}

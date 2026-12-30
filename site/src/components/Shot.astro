@@ -1,0 +1,139 @@
+---
+// 화면 캡처 위에 번호를 붙이고 옆에 설명을 단다. 직접 찍은 화면에만 쓴다. 남의 글이나 영상은
+// XPost로 불러온다.
+//
+//   <Shot slide src={stepInto} alt="…" marks={[
+//     { at: [10, 60, 470, 185], name: '변수', text: '지금 이 함수의 변수와 값' },
+//   ]} />
+//
+// at은 캡처의 픽셀로 [왼쪽, 위, 너비, 높이]다. 작은 곳은 badge로 번호를 위나 왼쪽에 빼서 가리지
+// 않게 한다. 계정 이름과 주소가 보이면 잘라 내고 넣는다.
+import type { ImageMetadata } from 'astro';
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  marks?: { at: [number, number, number, number]; name: string; text?: string; badge?: 'top' | 'left' }[];
+  slide?: boolean;
+  /** 슬라이드에서 캡처의 최대 높이 */
+  max?: string;
+}
+const { src, alt, marks = [], slide = false, max = '44vh' } = Astro.props;
+const pct = (value: number, whole: number) => `${((value / whole) * 100).toFixed(2)}%`;
+---
+
+<figure class:list={['shot', slide && 'is-slide']} style={`--fit:calc(${max} * ${(src.width / src.height).toFixed(3)})`}>
+  <div class="frame">
+    <img src={src.src} width={src.width} height={src.height} alt={alt} />
+    {
+      marks.map(({ at: [x, y, w, h], badge }, i) => (
+        <span
+          class:list={['mark', badge && `is-${badge}`]}
+          aria-hidden="true"
+          style={`left:${pct(x, src.width)};top:${pct(y, src.height)};width:${pct(w, src.width)};height:${pct(h, src.height)}`}
+        >
+          <b>{i + 1}</b>
+        </span>
+      ))
+    }
+  </div>
+  {
+    marks.length > 0 && (
+      <ol>
+        {marks.map(({ name, text }, i) => (
+          <li>
+            <b class="no">{i + 1}</b>
+            <span>
+              <strong>{name}</strong>
+              {text && <small>{text}</small>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</figure>
+
+<style>
+  .shot {
+    --mark: #e11d48;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1em;
+    margin: 1.8rem 0;
+    font-size: 0.9rem;
+  }
+  .shot.is-slide {
+    grid-template-columns: minmax(0, var(--fit)) minmax(13.5em, 1fr);
+    gap: 1.6em;
+    align-items: center;
+    margin: 3vh 0 0;
+    font-size: clamp(0.8rem, min(1.42vw, 2.5vh), 1.7rem);
+  }
+  .frame {
+    position: relative;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border: 1px solid color-mix(in srgb, var(--aas-muted) 45%, transparent) !important;
+    border-radius: 0.6em;
+  }
+  .mark {
+    position: absolute;
+    border: 2px solid var(--mark);
+    border-radius: 0.35em;
+  }
+  .mark b,
+  .no {
+    display: grid;
+    place-items: center;
+    width: 1.6em;
+    height: 1.6em;
+    border-radius: 50%;
+    background: var(--mark);
+    color: #fff;
+    font-size: 0.8em;
+    line-height: 1;
+  }
+  .mark b {
+    position: absolute;
+    top: -0.8em;
+    right: -0.8em;
+  }
+  .is-top b {
+    top: -2.1em;
+    right: calc(50% - 0.8em);
+  }
+  .is-left b {
+    top: calc(50% - 0.8em);
+    right: calc(100% + 0.3em);
+  }
+  .shot ol {
+    display: grid;
+    gap: 0.9em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .shot:not(.is-slide) ol {
+    grid-template-columns: repeat(auto-fit, minmax(13em, 1fr));
+  }
+  .shot li {
+    display: flex;
+    gap: 0.6em;
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+  }
+  .no {
+    flex: none;
+    margin-top: 0.15em;
+  }
+  .shot small {
+    display: block;
+    color: var(--aas-muted);
+    font-size: 0.9em;
+  }
+</style>

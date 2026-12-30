@@ -9,6 +9,10 @@ toc_open: false
 ---
 
 import Slide from 'stack-site-builder/components/Slide.astro';
+import breakpointShot from '@assets/debugger/breakpoint.png';
+import stepIntoShot from '@assets/debugger/step-into.png';
+import DebugIcon from '@components/DebugIcon.astro';
+import Shot from '@components/Shot.astro';
 import Cells from '@components/Cells.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
@@ -357,17 +361,17 @@ note: declared here
 ### 내 코드도 한 줄씩 볼 수 있습니다
 ::sub[Codespaces에 있는 **디버거**로 봅니다]
 
-1. 줄 번호 왼쪽을 누릅니다.  
-   멈출 줄에 생기는 빨간 점을 **중단점**이라고 합니다.
+1. 멈출 줄의 번호 왼쪽을 누르면 빨간 점, **중단점**이 생깁니다.
 2. `F5`를 누르면 중단점에서 멈춥니다.
 3. 위쪽에 나타난 단추로 한 줄씩 실행합니다.
 
-| 단추 | 하는 일 |
-| --- | --- |
-| Step Over | 한 줄 실행합니다. 함수를 불러도 **안을 보지 않습니다** |
-| Step Into | 한 줄 실행합니다. 함수를 부르면 **안으로 들어갑니다** |
-| Step Out | 이 함수를 끝까지 실행하고 부른 곳으로 돌아갑니다 |
-| Continue | 다음 중단점까지 실행합니다 |
+| 단추 | 이름 | 하는 일 |
+| --- | --- | --- |
+| <DebugIcon name="continue" /> | Continue (계속) | 다음 중단점까지 실행합니다 |
+| <DebugIcon name="over" /> | Step Over (단위 실행) | 한 줄 실행합니다. 함수를 불러도 **안을 보지 않습니다** |
+| <DebugIcon name="into" /> | Step Into (단계 정보) | 한 줄 실행합니다. 함수를 부르면 **안으로 들어갑니다** |
+| <DebugIcon name="out" /> | Step Out (단계 출력) | 이 함수를 끝까지 실행하고 부른 곳으로 돌아갑니다 |
+| <DebugIcon name="stop" /> | Stop (중지) | 끝냅니다 |
 
 </Slide>
 
@@ -376,33 +380,31 @@ note: declared here
 ### 멈춘 화면에서 볼 곳
 ::sub[`isPrimeWrong.c`의 15번째 줄에서 Step Into를 세 번 눌렀습니다]
 
-<Flow slide height="11em">
-  <FlowCard tone="model" title="VARIABLES" name="변수" note="지금 이 함수의 변수와 값" mono rows={[{ text: 'i', value: '2' }, { text: 'number', value: '9' }]} />
-  <FlowCard tone="eval" title="CALL STACK" name="호출 스택" note="맨 위가 실행 중인 함수, 아래가 기다리는 함수" mono rows={[{ text: 'isPrime', value: '8줄' }, { text: 'main', value: '15줄' }]} />
-  <FlowCard tone="tool" title="isPrimeWrong.c" name="코드" note="노란 줄은 이제 실행할 줄" mono rows={[{ no: '5', text: 'if (number % i == 0) {' }, { no: '6', text: '    return 0;' }, { no: '7', text: '} else {' }, { no: '8', text: '    return 1;', tone: 'trace' }]} />
-</Flow>
-
-<br/>
+<Shot slide max="47vh" src={stepIntoShot} alt="codespace에서 isPrimeWrong.c의 8번째 줄에 멈춘 화면. i는 2, number는 9이고 호출 스택에 isPrime과 main이 있다" marks={[
+  { at: [8, 58, 474, 186], name: '변수', text: '지금 이 함수의 변수' },
+  { at: [8, 354, 474, 122], name: '호출 스택', text: '아래가 기다리는 함수' },
+  { at: [500, 297, 400, 31], name: '노란 줄', text: '이제 실행할 줄' },
+  { at: [1262, 3, 296, 42], name: '단추', text: '한 줄씩 실행합니다' },
+]} />
 
 - `i`가 아직 2인데 `return 1;`을 하려고 합니다.
 - 어디서 틀렸는지 **짐작하지 않고 볼 수 있습니다.**
 
 </Slide>
 
-<Slide>
+<Slide class="compact">
 
 ### 디버거로 따라가 보기
+::sub[AI가 준 코드도 이렇게 따라가 볼 수 있습니다]
 
-1. [`isPrimeWrong.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/07_yes_or_no/isPrimeWrong.c)를 열고 15번째 줄에 중단점을 만듭니다.
-2. `F5`를 누르고 Step Into를 세 번 누릅니다.  
-   8번째 줄에서 멈추면 맞습니다.
-3. 고친 뒤 다시 따라갑니다.  
-   이번에는 `i`가 몇일 때 끝나나요?
+1. [`isPrimeWrong.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/07_yes_or_no/isPrimeWrong.c)를 열고 15번째 줄에 중단점을 만든 뒤 `F5`를 누릅니다.
+2. Step Into를 세 번 누릅니다.
+3. 고친 뒤 다시 따라가면 `i`가 몇일 때 끝나나요?
 
-<br/>
-
-- AI가 준 코드도 이렇게 따라가 볼 수 있습니다.
-- 끝낼 때는 Stop 단추를 누릅니다.
+<Shot slide max="42vh" src={breakpointShot} alt="codespace에서 isPrimeWrong.c의 15번째 줄 중단점에 멈춘 화면" marks={[
+  { at: [502, 505, 28, 32], badge: 'left', name: '중단점', text: '줄 번호 왼쪽을 누르면 생깁니다' },
+  { at: [1382, 4, 38, 40], badge: 'top', name: 'Step Into', text: '세 번 누르면 8번째 줄에서 멈춥니다' },
+]} />
 
 </Slide>
 

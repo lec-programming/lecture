@@ -1,0 +1,71 @@
+---
+// AI에게 할 부탁을 조각으로 쌓아 보는 데모(실습 1). 조각을 빼면 AI가 대신 정하는 것이 늘어난다.
+//
+//   <AskBuilder slide />
+//
+// 결과로 적은 숫자는 split.c를 그렇게 고쳐 실제로 돌린 것이다.
+import '../styles/lockers.css';
+import '../styles/labs.css';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const parts = [
+  { name: '무엇이 문제인지', text: 'split.c에서 세 사람이 낸 돈을 더하면 1원이 모자라.', guess: '무엇이 틀렸는지 AI가 짐작합니다. 멀쩡한 줄을 고칠 수도 있습니다' },
+  { name: '어떻게 되어야 하는지', text: '나누고 남는 돈은 첫 사람이 더 내게 고쳐 줘.', guess: '남는 돈을 누가 낼지 AI가 정합니다. 10002원을 걷기도 합니다' },
+  { name: '건드리지 말 것', text: '변수 이름과 다른 파일은 그대로 둬.', guess: '이름을 바꾸거나 부탁하지 않은 기능을 더하기도 합니다' },
+  { name: '확인하는 방법', text: '빌드하고 실행해서 모은 돈이 10000원인지 보여 줘.', guess: '고치기만 하고 돌려 보지 않은 채 “다 됐습니다”라고 할 수 있습니다' },
+];
+---
+
+<div class:list={['aas-locker is-lab is-ask', slide && 'is-slide']} data-ask-builder>
+  <div class="lk-bar">
+    <span>넣을 조각을 누릅니다</span>
+    <span data-lk-count aria-live="polite"></span>
+  </div>
+  <div class="lb-parts">
+    {parts.map(({ name, text, guess }) => (
+      <button type="button" class="lk-btn" aria-pressed="false" data-lb-part data-text={text} data-guess={guess}>{name}</button>
+    ))}
+  </div>
+  <div class="lb-two">
+    <section>
+      <h4>내가 하는 부탁</h4>
+      <div class="lb-ask" aria-live="polite">
+        <p data-lb-vague>split.c 고쳐 줘.</p>
+        {parts.map(({ text }) => <p data-lb-line hidden>{text}</p>)}
+      </div>
+    </section>
+    <section>
+      <h4>AI가 대신 정하는 것</h4>
+      <ul class="lb-guess">
+        {parts.map(({ guess }) => <li data-lb-guess>{guess}</li>)}
+      </ul>
+    </section>
+  </div>
+</div>
+
+<script>
+  function setup(root: HTMLElement) {
+    const all = (name: string) => [...root.querySelectorAll<HTMLElement>(`[data-lb-${name}]`)];
+    const parts = all('part');
+    const on = parts.map(() => false);
+    function draw() {
+      parts.forEach((part, i) => part.setAttribute('aria-pressed', String(on[i])));
+      all('line').forEach((line, i) => (line.hidden = !on[i]));
+      all('guess').forEach((guess, i) => guess.classList.toggle('is-off', on[i]));
+      all('vague')[0].hidden = on.some(Boolean);
+      const left = on.filter((is) => !is).length;
+      root.querySelector('[data-lk-count]')!.textContent = left ? `AI에게 맡긴 결정 ${left}가지` : '결정은 모두 내가 했습니다';
+    }
+    parts.forEach((part, i) =>
+      part.addEventListener('click', () => {
+        on[i] = !on[i];
+        draw();
+      }),
+    );
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>('[data-ask-builder]').forEach(setup);
+</script>

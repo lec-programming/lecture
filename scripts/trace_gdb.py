@@ -32,8 +32,9 @@ OUTPUT = os.environ["TRACE_OUTPUT"]
 STDIN = os.environ.get("TRACE_STDIN", "/dev/null")
 MAX_STEPS = int(os.environ.get("TRACE_MAX_STEPS", "300"))
 STDOUT = "/tmp/trace.stdout"
-# 문자열을 배우는 주제 07부터는 글자 배열도 `\0`까지 칸으로 그린다.
-CELLS = int(re.search(r"topic-(\d+)", os.environ["TRACE_NAME"]).group(1)) >= 7
+# 문자열을 배우는 주제 07부터는 글자 배열도 `\0`까지 칸으로 그린다. 실습은 모두 그 뒤에 한다.
+TOPIC = re.search(r"topic-(\d+)", os.environ["TRACE_NAME"])
+CELLS = TOPIC is None or int(TOPIC.group(1)) >= 7
 
 with open(SOURCE, encoding="utf-8") as f:
     code = f.read().split("\n")

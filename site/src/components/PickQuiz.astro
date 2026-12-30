@@ -1,0 +1,105 @@
+---
+// 한 문제씩 넘기며 고르는 데모(실습). 고르면 맞았는지와 까닭이 나온다. 틀리면 다시 고른다.
+//
+//   <PickQuiz slide items={[
+//     { say: '무엇을 묻고 있는지', code: 'git push origin main', picks: ['허락', '건너뛰기'], answer: 1, why: '까닭' },
+//   ]} />
+//   <PickQuiz slide items={[{ say: '…', diff: ['-지운 줄', '+더한 줄', ' 그대로인 줄'], answer: 1, why: '…' }]} />
+//
+// diff를 주면 줄을 눌러 고른다. answer는 고를 것의 번호이고, 여럿이면 배열로 적는다.
+import '../styles/lockers.css';
+import '../styles/labs.css';
+
+interface Item {
+  say: string;
+  code?: string;
+  diff?: string[];
+  picks?: string[];
+  answer: number | number[];
+  why: string;
+  /** 틀린 것을 골랐을 때 하는 말 */
+  hint?: string;
+}
+interface Props {
+  items: Item[];
+  title?: string;
+  slide?: boolean;
+}
+const { items, title = '하나를 고릅니다', slide = false } = Astro.props;
+---
+
+<div class:list={['aas-locker is-lab is-pick', slide && 'is-slide']} data-pick-quiz>
+  <div class="lk-bar">
+    <span>{title}</span>
+    <div class="lk-controls">
+      <span data-lk-count aria-live="polite"></span>
+      <button type="button" class="lk-btn" data-lk-act="back">이전</button>
+      <button type="button" class="lk-btn is-main" data-lk-act="next">다음 문제</button>
+    </div>
+  </div>
+  <div class="lb-cards">
+    {items.map(({ say, code, diff, picks, answer, why, hint = '다시 생각해 봅시다' }) => (
+      <section data-lb-card data-answer={JSON.stringify([answer].flat())}>
+        <p class="lb-say">{say}</p>
+        {code && <pre class="lb-code">{code}</pre>}
+        {diff && (
+          <div class="lb-diff">
+            {diff.map((line) => <button type="button" class:list={[line[0] === '+' && 'is-plus', line[0] === '-' && 'is-minus']} data-lb-pick>{line}</button>)}
+          </div>
+        )}
+        {picks && (
+          <div class="lb-picks">
+            {picks.map((pick) => <button type="button" class="lk-btn" data-lb-pick>{pick}</button>)}
+          </div>
+        )}
+        <p class="lb-why" aria-live="polite"><b data-lb-result></b><span data-lb-why data-why={why} data-hint={hint}></span></p>
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  function setup(root: HTMLElement) {
+    const act = (name: string) => root.querySelector<HTMLButtonElement>(`[data-lk-act="${name}"]`)!;
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-lb-card]')];
+    let at = 0;
+    function draw() {
+      /* 숨긴 카드도 자리를 차지해 높이가 바뀌지 않는다. */
+      cards.forEach((card, i) => {
+        card.classList.toggle('is-off', i !== at);
+        card.inert = i !== at;
+      });
+      root.querySelector('[data-lk-count]')!.textContent = `${at + 1} / ${cards.length}`;
+      act('back').disabled = at === 0;
+      act('next').disabled = at === cards.length - 1;
+    }
+    for (const card of cards) {
+      const answer: number[] = JSON.parse(card.dataset.answer!);
+      const picks = [...card.querySelectorAll<HTMLElement>('[data-lb-pick]')];
+      const why = card.querySelector<HTMLElement>('[data-lb-why]')!;
+      const result = card.querySelector<HTMLElement>('[data-lb-result]')!;
+      picks.forEach((pick, i) =>
+        pick.addEventListener('click', () => {
+          const isRight = answer.includes(i);
+          picks.forEach((other, k) => {
+            other.classList.toggle('is-right', isRight && answer.includes(k));
+            other.classList.toggle('is-wrong', !isRight && k === i);
+          });
+          result.textContent = isRight ? '맞습니다' : '아닙니다';
+          result.classList.toggle('is-wrong', !isRight);
+          why.textContent = (isRight ? why.dataset.why : why.dataset.hint)!;
+        }),
+      );
+    }
+    act('back').addEventListener('click', () => {
+      at -= 1;
+      draw();
+    });
+    act('next').addEventListener('click', () => {
+      at += 1;
+      draw();
+    });
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>('[data-pick-quiz]').forEach(setup);
+</script>

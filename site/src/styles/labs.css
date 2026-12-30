@@ -1,0 +1,378 @@
+/* 실습 데모(AskBuilder, ChatOrAgent, PickQuiz, CheckList, FlowLab)의 모양.
+   바깥 상자, 단추, 설명 칸은 lockers.css의 것을 그대로 쓴다. */
+.aas-locker.is-lab p,
+.aas-locker.is-lab ul,
+.aas-locker.is-lab ol,
+.aas-locker.is-lab li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1em;
+  line-height: 1.5;
+}
+.aas-locker.is-lab li::before {
+  content: none;
+}
+.aas-locker.is-lab h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7em;
+  margin: 0;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+.aas-locker.is-lab h4 small {
+  font-family: inherit;
+  font-size: 0.88em;
+}
+.aas-locker .lb-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.aas-locker .lb-two > section {
+  padding: 0.8em 1.1em 1em;
+}
+.aas-locker .lb-two > section + section {
+  border-left: 1px solid var(--aas-border);
+}
+
+/* AskBuilder */
+.aas-locker .lb-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  padding: 0.7em 0.9em;
+  border-bottom: 1px solid var(--aas-border);
+}
+.aas-locker .lb-parts .lk-btn {
+  font-size: 1em;
+}
+.aas-locker.is-ask .lb-two > section {
+  min-height: 13em;
+}
+.aas-locker .lb-ask {
+  margin-top: 0.6em;
+  padding: 0.8em 1em;
+  border: 1px solid var(--aas-border);
+  border-radius: 0.6em;
+  background: var(--aas-bg);
+}
+.aas-locker.is-lab .lb-ask p + p {
+  margin-top: 0.35em;
+}
+.aas-locker .lb-guess {
+  display: grid;
+  gap: 0.6em;
+}
+.aas-locker.is-lab .lb-guess {
+  margin-top: 0.6em;
+}
+.aas-locker .lb-guess li {
+  word-break: keep-all;
+  transition: opacity 0.2s;
+}
+.aas-locker .lb-guess .is-off {
+  opacity: 0.25;
+  text-decoration: line-through;
+}
+
+/* ChatOrAgent */
+.aas-locker .lb-rows {
+  display: grid;
+  gap: 0.25em;
+}
+.aas-locker.is-lab .lb-rows {
+  margin-top: 0.5em;
+}
+.aas-locker .lb-rows li {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6em;
+  min-height: 1.9em;
+  padding: 0.1em 0.4em;
+  border-radius: 0.4em;
+  word-break: keep-all;
+}
+.aas-locker .lb-rows i {
+  border: 1px solid var(--aas-role-model);
+  border-radius: 0.3em;
+  color: var(--aas-role-model);
+  font-size: 0.85em;
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+}
+.aas-locker .lb-rows .is-ai {
+  border-color: var(--aas-role-tool);
+  color: var(--aas-role-tool);
+}
+.aas-locker.aas-locker .lb-rows code {
+  margin-left: 0.7em;
+  color: var(--aas-muted);
+  font-size: 0.85em;
+}
+.aas-locker .lb-rows .is-wait {
+  visibility: hidden;
+}
+.aas-locker .lb-rows .is-now {
+  background: color-mix(in srgb, var(--aas-role-trace) 16%, transparent);
+}
+.aas-locker.is-lab .lb-tally {
+  margin-top: 0.6em;
+  text-align: right;
+}
+.aas-locker .lb-tally b {
+  display: inline-block;
+  min-width: 1.2em;
+  color: var(--aas-accent);
+  font-size: 1.4em;
+  line-height: 1;
+}
+
+/* PickQuiz. 카드를 겹쳐 두어 문제마다 높이가 같다. */
+.aas-locker .lb-cards {
+  display: grid;
+}
+.aas-locker .lb-cards > section {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  padding: 1em 1.2em;
+}
+.aas-locker .lb-cards > .is-off {
+  visibility: hidden;
+}
+.aas-locker .lb-cards .lb-say {
+  font-weight: 700;
+  word-break: keep-all;
+}
+.aas-locker.aas-locker .lb-code,
+.aas-locker .lb-diff {
+  margin: 0;
+  padding: 0.7em 0;
+  border-radius: 0.5em;
+  background: #24292e;
+  color: #e1e4e8;
+  font-family: var(--lk-mono);
+  font-size: 0.95em;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+.aas-locker.aas-locker .lb-code {
+  padding-inline: 1em;
+  white-space: pre-wrap;
+}
+.aas-locker .lb-diff button {
+  display: block;
+  width: 100%;
+  padding: 0.05em 1em;
+  border: 0;
+  border-left: 0.25em solid transparent;
+  background: none;
+  font-family: var(--lk-mono);
+  text-align: left;
+  white-space: pre;
+}
+.aas-locker .lb-diff .is-plus {
+  background: rgb(46 160 67 / 22%);
+}
+.aas-locker .lb-diff .is-minus {
+  background: rgb(248 81 73 / 20%);
+}
+.aas-locker .lb-diff button:hover,
+.aas-locker .lb-diff .is-right {
+  border-left-color: var(--aas-role-trace);
+}
+.aas-locker .lb-diff .is-right {
+  outline: 0.14em solid var(--aas-role-trace);
+  outline-offset: -0.14em;
+}
+.aas-locker .lb-diff .is-wrong {
+  opacity: 0.55;
+}
+.aas-locker .lb-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+.aas-locker .lb-picks .lk-btn {
+  font-size: 1em;
+}
+.aas-locker .lb-picks .is-right {
+  border-color: var(--aas-accent);
+  background: var(--aas-accent);
+  color: var(--aas-bg);
+  font-weight: 700;
+}
+.aas-locker .lb-picks .is-wrong {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+.aas-locker.is-lab .lb-why {
+  display: flex;
+  gap: 0.8em;
+  min-height: 3em;
+  word-break: keep-all;
+}
+.aas-locker .lb-why b {
+  flex: none;
+  color: var(--aas-accent);
+}
+.aas-locker .lb-why .is-wrong {
+  color: var(--aas-role-guard);
+}
+
+/* CheckList */
+.aas-locker .lb-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.6em;
+}
+.aas-locker.is-lab .lb-checks {
+  padding: 0.5em 1.1em 0.8em;
+}
+.aas-locker .lb-checks li {
+  border-bottom: 1px solid var(--aas-border);
+}
+.aas-locker .lb-checks label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.7em;
+  padding: 0.5em 0;
+  cursor: pointer;
+  word-break: keep-all;
+}
+.aas-locker .lb-checks input {
+  width: 1.15em;
+  height: 1.15em;
+  margin: 0.2em 0 0;
+  padding: 0;
+  accent-color: var(--aas-accent);
+}
+.aas-locker .lb-checks b {
+  display: block;
+}
+.aas-locker .lb-checks small {
+  font-family: inherit;
+  font-size: 0.86em;
+}
+.aas-locker .lb-checks :checked + span {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+/* FlowLab */
+.aas-locker .lb-places {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.aas-locker .lb-places section {
+  padding: 0.7em 1em 0.9em;
+}
+.aas-locker .lb-places section + section {
+  border-left: 1px solid var(--aas-border);
+}
+.aas-locker .lb-lane {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.8em minmax(0, 1fr);
+  align-items: center;
+  height: 3.6em;
+}
+.aas-locker.aas-locker .lb-lane > code {
+  justify-self: start;
+  padding: 0.05em 0.45em;
+  border: 1px solid transparent;
+  border-radius: 0.3em;
+  font-size: 0.9em;
+}
+.aas-locker.aas-locker .lb-lane.is-here > code {
+  border-color: var(--aas-role-trace);
+  background: color-mix(in srgb, var(--aas-role-trace) 16%, transparent) !important;
+  font-weight: 700;
+}
+.aas-locker .lb-lane > div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  height: 100%;
+}
+.aas-locker .lb-lane > div::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 0.15em;
+  background: var(--aas-border);
+}
+.aas-locker .lb-lane.is-none > div::before {
+  background: none;
+}
+.aas-locker .lb-lane i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.8em;
+  height: 1.8em;
+  border: 0.12em solid var(--aas-text);
+  border-radius: 50%;
+  background: var(--aas-bg);
+  font-family: var(--lk-mono);
+  font-size: 0.95em;
+  font-style: normal;
+  font-weight: 700;
+}
+.aas-locker .lb-lane .is-mine {
+  border-color: var(--aas-accent);
+  color: var(--aas-accent);
+}
+.aas-locker .lb-lane i b {
+  position: absolute;
+  bottom: calc(100% + 0.1em);
+  padding: 0 0.35em;
+  border: 1px solid var(--aas-role-tool);
+  border-radius: 0.3em;
+  background: var(--aas-bg);
+  color: var(--aas-role-tool);
+  font-size: 0.75em;
+  line-height: 1.4;
+}
+.aas-locker .lb-pr {
+  position: relative;
+  padding: 0.05em 0.6em;
+  border: 1px solid var(--aas-role-eval);
+  border-radius: 0.3em;
+  background: var(--aas-bg);
+  color: var(--aas-role-eval);
+  font-size: 0.85em;
+  font-weight: 700;
+}
+.aas-locker.is-flow .lk-log {
+  height: 6.6em;
+}
+@container (max-width: 40em) {
+  .aas-locker .lb-two,
+  .aas-locker .lb-places,
+  .aas-locker .lb-checks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aas-locker .lb-two > section + section,
+  .aas-locker .lb-places section + section {
+    border-top: 1px solid var(--aas-border);
+    border-left: 0;
+  }
+  .aas-locker.is-ask .lb-two > section {
+    min-height: 0;
+  }
+  .aas-locker.aas-locker .lb-rows code {
+    display: block;
+    margin-left: 0;
+  }
+  .aas-locker .lb-lane > div {
+    gap: 0.6em;
+  }
+}

@@ -1,0 +1,1074 @@
+{
+ "file": "src/topic-06-pointers/17_mistakes/pointerMistakes.c",
+ "code": "#include <stdio.h>\n\nvoid splitMinutes(int total, int *hour, int *minute) {\n    *hour = total / 60;\n    *minute = total % 60;\n}\n\nvoid addCoins(int *coins, int amount) {\n    *coins = *coins + amount;\n}\n\nint main(void) {\n    int hour = 0;\n    int minute = 0;\n    int coins = 10;\n    int copy = coins;\n    int a = 1;\n    int b = 2;\n    int *p = &a;\n\n    splitMinutes(135, &minute, &hour);\n    printf(\"%d시간 %d분\\n\", hour, minute);\n    addCoins(&copy, 5);\n    printf(\"%d\\n\", coins);\n    *p = b;\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffadc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffad8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffad4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffad4"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffad0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffad4"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffad0"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffad4"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffad0"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffae0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffad4"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffad0"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffae0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    },
+    {
+     "name": "splitMinutes",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "135",
+       "at": "0xfffffffffabc"
+      },
+      {
+       "name": "hour",
+       "type": "int *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffab0",
+       "to": {
+        "depth": 0,
+        "name": "minute"
+       }
+      },
+      {
+       "name": "minute",
+       "type": "int *",
+       "value": "0xfffffffffadc",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "hour"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffad4"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffad0"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffae0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    },
+    {
+     "name": "splitMinutes",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "135",
+       "at": "0xfffffffffabc"
+      },
+      {
+       "name": "hour",
+       "type": "int *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffab0",
+       "to": {
+        "depth": 0,
+        "name": "minute"
+       }
+      },
+      {
+       "name": "minute",
+       "type": "int *",
+       "value": "0xfffffffffadc",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "hour"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffad4"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffad0"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffae0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    },
+    {
+     "name": "splitMinutes",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "135",
+       "at": "0xfffffffffabc"
+      },
+      {
+       "name": "hour",
+       "type": "int *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffab0",
+       "to": {
+        "depth": 0,
+        "name": "minute"
+       }
+      },
+      {
+       "name": "minute",
+       "type": "int *",
+       "value": "0xfffffffffadc",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "hour"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffad4"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffad0"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffae0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffad4"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffad0"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffae0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "15시간 2분\n"
+  },
+  {
+   "line": 23,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffad4"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffad0"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffae0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addCoins",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int *",
+       "value": "0xfffffffffad4",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "copy"
+       }
+      },
+      {
+       "name": "amount",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffab4"
+      }
+     ]
+    }
+   ],
+   "out": "15시간 2분\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffad4"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffad0"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffae0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addCoins",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int *",
+       "value": "0xfffffffffad4",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "copy"
+       }
+      },
+      {
+       "name": "amount",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffab4"
+      }
+     ]
+    }
+   ],
+   "out": "15시간 2분\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffad4"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffad0"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffae0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "15시간 2분\n"
+  },
+  {
+   "line": 24,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffad4"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffad0"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffae0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "15시간 2분\n10\n"
+  },
+  {
+   "line": 25,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffad4"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffad0"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffae0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "15시간 2분\n10\n"
+  },
+  {
+   "line": 26,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffad4"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffad0"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffae0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "15시간 2분\n10\n2 2\n"
+  },
+  {
+   "line": 27,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hour",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffadc"
+      },
+      {
+       "name": "minute",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "copy",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffad4"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffad0"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffae0",
+       "to": {
+        "depth": 0,
+        "name": "a"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "15시간 2분\n10\n2 2\n"
+  }
+ ]
+}

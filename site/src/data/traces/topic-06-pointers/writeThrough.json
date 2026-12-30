@@ -1,0 +1,185 @@
+{
+ "file": "src/topic-06-pointers/04_write/writeThrough.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int *p = &age;\n\n    *p = 21;\n    printf(\"%d\\n\", age);\n    age = 30;\n    printf(\"%d\\n\", *p);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffaf4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffaf4"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaf4",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "21",
+       "at": "0xfffffffffaf4"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaf4",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "21",
+       "at": "0xfffffffffaf4"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaf4",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "21\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffaf4"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaf4",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "21\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffaf4"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaf4",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "21\n30\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffaf4"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaf4",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "21\n30\n"
+  }
+ ]
+}

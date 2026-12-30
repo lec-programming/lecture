@@ -1,0 +1,239 @@
+{
+ "file": "src/topic-06-pointers/08_increase/increase.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int coins = 5;\n    int *p = &coins;\n\n    *p = *p + 1;\n    printf(\"%d\\n\", coins);\n    *p += 10;\n    printf(\"%d\\n\", coins);\n    (*p)++;\n    printf(\"%d\\n\", coins);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "6",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "6",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "6\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "16",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "6\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "16",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "6\n16\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "17",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "6\n16\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "17",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "6\n16\n17\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": "17",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "coins"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "6\n16\n17\n"
+  }
+ ]
+}

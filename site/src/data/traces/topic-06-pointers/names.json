@@ -1,0 +1,212 @@
+{
+ "file": "src/topic-06-pointers/05_names/names.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int value = 50;\n    int *p = &value;\n\n    printf(\"value:  %d\\n\", value);\n    printf(\"&value: %p\\n\", &value);\n    printf(\"p:      %p\\n\", p);\n    printf(\"*p:     %d\\n\", *p);\n    printf(\"&p:     %p\\n\", &p);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "50",
+       "at": "0xfffffffffb0c"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "50",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": 0,
+        "name": "value"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "50",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": 0,
+        "name": "value"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "value:  50\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "50",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": 0,
+        "name": "value"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "value:  50\n&value: 0xfffffffffb0c\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "50",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": 0,
+        "name": "value"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "value:  50\n&value: 0xfffffffffb0c\np:      0xfffffffffb0c\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "50",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": 0,
+        "name": "value"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "value:  50\n&value: 0xfffffffffb0c\np:      0xfffffffffb0c\n*p:     50\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "50",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": 0,
+        "name": "value"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "value:  50\n&value: 0xfffffffffb0c\np:      0xfffffffffb0c\n*p:     50\n&p:     0xfffffffffb00\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "value",
+       "type": "int",
+       "value": "50",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffb00",
+       "to": {
+        "depth": 0,
+        "name": "value"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "value:  50\n&value: 0xfffffffffb0c\np:      0xfffffffffb0c\n*p:     50\n&p:     0xfffffffffb00\n"
+  }
+ ]
+}

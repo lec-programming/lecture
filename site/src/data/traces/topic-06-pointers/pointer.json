@@ -1,0 +1,158 @@
+{
+ "file": "src/topic-06-pointers/03_pointer/pointer.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    int *p = &age;\n\n    printf(\"%p\\n\", &age);\n    printf(\"%p\\n\", p);\n    printf(\"%d\\n\", *p);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffb04\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffb04\n0xfffffffffb04\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffb04\n0xfffffffffb04\n20\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20",
+       "at": "0xfffffffffb04"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffb04",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "age"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffb04\n0xfffffffffb04\n20\n"
+  }
+ ]
+}

@@ -1,0 +1,1118 @@
+{
+ "file": "src/topic-06-pointers/16_battle/battle.c",
+ "code": "#include <stdio.h>\n\nvoid attack(int *hp, int damage) {\n    *hp = *hp - damage;\n    if (*hp < 0) {\n        *hp = 0;\n    }\n}\n\nint main(void) {\n    int player = 30;\n    int monster = 25;\n\n    while (player > 0 && monster > 0) {\n        attack(&monster, 10);\n        if (monster > 0) {\n            attack(&player, 8);\n        }\n        printf(\"나 %d, 몬스터 %d\\n\", player, monster);\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb0c"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "25",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "25",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "25",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "monster"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "monster"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "monster"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "30",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "player"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "8",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "22",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "player"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "8",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "22",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "player"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "8",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "22",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "22",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "22",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "22",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "15",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "monster"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "22",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "monster"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "22",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "monster"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "22",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "22",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "22",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "player"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "8",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "14",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "player"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "8",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "14",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "player"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "8",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "14",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n"
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "14",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n나 14, 몬스터 5\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "14",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n나 14, 몬스터 5\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "14",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "monster"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n나 14, 몬스터 5\n"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "14",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "-5",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "monster"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n나 14, 몬스터 5\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "14",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "-5",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "monster"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n나 14, 몬스터 5\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "14",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "hp",
+       "type": "int *",
+       "value": "0xfffffffffb08",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "monster"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "10",
+       "at": "0xfffffffffae4"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n나 14, 몬스터 5\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "14",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n나 14, 몬스터 5\n"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "14",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n나 14, 몬스터 5\n"
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "14",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n나 14, 몬스터 5\n나 14, 몬스터 0\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "14",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n나 14, 몬스터 5\n나 14, 몬스터 0\n"
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "player",
+       "type": "int",
+       "value": "14",
+       "at": "0xfffffffffb0c"
+      },
+      {
+       "name": "monster",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffb08"
+      }
+     ]
+    }
+   ],
+   "out": "나 22, 몬스터 15\n나 14, 몬스터 5\n나 14, 몬스터 0\n"
+  }
+ ]
+}

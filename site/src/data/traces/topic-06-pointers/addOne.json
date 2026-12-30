@@ -1,0 +1,138 @@
+{
+ "file": "src/topic-06-pointers/10_change/addOne.c",
+ "code": "#include <stdio.h>\n\nvoid addOne(int *number) {\n    *number = *number + 1;\n}\n\nint main(void) {\n    int score = 5;\n\n    addOne(&score);\n    printf(\"%d\\n\", score);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb0c"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffb0c"
+      }
+     ]
+    },
+    {
+     "name": "addOne",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "score"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "6",
+       "at": "0xfffffffffb0c"
+      }
+     ]
+    },
+    {
+     "name": "addOne",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int *",
+       "value": "0xfffffffffb0c",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "score"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "6",
+       "at": "0xfffffffffb0c"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "6",
+       "at": "0xfffffffffb0c"
+      }
+     ]
+    }
+   ],
+   "out": "6\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "score",
+       "type": "int",
+       "value": "6",
+       "at": "0xfffffffffb0c"
+      }
+     ]
+    }
+   ],
+   "out": "6\n"
+  }
+ ]
+}

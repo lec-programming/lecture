@@ -1,0 +1,395 @@
+---
+// 프로그램이 한 줄씩 실행되는 모습을 보여 준다. 왼쪽은 코드, 오른쪽은 그 순간의
+// 변수와 출력이다.
+//
+// 단계는 손으로 적지 않는다. scripts/trace.sh가 programming-code의 예제를
+// 디버거로 실제 실행해 만든 기록(src/data/traces/)을 그대로 보여 준다.
+//
+//   import trace from '../../../data/traces/topic-01-intro/variables.json';
+//   <CodeTrace trace={trace} />         교안
+//   <CodeTrace trace={trace} slide />   슬라이드 (크게)
+//
+// 색은 테마의 --aas-role-* 팔레트를 쓴다. 안쪽 치수는 모두 루트의 font-size에
+// 대한 em이라 그 값 하나로 전체 크기가 바뀐다.
+import { Code } from 'astro:components';
+
+type Value = string | Value[];
+interface Variable {
+  name: string;
+  type: string;
+  value: Value;
+}
+interface Step {
+  line: number;
+  frames: { name: string; vars: Variable[] }[];
+  out: string;
+}
+interface Props {
+  trace: { file: string; code: string; steps: Step[] };
+  /** 슬라이드용: 글자와 칸을 키운다. */
+  slide?: boolean;
+  /** 출력이 없는 프로그램이면 출력 칸을 숨긴다. */
+  output?: boolean;
+}
+const { trace, slide = false, output = true } = Astro.props;
+const file = trace.file.split('/').pop();
+const data = JSON.stringify(trace.steps);
+---
+
+<div class:list={['aas-code-trace', slide && 'is-slide']} data-ct-steps={data}>
+  <div class="ct-bar">
+    <span class="ct-file">{file}</span>
+    <div class="ct-controls">
+      <span class="ct-count" aria-live="polite" data-ct-count></span>
+      <button type="button" class="ct-btn" data-ct-act="reset">처음으로</button>
+      <button type="button" class="ct-btn" data-ct-act="back">이전</button>
+      <button type="button" class="ct-btn ct-primary" data-ct-act="next">다음 줄 실행</button>
+    </div>
+  </div>
+  <div class="ct-body">
+    <div class="ct-code"><Code code={trace.code.trimEnd()} lang="c" /></div>
+    <div class="ct-state">
+      <section>
+        <h4>변수</h4>
+        <div class="ct-vars" data-ct-vars></div>
+      </section>
+      {output && (
+        <section>
+          <h4>출력</h4>
+          <div class="ct-out" data-ct-out></div>
+        </section>
+      )}
+    </div>
+  </div>
+</div>
+
+<script>
+  type Value = string | Value[];
+  interface Step {
+    line: number;
+    frames: { name: string; vars: { name: string; type: string; value: Value }[] }[];
+    out: string;
+  }
+
+  const make = (tag: string, cls: string, text = '') => {
+    const el = document.createElement(tag);
+    el.className = cls;
+    el.textContent = text;
+    return el;
+  };
+
+  /* 배열은 칸을 나란히, 나머지는 값 하나로 그린다. */
+  function drawValue(value: Value, before: Value | undefined): HTMLElement {
+    if (!Array.isArray(value)) {
+      const box = make('span', 'ct-value', value);
+      if (before !== value) box.classList.add('is-changed');
+      return box;
+    }
+    const row = make('span', 'ct-array');
+    value.forEach((item, i) => {
+      const cell = make('span', 'ct-cell');
+      cell.append(drawValue(item, Array.isArray(before) ? before[i] : undefined));
+      cell.append(make('span', 'ct-index', String(i)));
+      row.append(cell);
+    });
+    return row;
+  }
+
+  function setup(root: HTMLElement) {
+    const steps: Step[] = JSON.parse(root.dataset.ctSteps ?? '[]');
+    const lines = [...root.querySelectorAll<HTMLElement>('.ct-code .line')];
+    const vars = root.querySelector<HTMLElement>('[data-ct-vars]')!;
+    const out = root.querySelector<HTMLElement>('[data-ct-out]');
+    const count = root.querySelector<HTMLElement>('[data-ct-count]')!;
+    const button = (name: string) =>
+      root.querySelector<HTMLButtonElement>(`[data-ct-act="${name}"]`)!;
+    let at = -1; /* -1은 아직 아무 줄도 실행하지 않은 상태 */
+
+    function draw() {
+      const step = steps[at];
+      const prev = steps[at - 1];
+      lines.forEach((el, i) => el.classList.toggle('is-now', step?.line === i + 1));
+      count.textContent = `${at + 1} / ${steps.length}`;
+
+      vars.replaceChildren();
+      const frames = step?.frames ?? [];
+      frames.forEach((frame, depth) => {
+        const box = make('div', 'ct-frame');
+        if (frames.length > 1) box.append(make('div', 'ct-frame-name', `${frame.name}()`));
+        /* 같은 깊이의 같은 함수일 때만 앞 단계와 견준다. */
+        const same = prev?.frames[depth]?.name === frame.name ? prev.frames[depth] : undefined;
+        for (const v of frame.vars) {
+          const row = make('div', 'ct-var');
+          const label = make('span', 'ct-label');
+          label.append(make('span', 'ct-type', v.type), make('span', 'ct-name', v.name));
+          row.append(label, drawValue(v.value, same?.vars.find((p) => p.name === v.name)?.value));
+          box.append(row);
+        }
+        vars.append(box);
+      });
+      if (!frames.some((f) => f.vars.length)) vars.append(make('p', 'ct-empty', '아직 없음'));
+
+      if (out) {
+        const before = prev?.out ?? '';
+        const now = step?.out ?? '';
+        out.replaceChildren(document.createTextNode(before));
+        if (now.length > before.length) out.append(make('mark', '', now.slice(before.length)));
+        out.scrollTop = out.scrollHeight;
+      }
+      button('reset').disabled = at < 0;
+      button('back').disabled = at < 0;
+      button('next').disabled = at >= steps.length - 1;
+    }
+
+    const go = (to: number) => {
+      at = Math.max(-1, Math.min(steps.length - 1, to));
+      draw();
+    };
+    button('reset').addEventListener('click', () => go(-1));
+    button('back').addEventListener('click', () => go(at - 1));
+    button('next').addEventListener('click', () => go(at + 1));
+    draw();
+  }
+
+  document.querySelectorAll<HTMLElement>('.aas-code-trace').forEach(setup);
+</script>
+
+<!-- 변수 칸은 스크립트가 만들어 scoped 스타일이 붙지 않는다. 그래서 전역으로 두고
+     선택자를 .aas-code-trace 아래로 한정한다. -->
+<style is:global>
+  .aas-code-trace {
+    font-size: 1rem;
+    margin: 1.5rem 0;
+    border: 1px solid var(--aas-border);
+    border-radius: 0.9em;
+    background: var(--aas-panel);
+    overflow: hidden;
+    text-align: left;
+  }
+  .aas-code-trace.is-slide {
+    font-size: clamp(0.85rem, min(1.55vw, 2.35vh), 1.6rem);
+    margin: 0.5rem 0;
+  }
+  .aas-code-trace .ct-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em 1em;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6em 0.9em;
+    border-bottom: 1px solid var(--aas-border);
+  }
+  .aas-code-trace .ct-file {
+    font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
+    font-size: 0.85em;
+    color: var(--aas-muted);
+  }
+  .aas-code-trace .ct-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    align-items: center;
+  }
+  .aas-code-trace .ct-count {
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+    color: var(--aas-muted);
+    margin-right: 0.4em;
+  }
+  .aas-code-trace .ct-btn {
+    font: inherit;
+    font-size: 0.85em;
+    padding: 0.35em 0.8em;
+    border: 1px solid var(--aas-border);
+    border-radius: 0.5em;
+    background: transparent;
+    color: var(--aas-text);
+    cursor: pointer;
+  }
+  .aas-code-trace .ct-btn:hover:not(:disabled) {
+    border-color: var(--aas-accent);
+  }
+  .aas-code-trace .ct-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .aas-code-trace .ct-primary {
+    background: var(--aas-accent);
+    border-color: var(--aas-accent);
+    color: var(--aas-bg);
+    font-weight: 600;
+  }
+  .aas-code-trace .ct-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  }
+  .aas-code-trace .ct-code {
+    min-width: 0;
+  }
+  .aas-code-trace .ct-code pre {
+    margin: 0;
+    height: 100%;
+    max-height: none;
+    box-sizing: border-box;
+    padding: 0.9em 0;
+    border: 0;
+    border-radius: 0;
+    font-size: 0.86em;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+  .aas-code-trace .ct-code pre::before {
+    display: none;
+  }
+  .aas-code-trace .ct-code code {
+    display: inline-block;
+    min-width: 100%;
+    counter-reset: ct;
+  }
+  .aas-code-trace .ct-code pre.astro-code .line {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 1em 0 0.4em;
+    border-left: 0.25em solid transparent;
+  }
+  .aas-code-trace .ct-code pre.astro-code .line::before {
+    counter-increment: ct;
+    content: counter(ct);
+    display: inline-block;
+    width: 1.8em;
+    margin-right: 1em;
+    text-align: right;
+    opacity: 0.4;
+  }
+  .aas-code-trace .ct-code pre.astro-code .line.is-now {
+    border-left-color: var(--aas-role-trace);
+    background: color-mix(in srgb, var(--aas-role-trace) 22%, transparent);
+  }
+  /* 주석에 설명이 들어 있으므로 강의실 뒤에서도 읽히게 밝힌다. */
+  .aas-code-trace .ct-code .line span[style*='6A737D' i],
+  .aas-code-trace .ct-code .line span[style*='8B949E' i] {
+    color: #a9b4c0 !important;
+  }
+  .aas-code-trace .ct-state {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    min-width: 0;
+    padding: 0.9em;
+    border-left: 1px solid var(--aas-border);
+  }
+  .aas-code-trace .ct-state h4 {
+    margin: 0 0 0.5em;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--aas-muted);
+  }
+  .aas-code-trace .ct-vars {
+    min-height: 3em;
+  }
+  .aas-code-trace .ct-empty {
+    margin: 0;
+    font-size: 0.85em;
+    color: var(--aas-muted);
+  }
+  .aas-code-trace .ct-frame + .ct-frame {
+    margin-top: 0.7em;
+    padding-top: 0.7em;
+    border-top: 1px dashed var(--aas-border);
+  }
+  .aas-code-trace .ct-frame-name,
+  .aas-code-trace .ct-label,
+  .aas-code-trace .ct-value,
+  .aas-code-trace .ct-out {
+    font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
+  }
+  .aas-code-trace .ct-frame-name {
+    font-size: 0.8em;
+    margin-bottom: 0.3em;
+    color: var(--aas-muted);
+  }
+  .aas-code-trace .ct-var {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em 0.8em;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.2em 0;
+  }
+  .aas-code-trace .ct-label {
+    font-size: 0.86em;
+  }
+  .aas-code-trace .ct-type {
+    color: var(--aas-muted);
+    margin-right: 0.5em;
+  }
+  .aas-code-trace .ct-name {
+    font-weight: 600;
+  }
+  .aas-code-trace .ct-value {
+    box-sizing: border-box;
+    min-width: 3.2em;
+    padding: 0.2em 0.6em;
+    border: 1px solid var(--aas-border);
+    border-radius: 0.4em;
+    background: var(--aas-bg);
+    font-size: 0.9em;
+    text-align: center;
+  }
+  .aas-code-trace .ct-value.is-changed {
+    border-color: var(--aas-role-trace);
+    background: color-mix(in srgb, var(--aas-role-trace) 20%, var(--aas-bg));
+    font-weight: 700;
+  }
+  .aas-code-trace .ct-array {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .aas-code-trace .ct-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .aas-code-trace .ct-cell .ct-value {
+    min-width: 2.4em;
+    border-radius: 0;
+  }
+  .aas-code-trace .ct-index {
+    font-size: 0.7em;
+    color: var(--aas-muted);
+  }
+  .aas-code-trace .ct-out {
+    margin: 0;
+    min-height: 4.8em;
+    max-height: 14em;
+    padding: 0.6em 0.8em;
+    border: 1px solid var(--aas-border);
+    border-radius: 0.5em;
+    background: var(--aas-bg);
+    color: var(--aas-text);
+    font-size: 0.86em;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow: auto;
+  }
+  .aas-code-trace .ct-out mark {
+    background: color-mix(in srgb, var(--aas-role-trace) 30%, transparent);
+    color: inherit;
+  }
+  @media (max-width: 720px) {
+    .aas-code-trace .ct-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .aas-code-trace .ct-state {
+      border-left: 0;
+      border-top: 1px solid var(--aas-border);
+    }
+  }
+  /* 인쇄하면 단계를 넘길 수 없으므로 버튼을 뺀다. */
+  @media print {
+    .aas-code-trace .ct-controls {
+      display: none;
+    }
+  }
+</style>

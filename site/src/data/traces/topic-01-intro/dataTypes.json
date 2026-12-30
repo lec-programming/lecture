@@ -1,0 +1,352 @@
+{
+ "file": "src/topic-01-intro/04_data_types/dataTypes.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int count = 3;            // 정수\n    float height = 172.5f;    // 실수 (유효 숫자 6자리쯤)\n    double pi = 3.141592653;  // 실수 (유효 숫자 15자리쯤)\n    char grade = 'A';         // 문자 하나. 작은따옴표\n    char name[] = \"Yonsei\";   // 문자열. 큰따옴표\n\n    printf(\"count: %d\\n\", count);\n    printf(\"height: %f\\n\", height);\n    printf(\"pi: %f\\n\", pi);\n    printf(\"grade: %c\\n\", grade);\n    printf(\"name: %s\\n\", name);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "height",
+       "type": "float",
+       "value": "172.5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "height",
+       "type": "float",
+       "value": "172.5"
+      },
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "height",
+       "type": "float",
+       "value": "172.5"
+      },
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      },
+      {
+       "name": "grade",
+       "type": "char",
+       "value": "'A'"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "height",
+       "type": "float",
+       "value": "172.5"
+      },
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      },
+      {
+       "name": "grade",
+       "type": "char",
+       "value": "'A'"
+      },
+      {
+       "name": "name",
+       "type": "char [7]",
+       "value": "\"Yonsei\""
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "height",
+       "type": "float",
+       "value": "172.5"
+      },
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      },
+      {
+       "name": "grade",
+       "type": "char",
+       "value": "'A'"
+      },
+      {
+       "name": "name",
+       "type": "char [7]",
+       "value": "\"Yonsei\""
+      }
+     ]
+    }
+   ],
+   "out": "count: 3\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "height",
+       "type": "float",
+       "value": "172.5"
+      },
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      },
+      {
+       "name": "grade",
+       "type": "char",
+       "value": "'A'"
+      },
+      {
+       "name": "name",
+       "type": "char [7]",
+       "value": "\"Yonsei\""
+      }
+     ]
+    }
+   ],
+   "out": "count: 3\nheight: 172.500000\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "height",
+       "type": "float",
+       "value": "172.5"
+      },
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      },
+      {
+       "name": "grade",
+       "type": "char",
+       "value": "'A'"
+      },
+      {
+       "name": "name",
+       "type": "char [7]",
+       "value": "\"Yonsei\""
+      }
+     ]
+    }
+   ],
+   "out": "count: 3\nheight: 172.500000\npi: 3.141593\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "height",
+       "type": "float",
+       "value": "172.5"
+      },
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      },
+      {
+       "name": "grade",
+       "type": "char",
+       "value": "'A'"
+      },
+      {
+       "name": "name",
+       "type": "char [7]",
+       "value": "\"Yonsei\""
+      }
+     ]
+    }
+   ],
+   "out": "count: 3\nheight: 172.500000\npi: 3.141593\ngrade: A\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "height",
+       "type": "float",
+       "value": "172.5"
+      },
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      },
+      {
+       "name": "grade",
+       "type": "char",
+       "value": "'A'"
+      },
+      {
+       "name": "name",
+       "type": "char [7]",
+       "value": "\"Yonsei\""
+      }
+     ]
+    }
+   ],
+   "out": "count: 3\nheight: 172.500000\npi: 3.141593\ngrade: A\nname: Yonsei\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "height",
+       "type": "float",
+       "value": "172.5"
+      },
+      {
+       "name": "pi",
+       "type": "double",
+       "value": "3.141592653"
+      },
+      {
+       "name": "grade",
+       "type": "char",
+       "value": "'A'"
+      },
+      {
+       "name": "name",
+       "type": "char [7]",
+       "value": "\"Yonsei\""
+      }
+     ]
+    }
+   ],
+   "out": "count: 3\nheight: 172.500000\npi: 3.141593\ngrade: A\nname: Yonsei\n"
+  }
+ ]
+}

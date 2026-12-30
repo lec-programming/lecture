@@ -1,0 +1,248 @@
+---
+// 소스 코드가 컴파일되어 실행되기까지를 그린 그림. 주제 01의 교안과 슬라이드가 함께
+// 쓴다.
+//
+// 결과물 셋(소스 코드, 실행 파일, 화면)은 카드로, 하는 일 둘(컴파일, 실행)은
+// 화살표로 나눠 그린다. 기계어는 01_hello/hello.c를 x86-64에서 컴파일한 main의
+// 앞부분이다.
+//
+//   <CompileFlow />         교안
+//   <CompileFlow slide />   슬라이드 (크게)
+//
+// 안쪽 치수는 모두 루트의 font-size에 대한 em이다.
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const bytes = ['55 48 89 e5', '48 8d 05 c0', '0e 00 00 48', '89 c7 e8 e4', 'fe ff ff b8'];
+---
+
+<div
+  class:list={['compile-flow', slide && 'is-slide']}
+  role="img"
+  aria-label="소스 코드 hello.c를 gcc로 컴파일하면 실행 파일 hello.out이 만들어지고, 실행하면 화면에 Hello, world!가 나온다"
+>
+  <div class="flow" aria-hidden="true">
+    <div class="item source">
+      <div class="card">
+        <div class="head"><span class="dot"></span>hello.c</div>
+        <div class="body">
+          <span><i class="k">#include</i> <i class="s">&lt;stdio.h&gt;</i></span>
+          <span>&nbsp;</span>
+          <span><i class="k">int</i> main(<i class="k">void</i>) {'{'}</span>
+          <span class="in">printf(<i class="s">"Hello…"</i>);</span>
+          <span class="in"><i class="k">return</i> 0;</span>
+          <span>{'}'}</span>
+        </div>
+      </div>
+      <strong>소스 코드</strong>
+      <small>사람이 쓰는 글</small>
+    </div>
+
+    <div class="step">
+      <b>컴파일</b>
+      <span class="arrow"></span>
+      <code>gcc</code>
+    </div>
+
+    <div class="item binary">
+      <div class="card">
+        <div class="head"><span class="dot"></span>hello.out</div>
+        <div class="body">
+          {bytes.map((line) => <span>{line}</span>)}
+          <span>…</span>
+        </div>
+      </div>
+      <strong>실행 파일</strong>
+      <small>컴퓨터가 읽는 기계어</small>
+    </div>
+
+    <div class="step">
+      <b>실행</b>
+      <span class="arrow"></span>
+      <code>./hello.out</code>
+    </div>
+
+    <div class="item screen">
+      <div class="card">
+        <div class="head"><span class="dot"></span>터미널</div>
+        <div class="body">
+          <span><i class="p">$</i> ./hello.out</span>
+          <span class="result">Hello, world!</span>
+        </div>
+      </div>
+      <strong>결과</strong>
+      <small>화면에 나오는 글자</small>
+    </div>
+  </div>
+</div>
+
+<style>
+  .compile-flow {
+    font-size: 0.86rem;
+    margin: 1.8rem 0;
+    container-type: inline-size;
+  }
+  .compile-flow.is-slide {
+    font-size: clamp(0.8rem, min(1.42vw, 2.5vh), 1.7rem);
+    margin: 6vh 0 0;
+  }
+  .flow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.9em;
+  }
+  .item {
+    --tone: var(--aas-role-model);
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+  }
+  .binary {
+    --tone: var(--aas-role-tool);
+  }
+  .screen {
+    --tone: var(--aas-role-eval);
+  }
+  .card {
+    height: 14.2em;
+    margin-bottom: 0.9em;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--tone) 55%, var(--aas-border));
+    border-radius: 0.8em;
+    background: var(--aas-panel);
+    box-shadow: 0 0.5em 1.4em color-mix(in srgb, var(--tone) 14%, transparent);
+    text-align: left;
+  }
+  .head {
+    display: flex;
+    gap: 0.5em;
+    align-items: center;
+    padding: 0.55em 0.9em;
+    background: color-mix(in srgb, var(--tone) 14%, transparent);
+    font-weight: 700;
+  }
+  .dot {
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: var(--tone);
+  }
+  .head,
+  .body,
+  .step code {
+    font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    padding: 0.8em 0.9em;
+    font-size: 0.92em;
+    line-height: 1.75;
+    white-space: nowrap;
+  }
+  .body i {
+    font-style: normal;
+  }
+  .in {
+    padding-left: 4ch;
+  }
+  .k {
+    color: var(--aas-accent);
+  }
+  .s {
+    color: color-mix(in srgb, var(--aas-role-source) 75%, var(--aas-text));
+  }
+  .p {
+    color: var(--aas-muted);
+  }
+  .binary .body {
+    align-items: center;
+    letter-spacing: 0.04em;
+  }
+  .result {
+    font-weight: 700;
+  }
+  .item strong,
+  .item small {
+    display: block;
+  }
+  .item strong {
+    font-size: 1.15em;
+  }
+  .item small {
+    margin-top: 0.2em;
+    font-size: 0.92em;
+    color: var(--aas-muted);
+  }
+  /* 화살표가 카드 높이의 가운데에 오도록 카드와 같은 높이를 쓴다. */
+  .step {
+    flex: 0 0 7em;
+    height: 14.2em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55em;
+  }
+  .step b {
+    font-size: 1.1em;
+  }
+  .step code {
+    padding: 0.15em 0.5em;
+    border: 0;
+    border-radius: 0.4em;
+    background: var(--aas-tint);
+    color: var(--aas-text);
+    font-size: 0.88em;
+    white-space: nowrap;
+  }
+  .arrow {
+    position: relative;
+    width: 100%;
+    height: 0.2em;
+    border-radius: 1em;
+    background: var(--aas-role-trace);
+  }
+  .arrow::after {
+    content: '';
+    position: absolute;
+    right: -0.1em;
+    top: 50%;
+    width: 0.65em;
+    height: 0.65em;
+    border: solid var(--aas-role-trace);
+    border-width: 0.2em 0.2em 0 0;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  /* 좁은 화면에서는 위에서 아래로 놓는다. */
+  @container (max-width: 640px) {
+    .flow {
+      flex-direction: column;
+      align-items: center;
+    }
+    .item {
+      width: min(100%, 19em);
+    }
+    .card {
+      height: auto;
+    }
+    .step {
+      flex: none;
+      height: auto;
+      flex-direction: row;
+      padding: 0.5em 0;
+    }
+    .arrow {
+      width: 0.2em;
+      height: 2.4em;
+    }
+    .arrow::after {
+      right: 50%;
+      top: auto;
+      bottom: 0;
+      transform: translateX(50%) rotate(135deg);
+    }
+  }
+</style>

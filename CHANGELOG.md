@@ -3,6 +3,25 @@
 이 저장소(강의 자료)의 변경 기록. 형식은
 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따른다.
 
+## [0.6.0] - 2026-12-30
+
+### Added
+
+- 주제 06 "포인터" 강의 문서와 슬라이드 77장
+- 포인터를 사물함, 번호표, 쪽지에 빗댄 설명과 직접 눌러 보는 데모 `LockerDemo`, `LockerSwap`
+- `CodeTrace`가 포인터를 화살표로 그리고, `int` 변수와 `int` 포인터를 코드와 변수 칸에서 구분해 보인다.
+- 오리엔테이션에 AI로 어디까지 할 수 있는지와 AI 그림이 바뀌어 온 과정, 창업과 게임에서 조심할 점
+- 그림을 나란히 견주는 `Pictures`
+
+### Changed
+
+- 함수마다 변수를 색이 다른 상자에 담는다.
+- 포인터를 `int* p`로 쓰고, 통상 쓰는 `int *p`는 주제 06에서 한 번 설명한다.
+
+### Fixed
+
+- 슬라이드의 어색한 줄바꿈
+
 ## [0.5.0] - 2026-12-30
 
 ### Added
@@ -82,6 +101,7 @@
 - GitHub Release를 발행하면 GitHub Pages에 배포하는 워크플로
 - 수업계획서, 주제 목록, 작성 규칙과 스타일 검사 스크립트
 
+[0.6.0]: https://github.com/lec-programming/lecture/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/lec-programming/lecture/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/lec-programming/lecture/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/lec-programming/lecture/compare/v0.2.0...v0.3.0

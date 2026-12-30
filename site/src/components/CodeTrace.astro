@@ -103,11 +103,17 @@ const foot =
   (noteRows ? noteRows * 1.5 + 1 : 0);
 const room = hasFoot ? 18.5 - foot : 16;
 const fit = slide ? Math.min(1, room / trace.code.trimEnd().split('\n').length) : 1;
+// 한 화면에 배열이 둘 이상이면 0번 칸이 같은 자리에서 시작하게 맞춘다. 6칸 이상인데 좁으면 이름 아래로 내린다.
+const isRow = (value: unknown) => Array.isArray(value) && !Array.isArray(value[0]);
+const frames = trace.steps.flatMap((step) => step.frames.map((frame) => frame.vars.filter((v) => isRow(v.value))));
+const hasArrays = frames.some((rows) => rows.length > 1);
+const longest = Math.max(0, ...frames.flat().map((v) => v.value.length));
+const arrays = hasArrays && (longest > 5 ? 'has-arrays has-long-arrays' : 'has-arrays');
 // 변수를 쓰지 않는 프로그램이면 변수 칸을 숨긴다.
 const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.vars.length > 0));
 ---
 
-<div class:list={['aas-code-trace', slide && 'is-slide', hasFoot && 'has-foot']} style={`--ct-fit:${fit.toFixed(3)}`} data-ct-steps={data}>
+<div class:list={['aas-code-trace', slide && 'is-slide', hasFoot && 'has-foot', arrays]} style={`--ct-fit:${fit.toFixed(3)}`} data-ct-steps={data}>
   <div class="ct-bar">
     <a class="ct-file" href={source} target="_blank" rel="noopener noreferrer">{file}</a>
     <div class="ct-controls">
@@ -565,6 +571,30 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   .aas-code-trace .ct-array {
     display: flex;
     flex-wrap: wrap;
+  }
+  .aas-code-trace.has-arrays .ct-frame {
+    display: grid;
+    grid-template-columns: 1fr max-content;
+    gap: 0.4em 0.8em;
+    align-items: center;
+    padding-block: 0.2em;
+  }
+  .aas-code-trace.has-arrays .ct-frame-name {
+    grid-column: 1 / -1;
+  }
+  .aas-code-trace.has-arrays .ct-var {
+    display: contents;
+  }
+  .aas-code-trace.has-arrays .ct-var > .ct-value {
+    justify-self: end;
+  }
+  .aas-code-trace.has-long-arrays .ct-state {
+    container-type: inline-size;
+  }
+  @container (max-width: 22.5em) {
+    .aas-code-trace.has-long-arrays .ct-var > .ct-array {
+      grid-column: 1 / -1;
+    }
   }
   .aas-code-trace .ct-cell {
     display: flex;

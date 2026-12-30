@@ -287,7 +287,8 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
 
   const SVG = 'http://www.w3.org/2000/svg';
 
-  /* 포인터 상자의 오른쪽에서 가리키는 상자의 오른쪽으로 화살표를 잇는다. 여럿이면 조금씩 비켜 그린다. */
+  /* 포인터 상자의 오른쪽에서 가리키는 상자의 오른쪽으로 화살표를 잇는다. 같은 변수를
+     가리키면 끝이 한 점으로 모인다. 위쪽 변수로 가는 것일수록 바깥으로 돌아 남의 화살촉을 지나지 않는다. */
   function drawArrows(vars: HTMLElement, step: Step | undefined, boxes: Map<string, HTMLElement>) {
     const top = (step?.frames.length ?? 0) - 1;
     const pointers = (step?.frames ?? []).flatMap((frame, depth) =>
@@ -299,32 +300,38 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     const svg = document.createElementNS(SVG, 'svg');
     svg.classList.add('ct-arrows');
     svg.setAttribute('aria-hidden', 'true');
-    pointers.forEach(({ v, depth, to }, i) => {
+    const links = pointers.flatMap(({ v, depth, to }) => {
       const from = boxes.get(`${depth}:${v.name}`);
       const whole = boxes.get(`${to.depth}:${to.name}`);
       const target = to.index === undefined ? whole : whole?.querySelectorAll<HTMLElement>('.ct-cell .ct-value')[to.index];
-      if (!from || !target) return;
+      if (!from || !target) return [];
       const a = from.getBoundingClientRect();
       const b = target.getBoundingClientRect();
       const isUsed = depth === top && !!step?.follows?.includes(v.name);
       if (isUsed) target.classList.add('is-followed');
-      const x1 = a.right - base.left;
-      const y1 = a.top - base.top + a.height / 2;
-      const x2 = b.right - base.left + 0.15 * em;
-      /* 한 변수를 여럿이 가리키면 화살촉이 겹치지 않게 위아래로 비킨다. */
-      const mates = pointers.filter((p) => p.to.depth === to.depth && p.to.name === to.name && p.to.index === to.index);
-      const nth = mates.findIndex((p) => p.v === v) - (mates.length - 1) / 2;
-      const y2 = b.top - base.top + b.height / 2 + nth * 0.5 * em;
+      return [{
+        isUsed,
+        x1: a.right - base.left,
+        y1: a.top - base.top + a.height / 2,
+        x2: b.right - base.left + 0.15 * em,
+        y2: b.top - base.top + b.height / 2,
+      }];
+    });
+    links.sort((a, b) => b.y2 - a.y2 || a.y1 - b.y1);
+    const paths = links.map(({ isUsed, x1, y1, x2, y2 }, i) => {
       const bend = Math.max(x1, x2) + (1.1 + 0.75 * i) * em * 1.25;
       const path = document.createElementNS(SVG, 'path');
       const head = 0.42 * em;
+      /* 화살촉 길이만큼은 곧게 들어가야 선과 화살촉의 방향이 맞는다. */
       path.setAttribute(
         'd',
-        `M${x1} ${y1} C${bend} ${y1} ${bend} ${y2} ${x2} ${y2} M${x2 + head} ${y2 - head * 0.75} L${x2} ${y2} L${x2 + head} ${y2 + head * 0.75}`,
+        `M${x1} ${y1} C${bend} ${y1} ${bend} ${y2} ${x2 + head} ${y2} L${x2} ${y2} M${x2 + head} ${y2 - head * 0.75} L${x2} ${y2} L${x2 + head} ${y2 + head * 0.75}`,
       );
       if (isUsed) path.classList.add('is-used');
-      svg.append(path);
+      return path;
     });
+    /* 지금 따라가는 화살표가 다른 것에 가리지 않게 맨 위에 그린다. */
+    svg.append(...paths.filter((_, i) => !links[i].isUsed), ...paths.filter((_, i) => links[i].isUsed));
     vars.append(svg);
   }
 

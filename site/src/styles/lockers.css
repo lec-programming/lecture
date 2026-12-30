@@ -488,3 +488,261 @@
     min-height: 0;
   }
 }
+
+/* LockerWalk. 나란히 붙은 사물함과, 가리키는 칸 아래로 옮겨 다니는 쪽지 */
+.aas-locker.is-walk .lk-scene {
+  --w: min(6.3em, 9.4cqw);
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em;
+}
+.aas-locker .lk-cells {
+  display: flex;
+}
+.aas-locker.is-walk .lk-locker {
+  box-sizing: border-box;
+  width: var(--w);
+  border: 0;
+  background: none;
+  text-align: center;
+}
+.aas-locker.is-walk .lk-top,
+.aas-locker.is-walk .lk-box {
+  border: 1px solid color-mix(in srgb, var(--aas-text) 45%, transparent);
+  margin-right: -1px;
+  border-radius: 0;
+}
+.aas-locker.is-walk .lk-top {
+  justify-content: center;
+  padding: 0.35em;
+  border-bottom: 0;
+  background: var(--aas-bg);
+}
+.aas-locker.is-walk .lk-box {
+  height: 4.4em;
+  perspective-origin: left;
+}
+.aas-locker.is-walk .is-open .lk-door {
+  transform: rotateY(-100deg);
+}
+.aas-locker.is-walk .lk-paper {
+  padding: 0.25em 0.6em;
+}
+.aas-locker.is-walk .is-none .lk-top,
+.aas-locker.is-walk .is-none .lk-box {
+  border-style: dashed;
+  background: none;
+}
+.aas-locker.is-walk .is-none .lk-plate {
+  border-style: dashed;
+  background: none;
+  color: var(--aas-muted);
+}
+.aas-locker .lk-none {
+  position: absolute;
+  color: var(--aas-muted);
+  font-size: 0.9em;
+}
+.aas-locker.is-walk .is-none.is-open .lk-none {
+  visibility: hidden;
+}
+.aas-locker.is-walk .is-none.is-open .lk-paper {
+  background: none;
+  box-shadow: none;
+  color: var(--aas-role-guard);
+}
+.aas-locker.is-walk .is-none.is-open .lk-plate {
+  border-color: var(--aas-role-guard);
+  box-shadow: 0 0 0 0.15em color-mix(in srgb, var(--aas-role-guard) 45%, transparent);
+}
+.aas-locker.is-walk .lk-locker > code {
+  display: block;
+  color: var(--aas-muted);
+  font-size: 0.85em;
+  line-height: 1.8;
+}
+.aas-locker .lk-walker {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(var(--w) * 5);
+  transform: translateX(calc(var(--w) * (var(--at, 0) - 2)));
+  transition: transform 0.35s ease;
+}
+.aas-locker .lk-walker svg {
+  width: 1em;
+  height: 1.6em;
+  fill: none;
+  stroke: var(--aas-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.aas-locker .lk-walker .lk-memo {
+  gap: 0.6em;
+  min-width: 0;
+  min-height: 2.3em;
+  padding: 0.25em 0.7em;
+  white-space: nowrap;
+}
+
+/* StringLab. 글자 카드 여덟 칸 */
+.aas-locker input {
+  width: 9em;
+  margin-left: 0.4em;
+  padding: 0.25em 0.6em;
+  border: 1px solid color-mix(in srgb, var(--aas-muted) 60%, transparent);
+  border-radius: 0.4em;
+  background: var(--aas-bg);
+  color: var(--aas-text);
+  font-family: var(--lk-mono);
+  font-size: 1.1em;
+}
+.aas-locker .lk-letters {
+  display: flex;
+  justify-content: center;
+  padding: 1.4em 1em 1em;
+}
+.aas-locker .lk-side,
+.aas-locker .lk-letter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3em;
+}
+.aas-locker .lk-side {
+  align-items: flex-end;
+  margin-right: 1em;
+}
+.aas-locker .lk-side code {
+  font-weight: 700;
+  line-height: 3.6em;
+}
+.aas-locker .lk-side small {
+  font-family: inherit;
+}
+.aas-locker .lk-letter {
+  margin-left: -1px;
+}
+.aas-locker .lk-letter button,
+.aas-locker .lk-letter b {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 2.75em;
+  height: 2.75em;
+  border: 1px solid color-mix(in srgb, var(--aas-text) 45%, transparent);
+  background: var(--aas-bg);
+  font-family: var(--lk-mono);
+  font-size: 1.35em;
+  font-weight: 700;
+}
+.aas-locker .lk-letter button:hover {
+  background: color-mix(in srgb, var(--aas-accent) 14%, var(--aas-bg));
+}
+.aas-locker .lk-letter span {
+  color: var(--aas-muted);
+  font-family: var(--lk-mono);
+  font-size: 0.85em;
+}
+.aas-locker .lk-letter.is-end button {
+  color: var(--aas-role-guard);
+}
+.aas-locker .lk-letter.is-unread button {
+  background: color-mix(in srgb, var(--aas-text) 9%, var(--aas-bg));
+  font-weight: 400;
+  opacity: 0.6;
+}
+.aas-locker .lk-letter.is-now button,
+.aas-locker .lk-letter.is-changed button {
+  position: relative;
+  outline: 0.16em solid var(--aas-role-trace);
+  outline-offset: -0.08em;
+  opacity: 1;
+}
+.aas-locker .lk-letter.is-none b {
+  border-style: dashed;
+  background: none;
+  visibility: hidden;
+}
+.aas-locker .lk-letter.is-none span {
+  visibility: hidden;
+}
+.aas-locker .lk-letter.is-none.is-now * {
+  color: var(--aas-role-guard);
+  visibility: visible;
+}
+.aas-locker .lk-results {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  border-top: 1px solid var(--aas-border);
+}
+.aas-locker .lk-results > div {
+  padding: 0.6em 1em;
+}
+.aas-locker .lk-results > div + div {
+  border-left: 1px solid var(--aas-border);
+}
+.aas-locker.aas-locker .lk-results code {
+  color: var(--aas-muted);
+  font-size: 0.9em;
+}
+.aas-locker .lk-results output {
+  display: block;
+  min-height: 1.5em;
+  font-family: var(--lk-mono);
+  font-size: 1.35em;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: pre;
+}
+.aas-locker.is-string > .lk-say {
+  min-height: 4.2em;
+  border-top: 1px solid var(--aas-border);
+}
+@container (max-width: 40em) {
+  .aas-locker.is-walk .lk-scene {
+    --w: 18.5cqw;
+    padding-inline: 0;
+  }
+  .aas-locker.is-walk .lk-plate {
+    padding: 0.1em 0.2em;
+    font-size: 0.85em;
+  }
+  .aas-locker.is-walk .lk-locker > code {
+    font-size: 0.68em;
+  }
+  /* 첫 칸과 끝 칸 아래에서 쪽지가 잘리지 않게 줄인다. */
+  .aas-locker .lk-walker .lk-memo {
+    gap: 0.3em;
+    padding-inline: 0.3em;
+    font-size: 0.85em;
+  }
+  .aas-locker .lk-letters {
+    padding-inline: 0.3em;
+  }
+  .aas-locker .lk-side {
+    display: none;
+  }
+  .aas-locker .lk-letter button,
+  .aas-locker .lk-letter b {
+    width: 9.8cqw;
+    font-size: 1.2em;
+  }
+  .aas-locker .lk-results {
+    grid-template-columns: 1fr 1fr;
+  }
+  .aas-locker .lk-results > div:first-child {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--aas-border);
+  }
+  .aas-locker .lk-results > div:nth-child(2) {
+    border-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aas-locker .lk-walker {
+    transition: none;
+  }
+}

@@ -70,6 +70,7 @@ const actions = [
 
 <script>
   import { lockerArrow } from './lockerArrow';
+  import { writeLog } from './lockerLog';
 
   interface Locker {
     name: string;
@@ -136,21 +137,7 @@ const actions = [
       for (const button of root.querySelectorAll<HTMLButtonElement>('.lk-btn.is-code')) {
         button.disabled = !target && /^\*?p($| = \d)/.test(button.dataset.lkDo!);
       }
-      log.replaceChildren(
-        ...lines.map((text, i) => {
-          const line = document.createElement('div');
-          const [code, out] = text.split(' // ');
-          line.textContent = code;
-          if (out) {
-            const note = document.createElement('i');
-            note.textContent = `  // ${out}`;
-            line.append(note);
-          }
-          line.classList.toggle('is-now', i === lines.length - 1 && i >= first.length);
-          return line;
-        }),
-      );
-      log.scrollTop = log.scrollHeight;
+      writeLog(log, lines, first.length);
       arrow();
     }
 

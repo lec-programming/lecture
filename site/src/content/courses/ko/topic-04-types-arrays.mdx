@@ -50,6 +50,7 @@ import scoresTrace from '@aas-data/traces/topic-04-types-arrays/scores.json';
 import searchTrace from '@aas-data/traces/topic-04-types-arrays/search.json';
 import searchMissingTrace from '@aas-data/traces/topic-04-types-arrays/searchMissing.json';
 import seatsTrace from '@aas-data/traces/topic-04-types-arrays/seats.json';
+import sixResultsTrace from '@aas-data/traces/topic-04-types-arrays/sixResults.json';
 import sizesTrace from '@aas-data/traces/topic-04-types-arrays/sizes.json';
 import tenTimesTrace from '@aas-data/traces/topic-04-types-arrays/tenTimes.json';
 import tenthTrace from '@aas-data/traces/topic-04-types-arrays/tenth.json';
@@ -259,6 +260,10 @@ error: initialization of ‘char’ from ‘char *’ makes integer from pointer
 `1.15 * 100`은 115가 아니라 114.99999999999999입니다. 반올림하면 맞습니다.
 
 출력만 할 때는 `%.0f`로도 됩니다. 다만 172.5처럼 딱 가운데인 수는 짝수 쪽으로 맞춰 172가 나옵니다.
+
+여섯 줄의 결과를 먼저 적어 보고 실행하세요. 한 줄을 실행할 때마다 까닭이 아래에 나타납니다.
+
+<CodeTrace trace={sixResultsTrace} why={{ 4: '정수끼리 나누었습니다', 5: '실수가 섞였습니다', 6: '5를 먼저 바꿨습니다', 7: '나눈 뒤에 바꿨습니다', 8: '67은 C의 번호입니다', 9: '반올림하지 않고 버립니다' }} />
 
 ## 배열 \{#array}
 

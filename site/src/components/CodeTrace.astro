@@ -16,6 +16,8 @@
 //
 //   </CodeTrace>
 //       끝까지 실행하면 표 옆에(표가 없거나 화면이 좁으면 아래에) 결론이 나타난다.
+//   <CodeTrace trace={trace} slide why={{ 4: '정수끼리 나누었습니다', 5: '실수가 섞였습니다' }} />
+//       줄마다 까닭을 적는다. 그 줄을 실행하면 아래에 줄 번호와 함께 나타난다.
 //
 // 루프의 머리는 줄 전체가 아니라 부분을 짚는다. while은 조건, for는 시작, 조건, 다음으로(i++)다.
 // 나누는 일은 loopSteps.ts가 한다.
@@ -41,8 +43,10 @@ interface Props {
   output?: boolean;
   /** 루프를 표로도 보인다. */
   table?: TableSpec;
+  /** 줄 번호마다 그런 결과가 나온 까닭. 실행하지 않는 줄을 적으면 빌드가 멈춘다. */
+  why?: Record<number, string>;
 }
-const { trace, slide = false, output = true, table } = Astro.props;
+const { trace, slide = false, output = true, table, why } = Astro.props;
 const file = trace.file.split('/').slice(-2).join('/');
 const source = `https://github.com/lec-programming/programming-code/blob/main/${trace.file}`;
 const steps = splitLoops(trace).steps.map((step) => ({ ...step, cells: usedCells(trace, step) }));
@@ -51,14 +55,23 @@ const hasParts = steps.some((step) => step.part);
 // 슬라이드 한 장에 들어가는 것은 16줄쯤이다. 더 길면 코드 글자를 그만큼 줄인다.
 // 아래에 표나 결론을 붙이면 줄 간격을 좁혀 18.5줄쯤이 되고, 거기서 붙인 만큼 덜어 낸다.
 const hasEnd = Astro.slots.has('default');
-const foot = table ? (loopTable(trace, table).rows.length + 1) * 1.4 + 0.7 : 4.5;
-const room = table || hasEnd ? 18.5 - foot : 16;
+const reasons = Object.entries(why ?? {}).map(([line, text]) => {
+  const from = steps.findIndex((step) => step.line === Number(line));
+  if (from < 0) throw new Error(`${file}: ${line}번째 줄은 실행되지 않아 까닭을 붙일 수 없습니다.`);
+  return { line, text, from };
+});
+const whyRows = Math.ceil(reasons.length / 2);
+const hasFoot = !!table || hasEnd || reasons.length > 0;
+const foot =
+  (table ? (loopTable(trace, table).rows.length + 1) * 1.4 + 0.7 : hasEnd ? 4.5 : 0) +
+  (whyRows ? whyRows * 1.5 + 1 : 0);
+const room = hasFoot ? 18.5 - foot : 16;
 const fit = slide ? Math.min(1, room / trace.code.trimEnd().split('\n').length) : 1;
 // 변수를 쓰지 않는 프로그램이면 변수 칸을 숨긴다.
 const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.vars.length > 0));
 ---
 
-<div class:list={['aas-code-trace', slide && 'is-slide', (table || hasEnd) && 'has-foot']} style={`--ct-fit:${fit.toFixed(3)}`} data-ct-steps={data}>
+<div class:list={['aas-code-trace', slide && 'is-slide', hasFoot && 'has-foot']} style={`--ct-fit:${fit.toFixed(3)}`} data-ct-steps={data}>
   <div class="ct-bar">
     <a class="ct-file" href={source} target="_blank" rel="noopener noreferrer">{file}</a>
     <div class="ct-controls">
@@ -86,8 +99,15 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
       )}
     </div>
   </div>
-  {(table || hasEnd) && (
+  {hasFoot && (
     <div class="ct-foot">
+      {whyRows > 0 && (
+        <ul class="ct-why" style={`--ct-why-rows:${whyRows}`}>
+          {reasons.map(({ line, text, from }) => (
+            <li data-ct-why={from}><span>{line}줄</span>{text}</li>
+          ))}
+        </ul>
+      )}
       {table && <LoopTable trace={trace} table={table} inside />}
       {hasEnd && <div class="ct-end" data-ct-end><slot /></div>}
     </div>
@@ -160,6 +180,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     const vars = root.querySelector<HTMLElement>('[data-ct-vars]');
     const out = root.querySelector<HTMLElement>('[data-ct-out]');
     const end = root.querySelector<HTMLElement>('[data-ct-end]');
+    const reasons = [...root.querySelectorAll<HTMLElement>('[data-ct-why]')];
     const count = root.querySelector<HTMLElement>('[data-ct-count]')!;
     const button = (name: string) =>
       root.querySelector<HTMLButtonElement>(`[data-ct-act="${name}"]`)!;
@@ -241,6 +262,9 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
         const edge = board.getBoundingClientRect().right;
         if (at < 0) board.scrollLeft = 0;
         else if (right > edge) board.scrollLeft += right - edge + 8;
+      }
+      for (const reason of reasons) {
+        reason.classList.toggle('is-later', Number(reason.dataset.ctWhy) > at);
       }
       /* 결론은 자리만 잡아 두었다가 끝까지 실행하면 보인다. */
       end?.classList.toggle('is-later', at < steps.length - 1);
@@ -584,6 +608,45 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     min-width: 0;
     max-width: 100%;
     border-top: 0;
+  }
+  /* 줄마다 적은 까닭. 위에서 아래로 채우고 다음 열로 간다. */
+  .aas-code-trace .ct-foot .ct-why {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-rows: repeat(var(--ct-why-rows), auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    column-gap: 1.5em;
+    margin: 0;
+    padding: 0.6em 1.4em;
+    list-style: none;
+  }
+  .aas-code-trace .ct-foot .ct-why li {
+    margin: 0;
+    padding: 0;
+    color: var(--aas-text);
+    font-size: 1.05em;
+    line-height: 1.6;
+  }
+  .aas-code-trace .ct-foot .ct-why li::before {
+    content: none;
+  }
+  .aas-code-trace .ct-why li span {
+    display: inline-block;
+    min-width: 2.4em;
+    margin-right: 0.8em;
+    color: var(--aas-muted);
+    font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
+    font-size: 0.9em;
+    text-align: right;
+  }
+  .aas-code-trace .ct-why li.is-later {
+    visibility: hidden;
+  }
+  @media (max-width: 720px) {
+    .aas-code-trace .ct-foot .ct-why {
+      display: block;
+    }
   }
   .aas-code-trace .ct-end {
     flex: 1 1 20em;

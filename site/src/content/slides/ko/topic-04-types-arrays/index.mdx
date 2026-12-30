@@ -52,6 +52,7 @@ import scoresTrace from '@aas-data/traces/topic-04-types-arrays/scores.json';
 import searchTrace from '@aas-data/traces/topic-04-types-arrays/search.json';
 import searchMissingTrace from '@aas-data/traces/topic-04-types-arrays/searchMissing.json';
 import seatsTrace from '@aas-data/traces/topic-04-types-arrays/seats.json';
+import sixResultsTrace from '@aas-data/traces/topic-04-types-arrays/sixResults.json';
 import sizesTrace from '@aas-data/traces/topic-04-types-arrays/sizes.json';
 import tenTimesTrace from '@aas-data/traces/topic-04-types-arrays/tenTimes.json';
 import tenthTrace from '@aas-data/traces/topic-04-types-arrays/tenth.json';
@@ -695,31 +696,9 @@ error: initialization of ‘char’ from ‘char *’ makes integer from pointer
 <Slide class="compact">
 
 ### 무엇이 나올까요
-::sub[여섯 개를 먼저 적어 봅니다]
+::sub[여섯 줄을 먼저 적어 보고 실행합니다]
 
-```c
-printf("%d\n", 5 / 2);
-printf("%.1f\n", 5 / 2.0);
-printf("%.1f\n", (double) 5 / 2);
-printf("%.1f\n", (double) (5 / 2));
-printf("%c\n", 65 + 2);
-printf("%d\n", (int) 3.99);
-```
-
-</Slide>
-
-<Slide class="compact">
-
-### 이렇게 나옵니다
-
-| 식 | 결과 | 까닭 |
-| --- | --- | --- |
-| `5 / 2` | 2 | 정수끼리 나누었습니다 |
-| `5 / 2.0` | 2.5 | 실수가 섞였습니다 |
-| `(double) 5 / 2` | 2.5 | 5를 먼저 바꿨습니다 |
-| `(double) (5 / 2)` | 2.0 | 나눈 뒤에 바꿨습니다 |
-| `65 + 2`를 `%c`로 | C | 67은 C의 번호입니다 |
-| `(int) 3.99` | 3 | 반올림하지 않고 버립니다 |
+<CodeTrace trace={sixResultsTrace} slide why={{ 4: '정수끼리 나누었습니다', 5: '실수가 섞였습니다', 6: '5를 먼저 바꿨습니다', 7: '나눈 뒤에 바꿨습니다', 8: '67은 C의 번호입니다', 9: '반올림하지 않고 버립니다' }} />
 
 </Slide>
 

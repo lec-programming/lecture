@@ -33,6 +33,9 @@
 // 포인터는 가리키는 변수까지 화살표로 잇는다. 변수마다 주소의 끝 네 자리를 함께 적고, 이 줄에서
 // `*p`로 따라간 변수에는 테두리를 두른다. 주소와 가리키는 곳은 기록에 들어 있다.
 //
+// 이름 옆에는 `int 변수`, `int 포인터`라고 적어 구분한다. 포인터는 화살표와 같은 색이다. 칸이
+// 좁으면 표의 글을 줄이고, 더 좁으면 포인터에만 남긴다. 주소가 있는 기록(주제 06)에만 나온다.
+//
 // 배열은 칸을 늘어놓고, 지금 실행한 줄이 쓰는 칸(`scores[i]`)에 테두리를 두른다. 없는
 // 칸이면 점선으로 그린다. 어느 칸인지는 cExpr.ts가 기록의 값으로 계산한다.
 //
@@ -393,7 +396,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
         const rest = make('div', 'ct-rest');
         for (const v of frame.vars) {
           if (v.rest) {
-            const item = make('span', '', `${v.name} `);
+            const item = make('span', v.type.endsWith('*') ? 'is-pointer' : '', `${v.name} `);
             item.append(make('b', '', v.of ? `${frames[v.of.depth].name}의 ${v.of.name}` : v.type.endsWith('*') ? short(String(v.value)) : String(v.value)));
             rest.append(item);
             continue;
@@ -412,6 +415,14 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
           if (isPointer) shown.textContent = short(String(v.value));
           boxes.set(`${depth}:${v.name}`, shown);
           row.append(label);
+          /* 포인터를 쓰는 프로그램에서는 값을 담는 변수인지 주소를 담는 포인터인지 이름 옆에 적는다.
+             배열은 칸이 보이므로 적지 않는다. */
+          if (root.classList.contains('has-address') && !size) {
+            const kind = make('span', 'ct-kind');
+            kind.append(make('span', '', `${type.replace(/\s*\*$/, '')} `), isPointer ? '포인터' : '변수');
+            label.append(kind);
+            row.classList.toggle('is-pointer', isPointer);
+          }
           if (v.at) row.append(make('span', 'ct-at', short(v.at)));
           row.append(shown);
           box.append(row);
@@ -785,6 +796,34 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     font-size: 0.9em;
     text-align: center;
   }
+  /* 포인터는 화살표와 같은 색으로, 담긴 것이 값이 아니라 주소임을 보인다. */
+  .aas-code-trace .ct-kind {
+    display: inline-block;
+    margin-left: 0.8em;
+    padding: 0 0.55em;
+    border: 1px solid color-mix(in srgb, var(--aas-muted) 55%, transparent);
+    border-radius: 1em;
+    color: var(--aas-text);
+    font-family: var(--aas-font-sans, inherit);
+    font-size: 0.8em;
+    line-height: 1.55;
+    white-space: nowrap;
+  }
+  .aas-code-trace .is-pointer .ct-kind {
+    border-color: var(--aas-accent);
+    background: var(--aas-accent);
+    color: var(--aas-bg);
+    font-weight: 700;
+  }
+  .aas-code-trace .is-pointer .ct-type {
+    color: var(--aas-accent);
+    font-weight: 700;
+  }
+  .aas-code-trace .is-pointer > .ct-value,
+  .aas-code-trace .ct-rest .is-pointer b {
+    border-color: var(--aas-accent);
+    color: var(--aas-accent);
+  }
   .aas-code-trace .ct-value.is-changed {
     border-color: var(--aas-role-trace);
     background: color-mix(in srgb, var(--aas-role-trace) 20%, var(--aas-bg));
@@ -793,9 +832,42 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   /* 포인터를 쓰는 프로그램. 상자의 오른쪽에 화살표가 지나갈 자리를 비운다. */
   .aas-code-trace.has-address .ct-vars {
     position: relative;
+    container-type: inline-size;
+  }
+  .aas-code-trace.has-address .ct-label {
+    white-space: nowrap;
+  }
+  /* 칸이 좁으면 타입을 빼고, 더 좁으면 포인터에만 표를 남기고 간격을 줄인다. */
+  @container (max-width: 20em) {
+    .aas-code-trace .ct-kind > span {
+      display: none;
+    }
+  }
+  @container (max-width: 23em) {
+    .aas-code-trace.has-calls .ct-kind > span {
+      display: none;
+    }
   }
   .aas-code-trace.has-address .ct-frame-body {
     padding-right: 3em;
+  }
+  @container (max-width: 20em) {
+    .aas-code-trace.has-address .ct-frame-body {
+      padding-inline: 0.4em 2em;
+    }
+    .aas-code-trace.has-address .ct-var {
+      column-gap: 0.3em;
+    }
+    .aas-code-trace.has-address .ct-type {
+      margin-right: 0.3em;
+    }
+    .aas-code-trace .ct-var:not(.is-pointer) .ct-kind {
+      display: none;
+    }
+    .aas-code-trace .ct-kind.ct-kind {
+      margin-left: 0.4em;
+      padding-inline: 0.4em;
+    }
   }
   .aas-code-trace .ct-state h4 small {
     margin-left: 1em;

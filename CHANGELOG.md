@@ -3,6 +3,23 @@
 이 저장소(강의 자료)의 변경 기록. 형식은
 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따른다.
 
+## [0.4.0] - 2026-12-30
+
+### Added
+
+- 주제 04 "기본 타입과 배열" 강의 문서와 슬라이드 92장
+- 부동소수점: 적은 값과 담긴 값이 다른 까닭, 맞을 것 같은데 틀리는 예제, AI에게 짚어 달라고 하기
+- 그림 부품 `Cells`(나란한 칸), `AsciiTable`(아스키 코드 표)
+- `CodeTrace`가 배열을 칸으로 그리고, 지금 쓰는 칸에 테두리를 두른다. 배열에 없는 칸은 점선으로, 2차원 배열은 행과 열로 그린다.
+- `CodeTrace`의 `why`는 줄마다 그런 결과가 나온 까닭을, `work`는 한 줄이 계산되는 순서를 보인다.
+- 단계가 많은 예제에 끝까지 버튼
+- 루프의 표에 `scores[i]` 같은 식도 적을 수 있다.
+
+### Changed
+
+- 주제 01의 "무엇이 나올까요"를 예제로 만들고, 문제와 답을 한 장으로 합쳤다.
+- 코드의 `!=`와 `++`가 글꼴에 따라 한 글자로 합쳐 보이지 않게 했다.
+
 ## [0.3.0] - 2026-12-30
 
 ### Added
@@ -50,6 +67,7 @@
 - GitHub Release를 발행하면 GitHub Pages에 배포하는 워크플로
 - 수업계획서, 주제 목록, 작성 규칙과 스타일 검사 스크립트
 
+[0.4.0]: https://github.com/lec-programming/lecture/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/lec-programming/lecture/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/lec-programming/lecture/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/lec-programming/lecture/releases/tag/v0.1.0

@@ -3,6 +3,24 @@
 이 저장소(강의 자료)의 변경 기록. 형식은
 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따른다.
 
+## [0.3.0] - 2026-12-30
+
+### Added
+
+- 주제 03 "선택문과 루프" 강의 문서와 슬라이드 64장
+- 그림 부품 `BranchFlow`(갈림길), `LoopFlow`(되돌아가는 루프), `LoopTable`(루프를 표로 따라가기)
+- `CodeTrace`에 표를 붙이면 한 단계 실행할 때마다 칸이 채워진다.
+- `CodeTrace` 안에 결론을 적으면 끝까지 실행했을 때 나타난다.
+
+### Changed
+
+- 루프의 머리는 줄 전체가 아니라 지금 실행한 부분을 짚는다. `for`는 시작, 조건, 다음으로(`i++`)를, `while`과 `do while`은 조건을 짚고 참과 거짓을 적는다.
+- 코드가 길면 슬라이드 한 장에 들어가도록 `CodeTrace`의 글자를 줄인다.
+
+### Fixed
+
+- `for`로 되돌아왔을 때 루프 변수가 사라져 보이던 것
+
 ## [0.2.0] - 2026-12-30
 
 ### Added
@@ -32,5 +50,6 @@
 - GitHub Release를 발행하면 GitHub Pages에 배포하는 워크플로
 - 수업계획서, 주제 목록, 작성 규칙과 스타일 검사 스크립트
 
+[0.3.0]: https://github.com/lec-programming/lecture/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/lec-programming/lecture/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/lec-programming/lecture/releases/tag/v0.1.0

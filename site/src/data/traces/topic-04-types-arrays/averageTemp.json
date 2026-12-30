@@ -1,0 +1,382 @@
+{
+ "file": "src/topic-04-types-arrays/21_average/averageTemp.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    double temps[4] = {21.5, 23.0, 19.5, 25.0};\n    double sum = 0;\n\n    for (int i = 0; i < 4; i++) {\n        sum += temps[i];\n    }\n    printf(\"평균 기온: %.2f도\\n\", sum / 4);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "double [4]",
+       "value": [
+        "21.5",
+        "23",
+        "19.5",
+        "25"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "double [4]",
+       "value": [
+        "21.5",
+        "23",
+        "19.5",
+        "25"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "double [4]",
+       "value": [
+        "21.5",
+        "23",
+        "19.5",
+        "25"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "double [4]",
+       "value": [
+        "21.5",
+        "23",
+        "19.5",
+        "25"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "21.5"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "double [4]",
+       "value": [
+        "21.5",
+        "23",
+        "19.5",
+        "25"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "21.5"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "double [4]",
+       "value": [
+        "21.5",
+        "23",
+        "19.5",
+        "25"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "44.5"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "double [4]",
+       "value": [
+        "21.5",
+        "23",
+        "19.5",
+        "25"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "44.5"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "double [4]",
+       "value": [
+        "21.5",
+        "23",
+        "19.5",
+        "25"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "64"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "double [4]",
+       "value": [
+        "21.5",
+        "23",
+        "19.5",
+        "25"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "64"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "double [4]",
+       "value": [
+        "21.5",
+        "23",
+        "19.5",
+        "25"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "89"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "double [4]",
+       "value": [
+        "21.5",
+        "23",
+        "19.5",
+        "25"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "89"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "i": "4"
+   }
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "double [4]",
+       "value": [
+        "21.5",
+        "23",
+        "19.5",
+        "25"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "89"
+      }
+     ]
+    }
+   ],
+   "out": "평균 기온: 22.25도\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "double [4]",
+       "value": [
+        "21.5",
+        "23",
+        "19.5",
+        "25"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "89"
+      }
+     ]
+    }
+   ],
+   "out": "평균 기온: 22.25도\n"
+  }
+ ]
+}

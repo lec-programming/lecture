@@ -1,0 +1,399 @@
+{
+ "file": "src/topic-04-types-arrays/17_out_of_range/outOfRange.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int scores[5] = {80, 95, 70, 100, 65};\n\n    // 일부러 틀리게 두었다. 배열에 없는 칸까지 읽는다.\n    for (int i = 0; i <= 5; i++) {\n        printf(\"%d번: %d점\\n\", i, scores[i]);\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "0번: 80점\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "0번: 80점\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "0번: 80점\n1번: 95점\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "0번: 80점\n1번: 95점\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "0번: 80점\n1번: 95점\n2번: 70점\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "0번: 80점\n1번: 95점\n2번: 70점\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "0번: 80점\n1번: 95점\n2번: 70점\n3번: 100점\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": "0번: 80점\n1번: 95점\n2번: 70점\n3번: 100점\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": "0번: 80점\n1번: 95점\n2번: 70점\n3번: 100점\n4번: 65점\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "0번: 80점\n1번: 95점\n2번: 70점\n3번: 100점\n4번: 65점\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "0번: 80점\n1번: 95점\n2번: 70점\n3번: 100점\n4번: 65점\n5번: 5점\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "0번: 80점\n1번: 95점\n2번: 70점\n3번: 100점\n4번: 65점\n5번: 5점\n",
+   "gone": {
+    "i": "6"
+   }
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "0번: 80점\n1번: 95점\n2번: 70점\n3번: 100점\n4번: 65점\n5번: 5점\n"
+  }
+ ]
+}

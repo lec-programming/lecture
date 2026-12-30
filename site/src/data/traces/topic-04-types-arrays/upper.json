@@ -1,0 +1,118 @@
+{
+ "file": "src/topic-04-types-arrays/10_upper/upper.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    char letter = '?';\n\n    printf(\"글자: \");\n    scanf(\"%c\", &letter);\n    if ('a' <= letter && letter <= 'z') {\n        letter = letter - 'a' + 'A';\n    }\n    printf(\"%c\\n\", letter);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'?'"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'?'"
+      }
+     ]
+    }
+   ],
+   "out": "글자: "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'g'"
+      }
+     ]
+    }
+   ],
+   "out": "글자: g\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'g'"
+      }
+     ]
+    }
+   ],
+   "out": "글자: g\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'G'"
+      }
+     ]
+    }
+   ],
+   "out": "글자: g\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'G'"
+      }
+     ]
+    }
+   ],
+   "out": "글자: g\nG\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'G'"
+      }
+     ]
+    }
+   ],
+   "out": "글자: g\nG\n"
+  }
+ ]
+}

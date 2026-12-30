@@ -1,0 +1,106 @@
+{
+ "file": "src/topic-04-types-arrays/05_float/floatDouble.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    float rough = 1234.56789f;\n    double fine = 1234.56789;\n\n    printf(\"float: %.5f\\n\", rough);\n    printf(\"double: %.5f\\n\", fine);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "rough",
+       "type": "float",
+       "value": "1234.57"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "rough",
+       "type": "float",
+       "value": "1234.57"
+      },
+      {
+       "name": "fine",
+       "type": "double",
+       "value": "1234.56789"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "rough",
+       "type": "float",
+       "value": "1234.57"
+      },
+      {
+       "name": "fine",
+       "type": "double",
+       "value": "1234.56789"
+      }
+     ]
+    }
+   ],
+   "out": "float: 1234.56787\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "rough",
+       "type": "float",
+       "value": "1234.57"
+      },
+      {
+       "name": "fine",
+       "type": "double",
+       "value": "1234.56789"
+      }
+     ]
+    }
+   ],
+   "out": "float: 1234.56787\ndouble: 1234.56789\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "rough",
+       "type": "float",
+       "value": "1234.57"
+      },
+      {
+       "name": "fine",
+       "type": "double",
+       "value": "1234.56789"
+      }
+     ]
+    }
+   ],
+   "out": "float: 1234.56787\ndouble: 1234.56789\n"
+  }
+ ]
+}

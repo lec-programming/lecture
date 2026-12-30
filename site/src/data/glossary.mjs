@@ -111,4 +111,44 @@ export const glossary = {
     label: { ko: '무한 루프', en: 'Infinite loop' },
     def: { ko: '조건이 언제나 참이라 끝나지 않는 루프. 터미널에서 `Ctrl + C`를 눌러 멈춘다.' },
   },
+  byte: {
+    label: { ko: '바이트', en: 'Byte' },
+    def: { ko: '메모리의 크기를 재는 단위. 0이나 1을 담는 비트 8개가 모인 것이다. `int`는 4바이트다.' },
+  },
+  overflow: {
+    label: { ko: '오버플로', en: 'Overflow' },
+    def: { ko: '타입이 담을 수 있는 범위를 넘는 것. `int`가 넘치면 어떤 값이 나올지 정해져 있지 않다.' },
+  },
+  ascii: {
+    label: { ko: '아스키 코드', en: 'ASCII' },
+    def: { ko: '글자마다 붙인 번호. `A`는 65, `a`는 97, `0`은 48이다.' },
+  },
+  'type-conversion': {
+    label: { ko: '형 변환', en: 'Type conversion' },
+    def: { ko: '값의 타입을 바꾸는 것. 계산하거나 대입할 때 저절로 일어나기도 하고, 직접 시키기도 한다.' },
+  },
+  cast: {
+    label: { ko: '캐스트', en: 'Cast' },
+    def: { ko: '값 앞에 `(double)`처럼 타입을 적어 직접 바꾸는 것' },
+  },
+  array: {
+    label: { ko: '배열', en: 'Array' },
+    def: { ko: '타입이 같은 값을 여러 개 나란히 담는 자리. 이름 하나에 번호를 붙여 쓴다.' },
+  },
+  element: {
+    label: { ko: '원소', en: 'Element' },
+    def: { ko: '배열의 칸 하나에 담긴 값' },
+  },
+  index: {
+    label: { ko: '인덱스', en: 'Index' },
+    def: { ko: '배열에서 몇 번째 칸인지 가리키는 번호. 0부터 시작한다.' },
+  },
+  'linear-search': {
+    label: { ko: '선형 탐색', en: 'Linear search' },
+    def: { ko: '앞에서부터 하나씩 견주며 찾는 방법' },
+  },
+  '2d-array': {
+    label: { ko: '2차원 배열', en: 'Two-dimensional array' },
+    def: { ko: '행과 열로 된 배열. `grid[1][2]`는 1번 행의 2번 열이다.' },
+  },
 };

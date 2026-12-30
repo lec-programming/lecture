@@ -1,0 +1,309 @@
+{
+ "file": "src/topic-04-types-arrays/18_define/constantSize.c",
+ "code": "#include <stdio.h>\n#define COUNT 3\n\nint main(void) {\n    int scores[COUNT] = {80, 95, 70};\n    int sum = 0;\n\n    for (int i = 0; i < COUNT; i++) {\n        sum += scores[i];\n    }\n    printf(\"%d명의 합: %d\\n\", COUNT, sum);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "80"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "80"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "175"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "175"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "245"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "245"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "i": "3"
+   }
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "245"
+      }
+     ]
+    }
+   ],
+   "out": "3명의 합: 245\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [3]",
+       "value": [
+        "80",
+        "95",
+        "70"
+       ]
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "245"
+      }
+     ]
+    }
+   ],
+   "out": "3명의 합: 245\n"
+  }
+ ]
+}

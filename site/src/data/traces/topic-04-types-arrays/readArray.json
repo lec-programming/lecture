@@ -1,0 +1,314 @@
+{
+ "file": "src/topic-04-types-arrays/20_array_input/readArray.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int ages[3] = {0};\n\n    for (int i = 0; i < 3; i++) {\n        printf(\"%d번 나이: \", i);\n        scanf(\"%d\", &ages[i]);\n    }\n    printf(\"%d %d %d\\n\", ages[0], ages[1], ages[2]);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "ages",
+       "type": "int [3]",
+       "value": [
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "ages",
+       "type": "int [3]",
+       "value": [
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "ages",
+       "type": "int [3]",
+       "value": [
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "0번 나이: "
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "ages",
+       "type": "int [3]",
+       "value": [
+        "20",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "0번 나이: 20\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "ages",
+       "type": "int [3]",
+       "value": [
+        "20",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "0번 나이: 20\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "ages",
+       "type": "int [3]",
+       "value": [
+        "20",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "0번 나이: 20\n1번 나이: "
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "ages",
+       "type": "int [3]",
+       "value": [
+        "20",
+        "31",
+        "0"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "0번 나이: 20\n1번 나이: 31\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "ages",
+       "type": "int [3]",
+       "value": [
+        "20",
+        "31",
+        "0"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "0번 나이: 20\n1번 나이: 31\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "ages",
+       "type": "int [3]",
+       "value": [
+        "20",
+        "31",
+        "0"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "0번 나이: 20\n1번 나이: 31\n2번 나이: "
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "ages",
+       "type": "int [3]",
+       "value": [
+        "20",
+        "31",
+        "19"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "0번 나이: 20\n1번 나이: 31\n2번 나이: 19\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "ages",
+       "type": "int [3]",
+       "value": [
+        "20",
+        "31",
+        "19"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "0번 나이: 20\n1번 나이: 31\n2번 나이: 19\n",
+   "gone": {
+    "i": "3"
+   }
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "ages",
+       "type": "int [3]",
+       "value": [
+        "20",
+        "31",
+        "19"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "0번 나이: 20\n1번 나이: 31\n2번 나이: 19\n20 31 19\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "ages",
+       "type": "int [3]",
+       "value": [
+        "20",
+        "31",
+        "19"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "0번 나이: 20\n1번 나이: 31\n2번 나이: 19\n20 31 19\n"
+  }
+ ]
+}

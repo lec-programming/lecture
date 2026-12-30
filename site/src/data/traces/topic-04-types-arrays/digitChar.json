@@ -1,0 +1,70 @@
+{
+ "file": "src/topic-04-types-arrays/09_digit_char/digitChar.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    char digit = '7';\n\n    printf(\"%d\\n\", digit);\n    printf(\"%d\\n\", digit - '0');\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "digit",
+       "type": "char",
+       "value": "'7'"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "digit",
+       "type": "char",
+       "value": "'7'"
+      }
+     ]
+    }
+   ],
+   "out": "55\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "digit",
+       "type": "char",
+       "value": "'7'"
+      }
+     ]
+    }
+   ],
+   "out": "55\n7\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "digit",
+       "type": "char",
+       "value": "'7'"
+      }
+     ]
+    }
+   ],
+   "out": "55\n7\n"
+  }
+ ]
+}

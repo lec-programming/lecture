@@ -1,0 +1,882 @@
+{
+ "file": "src/topic-04-types-arrays/30_row_sum/rowSum.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int scores[2][3] = {{80, 90, 100}, {70, 85, 94}};\n\n    for (int row = 0; row < 2; row++) {\n        int sum = 0;\n        for (int col = 0; col < 3; col++) {\n            sum += scores[row][col];\n        }\n        printf(\"%d번 학생: %d점\\n\", row, sum);\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "80"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "80"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "170"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "170"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "270"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "270"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "col": "3"
+   }
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "0번 학생: 270점\n",
+   "gone": {
+    "sum": "270"
+   }
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "0번 학생: 270점\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "0번 학생: 270점\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "0번 학생: 270점\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "70"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "0번 학생: 270점\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "70"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "0번 학생: 270점\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "155"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "0번 학생: 270점\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "155"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "0번 학생: 270점\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "249"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "0번 학생: 270점\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "249"
+      }
+     ]
+    }
+   ],
+   "out": "0번 학생: 270점\n",
+   "gone": {
+    "col": "3"
+   }
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "0번 학생: 270점\n1번 학생: 249점\n",
+   "gone": {
+    "sum": "249"
+   }
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "0번 학생: 270점\n1번 학생: 249점\n",
+   "gone": {
+    "row": "2"
+   }
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "80",
+         "90",
+         "100"
+        ],
+        [
+         "70",
+         "85",
+         "94"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "0번 학생: 270점\n1번 학생: 249점\n"
+  }
+ ]
+}

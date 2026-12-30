@@ -1,0 +1,36 @@
+{
+ "file": "src/topic-04-types-arrays/02_int_range/intRange.c",
+ "code": "#include <stdio.h>\n#include <limits.h>\n\nint main(void) {\n    printf(\"가장 작은 int: %d\\n\", INT_MIN);\n    printf(\"가장 큰 int: %d\\n\", INT_MAX);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "가장 작은 int: -2147483648\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "가장 작은 int: -2147483648\n가장 큰 int: 2147483647\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "가장 작은 int: -2147483648\n가장 큰 int: 2147483647\n"
+  }
+ ]
+}

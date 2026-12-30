@@ -1,0 +1,459 @@
+{
+ "file": "src/topic-04-types-arrays/22_max/maxWrong.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    // 틀린 곳이 있다. 고친 것은 옆의 maxValue.c에 있다.\n    int temps[5] = {-7, -3, -12, -1, -5};\n    int max = 0;\n\n    for (int i = 0; i < 5; i++) {\n        if (temps[i] > max) {\n            max = temps[i];\n        }\n    }\n    printf(\"가장 높은 기온: %d도\\n\", max);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [5]",
+       "value": [
+        "-7",
+        "-3",
+        "-12",
+        "-1",
+        "-5"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [5]",
+       "value": [
+        "-7",
+        "-3",
+        "-12",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [5]",
+       "value": [
+        "-7",
+        "-3",
+        "-12",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [5]",
+       "value": [
+        "-7",
+        "-3",
+        "-12",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [5]",
+       "value": [
+        "-7",
+        "-3",
+        "-12",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [5]",
+       "value": [
+        "-7",
+        "-3",
+        "-12",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [5]",
+       "value": [
+        "-7",
+        "-3",
+        "-12",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [5]",
+       "value": [
+        "-7",
+        "-3",
+        "-12",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [5]",
+       "value": [
+        "-7",
+        "-3",
+        "-12",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [5]",
+       "value": [
+        "-7",
+        "-3",
+        "-12",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [5]",
+       "value": [
+        "-7",
+        "-3",
+        "-12",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [5]",
+       "value": [
+        "-7",
+        "-3",
+        "-12",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [5]",
+       "value": [
+        "-7",
+        "-3",
+        "-12",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "i": "5"
+   }
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [5]",
+       "value": [
+        "-7",
+        "-3",
+        "-12",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "가장 높은 기온: 0도\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "temps",
+       "type": "int [5]",
+       "value": [
+        "-7",
+        "-3",
+        "-12",
+        "-1",
+        "-5"
+       ]
+      },
+      {
+       "name": "max",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "가장 높은 기온: 0도\n"
+  }
+ ]
+}

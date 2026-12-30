@@ -1,0 +1,66 @@
+{
+ "file": "src/topic-04-types-arrays/01_sizeof/sizes.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"char: %zu\\n\", sizeof(char));\n    printf(\"int: %zu\\n\", sizeof(int));\n    printf(\"long long: %zu\\n\", sizeof(long long));\n    printf(\"float: %zu\\n\", sizeof(float));\n    printf(\"double: %zu\\n\", sizeof(double));\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "char: 1\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "char: 1\nint: 4\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "char: 1\nint: 4\nlong long: 8\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "char: 1\nint: 4\nlong long: 8\nfloat: 4\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "char: 1\nint: 4\nlong long: 8\nfloat: 4\ndouble: 8\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "char: 1\nint: 4\nlong long: 8\nfloat: 4\ndouble: 8\n"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "file": "src/topic-04-types-arrays/04_tenth/tenth.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    double sum = 0.1 + 0.2;\n\n    printf(\"%f\\n\", sum);\n    printf(\"%d\\n\", sum == 0.3);\n    printf(\"%.17f\\n\", sum);\n    printf(\"%.17f\\n\", 0.3);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.3"
+      }
+     ]
+    }
+   ],
+   "out": "0.300000\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.3"
+      }
+     ]
+    }
+   ],
+   "out": "0.300000\n0\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.3"
+      }
+     ]
+    }
+   ],
+   "out": "0.300000\n0\n0.30000000000000004\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.3"
+      }
+     ]
+    }
+   ],
+   "out": "0.300000\n0\n0.30000000000000004\n0.29999999999999999\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.3"
+      }
+     ]
+    }
+   ],
+   "out": "0.300000\n0\n0.30000000000000004\n0.29999999999999999\n"
+  }
+ ]
+}

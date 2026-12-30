@@ -1,0 +1,138 @@
+{
+ "file": "src/topic-04-types-arrays/14_array/scores.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int scores[5] = {80, 95, 70, 100, 65};\n\n    printf(\"%d\\n\", scores[0]);\n    printf(\"%d\\n\", scores[4]);\n    scores[2] = 75;\n    printf(\"%d\\n\", scores[2]);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "80\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "100",
+        "65"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "80\n65\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "75",
+        "100",
+        "65"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "80\n65\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "75",
+        "100",
+        "65"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "80\n65\n75\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [5]",
+       "value": [
+        "80",
+        "95",
+        "75",
+        "100",
+        "65"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "80\n65\n75\n"
+  }
+ ]
+}

@@ -41,8 +41,11 @@ def text_of(value):
     return str(value)
 
 
-def variables(frame, line):
+def variables(frame, line, before):
+    """before는 이 함수에서 방금 실행한 줄이다. 바깥 함수라면 None"""
     found = {}
+    # for의 변수는 선언한 줄로 되돌아와도 살아 있다. 아래쪽 줄에서 올라왔으면 되돌아온 것이다.
+    returned = before is not None and before > line
     block = frame.block()
     while block and not block.is_global and not block.is_static:
         for symbol in block:
@@ -51,7 +54,8 @@ def variables(frame, line):
             if symbol.name in found:
                 continue  # 안쪽 블록의 같은 이름이 바깥을 가린다
             if not symbol.is_argument and symbol.line >= line:
-                continue  # 아직 선언한 줄을 지나지 않았다
+                if not (returned and symbol.line == line):
+                    continue  # 아직 선언한 줄을 지나지 않았다
             found[symbol.name] = {
                 "name": symbol.name,
                 "type": str(symbol.type),
@@ -93,13 +97,14 @@ def read_screen():
     return screen
 
 
-def snapshot():
+def snapshot(before):
     frames = []
     frame = gdb.selected_frame()
     while frame and frame.is_valid():
         sal = frame.find_sal()
         if sal.symtab and sal.symtab.filename.endswith(os.path.basename(SOURCE)):
-            frames.insert(0, {"name": frame.name(), "vars": variables(frame, sal.line)})
+            came_from = before if frame == gdb.selected_frame() else None
+            frames.insert(0, {"name": frame.name(), "vars": variables(frame, sal.line, came_from)})
         frame = frame.older()
     return frames, read_screen()
 
@@ -132,7 +137,7 @@ while line is not None and len(steps) < MAX_STEPS:
     after = current_line()
     if after is None:
         break  # main이 끝났다. 마지막 닫는 중괄호는 단계로 세지 않는다
-    frames, out = snapshot()
+    frames, out = snapshot(line)
     steps.append({"line": line, "frames": frames, "out": out})
     line = after
 

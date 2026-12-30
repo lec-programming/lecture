@@ -253,7 +253,9 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2
 
 <br/>
 
-`int`로 시작하고, **얼마까지 커질지** 한 번 생각합니다.
+- `int`로 시작하고, **얼마까지 커질지** 한 번 생각합니다.
+- `char`에는 영문자, 숫자, 기호만 담깁니다.  
+  한글은 한 글자가 3바이트라 담기지 않습니다.
 
 </Slide>
 
@@ -611,6 +613,8 @@ error: initialization of ‘char’ from ‘char *’ makes integer from pointer
 
 - 작은따옴표는 **글자 하나**입니다.
 - 큰따옴표는 글자가 여럿 이어진 **문자열**입니다.
+- `pointer`는 주제 06에서 배웁니다.  
+  지금은 글자 자리에 문자열을 넣었다는 뜻으로 읽습니다.
 
 </Slide>
 
@@ -662,8 +666,8 @@ error: initialization of ‘char’ from ‘char *’ makes integer from pointer
 
 <br/>
 
-- **계산할 때**는 둘 중 오른쪽에 있는 타입으로 맞춥니다.
-- **대입할 때**는 왼쪽 변수의 타입으로 바뀝니다.
+- **계산할 때**는 둘 중 더 넓은 타입, 곧 위 그림에서 더 오른쪽인 타입으로 맞춥니다.
+- **대입할 때**는 값을 받는 변수의 타입으로 바뀝니다.
 
 </Slide>
 
@@ -911,7 +915,8 @@ warning: ‘a’ is used uninitialized [-Wuninitialized]
 
 <CodeTrace trace={constantSizeTrace} slide table={{ line: 8, at: ['i'], after: ['sum'] }}>
 
-인원이 바뀌면 **맨 위 한 줄**만 고칩니다.
+인원이 바뀌면 **맨 위의 수**와 점수 목록만 고칩니다.  
+루프와 출력은 그대로입니다.
 
 </CodeTrace>
 

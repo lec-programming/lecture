@@ -50,10 +50,16 @@ const scans = [
     let age = 0;
     let grade = '-';
     let changed = '';
+    /* 줄이 비어 기다리는 중인 scanf. 실제처럼 글자를 치면 이어서 읽는다. */
+    let waiting = '';
     const show = (char: string) => (char === '\n' ? '⏎' : char === ' ' ? '␣' : char);
     const isBlank = (char: string) => char === ' ' || char === '\n';
     const skip = () => {
       while (taken < queue.length && isBlank(queue[taken])) taken += 1;
+    };
+    const wait = (kind: string, text: string) => {
+      waiting = kind;
+      say(text);
     };
     const say = (text: string) => (root.querySelector('[data-pl-say]')!.textContent = text);
     function draw() {
@@ -76,7 +82,7 @@ const scans = [
       d() {
         const before = taken;
         skip();
-        if (taken === queue.length) return say('숫자가 올 때까지 기다립니다. 엔터와 빈칸은 건너뜁니다');
+        if (taken === queue.length) return wait('d', '숫자가 올 때까지 기다립니다. 위에서 무언가를 쳐 보세요');
         const number = /^[0-9]+/.exec(queue.slice(taken))?.[0];
         if (!number) return say(`맨 앞이 ${show(queue[taken])}라는 글자라 가져가지 않습니다. age는 ${age} 그대로이고, 글자도 줄에 남습니다`);
         const skipped = taken > before ? '엔터와 빈칸은 건너뛰고 ' : '';
@@ -86,7 +92,7 @@ const scans = [
         say(`${skipped}숫자 ${number}까지만 가져갑니다${queue[taken] === '\n' ? '. 엔터는 줄에 남습니다' : ''}`);
       },
       c() {
-        if (taken === queue.length) return say('줄이 비어 있습니다. 한 글자를 칠 때까지 기다립니다');
+        if (taken === queue.length) return wait('c', '줄이 비어 있어 기다립니다. 위에서 무언가를 쳐 보세요');
         grade = queue[taken];
         taken += 1;
         changed = 'grade';
@@ -95,7 +101,7 @@ const scans = [
       sc() {
         const before = taken;
         skip();
-        if (taken === queue.length) return say('엔터와 빈칸은 버리고, 다른 글자를 칠 때까지 기다립니다');
+        if (taken === queue.length) return wait('sc', '엔터와 빈칸이 아닌 글자를 기다립니다. 위에서 무언가를 쳐 보세요');
         grade = queue[taken];
         const skipped = taken > before ? '엔터와 빈칸을 건너뛰고 ' : '';
         taken += 1;
@@ -109,6 +115,7 @@ const scans = [
       age = 0;
       grade = '-';
       changed = '';
+      waiting = '';
       say('먼저 무언가를 쳐 보세요. 엔터도 한 글자로 줄을 섭니다');
       draw();
     }
@@ -120,12 +127,16 @@ const scans = [
         taken -= over;
         changed = '';
         say('친 글자가 줄 끝에 섰습니다. scanf는 맨 앞부터 가져갑니다');
+        const kind = waiting;
+        waiting = '';
+        if (kind) doing[kind]();
         draw();
       });
     }
     for (const button of root.querySelectorAll<HTMLElement>('[data-pl-scan]')) {
       button.addEventListener('click', () => {
         changed = '';
+        waiting = '';
         doing[button.dataset.plScan!]();
         draw();
       });

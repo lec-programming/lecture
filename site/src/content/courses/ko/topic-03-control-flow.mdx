@@ -79,6 +79,10 @@ import umbrellaNoTrace from '@aas-data/traces/topic-03-control-flow/umbrellaNo.j
 
 `|`는 엔터 키 위쪽의 `₩`나 `\`를 Shift와 함께 누르면 나옵니다.
 
+한 식에 섞어 쓰면 `!`, 산술, 비교, `&&`, `||`, `=`의 순서로 계산합니다. 그래서 `age >= 13 && age <= 18`에는
+괄호가 없어도 됩니다. `!`는 맨 먼저라 `!age >= 13`은 `(!age) >= 13`이 됩니다. 뒤집을 때는
+`!(age >= 13)`처럼 괄호를 씁니다.
+
 ### 범위는 둘로 나눠 씁니다 \{#range}
 
 수학에서는 13 ≤ age ≤ 18이라고 쓰지만, C에서 `13 <= age <= 18`은 다른 뜻이 됩니다. 왼쪽부터
@@ -253,7 +257,7 @@ if (age >= 65);
 ### 몇 번 할지 모를 때 \{#until}
 
 `while`은 몇 번 되풀이할지 미리 알 수 없을 때 잘 맞습니다. 종이를 반으로 접으면
-그때마다 겹이 두 배가 됩니다. 몇 번 접어야 20겹이 넘을까요?
+그때마다 겹이 두 배가 됩니다. 몇 번 접어야 20겹 이상이 될까요?
 
 <CodeTrace trace={doublingTrace} table={{ line: 7, at: ['layers', 'folds'] }} />
 
@@ -265,7 +269,7 @@ if (age >= 65);
 
 ### 먼저 하고 나서 묻기: do \{#do}
 
-끝자리를 하나씩 버리면서 몇 자리 수인지 셉니다.
+끝자리를 하나씩 버리면서 0 이상의 정수가 몇 자리인지 셉니다.
 
 <CodeTrace trace={countDigitsTrace} table={{ line: 10, at: ['number', 'count'] }} />
 
@@ -381,7 +385,8 @@ error: ‘i’ undeclared (first use in this function)
 
 <StarLab />
 
-**`break`는 자기를 감싼 루프 하나만** 끝냅니다. 바깥쪽 루프는 계속 돕니다.
+`break`는 자기를 감싼 **가장 가까운 루프나 `switch` 하나만** 끝냅니다. 바깥쪽 루프는 계속 돕니다. 루프 안에
+`switch`를 두었다면 `case`의 `break`는 `switch`만 끝내고, 루프는 계속 돕니다.
 
 <CodeTrace trace={breakNestedTrace} table={{ line: 5, at: ['i', 'j'] }} />
 
@@ -441,7 +446,7 @@ error: ‘i’ undeclared (first use in this function)
 
 - 루프
 
-4. [`doubling.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-03-control-flow/10_doubling/doubling.c)를 고쳐 1000겹을 넘으려면 몇 번 접어야 하는지 구하세요. 10번입니다.
+4. [`doubling.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-03-control-flow/10_doubling/doubling.c)를 고쳐 1000겹 이상이 되려면 몇 번 접어야 하는지 구하세요. 10번입니다.
 5. [`sumUntilZero.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-03-control-flow/11_sentinel/sumUntilZero.c)가 평균도 출력하게 고치세요. 3, 5, 2, 0을 치면 3.3입니다. 처음부터 0을 쳐도
    이상한 값이 나오지 않게 하세요.
 6. 1부터 100까지 더하세요. 5050입니다.
@@ -460,7 +465,7 @@ error: ‘i’ undeclared (first use in this function)
 - `else if`는 위에서부터 묻고, 처음 맞는 하나만 실행합니다.
 - `switch`에는 `break`를 붙입니다.
 - 횟수를 알면 `for`, 모르면 `while`을 씁니다.
-- `break`는 루프를 끝내고, `continue`는 이번만 건너뜁니다.
+- `break`는 가장 가까운 루프나 `switch`를 끝내고, `continue`는 이번만 건너뜁니다.
 
 ## 자료 이력 \{#changelog}
 

@@ -417,7 +417,7 @@ warning: ‘sizeof’ on array function parameter ‘scores’ will return size 
 | --- | --- |
 | `square(int 7)`이라고 부름 | `expected expression before ‘int’` |
 | 정의에 세미콜론을 붙임 | `expected identifier or ‘(’ before ‘{’` |
-| 배열을 받을 자리에 `scores[4]`를 넘김 | `makes pointer from integer` |
+| 배열을 받을 자리에 `scores[2]`를 넘김 | `makes pointer from integer` |
 | 인수를 빠뜨림 | `too few arguments` |
 | `main` 아래에 정의하고 선언하지 않음 | `implicit declaration` |
 | 정의가 없음 | `undefined reference` |
@@ -454,7 +454,8 @@ warning: ‘sizeof’ on array function parameter ‘scores’ will return size 
 
 6. [`copyValue.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/10_copy/copyValue.c)의 매개변수 이름을 `value`로 바꾸면 결과가 달라질지 짐작한 뒤 실행하세요.
 7. [`returnNew.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/11_return_new/returnNew.c)에서 `addOne`을 세 번 불러 8을 만드세요.
-8. [`visit.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/12_local/visit.c)가 `count`를 매개변수로 받게 고치세요.
+8. [`visit.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/12_local/visit.c)가 `count`를 매개변수로 받게 고치세요. `visit(1)`, `visit(2)`로 부르면
+   1번째, 2번째가 나와야 합니다.
 
 - 배열
 
@@ -466,6 +467,7 @@ warning: ‘sizeof’ on array function parameter ‘scores’ will return size 
 
 12. [`leapYearFixed.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/18_check/leapYearFixed.c)에 2000년을 확인하는 줄을 넣으세요.
 13. [`guessGame.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/17_split/guessGame.c)가 1보다 작거나 100보다 큰 수는 다시 묻게 고치세요. `main`도 고쳐야 할까요?
+    숫자만 친다고 여깁니다. 글자를 쳐서 끝나지 않으면 `Ctrl + C`로 멈춥니다.
 14. [`callMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/19_mistakes/callMistakes.c)의 세 실수를 고치세요. 어디서 틀리는지 찾기 어려우면 디버거로 따라가 볼 수도 있습니다.
 
 ## 정리 \{#summary}

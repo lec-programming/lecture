@@ -126,7 +126,9 @@ C에서는 0이 거짓이고, **0이 아니면 모두 참**입니다.
 
 <br/>
 
-`|`는 엔터 키 위쪽의 `₩`나 `\`를 **Shift와 함께** 누르면 나옵니다.
+- `|`는 엔터 키 위쪽의 `₩`나 `\`를 **Shift와 함께** 누르면 나옵니다.
+- `!`, 산술, 비교, `&&`, `||`, `=`의 순서로 계산합니다.
+- `!`는 맨 먼저라서, 뒤집을 때는 `!(age >= 13)`처럼 **괄호**를 씁니다.
 
 </Slide>
 
@@ -452,7 +454,7 @@ while (n > 0) {
 <Slide class="compact">
 
 ### 몇 번 할지 모를 때
-::sub[종이를 몇 번 접어야 20겹이 넘을까요?]
+::sub[종이를 몇 번 접어야 20겹 이상이 될까요?]
 
 <CodeTrace trace={doublingTrace} slide table={{ line: 7, at: ['layers', 'folds'] }} />
 
@@ -481,7 +483,7 @@ while (n > 0) {
 <Slide class="compact">
 
 ### 몇 자리 수일까
-::sub[끝자리를 버리면서 셉니다]
+::sub[0 이상의 정수에서 끝자리를 버리면서 셉니다]
 
 <CodeTrace trace={countDigitsTrace} slide />
 
@@ -548,7 +550,7 @@ while (n > 0) {
 ### 직접 해 보기 ②
 
 1. [`countdown.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-03-control-flow/09_while/countdown.c)가 시작할 수를 입력받게 고칩니다.
-2. [`doubling.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-03-control-flow/10_doubling/doubling.c)를 고쳐, 1000겹을 넘으려면 몇 번 접어야 하는지 구합니다.  
+2. [`doubling.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-03-control-flow/10_doubling/doubling.c)를 고쳐, 1000겹 이상이 되려면 몇 번 접어야 하는지 구합니다.  
    10번이면 맞습니다.
 3. [`sumUntilZero.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-03-control-flow/11_sentinel/sumUntilZero.c)가 평균도 출력하게 고칩니다.
    - 3, 5, 2, 0을 치면 3.3
@@ -834,7 +836,7 @@ for (int i = 0; i < 10; i += 2)
 
 <CodeTrace trace={breakNestedTrace} slide table={{ line: 5, at: ['i', 'j'] }}>
 
-`break`는 **자기를 감싼 가장 안쪽 루프 하나만** 끝냅니다.  
+`break`는 **가장 가까운 루프나 `switch` 하나만** 끝냅니다.  
 바깥쪽 루프는 `i++`로 가서 계속 돕니다.
 
 </CodeTrace>
@@ -917,6 +919,6 @@ for (int i = 0; i < 10; i += 2)
 - 같은지는 `==`로 묻습니다.
 - `else if`는 위에서부터 묻고, **처음 맞는 하나만** 실행합니다.
 - 횟수를 알면 `for`, 모르면 `while`을 씁니다.
-- `break`는 루프를 끝내고, `continue`는 이번만 건너뜁니다.
+- `break`는 **가장 가까운** 루프나 `switch`를 끝내고, `continue`는 이번만 건너뜁니다.
 
 </Slide>

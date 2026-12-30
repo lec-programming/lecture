@@ -102,7 +102,7 @@ e8 e4 fe ff ff
 | --- | --- | --- |
 | 가까운 쪽 | 사람 | 기계 |
 | 예 | C, Python, Java | 기계어, 어셈블리어 |
-| 다른 종류의 컴퓨터에서 | 다시 컴파일하면 된다 | 새로 써야 한다 |
+| 다른 종류의 컴퓨터에서 | 그대로 쓰거나 다시 컴파일하면 된다 | 새로 써야 한다 |
 
 <br/>
 
@@ -192,7 +192,7 @@ int main(void) {
 - 컴파일
 
 ```sh
-gcc -o hello.out hello.c
+gcc -Wall -Wextra -o hello.out hello.c
 ```
 
 - 실행
@@ -203,7 +203,8 @@ gcc -o hello.out hello.c
 
 <br/>
 
-소스 코드를 고치면 **다시 컴파일해야** 합니다.
+- `-Wall -Wextra`는 경고를 더 많이 보여 달라는 뜻입니다.
+- 소스 코드를 고치면 **다시 컴파일해야** 합니다.
 
 </Slide>
 
@@ -325,7 +326,7 @@ int age = 20;
 <Slide class="compact">
 
 ### 변수는 언제 바뀔까요
-::sub[줄마다 먼저 짐작하고 눌러 봅니다]
+::sub[%d 자리에는 뒤에 적은 변수의 값이 들어갑니다]
 
 <CodeTrace trace={variablesTrace} slide />
 

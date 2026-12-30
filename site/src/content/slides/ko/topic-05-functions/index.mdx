@@ -643,7 +643,7 @@ int main(void) {
 <Slide class="compact">
 
 ### 종이를 베껴 줍니다
-::sub[함수 안에서 아무리 더해도 main의 종이는 그대로일까요?]
+::sub[이번 addOne은 더한 값을 돌려줍니다. 받아 적지 않으면 어떻게 될까요?]
 
 <PaperCopy slide />
 
@@ -785,19 +785,19 @@ error: ‘i’ undeclared (first use in this function)
 
 <Slide class="compact">
 
-### scores[4]를 넘기면
+### scores[2]를 넘기면
 ::sub[`int scores[]` 자리에 넣었습니다]
 
 ```console
 error: passing argument 1 of ‘show’ makes pointer from integer
        without a cast [-Wint-conversion]
-    9 |     show(scores[4], 4);
+    9 |     show(scores[2], 4);
       |          ~~~~~~^~~
       |                |
       |                int
 ```
 
-- `scores[4]`는 배열이 아니라 **칸 하나**입니다.
+- `scores[2]`는 배열이 아니라 **칸 하나**입니다.
 - `pointer`는 주제 06에서 배웁니다.  
   지금은 배열을 받을 자리에 `int`를 주었다는 뜻으로 읽습니다.
 
@@ -1086,6 +1086,8 @@ warning: ‘sizeof’ on array function parameter ‘scores’ will return
    6, 1500, 2.5가 나오면 맞습니다.
 3. [`guessGame.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/17_split/guessGame.c)가 1보다 작거나 100보다 큰 수는 다시 묻게 고칩니다.  
    `main`도 고쳐야 할까요?
+   - 숫자만 친다고 여깁니다.
+   - 글자를 쳐서 끝나지 않으면 `Ctrl + C`로 멈춥니다.
 
 </Slide>
 

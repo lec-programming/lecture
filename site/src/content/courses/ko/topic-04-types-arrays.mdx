@@ -202,6 +202,9 @@ C만의 문제가 아닙니다. CPU 칩이 실수를 이렇게 처리합니다. 
 
 화면에 보이는 글자는 32번부터 126번까지입니다. 0번부터 31번까지는 줄바꿈처럼 보이지 않는 글자입니다.
 
+이 표에는 한글이 없습니다. 한글은 한 글자가 3바이트라 `char` 하나에 담기지 않습니다. `scanf("%c", …)`에 한글을
+치면 깨진 글자가 나옵니다. `char`에는 영문자, 숫자, 기호만 넣습니다.
+
 <AsciiTable />
 
 번호 줄 위를 한 칸씩 걸어 보세요. `Z` 다음에는 무엇이 있을까요?
@@ -234,6 +237,7 @@ C만의 문제가 아닙니다. CPU 칩이 실수를 이렇게 처리합니다. 
 `'z'`(122번) 사이에 없습니다.
 
 작은따옴표 자리에 큰따옴표를 쓰면 컴파일되지 않습니다. 큰따옴표는 글자가 여럿 이어진 문자열입니다.
+메시지의 `pointer`는 주제 06에서 배우니, 지금은 글자 자리에 문자열을 넣었다는 뜻으로 읽으면 됩니다.
 
 ```console
 error: initialization of ‘char’ from ‘char *’ makes integer from pointer without a cast [-Wint-conversion]
@@ -336,7 +340,8 @@ error: initialization of ‘char’ from ‘char *’ makes integer from pointer
 
 ### 칸 수에 이름 붙이기 \{#define}
 
-칸 수가 바뀔 때마다 5를 모두 찾아 고치면 하나쯤 빠뜨립니다. `#define`으로 이름을 붙이면 한 줄만 고칩니다.
+칸 수가 바뀔 때마다 5를 모두 찾아 고치면 하나쯤 빠뜨립니다. `#define`으로 이름을 붙이면
+맨 위의 수와 점수 목록만 고치고, 루프와 출력은 그대로 둡니다.
 
 <CodeTrace trace={constantSizeTrace} table={{ line: 8, at: ['i'], after: ['sum'] }} />
 

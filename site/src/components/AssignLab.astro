@@ -75,7 +75,7 @@ const codes = swap ? ['a = b;', 'b = a;', 'temp = a;', 'a = temp;', 'temp = b;',
       lines.push(code);
       from = second ? '' : first;
       into = left;
-      const changed = old === null ? '비어 있던 자리입니다' : old === value ? '같은 값이라 달라진 것이 없습니다' : `있던 ${old}${josa(old, '은', '는')} 사라졌습니다`;
+      const changed = old === null ? '아직 값을 넣지 않은 자리였습니다' : old === value ? '같은 값이라 달라진 것이 없습니다' : `있던 ${old}${josa(old, '은', '는')} 사라졌습니다`;
       if (isSwap && values.a === 7 && values.b === 3) {
         say(`바꾸었습니다. ${lines.length - 2}줄이 들었습니다`);
       } else if (isSwap && ![3, 7].every((one) => Object.values(values).includes(one))) {

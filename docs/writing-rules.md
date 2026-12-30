@@ -147,6 +147,13 @@ algorithm-lecture의 같은 문서에서 가져와 이 과정에 맞게 고쳤�
 - 스크립트가 만드는 DOM에는 scoped 스타일이 붙지 않는다. `<style is:global>`로 두고
   선택자를 루트 클래스 아래로 한정한다.
 - `data-*` 이름에는 접두를 붙인다. 테마의 덱 크롬이 `data-total` 같은 짧은 이름을 쓴다.
+- **예제 파일 이름에는 `programming-code`의 그 파일로 가는 링크를 건다.** 슬라이드에서는
+  부제에 `폴더/파일`을 적는다. `CodeTrace`의 파일 이름에는 저절로 걸린다.
+
+  ```md
+  ::sub[[04_data_types/dataTypes.c](https://github.com/lec-programming/programming-code/blob/main/src/topic-01-intro/04_data_types/dataTypes.c)]
+  ```
+
 - **먼저 보여 주고 나서 설명한다.** 순서는 `코드와 실행 모습 → 설명 → 흔한 실수`다.
 
 ## 이 과정 고유의 표기

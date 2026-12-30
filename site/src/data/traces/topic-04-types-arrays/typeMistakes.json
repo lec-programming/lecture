@@ -1,0 +1,169 @@
+{
+ "file": "src/topic-04-types-arrays/13_round/typeMistakes.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int views = 2147483647;\n    int sum = 10;\n\n    // 일부러 틀리게 두었다. 경고는 나오지 않는다.\n    printf(\"%d\\n\", views + 1);\n    printf(\"%d\\n\", 0.1 + 0.2 == 0.3);\n    printf(\"%d\\n\", (int) (1.15 * 100));\n    printf(\"%.1f\\n\", (double) (sum / 4));\n    printf(\"%d\\n\", '7' + 1);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "views",
+       "type": "int",
+       "value": "2147483647"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "views",
+       "type": "int",
+       "value": "2147483647"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "views",
+       "type": "int",
+       "value": "2147483647"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": "-2147483648\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "views",
+       "type": "int",
+       "value": "2147483647"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": "-2147483648\n0\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "views",
+       "type": "int",
+       "value": "2147483647"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": "-2147483648\n0\n114\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "views",
+       "type": "int",
+       "value": "2147483647"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": "-2147483648\n0\n114\n2.0\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "views",
+       "type": "int",
+       "value": "2147483647"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": "-2147483648\n0\n114\n2.0\n56\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "views",
+       "type": "int",
+       "value": "2147483647"
+      },
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": "-2147483648\n0\n114\n2.0\n56\n"
+  }
+ ]
+}

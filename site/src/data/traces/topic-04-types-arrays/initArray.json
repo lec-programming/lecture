@@ -1,0 +1,218 @@
+{
+ "file": "src/topic-04-types-arrays/15_array_init/initArray.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int part[4] = {1, 2};\n    int zero[4] = {0};\n    int open[] = {5, 6, 7};\n\n    printf(\"%d %d\\n\", part[0], part[3]);\n    printf(\"%d %d\\n\", zero[3], open[2]);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "part",
+       "type": "int [4]",
+       "value": [
+        "1",
+        "2",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "part",
+       "type": "int [4]",
+       "value": [
+        "1",
+        "2",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "zero",
+       "type": "int [4]",
+       "value": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "part",
+       "type": "int [4]",
+       "value": [
+        "1",
+        "2",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "zero",
+       "type": "int [4]",
+       "value": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "open",
+       "type": "int [3]",
+       "value": [
+        "5",
+        "6",
+        "7"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "part",
+       "type": "int [4]",
+       "value": [
+        "1",
+        "2",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "zero",
+       "type": "int [4]",
+       "value": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "open",
+       "type": "int [3]",
+       "value": [
+        "5",
+        "6",
+        "7"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "1 0\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "part",
+       "type": "int [4]",
+       "value": [
+        "1",
+        "2",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "zero",
+       "type": "int [4]",
+       "value": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "open",
+       "type": "int [3]",
+       "value": [
+        "5",
+        "6",
+        "7"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "1 0\n0 7\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "part",
+       "type": "int [4]",
+       "value": [
+        "1",
+        "2",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "zero",
+       "type": "int [4]",
+       "value": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "open",
+       "type": "int [3]",
+       "value": [
+        "5",
+        "6",
+        "7"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "1 0\n0 7\n"
+  }
+ ]
+}

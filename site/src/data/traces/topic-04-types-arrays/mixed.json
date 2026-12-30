@@ -1,0 +1,173 @@
+{
+ "file": "src/topic-04-types-arrays/11_mixed/mixed.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int apples = 7;\n    double people = 2;\n    int each = apples / people;\n\n    printf(\"%d\\n\", apples / 2);\n    printf(\"%.1f\\n\", apples / people);\n    printf(\"%d\\n\", each);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "apples",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "apples",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "people",
+       "type": "double",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "apples",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "people",
+       "type": "double",
+       "value": "2"
+      },
+      {
+       "name": "each",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "apples",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "people",
+       "type": "double",
+       "value": "2"
+      },
+      {
+       "name": "each",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "3\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "apples",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "people",
+       "type": "double",
+       "value": "2"
+      },
+      {
+       "name": "each",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "3\n3.5\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "apples",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "people",
+       "type": "double",
+       "value": "2"
+      },
+      {
+       "name": "each",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "3\n3.5\n3\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "apples",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "people",
+       "type": "double",
+       "value": "2"
+      },
+      {
+       "name": "each",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "3\n3.5\n3\n"
+  }
+ ]
+}

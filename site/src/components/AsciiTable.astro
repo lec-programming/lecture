@@ -1,0 +1,103 @@
+---
+// 아스키 코드 표. 화면에 보이는 글자(32~126)를 번호와 함께 그린다.
+// 대문자, 소문자, 숫자 글자는 색으로 구분한다. 좁은 화면에서는 한 줄에 8개씩 놓는다.
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const kindOf = (char: string) => {
+  if (/[A-Z]/.test(char)) return 'upper';
+  if (/[a-z]/.test(char)) return 'lower';
+  if (/[0-9]/.test(char)) return 'digit';
+  return 'other';
+};
+const chars = Array.from({ length: 95 }, (_, i) => {
+  const code = 32 + i;
+  const char = String.fromCharCode(code);
+  return { code, char, kind: kindOf(char) };
+});
+---
+
+<div class:list={['ascii', slide && 'is-slide']}>
+  <div class="grid">
+    {chars.map(({ code, char, kind }) => (
+      <span class={`cell is-${kind}`}>
+        <span class="no">{code}</span>
+        <b>{char === ' ' ? <small>빈칸</small> : char}</b>
+      </span>
+    ))}
+  </div>
+  <p class="legend">
+    <span class="is-digit">숫자 글자</span>
+    <span class="is-upper">대문자</span>
+    <span class="is-lower">소문자</span>
+  </p>
+</div>
+
+<style>
+  .ascii {
+    container-type: inline-size;
+    margin-block: 1.2em;
+  }
+  .ascii.is-slide {
+    margin-block: 0 0.5em;
+    font-size: 1.3em;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    border-top: 1px solid var(--aas-border);
+    border-left: 1px solid var(--aas-border);
+    font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
+  }
+  .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.25em 0;
+    border-right: 1px solid var(--aas-border);
+    border-bottom: 1px solid var(--aas-border);
+    line-height: 1.35;
+  }
+  .is-slide .cell {
+    padding: 0.12em 0;
+    line-height: 1.22;
+  }
+  .no {
+    color: var(--aas-muted);
+    font-size: 0.72em;
+  }
+  .cell b {
+    font-weight: 600;
+  }
+  .cell small {
+    color: var(--aas-muted);
+    font-size: 0.7em;
+    font-weight: 400;
+  }
+  .is-upper {
+    --tone: var(--aas-role-model);
+  }
+  .is-lower {
+    --tone: var(--aas-role-tool);
+  }
+  .is-digit {
+    --tone: var(--aas-role-eval);
+  }
+  .cell b,
+  .legend span {
+    color: var(--tone, var(--aas-text));
+  }
+  .legend {
+    display: flex;
+    gap: 1.4em;
+    margin: 0.6em 0 0;
+    font-size: 0.85em;
+    font-weight: 600;
+  }
+  @container (max-width: 36rem) {
+    .grid {
+      grid-template-columns: repeat(8, 1fr);
+    }
+  }
+</style>

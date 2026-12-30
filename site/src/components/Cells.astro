@@ -1,0 +1,89 @@
+---
+// 나란한 칸. 배열이나 바이트를 그린다. FlowCard 안에 넣는다.
+//
+//   <Cells values={['80', '95', '70']} />                    아래에 0부터 번호가 붙는다
+//   <Cells values={['A', 'B', 'C']} labels={['65', '66', '67']} />
+//   <Cells values={['', '', '', '']} labels={false} />       번호 없이 (바이트)
+//   <Cells values={[['1', '0'], ['0', '1']]} mark={[1, 0]} />  행과 열
+//
+// mark: 테두리를 두를 칸. 1차원이면 [번호], 2차원이면 [행, 열]
+interface Props {
+  values: string[] | string[][];
+  labels?: string[] | false;
+  mark?: number[];
+  small?: boolean;
+}
+const { values, labels, mark, small = false } = Astro.props;
+const isGrid = Array.isArray(values[0]);
+const rows = (isGrid ? values : [values]) as string[][];
+const name = (col: number) => (labels ? labels[col] : String(col));
+const isMarked = (row: number, col: number) =>
+  !!mark && (isGrid ? mark[0] === row && mark[1] === col : mark[0] === col);
+---
+
+<div class:list={['cells', isGrid && 'is-grid', small && 'is-small']}>
+  {rows.map((row, r) => (
+    <div class="line">
+      {isGrid && <span class="no">{r}</span>}
+      {row.map((text, c) => (
+        <span class="cell">
+          <span class:list={['box', isMarked(r, c) && 'is-marked']}>{text}</span>
+          {labels !== false && r === rows.length - 1 && <span class="no">{name(c)}</span>}
+        </span>
+      ))}
+    </div>
+  ))}
+</div>
+
+<style>
+  .cells {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
+    font-size: 1.15em;
+    line-height: 1.4;
+  }
+  .is-small {
+    font-size: 0.78em;
+  }
+  .line {
+    display: flex;
+  }
+  .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .cell + .cell {
+    margin-left: -1px;
+  }
+  .is-grid .line + .line {
+    margin-top: -1px;
+  }
+  .box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 2.6em;
+    height: 2.3em;
+    padding: 0 0.4em;
+    border: 1px solid var(--aas-muted);
+    background: var(--aas-bg);
+    font-weight: 600;
+  }
+  .box.is-marked {
+    position: relative;
+    outline: 0.16em solid var(--aas-role-trace);
+    outline-offset: -0.08em;
+  }
+  .no {
+    color: var(--aas-muted);
+    font-size: 0.82em;
+  }
+  .line > .no {
+    align-self: flex-start;
+    width: 1.8em;
+    line-height: 2.8;
+  }
+</style>

@@ -38,6 +38,17 @@ function remarkBaseLinks() {
   return (/** @type {any} */ tree) => walk(tree);
 }
 
+// 테마의 스타일은 그대로 두고, 모든 페이지에 이 사이트의 CSS를 더한다.
+/** @type {import('astro').AstroIntegration} */
+const siteStyles = {
+  name: 'site-styles',
+  hooks: {
+    'astro:config:setup': ({ injectScript }) => {
+      injectScript('page-ssr', "import '/src/styles/code.css';");
+    },
+  },
+};
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://lec-programming.github.io',
@@ -59,5 +70,5 @@ export default defineConfig({
 
   // `sections`는 site.ts에서 선언해 여기로 전달한다. 꺼진 섹션은 테마가 라우트
   // 주입을 건너뛰고, site.ts 쪽에서 헤더 내비 항목도 숨긴다.
-  integrations: [aasTheme({ glossary, sections: site.sections })],
+  integrations: [aasTheme({ glossary, sections: site.sections }), siteStyles],
 });

@@ -1,0 +1,102 @@
+{
+ "file": "src/topic-04-types-arrays/07_char_code/charCode.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    char letter = 'A';\n\n    printf(\"%c\\n\", letter);\n    printf(\"%d\\n\", letter);\n    letter = letter + 1;\n    printf(\"%c\\n\", letter);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'A'"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'A'"
+      }
+     ]
+    }
+   ],
+   "out": "A\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'A'"
+      }
+     ]
+    }
+   ],
+   "out": "A\n65\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'B'"
+      }
+     ]
+    }
+   ],
+   "out": "A\n65\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'B'"
+      }
+     ]
+    }
+   ],
+   "out": "A\n65\nB\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'B'"
+      }
+     ]
+    }
+   ],
+   "out": "A\n65\nB\n"
+  }
+ ]
+}

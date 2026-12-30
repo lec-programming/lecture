@@ -1,0 +1,70 @@
+{
+ "file": "src/topic-04-types-arrays/06_close/close.c",
+ "code": "#include <stdio.h>\n#include <math.h>\n\nint main(void) {\n    double sum = 0.1 + 0.2;\n\n    if (fabs(sum - 0.3) < 0.000001) {\n        printf(\"같다고 봅니다.\\n\");\n    } else {\n        printf(\"다릅니다.\\n\");\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.3"
+      }
+     ]
+    }
+   ],
+   "out": "같다고 봅니다.\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.3"
+      }
+     ]
+    }
+   ],
+   "out": "같다고 봅니다.\n"
+  }
+ ]
+}

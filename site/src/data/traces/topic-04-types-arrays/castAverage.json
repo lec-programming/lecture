@@ -1,0 +1,251 @@
+{
+ "file": "src/topic-04-types-arrays/12_cast/castAverage.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int sum = 10;\n    int count = 4;\n    double average = 0;\n\n    average = sum / count;\n    printf(\"%.1f\\n\", average);\n    average = (double) sum / count;\n    printf(\"%.1f\\n\", average);\n    average = (double) (sum / count);\n    printf(\"%.1f\\n\", average);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "average",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "average",
+       "type": "double",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "average",
+       "type": "double",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "2.0\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "average",
+       "type": "double",
+       "value": "2.5"
+      }
+     ]
+    }
+   ],
+   "out": "2.0\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "average",
+       "type": "double",
+       "value": "2.5"
+      }
+     ]
+    }
+   ],
+   "out": "2.0\n2.5\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "average",
+       "type": "double",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "2.0\n2.5\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "average",
+       "type": "double",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "2.0\n2.5\n2.0\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "int",
+       "value": "10"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4"
+      },
+      {
+       "name": "average",
+       "type": "double",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "2.0\n2.5\n2.0\n"
+  }
+ ]
+}

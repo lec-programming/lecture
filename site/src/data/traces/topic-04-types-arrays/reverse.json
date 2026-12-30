@@ -1,0 +1,301 @@
+{
+ "file": "src/topic-04-types-arrays/24_reverse/reverse.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int numbers[4] = {10, 20, 30, 40};\n\n    for (int i = 3; i >= 0; i--) {\n        printf(\"%d \", numbers[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int [4]",
+       "value": [
+        "10",
+        "20",
+        "30",
+        "40"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int [4]",
+       "value": [
+        "10",
+        "20",
+        "30",
+        "40"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int [4]",
+       "value": [
+        "10",
+        "20",
+        "30",
+        "40"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "40 "
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int [4]",
+       "value": [
+        "10",
+        "20",
+        "30",
+        "40"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "40 "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int [4]",
+       "value": [
+        "10",
+        "20",
+        "30",
+        "40"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "40 30 "
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int [4]",
+       "value": [
+        "10",
+        "20",
+        "30",
+        "40"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "40 30 "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int [4]",
+       "value": [
+        "10",
+        "20",
+        "30",
+        "40"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "40 30 20 "
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int [4]",
+       "value": [
+        "10",
+        "20",
+        "30",
+        "40"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "40 30 20 "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int [4]",
+       "value": [
+        "10",
+        "20",
+        "30",
+        "40"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "40 30 20 10 "
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int [4]",
+       "value": [
+        "10",
+        "20",
+        "30",
+        "40"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "40 30 20 10 ",
+   "gone": {
+    "i": "-1"
+   }
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int [4]",
+       "value": [
+        "10",
+        "20",
+        "30",
+        "40"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "40 30 20 10 \n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int [4]",
+       "value": [
+        "10",
+        "20",
+        "30",
+        "40"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "40 30 20 10 \n"
+  }
+ ]
+}

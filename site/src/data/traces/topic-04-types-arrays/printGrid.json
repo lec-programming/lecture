@@ -1,0 +1,732 @@
+{
+ "file": "src/topic-04-types-arrays/29_grid_loop/printGrid.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int grid[2][3] = {{1, 2, 3}, {4, 5, 6}};\n\n    for (int row = 0; row < 2; row++) {\n        for (int col = 0; col < 3; col++) {\n            printf(\"%d \", grid[row][col]);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "1 "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1 "
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1 2 "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "1 2 "
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "1 2 3 "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "1 2 3 ",
+   "gone": {
+    "col": "3"
+   }
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "1 2 3 \n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1 2 3 \n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "1 2 3 \n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "1 2 3 \n4 "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1 2 3 \n4 "
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1 2 3 \n4 5 "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "1 2 3 \n4 5 "
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "col",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "1 2 3 \n4 5 6 "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1 2 3 \n4 5 6 ",
+   "gone": {
+    "col": "3"
+   }
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      },
+      {
+       "name": "row",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1 2 3 \n4 5 6 \n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "1 2 3 \n4 5 6 \n",
+   "gone": {
+    "row": "2"
+   }
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "grid",
+       "type": "int [2][3]",
+       "value": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "1 2 3 \n4 5 6 \n"
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "file": "src/topic-04-types-arrays/08_alphabet/alphabet.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    for (char letter = 'A'; letter <= 'E'; letter++) {\n        printf(\"%c\", letter);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'A'"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'A'"
+      }
+     ]
+    }
+   ],
+   "out": "A"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'B'"
+      }
+     ]
+    }
+   ],
+   "out": "A"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'B'"
+      }
+     ]
+    }
+   ],
+   "out": "AB"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'C'"
+      }
+     ]
+    }
+   ],
+   "out": "AB"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'C'"
+      }
+     ]
+    }
+   ],
+   "out": "ABC"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'D'"
+      }
+     ]
+    }
+   ],
+   "out": "ABC"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'D'"
+      }
+     ]
+    }
+   ],
+   "out": "ABCD"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'E'"
+      }
+     ]
+    }
+   ],
+   "out": "ABCD"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "letter",
+       "type": "char",
+       "value": "'E'"
+      }
+     ]
+    }
+   ],
+   "out": "ABCDE"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "ABCDE",
+   "gone": {
+    "letter": "'F'"
+   }
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "ABCDE\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "ABCDE\n"
+  }
+ ]
+}

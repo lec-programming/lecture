@@ -1,0 +1,70 @@
+{
+ "file": "src/topic-04-types-arrays/13_round/cents.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    double dollars = 1.15;\n\n    printf(\"%d센트\\n\", (int) (dollars * 100));\n    printf(\"%d센트\\n\", (int) (dollars * 100 + 0.5));\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dollars",
+       "type": "double",
+       "value": "1.15"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dollars",
+       "type": "double",
+       "value": "1.15"
+      }
+     ]
+    }
+   ],
+   "out": "114센트\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dollars",
+       "type": "double",
+       "value": "1.15"
+      }
+     ]
+    }
+   ],
+   "out": "114센트\n115센트\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "dollars",
+       "type": "double",
+       "value": "1.15"
+      }
+     ]
+    }
+   ],
+   "out": "114센트\n115센트\n"
+  }
+ ]
+}

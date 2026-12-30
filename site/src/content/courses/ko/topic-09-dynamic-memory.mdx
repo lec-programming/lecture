@@ -74,7 +74,9 @@ import wrongOrderTrace from '@aas-data/traces/topic-09-dynamic-memory/wrongOrder
 
 ### 빌리지 못할 때 \{#null}
 
-너무 큰 메모리를 빌리려고 하면 `malloc`은 `NULL`을 돌려줍니다. 따라가기 전에 확인합니다.
+너무 큰 메모리를 빌리려고 하면 `malloc`은 `NULL`을 돌려줍니다. 따라가기 전에 확인합니다. 뒤에 나오는
+예제는 짧게 보이려고 이 확인을 뺐지만, 내 코드에는 넣습니다. `main`에서 0이 아닌 값을 돌려주면 문제가 있었다는
+신호입니다.
 
 <CodeTrace trace={tooBigTrace} />
 
@@ -219,7 +221,8 @@ struct Node {
 <CodeTrace trace={addFrontTrace} />
 
 맨 앞에 넣으므로 나중에 넣은 것이 앞에 옵니다. 맨 앞의 노드가 바뀌었으니 `head = addFront(head, 10);`처럼 새 번호를
-받아 적습니다. 함수가 받은 `head`는 베낀 번호라서 함수 안에서 고쳐도 소용없습니다.
+받아 적습니다. 함수가 받은 `head`는 베낀 번호라서 함수 안에서 고쳐도 소용없습니다. 이 예제는 빌린 것을 돌려주지
+않았습니다. 돌려주는 함수는 아래에서 만듭니다.
 
 ### 사이에 넣기 \{#insert}
 
@@ -301,12 +304,12 @@ AI가 만든 C 코드에서는 `malloc`과 `free`의 짝과 `NULL` 확인을 먼
 6. [`twoNodes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/09_node/twoNodes.c)에 노드 `third`를 더해 셋을 이으세요.
 7. [`walk.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/10_walk/walk.c)의 루프로 노드가 몇 개인지 세세요.
 8. [`addFront.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/11_front/addFront.c)에 `freeAll`을 옮겨 와 빌린 것을 모두 돌려주세요.
-9. [`insertAfter.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/12_insert/insertAfter.c)로 10과 20 사이에 15를 더 넣으세요.
+9. [`insertAfter.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/12_insert/insertAfter.c)로 10과 20 사이에 15를 더 넣으세요. 빌린 노드가 둘이 되면 `free`는 어떻게 고쳐야 할까요? `first`와 `last`는 빌린 것이 아니니 돌려주지 않습니다.
 
 - 모두 모으기
 
 10. [`playlist.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/15_playlist/playlist.c)에서 노래가 몇 곡인지 세는 함수를 만드세요.
-11. [`listMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/16_mistakes/listMistakes.c)의 두 실수를 고치세요.
+11. [`listMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/16_mistakes/listMistakes.c)의 두 실수를 고치고, 빌린 노드도 모두 돌려주세요.
 12. [`playlist.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/15_playlist/playlist.c)에서 `freeAll`을 지우고 `-fsanitize=address`로 빌드하면 무엇이 나오나요?
 
 ## 정리 \{#summary}

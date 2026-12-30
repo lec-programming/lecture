@@ -201,7 +201,8 @@ error: ‘p’ is a pointer; did you mean to use ‘->’?
 <CodeTrace trace={battleTrace} table={{ line: 20, at: ['hero.hp', 'slime.hp'] }} />
 
 주제 06에서는 `attack(&monster, 10)`처럼 공격력을 부를 때마다 적었습니다. 이제 공격력이 카드에 적혀 있어서 부르는 줄이
-"영웅이 슬라임을 공격한다"로 읽힙니다. 방어력을 더할 때도 양식과 `attack`만 고치면 됩니다.
+"영웅이 슬라임을 공격한다"로 읽힙니다. 방어력을 더할 때는 양식과 카드를 만드는 줄, `attack`을 고치고, 부르는 줄은
+그대로 둡니다.
 
 ### 자주 하는 실수 \{#mistakes}
 

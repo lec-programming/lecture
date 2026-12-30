@@ -75,6 +75,7 @@ export const site = {
   ui: {
     ko: {
       'site.tagline': '고급프로그래밍 (SIT1001): 강의 자료, 슬라이드, 용어집',
+      'footer.contribute': '연세대학교 고급프로그래밍 강의 자료',
     },
   } as Record<string, Record<string, string>>,
 };

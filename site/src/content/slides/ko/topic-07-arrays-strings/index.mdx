@@ -15,6 +15,7 @@ import Flow from '@components/Flow.astro';
 import FlowArrow from '@components/FlowArrow.astro';
 import FlowCard from '@components/FlowCard.astro';
 import LockerWalk from '@components/LockerWalk.astro';
+import PickQuiz from '@components/PickQuiz.astro';
 import StringLab from '@components/StringLab.astro';
 import arrayPointerMistakesTrace from '@aas-data/traces/topic-07-arrays-strings/arrayPointerMistakes.json';
 import bonusTrace from '@aas-data/traces/topic-07-arrays-strings/bonus.json';
@@ -1082,6 +1083,21 @@ AI가 만든 코드에서는 이것을 봅니다.
 3. 받은 낱말을 **한 칸씩 스물다섯 번** 밀며 그때마다 출력합니다.  
    뜻이 통하는 낱말이 보이나요?
 4. [`stringMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/18_string_mistakes/stringMistakes.c)의 세 실수를 고칩니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 확인 문제
+::sub[다섯 문제입니다. 고르기 전에 짝에게 까닭을 말해 봅니다]
+
+<PickQuiz slide title="무엇이 나올지 고릅니다" items={[
+  { say: "괄호 하나 차이입니다", code: "int a[3] = {10, 50, 90};\nprintf(\"%d %d\\n\", *a + 1, *(a + 1));", picks: ["11 50", "50 50", "11 11"], answer: 0, why: "*a + 1은 꺼낸 값 10에 1을 더하고, *(a + 1)은 다음 칸에서 꺼냅니다", hint: "괄호가 없으면 *와 + 가운데 무엇이 먼저인가요?" },
+  { say: "길이에서 1을 뺐습니다", code: "char word[] = \"abc\";\nprintf(\"%c\\n\", word[strlen(word) - 1]);", picks: ["a", "b", "c"], answer: 2, why: "길이가 3이고 번호는 0부터이니 마지막 글자는 2번 칸입니다", hint: "strlen(word)는 얼마인가요?" },
+  { say: "같은 낱말을 견주었습니다", code: "printf(\"%d\\n\", strcmp(\"cat\", \"cat\"));", picks: ["1", "0", "3"], answer: 1, why: "strcmp는 같으면 0을 돌려줍니다. 참이라는 뜻의 1이 아닙니다", hint: "strcmp가 0을 돌려주면 무슨 뜻인가요?" },
+  { say: "끝 카드가 나올 때까지 걷습니다", code: "char word[] = \"banana\";\nint count = 0;\nfor (int i = 0; word[i] != '\\0'; i++) {\n    if (word[i] == 'a') {\n        count++;\n    }\n}\nprintf(\"%d\\n\", count);", picks: ["2", "3", "6"], answer: 1, why: "글자 여섯 개를 모두 보고, a일 때만 셉니다", hint: "count가 늘어나는 것은 언제인가요?" },
+  { say: "열 칸을 만들고 두 글자를 넣었습니다", code: "char word[10] = \"hi\";\nprintf(\"%zu\\n\", strlen(word));", picks: ["2", "3", "10"], answer: 0, why: "strlen은 칸 수가 아니라 끝 카드 앞의 글자 수를 셉니다", hint: "끝 카드는 몇 번 칸에 있나요?" },
+]} />
 
 </Slide>
 

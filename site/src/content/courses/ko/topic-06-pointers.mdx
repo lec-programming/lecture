@@ -12,6 +12,7 @@ slides: ["topic-06-pointers"]
 import CodeTrace from '@components/CodeTrace.astro';
 import LockerDemo from '@components/LockerDemo.astro';
 import LockerSwap from '@components/LockerSwap.astro';
+import PickQuiz from '@components/PickQuiz.astro';
 import addOneTrace from '@aas-data/traces/topic-06-pointers/addOne.json';
 import addressTrace from '@aas-data/traces/topic-06-pointers/address.json';
 import arrayAddressTrace from '@aas-data/traces/topic-06-pointers/arrayAddress.json';
@@ -360,6 +361,19 @@ warning: function returns address of local variable [-Wreturn-local-addr]
 <CodeTrace trace={battleTrace} table={{ line: 14, at: ['player', 'monster'] }} />
 
 체력이 0보다 작아지지 않게 하는 코드도 한 번만 적었습니다.
+
+## 확인 문제 \{#quiz}
+
+읽은 것이 남았는지 다섯 문제로 확인해 봅니다. 고르면 까닭이 나옵니다. 코드는
+[`18_quiz`](https://github.com/lec-programming/programming-code/tree/main/src/topic-06-pointers/18_quiz)에 있으니 고쳐 가며 돌려 보세요.
+
+<PickQuiz title="무엇이 나올지 고릅니다" items={[
+  { say: "쪽지를 적은 다음 a를 바꾸었습니다", code: "int a = 3;\nint* p = &a;\na = 8;\nprintf(\"%d\\n\", *p);", picks: ["3", "주소", "8"], answer: 2, why: "쪽지에는 값이 아니라 번호가 있습니다. 지금 그 칸을 열면 8입니다", hint: "p에 적힌 것은 3인가요, a의 번호인가요?" },
+  { say: "꺼낸 값을 다른 변수에 담았습니다", code: "int a = 3;\nint* p = &a;\nint b = *p;\nb = 10;\nprintf(\"%d %d\\n\", a, b);", picks: ["3 10", "10 10", "3 3"], answer: 0, why: "b에는 값 3이 복사되었습니다. b는 a와 다른 칸이라 a는 그대로입니다", hint: "b는 포인터인가요, int인가요?" },
+  { say: "쪽지를 하나 더 베꼈습니다", code: "int a = 1;\nint* p = &a;\nint* q = p;\n*q = 7;\nprintf(\"%d\\n\", *p);", picks: ["7", "1", "오류"], answer: 0, why: "두 쪽지에 같은 번호가 적혀 있습니다. 어느 쪽으로 가도 같은 칸입니다", hint: "q에는 누구의 번호가 적혀 있나요?" },
+  { say: "결과를 넣을 곳을 알려 주었습니다", code: "void add(int a, int b, int* result) {\n    *result = a + b;\n}\n\nint sum = 0;\nadd(3, 4, &sum);\nprintf(\"%d\\n\", sum);", picks: ["0", "7", "주소"], answer: 1, why: "sum의 번호를 받았으므로 함수가 그 칸에 7을 넣고 갑니다", hint: "세 번째로 넘긴 것은 0인가요, sum의 주소인가요?" },
+  { say: "1을 더했습니다", code: "int a = 5;\nint* p = &a;\nprintf(\"%d %d\\n\", *p + 1, a);", picks: ["6 6", "5 6", "6 5"], answer: 2, why: "꺼낸 값에 1을 더해 보여 주기만 했습니다. 넣는 줄이 없으니 a는 그대로입니다", hint: "=가 있는 줄이 있나요?" },
+]} />
 
 ## 직접 해 볼 것 \{#exercises}
 

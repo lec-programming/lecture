@@ -14,6 +14,7 @@ import stepIntoShot from '@assets/debugger/step-into.png';
 import DebugIcon from '@components/DebugIcon.astro';
 import FuncMachine from '@components/FuncMachine.astro';
 import PaperCopy from '@components/PaperCopy.astro';
+import PickQuiz from '@components/PickQuiz.astro';
 import Shot from '@components/Shot.astro';
 import Cells from '@components/Cells.astro';
 import CodeTrace from '@components/CodeTrace.astro';
@@ -421,6 +422,19 @@ warning: ‘sizeof’ on array function parameter ‘scores’ will return size 
 | `main` 아래에 정의하고 선언하지 않음 | `implicit declaration` |
 | 정의가 없음 | `undefined reference` |
 | `return`을 빠뜨림 | `control reaches end` |
+
+## 확인 문제 \{#quiz}
+
+읽은 것이 남았는지 다섯 문제로 확인해 봅니다. 고르면 까닭이 나옵니다. 코드는
+[`20_quiz`](https://github.com/lec-programming/programming-code/tree/main/src/topic-05-functions/20_quiz)에 있으니 고쳐 가며 돌려 보세요.
+
+<PickQuiz title="무엇이 나올지 고릅니다" items={[
+  { say: "함수 안에 함수를 넣었습니다", code: "int bigger(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}\n\nprintf(\"%d\\n\", bigger(3, bigger(9, 4)));", picks: ["3", "4", "9"], answer: 2, why: "안쪽이 9로 바뀌고, bigger(3, 9)도 9입니다", hint: "안쪽의 bigger(9, 4)는 얼마로 바뀌나요?" },
+  { say: "돌려받은 값은 어디로 갔을까요?", code: "int half(int n) {\n    return n / 2;\n}\n\nint x = 10;\nhalf(x);\nprintf(\"%d\\n\", x);", picks: ["5", "0", "10"], answer: 2, why: "돌려준 5를 아무 데도 넣지 않아 버려졌습니다. x = half(x);라고 써야 바뀝니다", hint: "5를 x에 넣는 줄이 있나요?" },
+  { say: "이번에는 배열을 넘겼습니다", code: "void clearFirst(int a[]) {\n    a[0] = 0;\n}\n\nint scores[2] = {7, 8};\nclearFirst(scores);\nprintf(\"%d %d\\n\", scores[0], scores[1]);", picks: ["7 8", "0 8", "0 0"], answer: 1, why: "배열은 복사하지 않습니다. 함수가 고치면 원래 배열이 바뀝니다", hint: "배열을 넘기면 복사본이 생기나요?" },
+  { say: "세 번 불렀습니다", code: "void visit(void) {\n    int n = 0;\n    n = n + 1;\n    printf(\"%d \", n);\n}\n\nvisit();\nvisit();\nvisit();\nprintf(\"\\n\");", picks: ["1 1 1", "1 2 3", "0 0 0"], answer: 0, why: "n은 부를 때마다 새로 만들고 0에서 시작합니다. 끝나면 사라집니다", hint: "두 번째로 부를 때 n은 얼마에서 시작하나요?" },
+  { say: "return이 루프 안에 있습니다", code: "int find(int n) {\n    for (int i = 1; i <= n; i++) {\n        if (i * i >= n) {\n            return i;\n        }\n    }\n    return 0;\n}\n\nprintf(\"%d\\n\", find(10));", picks: ["3", "4", "10"], answer: 1, why: "4 * 4가 처음으로 10보다 크거나 같습니다. 거기서 루프도 함수도 끝납니다", hint: "3 * 3은 10보다 크거나 같나요?" },
+]} />
 
 ## 직접 해 볼 것 \{#exercises}
 

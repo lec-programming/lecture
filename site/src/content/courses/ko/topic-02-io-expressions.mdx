@@ -14,6 +14,7 @@ import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
 import FormatLab from '@components/FormatLab.astro';
 import LeftoverEnter from '@components/LeftoverEnter.astro';
+import PickQuiz from '@components/PickQuiz.astro';
 import PrintfFill from '@components/PrintfFill.astro';
 import ScanLab from '@components/ScanLab.astro';
 import ShareLab from '@components/ShareLab.astro';
@@ -443,6 +444,19 @@ hello.c:5:22: error: invalid operands to binary % (have ‘double’ and ‘int�
 | 평균에서 괄호를 빼먹음 | 마지막 값만 나눕니다 |
 | 실수에 `%`를 씀 | `invalid operands to binary %` |
 | 0으로 나눔 | 프로그램이 `Floating point exception`으로 죽습니다 |
+
+## 확인 문제 \{#quiz}
+
+읽은 것이 남았는지 다섯 문제로 확인해 봅니다. 고르면 까닭이 나옵니다. 코드는
+[`19_quiz`](https://github.com/lec-programming/programming-code/tree/main/src/topic-02-io-expressions/19_quiz)에 있으니 고쳐 가며 돌려 보세요.
+
+<PickQuiz title="무엇이 나올지 고릅니다" items={[
+  { say: "소수점 아래 한 자리까지 보여 줍니다", code: "printf(\"%.1f\\n\", 2.76);", picks: ["2.7", "2.76", "2.8"], answer: 2, why: "보여 줄 때는 마지막 자리에서 반올림합니다. 나눗셈에서 버리는 것과 다릅니다", hint: ".1은 소수점 아래 몇 자리인가요?" },
+  { say: "사탕 17개를 5명에게 나눕니다", code: "printf(\"%d\\n\", 17 % 5);", picks: ["3", "3.4", "2"], answer: 2, why: "한 사람에 3개씩 주면 15개이고, 2개가 남습니다", hint: "%는 몫인가요, 나머지인가요?" },
+  { say: "어디부터 계산할까요?", code: "printf(\"%d\\n\", 2 + 10 / 4 * 3);", picks: ["9", "8", "36"], answer: 1, why: "10 / 4는 2, 2 * 3은 6, 거기에 2를 더합니다. 9.5도 9도 아닙니다", hint: "10 / 4는 정수끼리의 나눗셈입니다. 얼마인가요?" },
+  { say: "세 줄을 차례로 합니다", code: "int n = 10;\nn += 5;\nn++;\nprintf(\"%d\\n\", n);", picks: ["16", "15", "6"], answer: 0, why: "n += 5는 n = n + 5이고, n++는 1을 더합니다", hint: "n += 5를 하고 나면 얼마인가요?" },
+  { say: "어느 자리가 나올까요?", code: "int n = 2027;\nprintf(\"%d\\n\", n / 10 % 10);", picks: ["7", "2", "202"], answer: 1, why: "n / 10으로 끝자리를 버려 202가 되고, 그 끝자리 2를 꺼냅니다", hint: "n / 10은 얼마인가요?" },
+]} />
 
 ## 직접 해 볼 것 \{#exercises}
 

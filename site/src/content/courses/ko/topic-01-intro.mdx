@@ -12,6 +12,7 @@ slides: ["topic-01-intro"]
 import AssignLab from '@components/AssignLab.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import CompileFlow from '@components/CompileFlow.astro';
+import PickQuiz from '@components/PickQuiz.astro';
 import helloTrace from '@aas-data/traces/topic-01-intro/hello.json';
 import commentsTrace from '@aas-data/traces/topic-01-intro/comments.json';
 import variablesTrace from '@aas-data/traces/topic-01-intro/variables.json';
@@ -276,6 +277,19 @@ warning: ‘score’ is used uninitialized [-Wuninitialized]
 | 변수를 선언하지 않고 씀 | `‘age’ undeclared (first use in this function)` |
 | `#include <stdio.h>`를 빼먹음 | `implicit declaration of function ‘printf’` |
 | 고치고 저장하지 않음 | 오류는 없는데 예전 결과가 그대로 나옵니다 |
+
+## 확인 문제 \{#quiz}
+
+읽은 것이 남았는지 다섯 문제로 확인해 봅니다. 고르면 까닭이 나옵니다. 코드는
+[`06_quiz`](https://github.com/lec-programming/programming-code/tree/main/src/topic-01-intro/06_quiz)에 있으니 고쳐 가며 돌려 보세요.
+
+<PickQuiz title="무엇이 나올지 고릅니다" items={[
+  { say: "줄은 어디에서 바뀔까요?", code: "printf(\"A\");\nprintf(\"B\\n\");\nprintf(\"C\\n\");", picks: ["AB가 한 줄, C가 다음 줄에", "A, B, C가 세 줄에", "ABC가 한 줄에"], answer: 0, why: "\\n이 있는 곳에서만 줄이 바뀝니다. A 뒤에는 없습니다", hint: "A를 찍는 줄에 \\n이 있나요?" },
+  { say: "값을 두 번 넣었습니다", code: "int age = 20;\nage = 21;\nprintf(\"%d\\n\", age);", picks: ["20", "41", "21"], answer: 2, why: "새 값을 넣으면 있던 값은 사라집니다. 더해지지 않습니다", hint: "한 자리에 값을 몇 개 담을 수 있나요?" },
+  { say: "b에 넣은 다음 a를 바꾸었습니다", code: "int a = 3;\nint b = a;\na = 10;\nprintf(\"%d\\n\", b);", picks: ["10", "3", "13"], answer: 1, why: "b에는 그때의 값 3이 복사되었습니다. 나중에 a를 바꾸어도 b는 그대로입니다", hint: "b = a는 값을 복사하나요, 두 변수를 묶나요?" },
+  { say: "int에 172.9를 넣었습니다", code: "int height = 172.9;\nprintf(\"%d\\n\", height);", picks: ["172.9", "172", "173"], answer: 1, why: "정수 변수에는 소수점 아래가 들어가지 못합니다. 반올림하지 않고 버립니다", hint: "int에는 어떤 수를 담나요?" },
+  { say: "오른쪽을 먼저 계산합니다", code: "int n = 5;\nn = n + 1;\nn = n + n;\nprintf(\"%d\\n\", n);", picks: ["12", "11", "10"], answer: 0, why: "n이 6이 된 다음 6 + 6을 넣습니다", hint: "세 번째 줄을 할 때 n은 얼마인가요?" },
+]} />
 
 ## 직접 해 볼 것 \{#exercises}
 

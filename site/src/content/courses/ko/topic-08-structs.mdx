@@ -11,6 +11,7 @@ slides: ["topic-08-structs"]
 
 import CardPass from '@components/CardPass.astro';
 import CodeTrace from '@components/CodeTrace.astro';
+import PickQuiz from '@components/PickQuiz.astro';
 import StructQuiz from '@components/StructQuiz.astro';
 import arrowTrace from '@aas-data/traces/topic-08-structs/arrow.json';
 import battleTrace from '@aas-data/traces/topic-08-structs/battle.json';
@@ -215,6 +216,19 @@ error: ‘p’ is a pointer; did you mean to use ‘->’?
 구조체는 프로그램의 설계도입니다. 코드를 시키기 전에 "어떤 구조체에 어떤 멤버가 필요한지 표로 보여 줘"라고 물어 먼저
 정하면 AI가 만드는 코드가 덜 흔들립니다. 멤버의 이름과 타입이 내가 생각한 것과 같은지, 이름을 담는 배열이 충분히 큰지
 봅니다.
+
+## 확인 문제 \{#quiz}
+
+읽은 것이 남았는지 다섯 문제로 확인해 봅니다. 고르면 까닭이 나옵니다. 코드는
+[`16_quiz`](https://github.com/lec-programming/programming-code/tree/main/src/topic-08-structs/16_quiz)에 있으니 고쳐 가며 돌려 보세요.
+
+<PickQuiz title="무엇이 나올지 고릅니다" items={[
+  { say: "카드 묶음에서 한 장을 고릅니다", code: "struct Item {\n    int price;\n    int count;\n};\n\nstruct Item cart[2] = {{100, 3}, {500, 1}};\nprintf(\"%d\\n\", cart[0].price * cart[0].count);", picks: ["103", "500", "300"], answer: 2, why: "0번 카드의 값 100에 개수 3을 곱합니다", hint: "cart[0]은 어느 카드인가요?" },
+  { say: "카드를 넘기고 카드를 돌려받았습니다", code: "struct Point {\n    int x;\n    int y;\n};\n\nstruct Point moveRight(struct Point p) {\n    p.x = p.x + 5;\n    return p;\n}\n\nstruct Point a = {1, 2};\nstruct Point b = moveRight(a);\nprintf(\"%d %d\\n\", a.x, b.x);", picks: ["6 6", "1 1", "1 6"], answer: 2, why: "함수는 베낀 카드를 고쳐 돌려주었습니다. a는 그대로이고 b가 고친 카드입니다", hint: "함수가 고친 것은 a인가요, 베낀 카드인가요?" },
+  { say: "카드 한 장의 번호를 적었습니다", code: "struct Item {\n    int price;\n    int count;\n};\n\nstruct Item cart[2] = {{100, 3}, {500, 1}};\nstruct Item* p = &cart[1];\np->price = 0;\nprintf(\"%d %d\\n\", cart[0].price, cart[1].price);", picks: ["0 500", "100 0", "100 500"], answer: 1, why: "p에는 1번 카드의 번호가 있습니다. 따라가서 그 카드의 값을 고쳤습니다", hint: "p는 몇 번 카드를 가리키나요?" },
+  { say: "무엇을 더하고 있을까요?", code: "struct Item {\n    int price;\n    int count;\n};\n\nstruct Item cart[3] = {{100, 2}, {300, 1}, {50, 4}};\nint total = 0;\nfor (int i = 0; i < 3; i++) {\n    total = total + cart[i].count;\n}\nprintf(\"%d\\n\", total);", picks: ["7", "3", "450"], answer: 0, why: "카드마다 count만 더합니다. 2 + 1 + 4입니다", hint: "점 뒤에 적힌 이름은 무엇인가요?" },
+  { say: "점 두 개를 늘어놓았습니다", code: "struct Point {\n    int x;\n    int y;\n};\n\nstruct Point line[2] = {{0, 0}, {3, 4}};\nprintf(\"%d\\n\", line[1].x + line[1].y);", picks: ["0", "7", "4"], answer: 1, why: "1번 카드의 x는 3, y는 4입니다", hint: "line[1]은 앞의 카드인가요, 뒤의 카드인가요?" },
+]} />
 
 ## 직접 해 볼 것 \{#exercises}
 

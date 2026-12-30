@@ -6,14 +6,17 @@
 #   scripts/trace.sh topic-01-intro/03_variables/variables.c
 #   scripts/trace.sh topic-02-io-expressions/04_scanf/readAge.c 20
 #   scripts/trace.sh topic-02-io-expressions/06_scanf_char/readChar.c $'95\nA'
+#   scripts/trace.sh topic-02-io-expressions/04_scanf/readAge.c abc readAgeText
 #
 # 두 번째 인자는 키보드로 칠 내용이다. 결과는 site/src/data/traces/에 놓인다.
+# 같은 예제를 다른 입력으로 한 번 더 기록할 때는 세 번째 인자로 기록의 이름을 정한다.
 # programming-code는 이 저장소 옆에서 찾는다. 다른 곳에 있으면 알려 준다.
 #   export PROGRAMMING_CODE=/경로/programming-code
 set -euo pipefail
 
 example="${1:?예제 경로를 적으세요. 예: topic-01-intro/03_variables/variables.c}"
 input="${2:-}"
+record="${3:-$(basename "$example" .c)}"
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 code="${PROGRAMMING_CODE:-$root/../programming-code}"
@@ -36,7 +39,7 @@ printf '%s\n' "$input" | env -u DOCKER_DEFAULT_PLATFORM docker run --rm -i \
     --cap-add SYS_PTRACE --security-opt seccomp=unconfined \
     -v "$code/src:/src:ro" -v "$root/scripts:/scripts:ro" -v "$out:/out" \
     -e TRACE_SOURCE="/tmp/build/$name.c" -e TRACE_NAME="src/$example" \
-    -e TRACE_OUTPUT="/out/$name.json" -e TRACE_STDIN=/tmp/stdin \
+    -e TRACE_OUTPUT="/out/$record.json" -e TRACE_STDIN=/tmp/stdin \
     "$image" bash -c '
         cat > /tmp/stdin
         cp -r "/src/$(dirname "$1")" /tmp/build && cd /tmp/build
@@ -44,4 +47,4 @@ printf '%s\n' "$input" | env -u DOCKER_DEFAULT_PLATFORM docker run --rm -i \
         gdb -q -batch -x /scripts/trace_gdb.py ./program.out
     ' _ "$example" >/dev/null
 
-echo "만들었습니다: site/src/data/traces/$topic/$name.json"
+echo "만들었습니다: site/src/data/traces/$topic/$record.json"

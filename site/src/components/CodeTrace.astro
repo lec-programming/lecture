@@ -11,14 +11,15 @@
 //   <CodeTrace trace={trace} table={{ line: 6, at: ['n'], out: true }} />
 //       루프면 아래에 표를 붙인다. 쓰는 법은 LoopTable.astro에 있다.
 //
-// for가 있는 줄은 시작, 조건, 다음으로(i++)를 따로 짚는다. 나누는 일은 forSteps.ts가 한다.
+// 루프의 머리는 줄 전체가 아니라 부분을 짚는다. while은 조건, for는 시작, 조건, 다음으로(i++)다.
+// 나누는 일은 loopSteps.ts가 한다.
 //
 // 머리의 '폴더/파일'은 programming-code의 그 파일로 이어진다. 주소는 trace.file로 만든다.
 //
 // 색은 테마의 --aas-role-* 팔레트를 쓴다. 안쪽 치수는 모두 루트의 font-size에
 // 대한 em이라 그 값 하나로 전체 크기가 바뀐다.
 import { Code } from 'astro:components';
-import { splitFor, type Trace } from './forSteps';
+import { splitLoops, type Trace } from './loopSteps';
 import LoopTable from './LoopTable.astro';
 import { loopTable, type TableSpec } from './loopTable';
 
@@ -34,7 +35,7 @@ interface Props {
 const { trace, slide = false, output = true, table } = Astro.props;
 const file = trace.file.split('/').slice(-2).join('/');
 const source = `https://github.com/lec-programming/programming-code/blob/main/${trace.file}`;
-const { steps } = splitFor(trace);
+const { steps } = splitLoops(trace);
 const data = JSON.stringify(steps);
 const hasParts = steps.some((step) => step.part);
 // 슬라이드 한 장에 들어가는 것은 16줄쯤이다. 더 길면 코드 글자를 그만큼 줄인다.
@@ -76,7 +77,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
 </div>
 
 <script>
-  import type { Step, Value } from './forSteps';
+  import type { Step, Value } from './loopSteps';
 
   const make = (tag: string, cls: string, text = '') => {
     const el = document.createElement(tag);
@@ -130,7 +131,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
       root.querySelector<HTMLButtonElement>(`[data-ct-act="${name}"]`)!;
     const board = root.querySelector<HTMLElement>('[data-lt]');
     const cells = [...root.querySelectorAll<HTMLElement>('[data-lt-from]')];
-    /* for의 세 부분. 줄과 글자 위치로 찾는다. */
+    /* 루프 머리의 부분들. 줄과 글자 위치로 찾는다. */
     const parts = new Map<string, HTMLElement>();
     const partKey = (step: Step) => `${step.line}:${step.part![0]}`;
     for (const step of steps) {
@@ -342,7 +343,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     border-left-color: var(--aas-role-trace);
     background: color-mix(in srgb, var(--aas-role-trace) 22%, transparent);
   }
-  /* for는 줄 전체가 아니라 지금 실행한 부분만 칠한다. */
+  /* 루프의 머리는 줄 전체가 아니라 지금 실행한 부분만 칠한다. */
   .aas-code-trace .ct-code pre.astro-code .line.is-split {
     background: transparent;
   }

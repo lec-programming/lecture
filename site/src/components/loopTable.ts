@@ -1,6 +1,6 @@
 // 실행 기록에서 루프 표를 만든다. 열 하나가 조건을 한 번 확인한 때다.
 // 값은 모두 기록에서 뽑으므로 표를 손으로 적지 않는다.
-import { lastLine, splitFor, type Step, type Trace } from './forSteps';
+import { doLine, lastLine, splitLoops, type Step, type Trace } from './loopSteps';
 
 export interface TableSpec {
   /** 조건이 있는 줄 번호 (while, for, do의 while) */
@@ -27,19 +27,20 @@ export interface Row {
 
 /** starts: 열마다 처음 채워지는 단계 */
 export function loopTable(trace: Trace, spec: TableSpec): { starts: number[]; rows: Row[] } {
-  const { code, steps } = splitFor(trace);
+  const { code, steps } = splitLoops(trace);
   const lines = code.split('\n');
   const head = lines[spec.line - 1] ?? '';
   const isDo = /}\s*while/.test(head);
   const inside = head.match(/(?:while|for)\s*\((.*)\)\s*[{;]/)?.[1];
   if (!inside) throw new Error(`loopTable: ${spec.line}번째 줄에 루프의 조건이 없습니다: ${head}`);
-  const condition = /for\s*\(/.test(head) ? inside.split(';')[1].trim() : inside;
+  const isFor = /for\s*\(/.test(head);
+  const condition = isFor ? inside.split(';')[1].trim() : inside;
 
   /* 루프의 첫 줄과 끝 줄. do는 위로, 나머지는 아래로 중괄호의 짝을 찾는다. */
   let first = spec.line + 1;
   let last = spec.line;
   if (isDo) {
-    first = lines.slice(0, spec.line).findLastIndex((text) => /\bdo\s*{/.test(text)) + 1;
+    first = doLine(lines, spec.line);
     last = spec.line - 1;
   } else {
     last = lastLine(lines, spec.line);
@@ -54,7 +55,7 @@ export function loopTable(trace: Trace, spec: TableSpec): { starts: number[]; ro
   const checks = steps.flatMap((step, i) =>
     step.line === spec.line && (!step.kind || step.kind === 'condition') ? [i] : []);
   /* for의 값은 조건보다 한 단계 앞선 '시작'이나 '다음으로'에서 정해진다. */
-  const starts = checks.map((i) => (steps[i].kind ? i - 1 : i));
+  const starts = checks.map((i) => (isFor ? i - 1 : i));
   const again = checks.map((i) => inBody(steps[i + 1]));
   /* 이번에 돈 마지막 단계. 돌지 않았으면 -1 */
   const ends = checks.map((i, n) => {

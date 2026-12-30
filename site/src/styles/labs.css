@@ -158,6 +158,10 @@
     grid-row: 2 / 4;
     align-self: start;
   }
+  .aas-locker.is-dense section:has(.lb-code) .lb-picks {
+    align-self: start;
+    align-items: start;
+  }
   .aas-locker.is-dense section:has(.lb-code) .lb-why {
     display: block;
     padding-top: 0.4em;

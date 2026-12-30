@@ -1,0 +1,104 @@
+---
+// 한 학기 16주를 칸으로 늘어놓고 C 수업, 실습, 시험을 색으로 구분한다.
+// 중간고사 뒤에 C 수업과 실습이 번갈아 나오는 모습을 보여 주는 그림이다.
+//
+//   <SemesterMap weeks={[{ kind: 'c', text: 'C 기초' }, …]} />
+//
+// 두 줄로 나눌 자리에는 text에 \n을 넣는다.
+// 주차 번호는 배열 순서로 매긴다. 내용의 기준은 docs/syllabus.md의 주별계획이다.
+interface Week {
+  kind: 'c' | 'lab' | 'exam';
+  text: string;
+}
+interface Props {
+  weeks: Week[];
+}
+const { weeks } = Astro.props;
+const names = { c: 'C 수업', lab: '실습', exam: '시험' };
+---
+
+<div class="semester-map">
+  <ul class="legend">
+    {Object.entries(names).map(([kind, name]) => <li class={kind}>{name}</li>)}
+  </ul>
+  <ol class="weeks">
+    {weeks.map((week, i) => (
+      <li class={week.kind}>
+        <span class="no">{i + 1}주</span>
+        <span class="text">{week.text}</span>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .semester-map {
+    --c: var(--aas-role-model);
+    --lab: var(--aas-role-tool);
+    --exam: var(--aas-role-guard);
+    font-size: clamp(0.8rem, 2.5vh, 1.5rem);
+    width: 100%;
+  }
+  .semester-map ul,
+  .semester-map ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .semester-map li {
+    margin: 0;
+    padding: 0;
+  }
+  .c { --tone: var(--c); }
+  .lab { --tone: var(--lab); }
+  .exam { --tone: var(--exam); }
+  .semester-map .legend {
+    display: flex;
+    gap: 1.4em;
+    margin-bottom: 0.9em;
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+  }
+  .legend li::before {
+    content: '';
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 0.2em;
+    background: var(--tone);
+  }
+  .semester-map .weeks {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5em;
+  }
+  .semester-map .weeks li {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 3.3em;
+    padding: 0.45em 0.8em;
+    border-radius: 0.5em;
+    border-left: 0.35em solid var(--tone);
+    background: color-mix(in srgb, var(--tone) 14%, transparent);
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .no {
+    flex: none;
+    min-width: 2.4em;
+    font-size: 0.8em;
+    color: var(--aas-muted);
+  }
+  .text {
+    font-weight: 600;
+    white-space: pre-line;
+  }
+  @media (max-width: 640px) {
+    .semester-map .weeks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

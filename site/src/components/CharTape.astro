@@ -53,6 +53,8 @@ const starts = ['A', 'Z', 'g', '7'];
 </style>
 
 <script>
+  import { josa } from './josa';
+
   /* 눈에 보이는 글자의 번호. 32는 빈칸이다. */
   const first = 32;
   const last = 126;
@@ -84,7 +86,7 @@ const starts = ['A', 'Z', 'g', '7'];
       root.querySelector('[data-pl-code]')!.textContent = `${did || "char c = 'A';"}\nprintf("%c %d", c, c);  →  ${code === 32 ? ' ' : show(code)} ${code}`;
       const kind = kindOf(code);
       root.querySelector('[data-pl-say]')!.textContent =
-        kind === '기호' ? '글자 줄을 벗어나면 기호가 나옵니다. Z 다음은 a가 아닙니다' : kind === '숫자 글자' ? `글자 '${show(code)}'의 번호는 ${code}입니다. 수 ${show(code)}가 아닙니다` : `${kind}입니다. 같은 글자의 대문자와 소문자는 언제나 32 떨어져 있습니다`;
+        kind === '기호' ? '글자 줄을 벗어나면 기호가 나옵니다. Z 다음은 a가 아닙니다' : kind === '숫자 글자' ? `글자 '${show(code)}'의 번호는 ${code}입니다. 수 ${show(code)}${josa(code - 48, '이', '가')} 아닙니다` : `${kind}입니다. 같은 글자의 대문자와 소문자는 언제나 32 떨어져 있습니다`;
     }
     for (const move of moves) {
       move.addEventListener('click', () => {

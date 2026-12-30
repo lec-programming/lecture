@@ -1,0 +1,117 @@
+{
+ "file": "src/topic-02-io-expressions/16_temperature/temperature.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    double celsius = 0.0;\n\n    printf(\"섭씨 온도: \");\n    scanf(\"%lf\", &celsius);\n\n    double fahrenheit = celsius * 9.0 / 5.0 + 32.0;\n    printf(\"화씨 온도: %.1f\\n\", fahrenheit);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "celsius",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "celsius",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "섭씨 온도: "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "celsius",
+       "type": "double",
+       "value": "25"
+      }
+     ]
+    }
+   ],
+   "out": "섭씨 온도: 25\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "celsius",
+       "type": "double",
+       "value": "25"
+      },
+      {
+       "name": "fahrenheit",
+       "type": "double",
+       "value": "77"
+      }
+     ]
+    }
+   ],
+   "out": "섭씨 온도: 25\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "celsius",
+       "type": "double",
+       "value": "25"
+      },
+      {
+       "name": "fahrenheit",
+       "type": "double",
+       "value": "77"
+      }
+     ]
+    }
+   ],
+   "out": "섭씨 온도: 25\n화씨 온도: 77.0\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "celsius",
+       "type": "double",
+       "value": "25"
+      },
+      {
+       "name": "fahrenheit",
+       "type": "double",
+       "value": "77"
+      }
+     ]
+    }
+   ],
+   "out": "섭씨 온도: 25\n화씨 온도: 77.0\n"
+  }
+ ]
+}

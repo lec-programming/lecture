@@ -1,0 +1,102 @@
+{
+ "file": "src/topic-02-io-expressions/04_scanf/readAge.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 0;\n\n    printf(\"나이: \");\n    scanf(\"%d\", &age);  // 키보드로 친 정수를 age에 넣는다\n\n    printf(\"%d살이군요.\\n\", age);\n    printf(\"10년 뒤에는 %d살입니다.\\n\", age + 10);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "나이: "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      }
+     ]
+    }
+   ],
+   "out": "나이: 20\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      }
+     ]
+    }
+   ],
+   "out": "나이: 20\n20살이군요.\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      }
+     ]
+    }
+   ],
+   "out": "나이: 20\n20살이군요.\n10년 뒤에는 30살입니다.\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      }
+     ]
+    }
+   ],
+   "out": "나이: 20\n20살이군요.\n10년 뒤에는 30살입니다.\n"
+  }
+ ]
+}

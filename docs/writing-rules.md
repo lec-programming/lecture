@@ -132,8 +132,13 @@ algorithm-lecture의 같은 문서에서 가져와 이 과정에 맞게 고쳤�
 - 교안과 슬라이드의 코드는 `programming-code`에 있는 파일을 옮긴 것이다. 원본은
   그쪽이고, 고칠 때는 그쪽을 먼저 고친다.
 - **출력은 실제로 돌린 결과만 싣는다.** 손으로 지어내지 않는다.
-- 코드가 한 줄씩 실행되는 모습은 `CodeTrace` 컴포넌트로 보인다. 단계는 손으로 적지
-  않고 `scripts/trace.sh`가 디버거로 뽑은 기록을 쓴다.
+- **`programming-code`의 예제는 모두 `CodeTrace`로 보인다.** 교안과 슬라이드 어디서든
+  코드 블록 아래에 `- 결과` 블록을 따로 두지 않는다. 결과가 미리 보이지 않아야
+  줄마다 짐작해 볼 수 있다. 결과를 표로 정리하려면 `CodeTrace` 다음에 둔다.
+  부제에 답을 적지 않는다.
+  - 단계는 손으로 적지 않고 `scripts/trace.sh`가 디버거로 뽑은 기록을 쓴다.
+  - 슬라이드에서 옆으로 넘치지 않게, 긴 설명은 줄 끝이 아니라 윗줄에 주석으로 단다.
+  - 코드 블록은 문법 한 조각, 오류 메시지, 터미널 명령처럼 예제 파일이 아닌 것에 쓴다.
 - 코드는 `int main(void)`, 들여쓰기 스페이스 네 칸, `-Wall -Wextra` 경고 없음
 
 ## 컴포넌트
@@ -151,8 +156,9 @@ algorithm-lecture의 같은 문서에서 가져와 이 과정에 맞게 고쳤�
 - 스크립트가 만드는 DOM에는 scoped 스타일이 붙지 않는다. `<style is:global>`로 두고
   선택자를 루트 클래스 아래로 한정한다.
 - `data-*` 이름에는 접두를 붙인다. 테마의 덱 크롬이 `data-total` 같은 짧은 이름을 쓴다.
-- **예제 파일 이름에는 `programming-code`의 그 파일로 가는 링크를 건다.** 슬라이드에서는
-  부제에 `폴더/파일`을 적는다. `CodeTrace`의 파일 이름에는 저절로 걸린다.
+- **예제 파일 이름에는 `programming-code`의 그 파일로 가는 링크를 건다.** `CodeTrace`의
+  머리에는 `폴더/파일` 링크가 저절로 들어가므로 부제에 또 적지 않는다. `CodeTrace`가 없는
+  슬라이드에서 예제를 가리킬 때만 부제에 적는다.
 
   ```md
   ::sub[[04_data_types/dataTypes.c](https://github.com/lec-programming/programming-code/blob/main/src/topic-01-intro/04_data_types/dataTypes.c)]

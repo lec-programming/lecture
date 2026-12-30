@@ -1,0 +1,36 @@
+{
+ "file": "src/topic-01-intro/02_comments/comments.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    // 한 줄 주석: 이 줄 끝까지 컴파일러가 읽지 않는다.\n    printf(\"첫 번째 줄\\n\");\n\n    /*\n     * 여러 줄 주석: 닫는 표시가 나올 때까지 모두 주석이다.\n     * 아래 printf는 주석 안에 있으므로 실행되지 않는다.\n     *\n     * printf(\"보이지 않는 줄\\n\");\n     */\n    printf(\"두 번째 줄\\n\");  // 코드 뒤에 붙여도 된다.\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "첫 번째 줄\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "첫 번째 줄\n두 번째 줄\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "첫 번째 줄\n두 번째 줄\n"
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "file": "src/topic-02-io-expressions/13_swap/swapWrong.c",
+ "code": "#include <stdio.h>\n\n// a와 b의 값을 서로 바꾸려는 프로그램.\n// 일부러 틀리게 두었다. 고친 것은 옆의 swap.c에 있다.\nint main(void) {\n    int a = 3;\n    int b = 7;\n\n    a = b;\n    b = a;\n\n    printf(\"a: %d, b: %d\\n\", a, b);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": "a: 7, b: 7\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": "a: 7, b: 7\n"
+  }
+ ]
+}

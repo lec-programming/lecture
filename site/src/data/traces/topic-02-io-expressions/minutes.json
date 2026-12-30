@@ -1,0 +1,153 @@
+{
+ "file": "src/topic-02-io-expressions/09_minutes/minutes.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int total = 0;\n\n    printf(\"영화 길이(분): \");\n    scanf(\"%d\", &total);\n\n    int hours = total / 60;    // 60분이 몇 번 들어 있는가\n    int minutes = total % 60;  // 그러고 남은 분\n    printf(\"%d시간 %d분\\n\", hours, minutes);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "영화 길이(분): "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "135"
+      }
+     ]
+    }
+   ],
+   "out": "영화 길이(분): 135\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "135"
+      },
+      {
+       "name": "hours",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "영화 길이(분): 135\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "135"
+      },
+      {
+       "name": "hours",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "minutes",
+       "type": "int",
+       "value": "15"
+      }
+     ]
+    }
+   ],
+   "out": "영화 길이(분): 135\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "135"
+      },
+      {
+       "name": "hours",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "minutes",
+       "type": "int",
+       "value": "15"
+      }
+     ]
+    }
+   ],
+   "out": "영화 길이(분): 135\n2시간 15분\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "135"
+      },
+      {
+       "name": "hours",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "minutes",
+       "type": "int",
+       "value": "15"
+      }
+     ]
+    }
+   ],
+   "out": "영화 길이(분): 135\n2시간 15분\n"
+  }
+ ]
+}

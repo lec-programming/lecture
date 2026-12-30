@@ -1,0 +1,298 @@
+{
+ "file": "src/topic-02-io-expressions/12_increment/increment.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int count = 0;\n    count++;  // 1 늘린다. count = count + 1과 같다\n    count++;\n    count--;  // 1 줄인다\n    printf(\"count: %d\\n\", count);\n\n    int a = 5;\n    int b = a++;  // a의 값을 먼저 쓰고, 그다음 늘린다\n    printf(\"a: %d, b: %d\\n\", a, b);\n\n    int c = 5;\n    int d = ++c;  // 먼저 늘리고, 그 값을 쓴다\n    printf(\"c: %d, d: %d\\n\", c, d);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "count: 1\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "count: 1\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "count: 1\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "count: 1\na: 6, b: 5\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "c",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "count: 1\na: 6, b: 5\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "c",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "d",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": "count: 1\na: 6, b: 5\n"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "c",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "d",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": "count: 1\na: 6, b: 5\nc: 6, d: 6\n"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "a",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "c",
+       "type": "int",
+       "value": "6"
+      },
+      {
+       "name": "d",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": "count: 1\na: 6, b: 5\nc: 6, d: 6\n"
+  }
+ ]
+}

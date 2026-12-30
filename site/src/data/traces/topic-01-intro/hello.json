@@ -1,0 +1,26 @@
+{
+ "file": "src/topic-01-intro/01_hello/hello.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, world!\\n\");\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "Hello, world!\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "Hello, world!\n"
+  }
+ ]
+}

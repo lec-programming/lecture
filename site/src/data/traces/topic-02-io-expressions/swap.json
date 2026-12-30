@@ -1,0 +1,173 @@
+{
+ "file": "src/topic-02-io-expressions/13_swap/swap.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 3;\n    int b = 7;\n\n    int temp = a;  // a의 값이 사라지기 전에 따로 둔다\n    a = b;\n    b = temp;\n\n    printf(\"a: %d, b: %d\\n\", a, b);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "a: 7, b: 3\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int",
+       "value": "7"
+      },
+      {
+       "name": "b",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": "a: 7, b: 3\n"
+  }
+ ]
+}

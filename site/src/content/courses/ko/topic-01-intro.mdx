@@ -11,6 +11,8 @@ slides: ["topic-01-intro"]
 
 import CodeTrace from '@components/CodeTrace.astro';
 import CompileFlow from '@components/CompileFlow.astro';
+import helloTrace from '@aas-data/traces/topic-01-intro/hello.json';
+import commentsTrace from '@aas-data/traces/topic-01-intro/comments.json';
 import variablesTrace from '@aas-data/traces/topic-01-intro/variables.json';
 import dataTypesTrace from '@aas-data/traces/topic-01-intro/dataTypes.json';
 
@@ -85,24 +87,10 @@ C는 1972년 무렵 벨 연구소의 데니스 리치(Dennis Ritchie)가 만들�
 
 ## 첫 프로그램 \{#hello}
 
-화면에 한 줄을 출력하는 프로그램입니다.
+화면에 한 줄을 출력하는 프로그램입니다. **다음 줄 실행**을 누르면 한 줄씩 실행되고,
+터미널에 무엇이 나오는지 보입니다.
 
-- [`src/topic-01-intro/01_hello/hello.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-01-intro/01_hello/hello.c)
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    printf("Hello, world!\n");
-    return 0;
-}
-```
-
-- 결과
-
-```console
-Hello, world!
-```
+<CodeTrace trace={helloTrace} />
 
 한 줄씩 봅니다.
 
@@ -186,51 +174,17 @@ hello.c:4:5: error: implicit declaration of function ‘print’; did you mean �
 
 [[comment|주석]]은 사람이 읽으라고 적는 설명입니다. 컴파일러는 건너뜁니다.
 
-- [`src/topic-01-intro/02_comments/comments.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-01-intro/02_comments/comments.c)
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    // 한 줄 주석: 이 줄 끝까지 컴파일러가 읽지 않는다.
-    printf("첫 번째 줄\n");
-
-    /*
-     * 여러 줄 주석: 닫는 표시가 나올 때까지 모두 주석이다.
-     * 아래 printf는 주석 안에 있으므로 실행되지 않는다.
-     *
-     * printf("보이지 않는 줄\n");
-     */
-    printf("두 번째 줄\n");  // 코드 뒤에 붙여도 된다.
-    return 0;
-}
-```
-
-- 결과
-
-```console
-첫 번째 줄
-두 번째 줄
-```
+<CodeTrace trace={commentsTrace} />
 
 주석에는 코드만 봐서는 알 수 없는 것을 적습니다. "변수에 1을 더한다"처럼 코드를 그대로
 옮긴 주석은 도움이 되지 않습니다.
 
 ## 변수 \{#variables}
 
-[[variable|변수]]는 값을 담아 두고 이름으로 꺼내 쓰는 자리입니다. 아래에서 **다음 줄
-실행**을 눌러 변수의 값이 언제 바뀌는지 보세요.
+[[variable|변수]]는 값을 담아 두고 이름으로 꺼내 쓰는 자리입니다. 한 줄씩 실행하며
+변수의 값이 언제 바뀌는지 보세요.
 
 <CodeTrace trace={variablesTrace} />
-
-- 결과
-
-```console
-age: 20
-age: 21
-age: 22
-age: 22, nextYear: 23
-```
 
 ### 선언과 초기화 \{#declare}
 
@@ -279,16 +233,6 @@ warning: ‘score’ is used uninitialized [-Wuninitialized]
 타입]]입니다.
 
 <CodeTrace trace={dataTypesTrace} />
-
-- 결과
-
-```console
-count: 3
-height: 172.500000
-pi: 3.141593
-grade: A
-name: Yonsei
-```
 
 | 타입 | 담는 값 | 예 | 출력할 때 |
 | --- | --- | --- | --- |

@@ -11,6 +11,8 @@ toc_open: false
 import Slide from 'stack-site-builder/components/Slide.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import CompileFlow from '@components/CompileFlow.astro';
+import helloTrace from '@aas-data/traces/topic-01-intro/hello.json';
+import commentsTrace from '@aas-data/traces/topic-01-intro/comments.json';
 import variablesTrace from '@aas-data/traces/topic-01-intro/variables.json';
 import dataTypesTrace from '@aas-data/traces/topic-01-intro/dataTypes.json';
 
@@ -141,22 +143,9 @@ e8 e4 fe ff ff
 <Slide class="compact">
 
 ### Hello, world!
-::sub[[01_hello/hello.c](https://github.com/lec-programming/programming-code/blob/main/src/topic-01-intro/01_hello/hello.c)]
+::sub[다음 줄 실행을 누르면 한 줄씩 실행됩니다]
 
-```c
-#include <stdio.h>
-
-int main(void) {
-    printf("Hello, world!\n");
-    return 0;
-}
-```
-
-- 결과
-
-```console
-Hello, world!
-```
+<CodeTrace trace={helloTrace} slide />
 
 </Slide>
 
@@ -296,25 +285,9 @@ hello.c:4:30: error: expected ‘;’ before ‘return’
 <Slide class="compact">
 
 ### 주석
-::sub[컴파일러가 건너뛰는 설명 · [02_comments/comments.c](https://github.com/lec-programming/programming-code/blob/main/src/topic-01-intro/02_comments/comments.c)]
+::sub[컴파일러가 건너뛰는 설명]
 
-```c
-// 한 줄 주석: 이 줄 끝까지 컴파일러가 읽지 않는다.
-printf("첫 번째 줄\n");
-
-/*
- * 여러 줄 주석: 닫는 표시가 나올 때까지 모두 주석이다.
- * printf("보이지 않는 줄\n");
- */
-printf("두 번째 줄\n");  // 코드 뒤에 붙여도 된다.
-```
-
-- 결과
-
-```console
-첫 번째 줄
-두 번째 줄
-```
+<CodeTrace trace={commentsTrace} slide />
 
 </Slide>
 
@@ -410,7 +383,6 @@ age = age + 1;
 <Slide class="compact">
 
 ### 타입마다 하나씩
-::sub[[04_data_types/dataTypes.c](https://github.com/lec-programming/programming-code/blob/main/src/topic-01-intro/04_data_types/dataTypes.c)]
 
 <CodeTrace trace={dataTypesTrace} slide />
 

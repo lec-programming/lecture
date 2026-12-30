@@ -1,6 +1,6 @@
 ---
 // 프로그램이 한 줄씩 실행되는 모습을 보여 준다. 왼쪽은 코드, 오른쪽은 그 순간의
-// 변수와 출력이다.
+// 변수와 터미널이다. 키보드로 친 글자도 터미널에 나온다.
 //
 // 단계는 손으로 적지 않는다. scripts/trace.sh가 programming-code의 예제를
 // 디버거로 실제 실행해 만든 기록(src/data/traces/)을 그대로 보여 준다.
@@ -9,7 +9,7 @@
 //   <CodeTrace trace={trace} />         교안
 //   <CodeTrace trace={trace} slide />   슬라이드 (크게)
 //
-// 파일 이름은 programming-code의 그 파일로 이어진다. 주소는 trace.file로 만든다.
+// 머리의 '폴더/파일'은 programming-code의 그 파일로 이어진다. 주소는 trace.file로 만든다.
 //
 // 색은 테마의 --aas-role-* 팔레트를 쓴다. 안쪽 치수는 모두 루트의 font-size에
 // 대한 em이라 그 값 하나로 전체 크기가 바뀐다.
@@ -30,13 +30,15 @@ interface Props {
   trace: { file: string; code: string; steps: Step[] };
   /** 슬라이드용: 글자와 칸을 키운다. */
   slide?: boolean;
-  /** 출력이 없는 프로그램이면 출력 칸을 숨긴다. */
+  /** 출력이 없는 프로그램이면 터미널 칸을 숨긴다. */
   output?: boolean;
 }
 const { trace, slide = false, output = true } = Astro.props;
-const file = trace.file.split('/').pop();
+const file = trace.file.split('/').slice(-2).join('/');
 const source = `https://github.com/lec-programming/programming-code/blob/main/${trace.file}`;
 const data = JSON.stringify(trace.steps);
+// 변수를 쓰지 않는 프로그램이면 변수 칸을 숨긴다.
+const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.vars.length > 0));
 ---
 
 <div class:list={['aas-code-trace', slide && 'is-slide']} data-ct-steps={data}>
@@ -52,13 +54,15 @@ const data = JSON.stringify(trace.steps);
   <div class="ct-body">
     <div class="ct-code"><Code code={trace.code.trimEnd()} lang="c" /></div>
     <div class="ct-state">
-      <section>
-        <h4>변수</h4>
-        <div class="ct-vars" data-ct-vars></div>
-      </section>
+      {hasVars && (
+        <section>
+          <h4>변수</h4>
+          <div class="ct-vars" data-ct-vars></div>
+        </section>
+      )}
       {output && (
         <section>
-          <h4>출력</h4>
+          <h4>터미널</h4>
           <div class="ct-out" data-ct-out></div>
         </section>
       )}
@@ -101,7 +105,7 @@ const data = JSON.stringify(trace.steps);
   function setup(root: HTMLElement) {
     const steps: Step[] = JSON.parse(root.dataset.ctSteps ?? '[]');
     const lines = [...root.querySelectorAll<HTMLElement>('.ct-code .line')];
-    const vars = root.querySelector<HTMLElement>('[data-ct-vars]')!;
+    const vars = root.querySelector<HTMLElement>('[data-ct-vars]');
     const out = root.querySelector<HTMLElement>('[data-ct-out]');
     const count = root.querySelector<HTMLElement>('[data-ct-count]')!;
     const button = (name: string) =>
@@ -114,8 +118,8 @@ const data = JSON.stringify(trace.steps);
       lines.forEach((el, i) => el.classList.toggle('is-now', step?.line === i + 1));
       count.textContent = `${at + 1} / ${steps.length}`;
 
-      vars.replaceChildren();
       const frames = step?.frames ?? [];
+      vars?.replaceChildren();
       frames.forEach((frame, depth) => {
         const box = make('div', 'ct-frame');
         if (frames.length > 1) box.append(make('div', 'ct-frame-name', `${frame.name}()`));
@@ -128,9 +132,9 @@ const data = JSON.stringify(trace.steps);
           row.append(label, drawValue(v.value, same?.vars.find((p) => p.name === v.name)?.value));
           box.append(row);
         }
-        vars.append(box);
+        vars?.append(box);
       });
-      if (!frames.some((f) => f.vars.length)) vars.append(make('p', 'ct-empty', '아직 없음'));
+      if (!frames.some((f) => f.vars.length)) vars?.append(make('p', 'ct-empty', '아직 없음'));
 
       if (out) {
         const before = prev?.out ?? '';
@@ -152,6 +156,14 @@ const data = JSON.stringify(trace.steps);
     button('back').addEventListener('click', () => go(at - 1));
     button('next').addEventListener('click', () => go(at + 1));
     draw();
+
+    /* 종이에서는 단계를 넘길 수 없으므로 끝까지 실행한 모습을 찍고, 끝나면 되돌린다. */
+    let kept = at;
+    window.addEventListener('beforeprint', () => {
+      kept = at;
+      go(steps.length - 1);
+    });
+    window.addEventListener('afterprint', () => go(kept));
   }
 
   document.querySelectorAll<HTMLElement>('.aas-code-trace').forEach(setup);
@@ -185,7 +197,8 @@ const data = JSON.stringify(trace.steps);
   .aas-code-trace .ct-file {
     font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
     font-size: 0.85em;
-    color: var(--aas-muted);
+    color: var(--aas-accent);
+    overflow-wrap: anywhere;
   }
   .aas-code-trace .ct-controls {
     display: flex;
@@ -374,6 +387,7 @@ const data = JSON.stringify(trace.steps);
     font-size: 0.86em;
     line-height: 1.5;
     white-space: pre-wrap;
+    tab-size: 8;
     overflow: auto;
   }
   .aas-code-trace .ct-out mark {

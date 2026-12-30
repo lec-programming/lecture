@@ -1,0 +1,66 @@
+{
+ "file": "src/topic-02-io-expressions/03_escapes/escapes.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    // \\n: 줄 바꿈\n    printf(\"한 줄\\n두 줄\\n\");\n    // \\t: 탭\n    printf(\"이름\\t학과\\n\");\n    // \\\": 큰따옴표\n    printf(\"\\\"안녕\\\"이라고 했다.\\n\");\n    // \\\\: 역슬래시\n    printf(\"C:\\\\work\\n\");\n    // %%: 퍼센트 기호\n    printf(\"배터리 80%%\\n\");\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "한 줄\n두 줄\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "한 줄\n두 줄\n이름\t학과\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "한 줄\n두 줄\n이름\t학과\n\"안녕\"이라고 했다.\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "한 줄\n두 줄\n이름\t학과\n\"안녕\"이라고 했다.\nC:\\work\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "한 줄\n두 줄\n이름\t학과\n\"안녕\"이라고 했다.\nC:\\work\n배터리 80%\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "한 줄\n두 줄\n이름\t학과\n\"안녕\"이라고 했다.\nC:\\work\n배터리 80%\n"
+  }
+ ]
+}

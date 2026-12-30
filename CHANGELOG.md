@@ -3,6 +3,20 @@
 이 저장소(강의 자료)의 변경 기록. 형식은
 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따른다.
 
+## [0.2.0] - 2026-12-30
+
+### Added
+
+- 주제 02 "입출력과 표현식" 강의 문서와 슬라이드 52장
+- 그림 부품 `PrintfFill`(값이 끼워지는 순서), `EvalSteps`(계산 순서), `LeftoverEnter`(남아 있는 엔터)
+- `CodeTrace`의 터미널에 키보드로 친 글자도 보인다.
+- 연습은 `programming-code`에서 바로 하고, 남겨 둘 것은 내 저장소에서 한다는 안내
+
+### Changed
+
+- 예제를 모두 한 줄씩 실행하는 화면으로 보인다. 주제 01도 함께 바꾸었다.
+- `CodeTrace` 머리에 `폴더/파일`을 적고, 변수가 없는 예제에서는 변수 칸을 숨기고, 인쇄할 때는 끝까지 실행한 모습을 보인다.
+
 ## [0.1.0] - 2026-12-30
 
 첫 릴리스
@@ -18,4 +32,5 @@
 - GitHub Release를 발행하면 GitHub Pages에 배포하는 워크플로
 - 수업계획서, 주제 목록, 작성 규칙과 스타일 검사 스크립트
 
+[0.2.0]: https://github.com/lec-programming/lecture/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/lec-programming/lecture/releases/tag/v0.1.0

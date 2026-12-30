@@ -12,7 +12,9 @@
 
 포인터를 쓰는 프로그램이면 변수마다 두 가지를 더 적는다.
   at      변수가 놓인 주소
-  to      포인터가 가리키는 변수 (함수의 깊이, 이름, 배열이면 칸 번호)
+  to      포인터가 가리키는 변수 (함수의 깊이, 이름, 배열이면 칸 번호). 배열의 끝을 막 지났으면
+          칸 번호가 칸 수와 같다
+  text    문자열 상수를 가리키는 포인터면 그 글자들
 """
 
 import json
@@ -26,13 +28,18 @@ OUTPUT = os.environ["TRACE_OUTPUT"]
 STDIN = os.environ.get("TRACE_STDIN", "/dev/null")
 MAX_STEPS = int(os.environ.get("TRACE_MAX_STEPS", "300"))
 STDOUT = "/tmp/trace.stdout"
+# 문자열을 배우는 주제 07부터는 글자 배열도 `\\0`까지 칸으로 그린다.
+CELLS = int(re.search(r"topic-(\d+)", os.environ["TRACE_NAME"]).group(1)) >= 7
+
+with open(SOURCE, encoding="utf-8") as f:
+    code = f.read().split("\n")
 
 
 def text_of(value):
     """값을 C 코드에 적는 모양으로 바꾼다."""
     kind = value.type.strip_typedefs()
     if kind.code == gdb.TYPE_CODE_ARRAY:
-        if kind.target().strip_typedefs().sizeof == 1:
+        if kind.target().strip_typedefs().sizeof == 1 and not CELLS:
             return '"' + value.string(errors="replace").split("\0")[0] + '"'
         low, high = kind.range()
         return [text_of(value[i]) for i in range(low, high + 1)]
@@ -43,6 +50,8 @@ def text_of(value):
         code = int(value) & 0xFF
         if code == 10:
             return r"'\n'"
+        if code == 0 and CELLS:
+            return r"'\0'"
         return repr(chr(code)) if 32 <= code < 127 else str(int(value))
     if kind.code == gdb.TYPE_CODE_PTR:
         return hex(int(value)) if int(value) else "NULL"
@@ -71,12 +80,20 @@ def owner_of(frame, value):
     return None
 
 
-def target_of(frame, pointer):
+walked = {}  # 포인터가 마지막으로 가리킨 배열. (함수의 깊이, 이름) → 가리킨 곳
+
+
+def target_of(frame, pointer, name=""):
     """포인터가 가리키는 변수를 지금 함수와 부른 함수들에서 찾는다."""
     chain = []
     while frame and frame.is_valid() and frame.function():
         chain.insert(0, frame)
         frame = frame.older()
+    who = (len(chain), name)
+    # 배열을 훑던 포인터가 끝을 막 지났으면, 우연히 그 자리에 있는 다른 변수로 보지 않는다.
+    last = walked.get(who)
+    if last and int(pointer) == last["end"]:
+        return {"depth": last["depth"], "name": last["name"], "index": last["count"]}
     for depth, where in reversed(list(enumerate(chain))):
         block = where.block()
         while block and not block.is_global and not block.is_static:
@@ -90,7 +107,10 @@ def target_of(frame, pointer):
                     continue
                 target = {"depth": depth, "name": symbol.name}
                 if kind.code == gdb.TYPE_CODE_ARRAY:
-                    target["index"] = offset // kind.target().sizeof
+                    size = kind.target().sizeof
+                    target["index"] = offset // size
+                    end = int(value.address) + kind.sizeof
+                    walked[who] = {**target, "end": end, "count": kind.sizeof // size}
                 return target
             if block.function:
                 break
@@ -125,16 +145,20 @@ def variables(frame, line, before):
             if HAS_POINTERS:
                 found[symbol.name]["at"] = hex(int(value.address))
             # 배열을 받은 매개변수는 주소가 아니라, 함께 쓰는 바깥 함수의 배열로 적는다.
-            owner = symbol.is_argument and symbol.type.code == gdb.TYPE_CODE_PTR and owner_of(frame, value)
+            # `int* p`로 받았으면 포인터로 그린다.
+            takes_array = symbol.is_argument and re.search(rf"\b{symbol.name}\s*\[", code[symbol.line - 1])
+            owner = takes_array and symbol.type.code == gdb.TYPE_CODE_PTR and owner_of(frame, value)
             if owner:
                 depth, name, array = owner
                 found[symbol.name].update(
                     type=f"{value.type.target()} []", value=text_of(array), of={"depth": depth, "name": name}
                 )
             elif value.type.strip_typedefs().code == gdb.TYPE_CODE_PTR and int(value):
-                target = target_of(frame, value)
+                target = target_of(frame, value, symbol.name)
                 if target:
                     found[symbol.name]["to"] = target
+                elif value.type.strip_typedefs().target().strip_typedefs().sizeof == 1:
+                    found[symbol.name]["text"] = value.string(errors="replace")
         if block.function:
             break
         block = block.superblock
@@ -222,6 +246,18 @@ def last_values(before, after):
     return {name: text_of(places[name].dereference()) for name in names}
 
 
+def last_targets(names):
+    """사라진 포인터가 마지막으로 가리킨 곳. for의 포인터가 배열의 끝을 지난 것을 보이는 데 쓴다."""
+    found = {}
+    for name in names:
+        value = places[name].dereference()
+        if value.type.strip_typedefs().code == gdb.TYPE_CODE_PTR and int(value):
+            target = target_of(gdb.selected_frame(), value, name)
+            if target:
+                found[name] = target
+    return found
+
+
 def current_line():
     """아직 우리 코드 안이면 줄 번호, 아니면 None"""
     try:
@@ -254,8 +290,6 @@ gdb.execute("call (int)setvbuf(*(void**)&stdout, 0, 2, 0)", to_string=True)
 # 입력도 한 글자씩 읽게 한다. 그래야 어디까지 읽었는지 알 수 있다.
 gdb.execute("call (int)setvbuf(*(void**)&stdin, 0, 2, 0)", to_string=True)
 
-with open(SOURCE, encoding="utf-8") as f:
-    code = f.read().split("\n")
 # 포인터를 만들거나 주소를 출력하는가. scanf의 &만으로는 켜지 않는다.
 HAS_POINTERS = any(re.search(r"\b(int|double|char)\s*\*\s*\w+\s*[=;,)]|%p", text) for text in code)
 
@@ -285,6 +319,9 @@ while line is not None and len(steps) < MAX_STEPS:
     gone = last_values(steps[-1]["frames"] if steps else None, frames)
     if gone:
         step["gone"] = gone
+        targets = last_targets(gone)
+        if targets:
+            step["goneTo"] = targets
     if returned is not None:
         step["returned"] = returned
     steps.append(step)

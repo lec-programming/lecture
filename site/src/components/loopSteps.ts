@@ -18,6 +18,8 @@ export interface Variable {
   to?: { depth: number; name: string; index?: number };
   /** 기다리는 함수의 변수라 한 줄에 모아 적는다. traceLayout.ts가 붙인다 */
   rest?: boolean;
+  /** 문자열 상수를 가리키는 포인터면 그 글자들 */
+  text?: string;
 }
 export interface Step {
   /** 함수가 돌려준 값. 그 함수의 `}` 단계에만 있다 */
@@ -28,6 +30,8 @@ export interface Step {
   frames: { name: string; vars: Variable[] }[];
   /** 방금 사라진 변수의 마지막 값 */
   gone?: Record<string, Value>;
+  /** 방금 사라진 포인터가 마지막으로 가리킨 곳 */
+  goneTo?: Record<string, Variable['to']>;
   out: string;
   /** 줄 전체가 아니라 이 부분만 실행했다. 줄 안의 글자 위치 [처음, 끝) */
   part?: Part;
@@ -104,7 +108,7 @@ function findHeads(lines: string[]): Map<number, Head> {
       counter: {
         start: range(a, m[2]),
         next: range(c, m[4]),
-        made: m[2].match(/^\s*\w+\s+(\w+)\s*=/)?.[1],
+        made: m[2].match(/^\s*\w+(?:\s+|\s*\*\s*)(\w+)\s*=/)?.[1],
       },
     });
   });
@@ -137,7 +141,7 @@ export function splitLoops(trace: Trace): Trace {
     if (last !== undefined) {
       const lost = prev.frames.at(-1)!.vars.find((v) => v.name === made)!;
       const inner = step.frames.at(-1)!;
-      frames = [...step.frames.slice(0, -1), { ...inner, vars: [...inner.vars, { ...lost, value: last }] }];
+      frames = [...step.frames.slice(0, -1), { ...inner, vars: [...inner.vars, { ...lost, value: last, to: step.goneTo?.[made!] }] }];
     } else if (made && !frames.at(-1)?.vars.some((v) => v.name === made)) {
       throw new Error(`splitLoops: ${trace.file} ${step.line}번째 줄에서 ${made}의 값을 알 수 없습니다`);
     }

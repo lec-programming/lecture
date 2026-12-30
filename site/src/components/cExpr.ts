@@ -70,8 +70,21 @@ export function usedCells(trace: Trace, step: Step): Record<string, number[][]> 
 
   const names = namesAt(trace, step);
   const cells: Record<string, number[][]> = {};
+  const depth = step.frames.length - 1;
+  /* 배열을 가리키는 포인터면 p[i]와 *(p + i)는 그 배열에서 p가 가리키는 칸부터 센 것이다. */
+  const walkers = new Map(step.frames.at(-1)!.vars.flatMap((v) => (v.to?.index === undefined ? [] : [[v.name, v.to]])));
+  const jumped: [string, number[]][] = [];
+  const jump = (name: string, by: number) => {
+    const to = walkers.get(name);
+    if (to && Number.isInteger(by)) jumped.push([`${to.depth}:${to.name}`, [to.index! + by]]);
+    else if (!to && Array.isArray(names[name]) && Number.isInteger(by)) (cells[name] ??= []).push([by]);
+  };
+  for (const m of code.matchAll(/\*\(\s*([A-Za-z_]\w*)\s*([+-])([^()]+)\)/g)) {
+    jump(m[1], Number(evaluate(m[3], names)) * (m[2] === '-' ? -1 : 1));
+  }
+  for (const name of followed(trace, step) ?? []) if (walkers.has(name)) jump(name, 0);
   for (const m of code.matchAll(/([A-Za-z_]\w*)\[/g)) {
-    if (!Array.isArray(names[m[1]])) continue;
+    if (!Array.isArray(names[m[1]]) && !walkers.has(m[1])) continue;
     const path: number[] = [];
     let i = m.index + m[1].length;
     while (code[i] === '[') {
@@ -81,14 +94,16 @@ export function usedCells(trace: Trace, step: Step): Record<string, number[][]> 
       path.push(Number(evaluate(code.slice(i + 1, end - 1), names)));
       i = end;
     }
-    if (path.every(Number.isInteger)) (cells[m[1]] ??= []).push(path);
+    if (walkers.has(m[1])) jump(m[1], path[0]);
+    else if (path.every(Number.isInteger)) (cells[m[1]] ??= []).push(path);
   }
-  const depth = step.frames.length - 1;
-  const owned = Object.entries(cells).map(([name, paths]) => {
+  const owned = Object.entries(cells).map(([name, paths]): [string, number[][]] => {
     const of = step.frames.at(-1)!.vars.find((v) => v.name === name)?.of;
     return [of ? `${of.depth}:${of.name}` : `${depth}:${name}`, paths];
   });
-  return owned.length ? Object.fromEntries(owned) : undefined;
+  const result: Record<string, number[][]> = Object.fromEntries(owned);
+  for (const [key, path] of jumped) (result[key] ??= []).push(path);
+  return Object.keys(result).length ? result : undefined;
 }
 
 /** 방금 실행한 코드가 `*p`로 따라간 포인터들. `int* p`와 곱셈의 별표는 세지 않는다. */

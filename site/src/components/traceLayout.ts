@@ -26,16 +26,20 @@ interface Look {
   dense: boolean;
   /** 배열이 길어 이름 아래로 내려간다 */
   longArrays: boolean;
+  /** 배열의 한 칸을 함께 가리키는 포인터가 가장 많을 때의 수. 칸 아래에 이름을 적는 줄 수다 */
+  tips: number;
+  /** 배열이 이름 아래로 내려간다 */
+  wide: boolean;
   /** 터미널의 줄 수. 0이면 터미널이 없다 */
   outLines: number;
 }
 
 /** 변수 한 줄의 높이 */
-function varHeight({ value, of, at }: Variable, { article, dense, longArrays }: Look): number {
+function varHeight({ value, of, at }: Variable, { article, dense, longArrays, tips, wide }: Look): number {
   const one = article ? 2.45 : dense ? (at ? 2.1 : 1.85) : 2.2;
   if (of || !Array.isArray(value)) return one;
   if (!isRow(value)) return value.length * 2 + 1.4;
-  return one + 1.1 + (longArrays ? 1.1 : 0);
+  return one + 1.1 + (longArrays || wide ? 1.1 : 0) + (wide ? 0.4 : 0) + tips * 0.95;
 }
 
 /** 이 단계에서 변수들이 차지하는 높이 */
@@ -82,4 +86,20 @@ export function mainStart(trace: Trace): number {
   const lines = trace.code.trimEnd().split('\n');
   const at = lines.findIndex((text) => /^int main\(/.test(text));
   return at > 0 && lines.slice(0, at).some((text) => text.startsWith('}')) ? at + 1 : 0;
+}
+
+/** 배열의 한 칸을 함께 가리키는 포인터가 가장 많을 때의 수 */
+export function mostTips(steps: Step[]): number {
+  return Math.max(
+    0,
+    ...steps.map((step) => {
+      const count = new Map<string, number>();
+      for (const { to } of step.frames.flatMap((frame) => frame.vars)) {
+        if (to?.index === undefined) continue;
+        const key = `${to.depth}:${to.name}:${to.index}`;
+        count.set(key, (count.get(key) ?? 0) + 1);
+      }
+      return Math.max(0, ...count.values());
+    }),
+  );
 }

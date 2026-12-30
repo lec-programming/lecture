@@ -1,5 +1,5 @@
 {
- "file": "src/topic-02-io-expressions/11_increment/increment.c",
+ "file": "src/topic-02-io-expressions/12_increment/increment.c",
  "code": "#include <stdio.h>\n\nint main(void) {\n    int count = 0;\n    count++;  // 1 늘린다. count = count + 1과 같다\n    count++;\n    count--;  // 1 줄인다\n    printf(\"count: %d\\n\", count);\n\n    int a = 5;\n    int b = a++;  // a의 값을 먼저 쓰고, 그다음 늘린다\n    printf(\"a: %d, b: %d\\n\", a, b);\n\n    int c = 5;\n    int d = ++c;  // 먼저 늘리고, 그 값을 쓴다\n    printf(\"c: %d, d: %d\\n\", c, d);\n    return 0;\n}\n",
  "steps": [
   {

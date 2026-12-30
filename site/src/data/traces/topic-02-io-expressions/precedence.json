@@ -1,5 +1,5 @@
 {
- "file": "src/topic-02-io-expressions/12_precedence/precedence.c",
+ "file": "src/topic-02-io-expressions/14_precedence/precedence.c",
  "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%d\\n\", 2 + 3 * 4);    // 곱셈 먼저\n    printf(\"%d\\n\", (2 + 3) * 4);  // 괄호 먼저\n    printf(\"%d\\n\", 20 - 5 - 3);   // 순위가 같으면 왼쪽부터\n\n    int korean = 80;\n    int math = 90;\n    printf(\"틀린 평균: %d\\n\", korean + math / 2);\n    printf(\"맞는 평균: %d\\n\", (korean + math) / 2);\n    return 0;\n}\n",
  "steps": [
   {

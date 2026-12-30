@@ -14,12 +14,15 @@ import EvalSteps from '@components/EvalSteps.astro';
 import LeftoverEnter from '@components/LeftoverEnter.astro';
 import PrintfFill from '@components/PrintfFill.astro';
 import arithmeticTrace from '@aas-data/traces/topic-02-io-expressions/arithmetic.json';
+import averageTrace from '@aas-data/traces/topic-02-io-expressions/average.json';
 import compoundTrace from '@aas-data/traces/topic-02-io-expressions/compound.json';
+import digitsTrace from '@aas-data/traces/topic-02-io-expressions/digits.json';
 import divisionTrace from '@aas-data/traces/topic-02-io-expressions/division.json';
 import escapesTrace from '@aas-data/traces/topic-02-io-expressions/escapes.json';
 import formatTrace from '@aas-data/traces/topic-02-io-expressions/format.json';
 import incrementTrace from '@aas-data/traces/topic-02-io-expressions/increment.json';
 import minutesTrace from '@aas-data/traces/topic-02-io-expressions/minutes.json';
+import percentTrace from '@aas-data/traces/topic-02-io-expressions/percent.json';
 import precedenceTrace from '@aas-data/traces/topic-02-io-expressions/precedence.json';
 import printValuesTrace from '@aas-data/traces/topic-02-io-expressions/printValues.json';
 import readAgeTrace from '@aas-data/traces/topic-02-io-expressions/readAge.json';
@@ -27,6 +30,8 @@ import readAgeTextTrace from '@aas-data/traces/topic-02-io-expressions/readAgeTe
 import readCharTrace from '@aas-data/traces/topic-02-io-expressions/readChar.json';
 import readCharFixedTrace from '@aas-data/traces/topic-02-io-expressions/readCharFixed.json';
 import readTypesTrace from '@aas-data/traces/topic-02-io-expressions/readTypes.json';
+import swapTrace from '@aas-data/traces/topic-02-io-expressions/swap.json';
+import swapWrongTrace from '@aas-data/traces/topic-02-io-expressions/swapWrong.json';
 import temperatureTrace from '@aas-data/traces/topic-02-io-expressions/temperature.json';
 
 {/* 작성 규칙은 docs/writing-rules.md의 "슬라이드 규칙"을 따른다. 코드와 출력은
@@ -295,6 +300,40 @@ Segmentation fault
 
 </Slide>
 
+<Slide class="compact">
+
+### 떠올려 보기
+::sub[틀린 곳이 셋 있습니다]
+
+```c
+int age = 0;
+double height = 0.0;
+char blood = '?';
+
+scanf("%d", age);
+scanf("%f", &height);
+scanf("%c", &blood);
+```
+
+</Slide>
+
+<Slide class="compact">
+
+### 이렇게 고칩니다
+
+| 틀린 곳 | 고친 것 | 까닭 |
+| --- | --- | --- |
+| `age` | `&age` | 넣을 **자리**를 알려 줘야 합니다 |
+| `"%f"` | `"%lf"` | `double`은 `%lf`로 입력받습니다 |
+| `"%c"` | `" %c"` | 앞에서 남은 엔터를 건너뛰어야 합니다 |
+
+<br/>
+
+앞의 둘은 **컴파일러가 경고**해 줍니다.  
+마지막 하나는 경고 없이 엔터를 읽습니다.
+
+</Slide>
+
 <Slide class="center">
 
 ## 3. 계산
@@ -381,6 +420,27 @@ printf("%d\n", age + 3);
 
 <Slide class="compact">
 
+### 한 자리씩 꺼내기
+::sub[527에서 5, 2, 7을 따로 꺼냅니다]
+
+<CodeTrace trace={digitsTrace} slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 버리고, 끝자리를 꺼냅니다
+
+<EvalSteps slide cards={[
+  { title: '백의 자리', tone: 'model', name: '100으로 나눈 몫', note: '아래 두 자리가 버려집니다', steps: ['[527 / 100]', '5'] },
+  { title: '십의 자리', tone: 'tool', name: '몫의 끝자리', note: '일의 자리를 먼저 버립니다', steps: ['[527 / 10] % 10', '[52 % 10]', '2'] },
+  { title: '일의 자리', tone: 'eval', name: '10으로 나눈 나머지', note: '끝자리만 남습니다', steps: ['[527 % 10]', '7'] },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
 ### 계산해서 다시 넣기
 ::sub[point += 5는 point = point + 5를 줄여 쓴 것입니다]
 
@@ -413,6 +473,36 @@ printf("%d\n", age + 3);
 a++;
 b = a;
 ```
+
+</Slide>
+
+<Slide class="compact">
+
+### 두 변수의 값 바꾸기
+::sub[a는 7, b는 3이 될까요?]
+
+<CodeTrace trace={swapWrongTrace} slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 잠시 둘 자리가 필요합니다
+::sub[컵 두 개의 물을 바꾸려면 빈 컵이 하나 더 있어야 합니다]
+
+<CodeTrace trace={swapTrace} slide />
+
+</Slide>
+
+<Slide>
+
+### 직접 해 보기 ③
+
+1. [`digits.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/10_digits/digits.c)가 세 자리 수를 입력받아 각 자리의 합을 출력하게 고칩니다.  
+   527이면 14입니다.
+2. [`minutes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/09_minutes/minutes.c)를 고쳐, 초를 입력받아 시간, 분, 초로 바꿉니다.  
+   7384초는 2시간 3분 4초입니다.
+3. `a`, `b`, `c`가 1, 2, 3일 때 한 칸씩 옮겨 2, 3, 1로 만듭니다.
 
 </Slide>
 
@@ -462,6 +552,15 @@ printf("%d\n", korean + math / 2);
 
 <Slide class="compact">
 
+### 평균을 소수점까지
+::sub[80점과 85점의 평균은 82.5점입니다]
+
+<CodeTrace trace={averageTrace} slide />
+
+</Slide>
+
+<Slide class="compact">
+
 ### 순서표
 
 | 순서 | 연산자 |
@@ -502,6 +601,26 @@ printf("%d\n", korean + math / 2);
 
 <Slide class="compact">
 
+### 틀린 곳 찾기
+::sub[40문제 중 34개를 맞혔는데 정답률이 0%입니다]
+
+<CodeTrace trace={percentTrace} slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 곱셈을 먼저 합니다
+
+<EvalSteps slide cards={[
+  { title: '나눗셈부터', tone: 'guard', name: '34 / 40이 0', note: '0에는 무엇을 곱해도 0입니다', steps: ['[34 / 40] * 100', '[0 * 100]', '0'] },
+  { title: '곱셈부터', tone: 'eval', name: '먼저 키우고 나눔', note: '버려지는 것이 줄어듭니다', steps: ['[34 * 100] / 40', '[3400 / 40]', '85'] },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
 ### 자주 하는 실수
 
 | 실수 | 이렇게 됩니다 |
@@ -518,13 +637,14 @@ printf("%d\n", korean + math / 2);
 
 <Slide>
 
-### 직접 해 보기 ③
+### 직접 해 보기 ④
 
-1. [`minutes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/09_minutes/minutes.c)를 고쳐, 초를 입력받아 시간, 분, 초로 바꿉니다.  
-   7384초는 2시간 3분 4초입니다.
-2. 세 과목 점수를 입력받아 평균을 출력합니다.
+1. 세 과목 점수를 입력받아 평균을 출력합니다.
    - 소수점 아래 한 자리까지
    - 80, 90, 95점이면 88.3
+2. [`percent.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/17_percent/percent.c)가 두 수를 입력받고, 정답률을 소수점 아래 한 자리까지 출력하게 고칩니다.
+   - 40문제 중 34개면 85.0%
+   - 3문제 중 2개면 66.7%
 
 </Slide>
 

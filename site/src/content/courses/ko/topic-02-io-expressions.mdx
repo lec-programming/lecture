@@ -14,12 +14,15 @@ import EvalSteps from '@components/EvalSteps.astro';
 import LeftoverEnter from '@components/LeftoverEnter.astro';
 import PrintfFill from '@components/PrintfFill.astro';
 import arithmeticTrace from '@aas-data/traces/topic-02-io-expressions/arithmetic.json';
+import averageTrace from '@aas-data/traces/topic-02-io-expressions/average.json';
 import compoundTrace from '@aas-data/traces/topic-02-io-expressions/compound.json';
+import digitsTrace from '@aas-data/traces/topic-02-io-expressions/digits.json';
 import divisionTrace from '@aas-data/traces/topic-02-io-expressions/division.json';
 import escapesTrace from '@aas-data/traces/topic-02-io-expressions/escapes.json';
 import formatTrace from '@aas-data/traces/topic-02-io-expressions/format.json';
 import incrementTrace from '@aas-data/traces/topic-02-io-expressions/increment.json';
 import minutesTrace from '@aas-data/traces/topic-02-io-expressions/minutes.json';
+import percentTrace from '@aas-data/traces/topic-02-io-expressions/percent.json';
 import precedenceTrace from '@aas-data/traces/topic-02-io-expressions/precedence.json';
 import printValuesTrace from '@aas-data/traces/topic-02-io-expressions/printValues.json';
 import readAgeTrace from '@aas-data/traces/topic-02-io-expressions/readAge.json';
@@ -27,6 +30,8 @@ import readAgeTextTrace from '@aas-data/traces/topic-02-io-expressions/readAgeTe
 import readCharTrace from '@aas-data/traces/topic-02-io-expressions/readChar.json';
 import readCharFixedTrace from '@aas-data/traces/topic-02-io-expressions/readCharFixed.json';
 import readTypesTrace from '@aas-data/traces/topic-02-io-expressions/readTypes.json';
+import swapTrace from '@aas-data/traces/topic-02-io-expressions/swap.json';
+import swapWrongTrace from '@aas-data/traces/topic-02-io-expressions/swapWrong.json';
 import temperatureTrace from '@aas-data/traces/topic-02-io-expressions/temperature.json';
 
 > 키보드로 값을 **입력**받아 **계산**하고, 결과를 보기 좋게 **출력**합니다. 이 주제가
@@ -181,6 +186,33 @@ Segmentation fault
 남습니다. 초기화하지 않았다면 무엇이 나올지 알 수 없습니다. 입력이 제대로 들어왔는지
 확인하는 방법은 뒤에서 배웁니다.
 
+### 확인해 보기 \{#check-input}
+
+아래 코드에는 틀린 곳이 셋 있습니다. 답을 펴기 전에 먼저 찾아보세요.
+
+```c
+int age = 0;
+double height = 0.0;
+char blood = '?';
+
+scanf("%d", age);
+scanf("%f", &height);
+scanf("%c", &blood);
+```
+
+<details>
+<summary>답 보기</summary>
+
+| 틀린 곳 | 고친 것 | 까닭 |
+| --- | --- | --- |
+| `age` | `&age` | 넣을 **자리**를 알려 줘야 합니다 |
+| `"%f"` | `"%lf"` | `double`은 `%lf`로 입력받습니다 |
+| `"%c"` | `" %c"` | 앞에서 남은 엔터를 건너뛰어야 합니다 |
+
+앞의 둘은 컴파일러가 경고해 줍니다. 마지막 하나는 경고 없이 엔터를 읽습니다.
+
+</details>
+
 ## 표현식 \{#expressions}
 
 계산하면 값 하나가 되는 것을 [[expression|표현식]]이라고 합니다. `age`가 20일 때 다음은
@@ -241,6 +273,22 @@ Segmentation fault
 hello.c:5:22: error: invalid operands to binary % (have ‘double’ and ‘int’)
 ```
 
+### 한 자리씩 꺼내기 \{#digits}
+
+`/ 10`은 끝자리를 버리고, `% 10`은 끝자리만 남깁니다. 둘을 함께 쓰면 어느 자리든 꺼낼 수
+있습니다.
+
+<CodeTrace trace={digitsTrace} />
+
+`/`와 `%`는 순위가 같아서 왼쪽부터 계산합니다. 십의 자리는 `527 / 10`으로 52를 먼저
+만든 다음, 그 끝자리를 꺼낸 것입니다.
+
+<EvalSteps cards={[
+  { title: '백의 자리', tone: 'model', name: '100으로 나눈 몫', note: '아래 두 자리가 버려집니다', steps: ['[527 / 100]', '5'] },
+  { title: '십의 자리', tone: 'tool', name: '몫의 끝자리', note: '일의 자리를 먼저 버립니다', steps: ['[527 / 10] % 10', '[52 % 10]', '2'] },
+  { title: '일의 자리', tone: 'eval', name: '10으로 나눈 나머지', note: '끝자리만 남습니다', steps: ['[527 % 10]', '7'] },
+]} />
+
 ### 계산해서 다시 넣기 \{#compound}
 
 `point = point + 5`처럼 자기 자신에게 계산한 값을 넣는 일이 많아서 줄여 쓰는 방법이
@@ -266,6 +314,21 @@ hello.c:5:22: error: invalid operands to binary % (have ‘double’ and ‘int�
 읽을 줄은 알아야 하지만, 쓸 때는 **`a++;`를 따로 한 줄로** 두는 편이 낫습니다. 한 줄로 두면
 `a++`와 `++a`는 같습니다.
 
+### 두 변수의 값 바꾸기 \{#swap}
+
+`a`와 `b`의 값을 서로 바꾸려고 합니다. `a = b;`와 `b = a;`면 될까요?
+
+<CodeTrace trace={swapWrongTrace} />
+
+둘 다 7이 됩니다. `a = b;`에서 `a`에 있던 3이 사라졌기 때문입니다. 그다음 줄은 이미 7이 된
+`a`를 `b`에 넣습니다.
+
+컵 두 개에 든 물을 서로 바꾸려면 빈 컵이 하나 더 필요합니다. 변수도 같습니다.
+
+<CodeTrace trace={swapTrace} />
+
+`temp`는 임시(temporary)를 줄인 이름입니다. 값을 잠시 둘 때 자주 씁니다.
+
 ## 계산 순서 \{#precedence}
 
 수학과 같습니다. 곱셈과 나눗셈이 덧셈과 뺄셈보다 먼저이고, 괄호 안이 가장 먼저입니다.
@@ -281,6 +344,17 @@ hello.c:5:22: error: invalid operands to binary % (have ‘double’ and ‘int�
 
 80점과 90점의 평균을 `korean + math / 2`로 구하면 125점이 나옵니다. 나눗셈이 먼저라
 수학 점수만 반으로 나눴기 때문입니다. `(korean + math) / 2`로 써야 85점이 됩니다.
+
+### 평균을 소수점까지 \{#average}
+
+괄호를 써도 정수끼리 나누면 소수점 아래를 잃습니다. 80점과 85점의 평균은 82.5점입니다.
+
+<CodeTrace trace={averageTrace} />
+
+`cut`은 `double`이지만, 넣기 전에 이미 82가 되었습니다. **`2` 대신 `2.0`으로 나누면** 실수로
+계산합니다.
+
+### 순서표 \{#order}
 
 | 순서 | 연산자 |
 | --- | --- |
@@ -309,6 +383,23 @@ hello.c:5:22: error: invalid operands to binary % (have ‘double’ and ‘int�
 **실수로 계산하고 싶으면 숫자도 실수로 쓰세요.** 오류도 경고도 나오지 않아서 찾기 어려운
 실수입니다.
 
+## 틀린 곳 찾기: 정답률이 0%? \{#percent}
+
+40문제 중 34개를 맞혔는데 정답률이 0%로 나옵니다. 경고도 없습니다. 실행해 보고 까닭을
+찾아보세요.
+
+<CodeTrace trace={percentTrace} />
+
+`34 / 40`이 정수끼리의 나눗셈이라 0이 되고, 거기에 100을 곱해도 0입니다. 곱셈을 먼저 하면
+됩니다.
+
+<EvalSteps cards={[
+  { title: '나눗셈부터', tone: 'guard', name: '34 / 40이 0', note: '0에는 무엇을 곱해도 0입니다', steps: ['[34 / 40] * 100', '[0 * 100]', '0'] },
+  { title: '곱셈부터', tone: 'eval', name: '먼저 키우고 나눔', note: '버려지는 것이 줄어듭니다', steps: ['[34 * 100] / 40', '[3400 / 40]', '85'] },
+]} />
+
+소수점 아래까지 보고 싶으면 `correct * 100.0 / total`처럼 실수로 계산합니다.
+
 ## 자주 하는 실수 \{#mistakes}
 
 | 실수 | 이렇게 됩니다 |
@@ -331,10 +422,15 @@ hello.c:5:22: error: invalid operands to binary % (have ‘double’ and ‘int�
 2. [`readAge.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/04_scanf/readAge.c)가 몇 년 뒤인지도 입력받게 하세요.
 3. [`minutes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/09_minutes/minutes.c)를 고쳐, 초를 입력받아 시간, 분, 초로 바꾸세요. 7384초는
    2시간 3분 4초입니다.
-4. 세 과목 점수를 정수로 입력받아 평균을 소수점 아래 한 자리까지 출력하세요. 80, 90,
+4. [`digits.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/10_digits/digits.c)가 세 자리 수를 입력받아 각 자리의 합을 출력하게 고치세요. 527이면 14입니다.
+5. 변수 `a`, `b`, `c`가 1, 2, 3일 때 값을 한 칸씩 옮겨 2, 3, 1로 만드세요. 숫자를 직접
+   넣지 말고 변수끼리 옮깁니다.
+6. 세 과목 점수를 정수로 입력받아 평균을 소수점 아래 한 자리까지 출력하세요. 80, 90,
    95점이면 88.3입니다. 88.0이 나왔다면 무엇이 빠졌을까요?
-5. 원의 반지름을 입력받아 넓이를 구하세요. 원주율은 `3.141592`로 둡니다.
-6. [`temperature.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/13_temperature/temperature.c)를 거꾸로, 화씨를 입력받아 섭씨로 바꾸게 하세요. 77을 넣으면
+7. [`percent.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/17_percent/percent.c)가 전체 문제 수와 맞힌 수를 입력받고, 정답률을 소수점 아래 한 자리까지 출력하게
+   고치세요. 40문제 중 34개면 85.0%, 3문제 중 2개면 66.7%입니다.
+8. 원의 반지름을 입력받아 넓이를 구하세요. 원주율은 `3.141592`로 둡니다.
+9. [`temperature.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-02-io-expressions/16_temperature/temperature.c)를 거꾸로, 화씨를 입력받아 섭씨로 바꾸게 하세요. 77을 넣으면
    25.0이 나와야 합니다.
 
 ## 정리 \{#summary}
@@ -344,6 +440,7 @@ hello.c:5:22: error: invalid operands to binary % (have ‘double’ and ‘int�
 - `double`은 `%f`로 출력하고 `%lf`로 입력받습니다.
 - `%c`로 입력받을 때는 앞에 빈칸을 넣습니다.
 - 정수끼리 나누면 정수가 되고, 소수점 아래는 버려집니다.
+- 두 변수의 값을 바꾸려면 잠시 둘 변수가 하나 더 필요합니다.
 - 계산 순서가 헷갈리면 괄호를 씁니다.
 
 ## 자료 이력 \{#changelog}

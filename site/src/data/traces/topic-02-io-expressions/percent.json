@@ -1,0 +1,121 @@
+{
+ "file": "src/topic-02-io-expressions/17_percent/percent.c",
+ "code": "#include <stdio.h>\n\n// 정답률을 구하는 프로그램. 경고는 없지만 일부러 틀리게 두었다.\nint main(void) {\n    int total = 40;    // 전체 문제 수\n    int correct = 34;  // 맞힌 문제 수\n\n    int percent = correct / total * 100;\n    printf(\"정답률: %d%%\\n\", percent);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "40"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "40"
+      },
+      {
+       "name": "correct",
+       "type": "int",
+       "value": "34"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "40"
+      },
+      {
+       "name": "correct",
+       "type": "int",
+       "value": "34"
+      },
+      {
+       "name": "percent",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "40"
+      },
+      {
+       "name": "correct",
+       "type": "int",
+       "value": "34"
+      },
+      {
+       "name": "percent",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "정답률: 0%\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "40"
+      },
+      {
+       "name": "correct",
+       "type": "int",
+       "value": "34"
+      },
+      {
+       "name": "percent",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "정답률: 0%\n"
+  }
+ ]
+}

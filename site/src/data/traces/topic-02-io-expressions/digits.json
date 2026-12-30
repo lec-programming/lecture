@@ -1,0 +1,224 @@
+{
+ "file": "src/topic-02-io-expressions/10_digits/digits.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int number = 527;\n\n    int hundreds = number / 100;\n    // 52를 먼저 구하고, 그 끝자리를 꺼낸다.\n    int tens = number / 10 % 10;\n    int ones = number % 10;\n\n    printf(\"백의 자리: %d\\n\", hundreds);\n    printf(\"십의 자리: %d\\n\", tens);\n    printf(\"일의 자리: %d\\n\", ones);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "527"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "527"
+      },
+      {
+       "name": "hundreds",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "527"
+      },
+      {
+       "name": "hundreds",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "tens",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "527"
+      },
+      {
+       "name": "hundreds",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "tens",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "ones",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "527"
+      },
+      {
+       "name": "hundreds",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "tens",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "ones",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": "백의 자리: 5\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "527"
+      },
+      {
+       "name": "hundreds",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "tens",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "ones",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": "백의 자리: 5\n십의 자리: 2\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "527"
+      },
+      {
+       "name": "hundreds",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "tens",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "ones",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": "백의 자리: 5\n십의 자리: 2\n일의 자리: 7\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "number",
+       "type": "int",
+       "value": "527"
+      },
+      {
+       "name": "hundreds",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "tens",
+       "type": "int",
+       "value": "2"
+      },
+      {
+       "name": "ones",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": "백의 자리: 5\n십의 자리: 2\n일의 자리: 7\n"
+  }
+ ]
+}

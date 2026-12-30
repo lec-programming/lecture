@@ -20,8 +20,10 @@ import alphabetTrace from '@aas-data/traces/topic-04-types-arrays/alphabet.json'
 import arrayLengthTrace from '@aas-data/traces/topic-04-types-arrays/arrayLength.json';
 import averageTempTrace from '@aas-data/traces/topic-04-types-arrays/averageTemp.json';
 import castAverageTrace from '@aas-data/traces/topic-04-types-arrays/castAverage.json';
+import centsTrace from '@aas-data/traces/topic-04-types-arrays/cents.json';
 import charCodeTrace from '@aas-data/traces/topic-04-types-arrays/charCode.json';
 import closeTrace from '@aas-data/traces/topic-04-types-arrays/close.json';
+import compareSumsTrace from '@aas-data/traces/topic-04-types-arrays/compareSums.json';
 import constantSizeTrace from '@aas-data/traces/topic-04-types-arrays/constantSize.json';
 import copyArrayTrace from '@aas-data/traces/topic-04-types-arrays/copyArray.json';
 import diceTrace from '@aas-data/traces/topic-04-types-arrays/dice.json';
@@ -48,6 +50,7 @@ import searchTrace from '@aas-data/traces/topic-04-types-arrays/search.json';
 import searchMissingTrace from '@aas-data/traces/topic-04-types-arrays/searchMissing.json';
 import seatsTrace from '@aas-data/traces/topic-04-types-arrays/seats.json';
 import sizesTrace from '@aas-data/traces/topic-04-types-arrays/sizes.json';
+import tenTimesTrace from '@aas-data/traces/topic-04-types-arrays/tenTimes.json';
 import tenthTrace from '@aas-data/traces/topic-04-types-arrays/tenth.json';
 import upperTrace from '@aas-data/traces/topic-04-types-arrays/upper.json';
 import upperOtherTrace from '@aas-data/traces/topic-04-types-arrays/upperOther.json';
@@ -257,6 +260,32 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2
 
 <Slide class="compact">
 
+### 1은 몇 번 나올까요
+::sub[같으면 1, 다르면 0입니다]
+
+<CodeTrace trace={compareSumsTrace} slide>
+
+맞는 것도 있고 틀리는 것도 있습니다.  
+눈으로 봐서는 **알 수 없습니다.**
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 0.1을 열 번 더하면 1.0일까요
+
+<CodeTrace trace={tenTimesTrace} slide table={{ line: 6, at: [], after: ['sum'] }}>
+
+1처럼 보이지만 **1보다 조금 작습니다.**
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
 ### 끝나지 않는 소수
 
 | | 십진수로 적으면 | 이진수로 적으면 |
@@ -269,6 +298,60 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2
 
 컴퓨터는 이진수로 적습니다.  
 칸이 모자라면 **가장 가까운 수**를 대신 담습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 소수점이 떠다닙니다
+::sub[부동소수점(floating point)이라고 합니다]
+
+<EvalSteps slide cards={[
+  { title: '큰 수', tone: 'model', name: '왼쪽으로 세 칸', note: '소수점을 옮겼습니다', steps: ['1234.5', '1.2345 × 10³'] },
+  { title: '작은 수', tone: 'tool', name: '오른쪽으로 세 칸', note: '소수점을 옮겼습니다', steps: ['0.0012345', '1.2345 × 10⁻³'] },
+]} />
+
+<br/>
+
+- 앞의 **숫자들**과 **소수점의 자리**를 따로 적습니다.
+- 그래서 아주 큰 수도 아주 작은 수도 같은 크기의 칸에 담습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### double의 64비트
+::sub[컴퓨터는 10 대신 2를 씁니다]
+
+<Flow slide height="6.4em">
+  <FlowCard tone="tool" title="부호" name="1비트" note="양수인지 음수인지" center><span>+</span></FlowCard>
+  <FlowCard tone="trace" title="소수점의 자리" name="11비트" note="2의 몇 제곱인지" center><span>2⁻⁴</span></FlowCard>
+  <FlowCard tone="eval" title="숫자들" name="52비트" note="여기에 다 못 적으면 잘립니다" center><span>1.1001100110011…</span></FlowCard>
+</Flow>
+
+<br/>
+
+- 그림은 0.1을 담은 모습입니다.
+- 숫자들의 칸이 정해져 있어 **15자리쯤**까지만 맞습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 0.1이라고 썼지만
+::sub[컴퓨터에 담긴 값입니다]
+
+| 적은 값 | 담긴 값 |
+| --- | --- |
+| `0.1` | 0.1000000000000000**0555**… |
+| `0.9` | 0.9000000000000000**2220**… |
+| `0.5` | 0.5 |
+
+<br/>
+
+- 이런 작은 차이를 **오차**라고 합니다.
+- 계산하다 오차가 사라지면 맞고, 남으면 틀립니다.
+- `0.9 + 0.1`은 사라졌고, `1.0 - 0.9`는 남았습니다.
 
 </Slide>
 
@@ -302,6 +385,28 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2
 
 <Slide class="compact">
 
+### 이 루프는 끝나지 않습니다
+::sub[x가 1.0이 되면 멈추려고 했습니다]
+
+```c
+for (double x = 0; x != 1.0; x += 0.1) {
+    printf("%f\n", x);
+}
+```
+
+- `x`는 1.0을 아주 조금 비켜 지나갑니다.
+- 횟수는 **정수로** 셉니다.
+
+```c
+for (int i = 0; i < 10; i++) {
+    printf("%f\n", i / 10.0);
+}
+```
+
+</Slide>
+
+<Slide class="compact">
+
 ### 실수를 쓸 때
 
 - `==`로 비교하지 않습니다.
@@ -320,8 +425,8 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2
    - 이름은 `LLONG_MAX`, 지정자는 `%lld`
 2. [`overflow.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-04-types-arrays/03_overflow/overflow.c)에서 `views`를 2000000000으로 바꾸고 2를 곱합니다.  
    40억이 나올까요?
-3. [`tenth.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-04-types-arrays/04_tenth/tenth.c)에서 0.5와 0.25를 더해 0.75와 비교합니다.  
-   이번에는 무엇이 나올까요?
+3. [`tenTimes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-04-types-arrays/04_tenth/tenTimes.c)에서 0.1을 열 번 대신 0.125를 여덟 번 더합니다.  
+   이번에는 1.0과 같을까요?
 
 </Slide>
 
@@ -553,6 +658,20 @@ error: initialization of ‘char’ from ‘char *’ makes integer from pointer
 
 <Slide class="compact">
 
+### 1.15달러는 몇 센트일까요
+::sub[100을 곱하고 정수로 바꿉니다]
+
+<CodeTrace trace={centsTrace} slide>
+
+`1.15 * 100`은 114.99999999999999입니다.  
+버리면 114, **반올림하면** 115가 됩니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
 ### 무엇이 나올까요
 ::sub[여섯 개를 먼저 적어 봅니다]
 
@@ -591,6 +710,7 @@ printf("%d\n", (int) 3.99);
 | `int`에 21억보다 큰 수를 담음 | 엉뚱한 값이 됩니다. 경고가 없습니다 |
 | `long long`을 `%d`로 출력 | 엉뚱한 값이 나옵니다. 경고가 나옵니다 |
 | 실수를 `==`로 비교 | 같아 보여도 다르다고 합니다 |
+| `(int) (1.15 * 100)` | 115가 아니라 114입니다 |
 | `(double) (sum / count)` | 이미 버린 뒤라 소용없습니다 |
 | `'7'`을 7로 여김 | 55로 계산합니다 |
 
@@ -1162,7 +1282,7 @@ error: assignment to expression with array type
 ## 정리
 
 - `int`는 약 21억까지이고, 더 크면 `long long`을 씁니다.
-- 실수는 가까운 값이라 `==`로 비교하지 않습니다.
+- 실수에는 오차가 있어서 `==`로 비교하지 않습니다.
 - 글자는 번호로 저장되고, 번호로 계산할 수 있습니다.
 - 나누기 **전에** `(double)`을 붙입니다.
 - 배열의 번호는 **0부터 개수보다 1 작은 수까지**입니다.

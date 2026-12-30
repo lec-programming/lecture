@@ -18,8 +18,10 @@ import alphabetTrace from '@aas-data/traces/topic-04-types-arrays/alphabet.json'
 import arrayLengthTrace from '@aas-data/traces/topic-04-types-arrays/arrayLength.json';
 import averageTempTrace from '@aas-data/traces/topic-04-types-arrays/averageTemp.json';
 import castAverageTrace from '@aas-data/traces/topic-04-types-arrays/castAverage.json';
+import centsTrace from '@aas-data/traces/topic-04-types-arrays/cents.json';
 import charCodeTrace from '@aas-data/traces/topic-04-types-arrays/charCode.json';
 import closeTrace from '@aas-data/traces/topic-04-types-arrays/close.json';
+import compareSumsTrace from '@aas-data/traces/topic-04-types-arrays/compareSums.json';
 import constantSizeTrace from '@aas-data/traces/topic-04-types-arrays/constantSize.json';
 import copyArrayTrace from '@aas-data/traces/topic-04-types-arrays/copyArray.json';
 import diceTrace from '@aas-data/traces/topic-04-types-arrays/dice.json';
@@ -46,6 +48,7 @@ import searchTrace from '@aas-data/traces/topic-04-types-arrays/search.json';
 import searchMissingTrace from '@aas-data/traces/topic-04-types-arrays/searchMissing.json';
 import seatsTrace from '@aas-data/traces/topic-04-types-arrays/seats.json';
 import sizesTrace from '@aas-data/traces/topic-04-types-arrays/sizes.json';
+import tenTimesTrace from '@aas-data/traces/topic-04-types-arrays/tenTimes.json';
 import tenthTrace from '@aas-data/traces/topic-04-types-arrays/tenth.json';
 import upperTrace from '@aas-data/traces/topic-04-types-arrays/upper.json';
 import voteTrace from '@aas-data/traces/topic-04-types-arrays/vote.json';
@@ -102,9 +105,41 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has 
 
 <CodeTrace trace={tenthTrace} />
 
+그렇다고 늘 틀리는 것도 아닙니다. 네 줄 가운데 1은 몇 번 나올까요?
+
+<CodeTrace trace={compareSumsTrace} />
+
+0.1을 열 번 더하면 1.0이 될 것 같지만 그렇지 않습니다.
+
+<CodeTrace trace={tenTimesTrace} table={{ line: 6, at: ['i'], after: ['sum'] }} />
+
+표에는 여섯 자리쯤만 보여서 마지막 `sum`이 1로 적힙니다. 17자리까지 출력하면 1보다 조금 작습니다.
+
+### 부동소수점 \{#floating-point}
+
 1을 3으로 나눈 값을 십진수로 적으면 0.333…으로 끝나지 않습니다. 이진수로 적으면 0.1이 그렇습니다.
-컴퓨터는 이진수로 적으므로 칸이 모자라면 **가장 가까운 수**를 대신 담습니다. 그래서 더한 결과가
-0.3과 아주 조금 다릅니다.
+컴퓨터는 이진수로 적으므로 칸이 모자라면 **가장 가까운 수**를 대신 담습니다.
+
+컴퓨터는 실수를 **숫자들**과 **소수점의 자리**로 나누어 적습니다. 1234.5를 1.2345 × 10³으로, 0.0012345를
+1.2345 × 10⁻³으로 적는 것과 같습니다. 소수점이 고정되지 않고 옮겨 다닌다고 해서 [[floating-point|부동소수점]]이라고
+합니다. 다만 10이 아니라 2를 씁니다. `double`은 64비트를 이렇게 나눕니다.
+
+<Flow height="6.4em">
+  <FlowCard tone="tool" title="부호" name="1비트" note="양수인지 음수인지" center><span>+</span></FlowCard>
+  <FlowCard tone="trace" title="소수점의 자리" name="11비트" note="2의 몇 제곱인지" center><span>2⁻⁴</span></FlowCard>
+  <FlowCard tone="eval" title="숫자들" name="52비트" note="다 못 적으면 잘립니다" center><span>1.1001100110011…</span></FlowCard>
+</Flow>
+
+그림은 0.1을 담은 모습입니다. 숫자들이 52비트에서 잘려, 담긴 값은 적은 값과 조금 다릅니다.
+
+| 적은 값 | 담긴 값 |
+| --- | --- |
+| `0.1` | 0.10000000000000000555… |
+| `0.9` | 0.90000000000000002220… |
+| `0.5` | 0.5 |
+
+이 작은 차이를 오차라고 합니다. 계산하다 오차가 사라지면 맞고, 남으면 틀립니다. `0.9 + 0.1`에서는
+사라졌고 `1.0 - 0.9`에서는 남았습니다. 0.5와 0.25는 이진수로 딱 떨어져 오차가 없습니다.
 
 `float`은 4바이트라 6자리쯤, `double`은 8바이트라 15자리쯤 맞습니다. 소수점 아래가 아니라 앞에서부터
 센 자릿수입니다. 실수에는 `double`을 씁니다.
@@ -116,6 +151,9 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has 
 `==`로 묻지 않고, 차이가 아주 작은지 봅니다. `math.h`의 `fabs`는 부호를 뗀 크기를 줍니다.
 
 <CodeTrace trace={closeTrace} />
+
+루프를 실수로 멈추려 해도 같은 일이 생깁니다. `x != 1.0`을 조건으로 0.1씩 더하면 1.0을 아주 조금 비켜
+지나가 끝나지 않습니다. 횟수는 정수로 셉니다.
 
 돈처럼 조금도 틀리면 안 되는 것은 실수로 세지 않습니다. 원 단위의 정수로 셉니다.
 
@@ -198,6 +236,12 @@ error: initialization of ‘char’ from ‘char *’ makes integer from pointer
 `(int)`는 소수점 아래를 버립니다. 반올림하려면 0.5를 더하고 버립니다. 음수에는 맞지 않는 방법입니다.
 
 <CodeTrace trace={roundOffTrace} />
+
+실수에는 오차가 있어서, 버리면 1만큼 틀리기도 합니다. 1.15달러를 센트로 바꿔 보세요.
+
+<CodeTrace trace={centsTrace} />
+
+`1.15 * 100`은 115가 아니라 114.99999999999999입니다. 반올림하면 맞습니다.
 
 출력만 할 때는 `%.0f`로도 됩니다. 다만 172.5처럼 딱 가운데인 수는 짝수 쪽으로 맞춰 172가 나옵니다.
 
@@ -371,6 +415,7 @@ error: assignment to expression with array type
 | `int`에 21억보다 큰 수를 담음 | 엉뚱한 값이 됩니다. 경고가 없습니다 |
 | `long long`을 `%d`로 출력 | 엉뚱한 값이 나옵니다. 경고가 나옵니다 |
 | 실수를 `==`로 비교 | 같아 보여도 다르다고 합니다 |
+| `(int) (1.15 * 100)` | 115가 아니라 114입니다. 경고가 없습니다 |
 | `(double) (sum / count)` | 이미 버린 뒤라 소용없습니다 |
 | `'7'`을 7로 여김 | 55로 계산합니다 |
 | `i <= 5`로 다섯 칸을 돎 | 없는 칸을 봅니다. 경고가 없습니다 |
@@ -388,7 +433,7 @@ error: assignment to expression with array type
 - 타입
 
 1. [`intRange.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-04-types-arrays/02_int_range/intRange.c)에 `long long`의 가장 큰 수(`LLONG_MAX`)를 출력하는 줄을 넣으세요.
-2. [`tenth.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-04-types-arrays/04_tenth/tenth.c)에서 0.5와 0.25를 더해 0.75와 비교하세요. 이번에는 왜 1이 나올까요?
+2. [`tenTimes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-04-types-arrays/04_tenth/tenTimes.c)에서 0.1을 열 번 대신 0.125를 여덟 번 더하세요. 이번에는 왜 1.0과 같을까요?
 3. [`alphabet.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-04-types-arrays/08_alphabet/alphabet.c)가 E부터 A까지 거꾸로 출력하게 고치세요.
 4. [`upper.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-04-types-arrays/10_upper/upper.c)를 고쳐 대문자를 치면 소문자로 바꾸세요.
 5. [`castAverage.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-04-types-arrays/12_cast/castAverage.c)에서 `sum`을 11로 바꾸면 세 결과가 어떻게 될지 짐작한 뒤 실행하세요.
@@ -411,7 +456,7 @@ error: assignment to expression with array type
 ## 정리 \{#summary}
 
 - `int`는 약 21억까지입니다. 더 크면 `long long`을 씁니다.
-- 실수는 가장 가까운 값이라 `==`로 비교하지 않습니다.
+- 실수에는 오차가 있어서 `==`로 비교하지 않습니다.
 - 글자는 번호로 저장되고, 번호로 계산할 수 있습니다.
 - 나누기 전에 `(double)`을 붙입니다.
 - 배열의 번호는 0부터 개수보다 1 작은 수까지입니다. 벗어나도 아무도 알려 주지 않습니다.

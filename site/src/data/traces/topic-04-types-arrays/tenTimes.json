@@ -1,0 +1,525 @@
+{
+ "file": "src/topic-04-types-arrays/04_tenth/tenTimes.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    double sum = 0;\n\n    for (int i = 0; i < 10; i++) {\n        sum += 0.1;\n    }\n    printf(\"%f\\n\", sum);\n    printf(\"%d\\n\", sum == 1.0);\n    printf(\"%.17f\\n\", sum);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.2"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.2"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.3"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.4"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.4"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.5"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.5"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.6"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "6"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.7"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.8"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "7"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.8"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.9"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "0.9"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "9"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "1"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "9"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "i": "10"
+   }
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1.000000\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1.000000\n0\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1.000000\n0\n0.99999999999999989\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "sum",
+       "type": "double",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": "1.000000\n0\n0.99999999999999989\n"
+  }
+ ]
+}

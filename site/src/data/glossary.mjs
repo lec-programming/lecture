@@ -119,6 +119,10 @@ export const glossary = {
     label: { ko: '오버플로', en: 'Overflow' },
     def: { ko: '타입이 담을 수 있는 범위를 넘는 것. `int`가 넘치면 어떤 값이 나올지 정해져 있지 않다.' },
   },
+  'floating-point': {
+    label: { ko: '부동소수점', en: 'Floating point' },
+    def: { ko: '실수를 숫자들과 소수점의 자리로 나누어 적는 방법. 칸이 정해져 있어 가장 가까운 값으로 담는다.' },
+  },
   ascii: {
     label: { ko: '아스키 코드', en: 'ASCII' },
     def: { ko: '글자마다 붙인 번호. `A`는 65, `a`는 97, `0`은 48이다.' },

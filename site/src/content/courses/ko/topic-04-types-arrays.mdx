@@ -10,6 +10,7 @@ slides: ["topic-04-types-arrays"]
 ---
 
 import AsciiTable from '@components/AsciiTable.astro';
+import BulbLab from '@components/BulbLab.astro';
 import Cells from '@components/Cells.astro';
 import CharTape from '@components/CharTape.astro';
 import CodeTrace from '@components/CodeTrace.astro';
@@ -70,6 +71,10 @@ import voteTrace from '@aas-data/traces/topic-04-types-arrays/vote.json';
 `sizeof`는 타입이 몇 바이트인지 알려 줍니다. 출력할 때는 `%zu`를 씁니다.
 
 <CodeTrace trace={sizesTrace} />
+
+비트는 켜고 끄는 전등과 같습니다. 오른쪽부터 1, 2, 4, 8짜리이고, 켜진 것만 더하면 그 수가 됩니다.
+
+<BulbLab />
 
 비트가 하나 늘 때마다 담을 수 있는 가짓수는 두 배가 됩니다. `int`는 32비트라 약 43억 가지이고,
 절반을 음수에 써서 **약 -21억부터 21억까지**입니다. 정확한 값은 `limits.h`에 있습니다.

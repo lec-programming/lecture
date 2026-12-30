@@ -12,6 +12,7 @@ slides: ["topic-05-functions"]
 import breakpointShot from '@assets/debugger/breakpoint.png';
 import stepIntoShot from '@assets/debugger/step-into.png';
 import DebugIcon from '@components/DebugIcon.astro';
+import FuncMachine from '@components/FuncMachine.astro';
 import PaperCopy from '@components/PaperCopy.astro';
 import Shot from '@components/Shot.astro';
 import Cells from '@components/Cells.astro';
@@ -203,6 +204,10 @@ error: void value not ignored as it ought to be
 ```
 
 계산하는 함수는 되도록 값을 돌려주고, 출력은 부른 쪽에 맡깁니다.
+
+함수는 자판기와 같습니다. `return`은 아래로 물건을 내주고, `printf`는 전광판에 글자를 보여 줄 뿐입니다.
+
+<FuncMachine />
 
 값을 돌려주겠다고 하고 `return`을 빠뜨리면 경고가 나옵니다. 이때 돌아오는 값은 정해져 있지 않습니다. 우연히 맞는
 값이 나오기도 하므로 경고를 넘기지 않습니다.

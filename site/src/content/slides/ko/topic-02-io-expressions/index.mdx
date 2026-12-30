@@ -9,11 +9,13 @@ toc_open: false
 ---
 
 import Slide from 'stack-site-builder/components/Slide.astro';
+import AssignLab from '@components/AssignLab.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
 import FormatLab from '@components/FormatLab.astro';
 import LeftoverEnter from '@components/LeftoverEnter.astro';
 import PrintfFill from '@components/PrintfFill.astro';
+import ScanLab from '@components/ScanLab.astro';
 import ShareLab from '@components/ShareLab.astro';
 import arithmeticTrace from '@aas-data/traces/topic-02-io-expressions/arithmetic.json';
 import averageTrace from '@aas-data/traces/topic-02-io-expressions/average.json';
@@ -293,6 +295,15 @@ Segmentation fault
 
 <Slide class="compact">
 
+### 줄을 서는 글자들
+::sub[20⏎를 친 다음 %c로 읽으면 무엇을 가져갈까요?]
+
+<ScanLab slide />
+
+</Slide>
+
+<Slide class="compact">
+
 ### 숫자 자리에 글자를 치면
 ::sub[abc를 치면 age는 얼마가 될까요?]
 
@@ -511,6 +522,15 @@ b = a;
 ::sub[컵 두 개의 물을 바꾸려면 빈 컵이 하나 더 있어야 합니다]
 
 <CodeTrace trace={swapTrace} slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 직접 바꿔 봅시다
+::sub[가장 적게 누르면 몇 줄일까요?]
+
+<AssignLab swap slide />
 
 </Slide>
 

@@ -9,6 +9,7 @@ hours: "3:00"
 slides: ["topic-01-intro"]
 ---
 
+import AssignLab from '@components/AssignLab.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import CompileFlow from '@components/CompileFlow.astro';
 import helloTrace from '@aas-data/traces/topic-01-intro/hello.json';
@@ -214,6 +215,10 @@ warning: ‘score’ is used uninitialized [-Wuninitialized]
 
 1. 오른쪽의 `age + 1`을 계산합니다. 22입니다.
 2. 22를 왼쪽의 `age`에 넣습니다. 원래 있던 21은 사라집니다.
+
+변수의 값을 다른 변수에 넣으면 값이 **복사**됩니다. 오른쪽 변수는 비지 않고 그대로입니다.
+
+<AssignLab />
 
 두 값이 같은지 묻는 기호는 `==`입니다. 주제 03에서 배웁니다.
 

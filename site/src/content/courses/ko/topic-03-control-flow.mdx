@@ -14,6 +14,8 @@ import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
 import LoopCount from '@components/LoopCount.astro';
 import LoopFlow from '@components/LoopFlow.astro';
+import RangeLab from '@components/RangeLab.astro';
+import StarLab from '@components/StarLab.astro';
 import breakNestedTrace from '@aas-data/traces/topic-03-control-flow/breakNested.json';
 import compareTrace from '@aas-data/traces/topic-03-control-flow/compare.json';
 import countTrace from '@aas-data/traces/topic-03-control-flow/count.json';
@@ -90,6 +92,10 @@ import umbrellaNoTrace from '@aas-data/traces/topic-03-control-flow/umbrellaNo.j
 ```console
 warning: comparisons like ‘X<=Y<=Z’ do not have their mathematical meaning [-Wparentheses]
 ```
+
+묶는 법을 바꾸면 통과하는 나이가 달라집니다.
+
+<RangeLab />
 
 ## 선택문: if \{#if}
 
@@ -368,6 +374,10 @@ error: ‘i’ undeclared (first use in this function)
 안쪽 루프의 조건에 바깥쪽 변수를 쓰면 줄마다 횟수가 달라집니다.
 
 <CodeTrace trace={starsTrace} table={{ line: 5, at: ['row', 'i'] }} />
+
+행과 열을 어떻게 견주느냐에 따라 그림이 달라집니다. 조건을 바꾸고, 칸을 눌러 그 칸의 판단을 확인해 보세요.
+
+<StarLab />
 
 **`break`는 자기를 감싼 루프 하나만** 끝냅니다. 바깥쪽 루프는 계속 돕니다.
 

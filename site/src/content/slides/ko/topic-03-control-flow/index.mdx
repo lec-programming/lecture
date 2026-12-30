@@ -15,6 +15,8 @@ import EvalSteps from '@components/EvalSteps.astro';
 import LoopCount from '@components/LoopCount.astro';
 import LoopFlow from '@components/LoopFlow.astro';
 import LoopTable from '@components/LoopTable.astro';
+import RangeLab from '@components/RangeLab.astro';
+import StarLab from '@components/StarLab.astro';
 import breakNestedTrace from '@aas-data/traces/topic-03-control-flow/breakNested.json';
 import compareTrace from '@aas-data/traces/topic-03-control-flow/compare.json';
 import countTrace from '@aas-data/traces/topic-03-control-flow/count.json';
@@ -135,6 +137,15 @@ C에서는 0이 거짓이고, **0이 아니면 모두 참**입니다.
   { title: '이어서 쓰면', tone: 'guard', name: 'age가 25인데 참', note: '1과 18을 비교했습니다', steps: ['[13 <= 25] <= 18', '[1 <= 18]', '1'] },
   { title: '둘로 나누면', tone: 'eval', name: 'age가 25면 거짓', note: '두 조건을 모두 확인합니다', steps: ['[13 <= 25] && 25 <= 18', '1 && [25 <= 18]', '[1 && 0]', '0'] },
 ]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 누가 통과할까요
+::sub[단추를 누르기 전에 어디가 켜질지 짚어 봅니다]
+
+<RangeLab slide />
 
 </Slide>
 
@@ -802,6 +813,15 @@ for (int i = 0; i < 10; i += 2)
 
 - **바깥쪽**은 줄, **안쪽**은 한 줄 안의 별입니다.
 - 안쪽이 끝나면 `printf("\n");`으로 줄을 바꿉니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 조건을 바꾸면 그림이 바뀝니다
+::sub[누르기 전에 어떤 그림일지 그려 봅니다]
+
+<StarLab slide />
 
 </Slide>
 

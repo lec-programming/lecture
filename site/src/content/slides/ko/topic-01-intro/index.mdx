@@ -9,6 +9,7 @@ toc_open: false
 ---
 
 import Slide from 'stack-site-builder/components/Slide.astro';
+import AssignLab from '@components/AssignLab.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import CompileFlow from '@components/CompileFlow.astro';
 import helloTrace from '@aas-data/traces/topic-01-intro/hello.json';
@@ -346,6 +347,15 @@ age = age + 1;
 
 이것을 **대입**이라고 합니다.  
 같은지 묻는 기호는 `==`이고, 주제 03에서 배웁니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 값은 복사되어 덮입니다
+::sub[a = b;를 누르면 b는 비게 될까요?]
+
+<AssignLab slide />
 
 </Slide>
 

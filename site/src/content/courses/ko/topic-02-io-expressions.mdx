@@ -9,11 +9,13 @@ hours: "3:00"
 slides: ["topic-02-io-expressions"]
 ---
 
+import AssignLab from '@components/AssignLab.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
 import FormatLab from '@components/FormatLab.astro';
 import LeftoverEnter from '@components/LeftoverEnter.astro';
 import PrintfFill from '@components/PrintfFill.astro';
+import ScanLab from '@components/ScanLab.astro';
 import ShareLab from '@components/ShareLab.astro';
 import arithmeticTrace from '@aas-data/traces/topic-02-io-expressions/arithmetic.json';
 import averageTrace from '@aas-data/traces/topic-02-io-expressions/average.json';
@@ -182,6 +184,10 @@ Segmentation fault
 `%d`와 `%lf`는 숫자가 나올 때까지 빈칸과 엔터를 저절로 건너뜁니다. 그래서 `%c`만
 조심하면 됩니다.
 
+친 글자는 줄을 서고, `scanf`는 맨 앞부터 가져갑니다. 가져가지 않은 글자는 다음 `scanf`를 기다립니다.
+
+<ScanLab />
+
 ### 숫자 자리에 글자를 치면 \{#bad-input}
 
 나이를 묻는 프로그램에 `abc`를 쳐 봅니다.
@@ -339,6 +345,10 @@ hello.c:5:22: error: invalid operands to binary % (have ‘double’ and ‘int�
 <CodeTrace trace={swapTrace} />
 
 `temp`는 임시(temporary)를 줄인 이름입니다. 값을 잠시 둘 때 자주 씁니다.
+
+단추를 눌러 직접 바꿔 보세요. 가장 적게 누르면 몇 줄일까요?
+
+<AssignLab swap />
 
 ## 계산 순서 \{#precedence}
 

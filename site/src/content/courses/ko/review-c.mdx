@@ -127,7 +127,8 @@ import fridgeTrace from '@aas-data/traces/review-c/fridge.json';
 
 ### 컴파일러의 말 읽기 \{#messages}
 
-실제로 나온 메시지입니다. 맨 위의 것부터 보고, 그 줄이 멀쩡하면 바로 윗줄을 봅니다.
+실제로 나온 메시지입니다. 맨 위의 것부터 보고, 그 줄이 멀쩡하면 바로 윗줄을 봅니다. 다른 메시지는
+[컴파일러 메시지 사전](/article/compiler-messages/)에서 찾습니다.
 
 <PickQuiz title="무엇을 고쳐야 하는지 고릅니다" items={[
   { say: "5번째 줄이라고 하는데 printf는 멀쩡합니다", code: "5:5: error: expected ‘,’ or ‘;’ before ‘printf’\n    5 |     printf(\"%d\\n\", age);", picks: ["printf를 잘못 썼다", "4번째 줄 끝에 세미콜론이 없다", "age를 만들지 않았다"], answer: 1, why: "printf 앞에 와야 할 세미콜론이 없다는 뜻입니다. 앞줄의 끝을 봅니다", hint: "before printf는 무슨 뜻일까요?" },

@@ -64,6 +64,12 @@ export const site = {
         description: { ko: '물음을 고르고 단추를 눌러 보는 그림<br>사물함, 자판기, 전등으로 다시 봅니다' },
         tags: ['복습'],
       },
+      {
+        href: '/article/compiler-messages/',
+        name: { ko: '컴파일러 메시지 사전' },
+        description: { ko: '영어로 나온 오류를 붙여 넣으면<br>뜻과 고치는 법을 찾아 줍니다' },
+        tags: ['오류', '디버깅'],
+      },
     ],
     cta: {
       title: { ko: '예제 코드는 별도 저장소에 있습니다' },

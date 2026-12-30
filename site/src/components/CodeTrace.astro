@@ -8,12 +8,16 @@
 //   import trace from '../../../data/traces/topic-01-intro/variables.json';
 //   <CodeTrace trace={trace} />         교안
 //   <CodeTrace trace={trace} slide />   슬라이드 (크게)
+//   <CodeTrace trace={trace} table={{ line: 6, at: ['n'], out: true }} />
+//       루프면 아래에 표를 붙인다. 쓰는 법은 LoopTable.astro에 있다.
 //
 // 머리의 '폴더/파일'은 programming-code의 그 파일로 이어진다. 주소는 trace.file로 만든다.
 //
 // 색은 테마의 --aas-role-* 팔레트를 쓴다. 안쪽 치수는 모두 루트의 font-size에
 // 대한 em이라 그 값 하나로 전체 크기가 바뀐다.
 import { Code } from 'astro:components';
+import LoopTable from './LoopTable.astro';
+import { loopTable, type TableSpec } from './loopTable';
 
 type Value = string | Value[];
 interface Variable {
@@ -24,6 +28,7 @@ interface Variable {
 interface Step {
   line: number;
   frames: { name: string; vars: Variable[] }[];
+  gone?: Record<string, Value>;
   out: string;
 }
 interface Props {
@@ -32,18 +37,22 @@ interface Props {
   slide?: boolean;
   /** 출력이 없는 프로그램이면 터미널 칸을 숨긴다. */
   output?: boolean;
+  /** 루프를 표로도 보인다. */
+  table?: TableSpec;
 }
-const { trace, slide = false, output = true } = Astro.props;
+const { trace, slide = false, output = true, table } = Astro.props;
 const file = trace.file.split('/').slice(-2).join('/');
 const source = `https://github.com/lec-programming/programming-code/blob/main/${trace.file}`;
 const data = JSON.stringify(trace.steps);
 // 슬라이드 한 장에 들어가는 것은 16줄쯤이다. 더 길면 코드 글자를 그만큼 줄인다.
-const fit = slide ? Math.min(1, 16 / trace.code.trimEnd().split('\n').length) : 1;
+// 표를 붙이면 줄 간격을 좁혀 18.5줄쯤이 되고, 거기서 표의 줄만큼 덜어 낸다.
+const room = table ? 18.5 - (loopTable(trace, table).rows.length + 1) * 1.4 - 0.7 : 16;
+const fit = slide ? Math.min(1, room / trace.code.trimEnd().split('\n').length) : 1;
 // 변수를 쓰지 않는 프로그램이면 변수 칸을 숨긴다.
 const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.vars.length > 0));
 ---
 
-<div class:list={['aas-code-trace', slide && 'is-slide']} style={`--ct-fit:${fit.toFixed(3)}`} data-ct-steps={data}>
+<div class:list={['aas-code-trace', slide && 'is-slide', table && 'has-table']} style={`--ct-fit:${fit.toFixed(3)}`} data-ct-steps={data}>
   <div class="ct-bar">
     <a class="ct-file" href={source} target="_blank" rel="noopener noreferrer">{file}</a>
     <div class="ct-controls">
@@ -70,6 +79,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
       )}
     </div>
   </div>
+  {table && <LoopTable trace={trace} table={table} inside />}
 </div>
 
 <script>
@@ -112,6 +122,8 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     const count = root.querySelector<HTMLElement>('[data-ct-count]')!;
     const button = (name: string) =>
       root.querySelector<HTMLButtonElement>(`[data-ct-act="${name}"]`)!;
+    const board = root.querySelector<HTMLElement>('[data-lt]');
+    const cells = [...root.querySelectorAll<HTMLElement>('[data-lt-from]')];
     let at = -1; /* -1은 아직 아무 줄도 실행하지 않은 상태 */
 
     function draw() {
@@ -138,7 +150,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
       });
       if (!frames.some((f) => f.vars.length)) {
         /* 루프가 끝나면 그 안에서 만든 변수는 사라진다. */
-        const gone = steps.slice(0, at).some((s) => s.frames.some((f) => f.vars.length));
+        const gone = steps.slice(0, Math.max(at, 0)).some((s) => s.frames.some((f) => f.vars.length));
         vars?.append(make('p', 'ct-empty', gone ? '지금은 없음' : '아직 없음'));
       }
 
@@ -148,6 +160,19 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
         out.replaceChildren(document.createTextNode(before));
         if (now.length > before.length) out.append(make('mark', '', now.slice(before.length)));
         out.scrollTop = out.scrollHeight;
+      }
+      for (const cell of cells) {
+        const from = Number(cell.dataset.ltFrom);
+        cell.classList.toggle('is-later', from > at);
+        cell.classList.toggle('is-new', from === at && cell.textContent !== '');
+      }
+      if (board) {
+        /* 좁은 화면에서 표가 옆으로 길면 새로 채운 칸까지 민다. */
+        const shown = cells.filter((cell) => Number(cell.dataset.ltFrom) <= at);
+        const right = Math.max(0, ...shown.map((cell) => cell.getBoundingClientRect().right));
+        const edge = board.getBoundingClientRect().right;
+        if (at < 0) board.scrollLeft = 0;
+        else if (right > edge) board.scrollLeft += right - edge + 8;
       }
       button('reset').disabled = at < 0;
       button('back').disabled = at < 0;
@@ -399,6 +424,25 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   .aas-code-trace .ct-out mark {
     background: color-mix(in srgb, var(--aas-role-trace) 30%, transparent);
     color: inherit;
+  }
+  /* 표까지 한 장에 들어가도록 글자 크기보다 줄 간격과 여백을 먼저 줄인다. */
+  .aas-code-trace.is-slide.has-table .ct-code pre {
+    padding-block: 0.6em;
+    line-height: 1.4;
+  }
+  .aas-code-trace.is-slide.has-table .ct-state {
+    gap: 0.5em;
+    padding-block: 0.6em;
+  }
+  .aas-code-trace.is-slide.has-table .ct-state h4 {
+    margin-bottom: 0.25em;
+  }
+  .aas-code-trace.is-slide.has-table .ct-vars {
+    min-height: 2em;
+  }
+  .aas-code-trace.is-slide.has-table .ct-out {
+    padding-block: 0.35em;
+    line-height: 1.4;
   }
   @media (max-width: 720px) {
     .aas-code-trace .ct-body {

@@ -1,0 +1,143 @@
+---
+// 루프를 표로 따라간다. 열 하나가 조건을 한 번 확인한 때이고, 마지막 열에서 거짓이 된다.
+//
+//   <CodeTrace trace={trace} slide table={{ line: 6, at: ['n'], out: true }} />
+//       실행 화면 아래에 붙어 한 줄 실행할 때마다 채워진다. 대개 이것을 쓴다.
+//   <LoopTable trace={trace} slide table={{ line: 9, at: ['number'], after: ['sum'] }} />
+//       다 채워진 표만 보인다. 코드가 길어 한 화면에 들어가지 않을 때 다음 장에 쓴다.
+//
+// line은 조건이 있는 줄이다. at은 조건을 확인할 때, after는 한 번 돌고 난 뒤의 값이다.
+import { loopTable, type TableSpec, type Trace } from './loopTable';
+
+interface Props {
+  trace: Trace;
+  table: TableSpec;
+  slide?: boolean;
+  /** CodeTrace 안에서 쓴다. 테두리를 빼고 칸을 비워 둔다. */
+  inside?: boolean;
+}
+const { trace, table, slide = false, inside = false } = Astro.props;
+const { checks, rows } = loopTable(trace, table);
+---
+
+<div class:list={['aas-loop-table', slide && !inside && 'is-slide', inside && 'is-inside']} data-lt>
+  <table>
+    <thead>
+      <tr>
+        <th scope="row">조건 확인</th>
+        {checks.map((from, n) => <th scope="col" data-lt-from={from}>{n + 1}번째</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr class={`is-${row.kind}`}>
+          <th scope="row">
+            {row.code ? <code>{row.label}</code> : row.label}
+            {row.note && <small>{row.note}</small>}
+          </th>
+          {row.cells.map((cell, n) => (
+            <td class:list={[cell.text === '거짓' && 'is-false']} data-lt-from={checks[n]}>
+              <span data-lt-from={cell.from}>{cell.text}</span>
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<!-- 슬라이드와 교안의 표 스타일보다 앞서도록 전역으로 두고 클래스를 겹쳐 쓴다. -->
+<style is:global>
+  .aas-loop-table.aas-loop-table {
+    font-size: 1rem;
+    margin: 1.5rem 0;
+    padding: 0.5em 0.9em;
+    border: 1px solid var(--aas-border);
+    border-radius: 0.9em;
+    background: var(--aas-panel);
+    overflow-x: auto;
+  }
+  .aas-loop-table.is-slide {
+    font-size: clamp(1rem, min(1.9vw, 3.2vh), 2rem);
+    margin: 1rem 0;
+  }
+  .aas-loop-table.is-inside {
+    font-size: 1em;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--aas-border);
+    border-radius: 0;
+  }
+  .aas-loop-table.aas-loop-table table {
+    display: table;
+    width: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    border-collapse: collapse;
+    font-size: 0.86em;
+    line-height: 1.5;
+  }
+  .aas-loop-table.aas-loop-table :is(th, td) {
+    box-sizing: border-box;
+    min-width: 5em;
+    padding: 0.2em 0.7em;
+    border: 0;
+    border-bottom: 1px solid var(--aas-border);
+    background: transparent;
+    color: var(--aas-text);
+    font-size: 1em;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .aas-loop-table.aas-loop-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .aas-loop-table.aas-loop-table thead th {
+    color: var(--aas-muted);
+    font-size: 0.92em;
+    font-weight: 600;
+  }
+  .aas-loop-table.aas-loop-table th[scope='row'] {
+    padding-left: 0;
+    padding-right: 1.4em;
+    border-right: 1px solid var(--aas-border);
+    text-align: left;
+  }
+  .aas-loop-table.aas-loop-table th code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1em;
+    font-weight: 600;
+  }
+  .aas-loop-table.aas-loop-table th small {
+    margin-left: 0.6em;
+    color: var(--aas-muted);
+    font-size: 0.85em;
+    font-weight: 400;
+  }
+  .aas-loop-table.aas-loop-table td {
+    font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
+  }
+  .aas-loop-table.aas-loop-table td.is-false {
+    color: var(--aas-role-guard);
+    font-weight: 700;
+  }
+  /* 아직 실행하지 않은 칸은 자리만 차지한다. 열은 몇 개인지도 보이지 않는다. */
+  .aas-loop-table.aas-loop-table .is-later {
+    visibility: hidden;
+  }
+  .aas-loop-table.aas-loop-table :is(th, td).is-later {
+    border-color: transparent;
+  }
+  .aas-loop-table.aas-loop-table span.is-new {
+    border-radius: 0.3em;
+    box-shadow: 0 0 0 0.25em color-mix(in srgb, var(--aas-role-trace) 30%, transparent);
+    background: color-mix(in srgb, var(--aas-role-trace) 30%, transparent);
+  }
+</style>

@@ -121,7 +121,7 @@ export const glossary = {
   },
   'floating-point': {
     label: { ko: '부동소수점', en: 'Floating point' },
-    def: { ko: '실수를 숫자들과 소수점의 자리로 나누어 적는 방법. 칸이 정해져 있어 가장 가까운 값으로 담는다.' },
+    def: { ko: 'CPU가 실수를 다루는 방식. 칸이 정해져 있어 가장 가까운 수로 담으므로, 적은 값과 조금 다를 수 있다.' },
   },
   ascii: {
     label: { ko: '아스키 코드', en: 'ASCII' },

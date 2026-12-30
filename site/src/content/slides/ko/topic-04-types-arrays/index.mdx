@@ -303,41 +303,6 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2
 
 <Slide class="compact">
 
-### 소수점이 떠다닙니다
-::sub[부동소수점(floating point)이라고 합니다]
-
-<EvalSteps slide cards={[
-  { title: '큰 수', tone: 'model', name: '왼쪽으로 세 칸', note: '소수점을 옮겼습니다', steps: ['1234.5', '1.2345 × 10³'] },
-  { title: '작은 수', tone: 'tool', name: '오른쪽으로 세 칸', note: '소수점을 옮겼습니다', steps: ['0.0012345', '1.2345 × 10⁻³'] },
-]} />
-
-<br/>
-
-- 앞의 **숫자들**과 **소수점의 자리**를 따로 적습니다.
-- 그래서 아주 큰 수도 아주 작은 수도 같은 크기의 칸에 담습니다.
-
-</Slide>
-
-<Slide class="compact">
-
-### double의 64비트
-::sub[컴퓨터는 10 대신 2를 씁니다]
-
-<Flow slide height="6.4em">
-  <FlowCard tone="tool" title="부호" name="1비트" note="양수인지 음수인지" center><span>+</span></FlowCard>
-  <FlowCard tone="trace" title="소수점의 자리" name="11비트" note="2의 몇 제곱인지" center><span>2⁻⁴</span></FlowCard>
-  <FlowCard tone="eval" title="숫자들" name="52비트" note="여기에 다 못 적으면 잘립니다" center><span>1.1001100110011…</span></FlowCard>
-</Flow>
-
-<br/>
-
-- 그림은 0.1을 담은 모습입니다.
-- 숫자들의 칸이 정해져 있어 **15자리쯤**까지만 맞습니다.
-
-</Slide>
-
-<Slide class="compact">
-
 ### 0.1이라고 썼지만
 ::sub[컴퓨터에 담긴 값입니다]
 
@@ -352,6 +317,26 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2
 - 이런 작은 차이를 **오차**라고 합니다.
 - 계산하다 오차가 사라지면 맞고, 남으면 틀립니다.
 - `0.9 + 0.1`은 사라졌고, `1.0 - 0.9`는 남았습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### CPU가 이렇게 처리합니다
+::sub[C만의 문제가 아닙니다]
+
+<Flow slide height="6.4em">
+  <FlowCard tone="tool" title="적은 값" name="코드" note="사람이 적은 그대로" center><span>0.1</span></FlowCard>
+  <FlowArrow />
+  <FlowCard tone="trace" title="CPU 칩" name="정해진 칸" note="들어가는 만큼만" center><span>가장 가까운 수로</span></FlowCard>
+  <FlowArrow />
+  <FlowCard tone="eval" title="담긴 값" name="메모리" note="적은 값과 다릅니다" center><span>0.1000…000555…</span></FlowCard>
+</Flow>
+
+<br/>
+
+- CPU가 실수를 다루는 이 방식을 **부동소수점**(floating point)이라고 합니다.
+- 그래서 Python과 JavaScript에서도 `0.1 + 0.2`는 0.30000000000000004입니다.
 
 </Slide>
 
@@ -414,6 +399,23 @@ for (int i = 0; i < 10; i++) {
 - **돈은 정수로** 셉니다.
   - 1250.5원 대신 원 단위 `int`
   - 달러라면 센트 단위 `int`
+
+</Slide>
+
+<Slide class="compact">
+
+### AI가 말해 주지 않을 수 있습니다
+::sub[빌드도 되고 경고도 없어서 눈에 띄지 않습니다]
+
+<Flow slide height="9em">
+  <FlowCard tone="trace" title="그냥 시키면" name="지나칠 수 있습니다" note="코드만 주고 끝나기도 합니다" center><span style="text-align:center">“0.1씩 더해서<br/>1.0이 되면 멈추는 코드를 짜 줘.”</span></FlowCard>
+  <FlowCard tone="eval" title="짚어 달라고 하면" name="그 문제를 살펴봅니다" note="무엇을 볼지 내가 정했습니다" center><span style="text-align:center">“실수 오차 때문에<br/>틀릴 수 있는 곳을 찾아 줘.”</span></FlowCard>
+</Flow>
+
+<br/>
+
+- 이런 문제가 있다는 것을 **내가 알아야** 물어볼 수 있습니다.
+- 답을 받은 뒤에는 직접 실행해서 확인합니다.
 
 </Slide>
 

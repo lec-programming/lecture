@@ -1,0 +1,118 @@
+---
+// 맥락을 책상에 비긴 데모(실습 3). 종이를 올리다 자리가 차면 오래된 것부터 요약 한 장으로 줄고,
+// 벽에 붙인 규칙 파일은 새 채팅을 열어도 남는다.
+//
+//   <DeskLab slide />
+//
+// 책상이 열 칸인 것은 보기 쉽게 정한 수다.
+import '../styles/lockers.css';
+import '../styles/labs.css';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const papers = [
+  { id: 'ask', label: '부탁 하나', size: 1 },
+  { id: 'error', label: '오류 메시지', size: 2 },
+  { id: 'file', label: '파일 하나', size: 3 },
+];
+---
+
+<div class:list={['aas-locker is-lab is-desk', slide && 'is-slide']} data-desk-lab>
+  <div class="lk-bar">
+    <div class="lk-ways">
+      {papers.map(({ id, label, size }) => <button type="button" class="lk-btn" data-lb-paper={id} data-size={size}>{label} 올리기</button>)}
+      <button type="button" class="lk-btn" data-lb-wall aria-pressed="false">규칙을 벽에 붙이기</button>
+      <button type="button" class="lk-btn" data-lb-new>새 채팅</button>
+    </div>
+    <button type="button" class="lk-btn" data-lk-reset>처음으로</button>
+  </div>
+  <div class="lb-room">
+    <div class="lb-wall"><span>벽</span><div data-lb-on-wall></div></div>
+    <div class="lb-desk"><span>책상</span><div data-lb-on-desk></div></div>
+  </div>
+  <p class="lb-know" aria-live="polite"><span>“변수 이름은 영어로 지어 줘”를</span><b data-lb-know></b><span data-lb-mean></span></p>
+</div>
+
+<script>
+  const room = 10;
+  interface Paper {
+    text: string;
+    size: number;
+    kind: 'rule' | 'paper' | 'summary';
+  }
+
+  function setup(root: HTMLElement) {
+    const get = (name: string) => root.querySelector<HTMLElement>(`[data-lb-${name}]`)!;
+    const wallButton = get('wall');
+    let desk: Paper[];
+    let isOnWall: boolean;
+    let made: Record<string, number>;
+    let mean: string;
+
+    const rule = (): Paper => ({ text: '변수 이름은 영어로', size: 1, kind: 'rule' });
+    const used = () => desk.reduce((sum, { size }) => sum + size, 0);
+
+    function put(paper: Paper) {
+      desk.push(paper);
+      mean = '';
+      if (used() <= room) return;
+      /* 요약 한 장이 들어갈 자리까지 비운다. */
+      desk = desk.filter(({ kind }) => kind !== 'summary');
+      const gone: Paper[] = [];
+      while (used() + 1 > room) gone.push(desk.shift()!);
+      desk.unshift({ text: '앞의 일 요약', size: 1, kind: 'summary' });
+      mean = gone.some(({ kind }) => kind === 'rule') ? '요약하면서 빠졌습니다' : `자리가 차서 ${gone.length}장을 요약했습니다`;
+    }
+
+    const card = ({ text, size, kind }: Paper) => {
+      const item = document.createElement('i');
+      item.textContent = text;
+      item.className = `is-${kind}`;
+      item.style.gridColumn = `span ${size}`;
+      return item;
+    };
+
+    function draw() {
+      get('on-desk').replaceChildren(...desk.map(card));
+      get('on-wall').replaceChildren(...(isOnWall ? [card({ text: 'AGENTS.md: 변수 이름은 영어로', size: 1, kind: 'rule' })] : []));
+      wallButton.setAttribute('aria-pressed', String(isOnWall));
+      const knows = isOnWall || desk.some(({ kind }) => kind === 'rule');
+      get('know').textContent = knows ? '알고 있습니다' : '모릅니다';
+      get('know').classList.toggle('is-wrong', !knows);
+      get('mean').textContent = mean;
+    }
+
+    function reset() {
+      desk = [rule()];
+      isOnWall = false;
+      made = { ask: 0, error: 0, file: 0 };
+      mean = '채팅의 첫마디로 말했습니다';
+      draw();
+    }
+
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-lb-paper]')) {
+      button.addEventListener('click', () => {
+        const id = button.dataset.lbPaper!;
+        made[id] += 1;
+        const text = { ask: `부탁 ${made.ask}`, error: `오류 ${made.error}`, file: `파일 ${made.file}` }[id]!;
+        put({ text, size: Number(button.dataset.size), kind: 'paper' });
+        draw();
+      });
+    }
+    wallButton.addEventListener('click', () => {
+      isOnWall = !isOnWall;
+      mean = isOnWall ? '일을 시작할 때마다 벽부터 읽습니다' : '벽에서 떼었습니다';
+      draw();
+    });
+    get('new').addEventListener('click', () => {
+      desk = [];
+      mean = isOnWall ? '책상은 비었지만 벽은 그대로입니다' : '책상을 치우면 말한 것도 사라집니다';
+      draw();
+    });
+    root.querySelector('[data-lk-reset]')!.addEventListener('click', reset);
+    reset();
+  }
+  document.querySelectorAll<HTMLElement>('[data-desk-lab]').forEach(setup);
+</script>

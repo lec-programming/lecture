@@ -1,0 +1,70 @@
+---
+// 에이전트가 도는 차례를 방 안의 모델과 방 밖의 프로그램이 쪽지를 주고받는 것으로 보이는 데모(실습 3).
+//
+//   <AgentLoop slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const steps: { inside: boolean; text: string; note: string }[] = [
+  { inside: false, text: '부탁과 규칙 파일을 넣어 줍니다', note: '다섯 번 안에 못 맞히면 끝나게 해 줘' },
+  { inside: true, text: '파일부터 보겠다고 씁니다', note: '읽기: guess.c' },
+  { inside: false, text: '파일을 읽어 내용을 넣어 줍니다', note: 'while (guess != answer) {' },
+  { inside: true, text: '어디를 바꿀지 씁니다', note: '고치기: guess.c' },
+  { inside: false, text: '파일을 고치고 알려 줍니다', note: '고쳤음' },
+  { inside: true, text: '돌려 보겠다고 씁니다', note: '실행: make guess.out' },
+  { inside: false, text: '나에게 허락을 받고, 나온 글자를 넣어 줍니다', note: '졌습니다. 답은 37입니다' },
+  { inside: true, text: '더 시킬 것이 없으면 답을 씁니다', note: '다섯 번이 지나면 끝나게 했습니다' },
+];
+---
+
+<div class:list={['aas-locker is-lab is-loop', slide && 'is-slide']} data-agent-loop>
+  <div class="lk-bar">
+    <span data-lb-tally></span>
+    <div class="lk-controls">
+      <span data-lk-count aria-live="polite"></span>
+      <button type="button" class="lk-btn" data-lk-act="reset">처음으로</button>
+      <button type="button" class="lk-btn" data-lk-act="back">이전</button>
+      <button type="button" class="lk-btn is-main" data-lk-act="next">다음</button>
+    </div>
+  </div>
+  <div class="lb-loop">
+    <h4>방 밖: 프로그램<small>파일과 터미널을 만질 수 있습니다</small></h4>
+    <h4>방 안: 모델<small>쪽지를 읽고 쓰기만 합니다</small></h4>
+    <ol>
+      {steps.map(({ inside, text, note }) => (
+        <li class:list={[inside && 'is-inside']} data-lb-step><code>{note}</code><span>{text}</span></li>
+      ))}
+    </ol>
+  </div>
+</div>
+
+<script>
+  function setup(root: HTMLElement) {
+    const act = (name: string) => root.querySelector<HTMLButtonElement>(`[data-lk-act="${name}"]`)!;
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-lb-step]')];
+    let at = 1;
+    function draw() {
+      steps.forEach((step, i) => {
+        step.classList.toggle('is-wait', i >= at);
+        step.classList.toggle('is-now', i === at - 1);
+      });
+      root.querySelector('[data-lb-tally]')!.textContent = `쌓인 쪽지 ${at}장. 모델은 쓸 때마다 모두 다시 읽습니다`;
+      root.querySelector('[data-lk-count]')!.textContent = `${at} / ${steps.length}`;
+      act('reset').disabled = act('back').disabled = at === 1;
+      act('next').disabled = at === steps.length;
+    }
+    const go = (to: number) => {
+      at = Math.max(1, Math.min(steps.length, to));
+      draw();
+    };
+    act('reset').addEventListener('click', () => go(1));
+    act('back').addEventListener('click', () => go(at - 1));
+    act('next').addEventListener('click', () => go(at + 1));
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>('[data-agent-loop]').forEach(setup);
+</script>

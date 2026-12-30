@@ -13,6 +13,7 @@ import Flow from '@components/Flow.astro';
 import FlowArrow from '@components/FlowArrow.astro';
 import FlowCard from '@components/FlowCard.astro';
 import XPost from '@components/XPost.astro';
+import XPosts from '@components/XPosts.astro';
 
 {/* 날짜, 비중, 진도의 기준은 docs/syllabus.md다. 출석 감점 규칙은 이 덱과
     소개 페이지(pages/ko/about.mdx) 두 곳에 있으므로 함께 고친다. */}
@@ -86,7 +87,7 @@ import XPost from '@components/XPost.astro';
 
 <Flow slide height="10.6em">
   <FlowCard tone="eval" title="2025년 7월 16일" name="우승" note="AtCoder 세계 결선, OpenAI의 AI가 2등" center><span style="text-align:center">사람이 이겼습니다.<br/>아직은 그렇습니다.<br/>[원문 ↗](https://x.com/FakePsyho/status/1945444118924272018)</span></FlowCard>
-  <FlowCard tone="model" title="2026년 7월 6일" name="대회 전 예상" note="이번에는 나가지 않고 지켜봤습니다" center><span style="text-align:center">AI가 많이 발전했지만<br/>쉽게 이기지는 못할 것입니다.<br/>[원문 ↗](https://x.com/FakePsyho/status/2074204365121077700)</span></FlowCard>
+  <FlowCard tone="model" title="2026년 7월 7일" name="대회 전 예상" note="이번에는 나가지 않고 지켜봤습니다" center><span style="text-align:center">AI가 많이 발전했지만<br/>쉽게 이기지는 못할 것입니다.<br/>[원문 ↗](https://x.com/FakePsyho/status/2074204365121077700)</span></FlowCard>
   <FlowCard tone="guard" title="2026년 7월 8일" name="결과" note="사람 결선 진출자 12명이 모두 뒤졌습니다" center><span style="text-align:center">사람이 졌습니다.<br/>AI가 압도했습니다.<br/>[원문 ↗](https://x.com/FakePsyho/status/2074814988389359691)</span></FlowCard>
 </Flow>
 
@@ -95,6 +96,19 @@ import XPost from '@components/XPost.astro';
 - 1년 만에 결과가 **뒤집혔습니다.**
 - 앞으로는 용어나 지침을 주지 않아도 AI가 알아서 할지도 모릅니다.
 - 그래도 **지금은** 알아야 정확히 시키고, 맞는지 확인할 수 있습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 그때 쓴 원문
+::sub[AI를 보는 생각이 1년 사이에 이렇게 달라졌습니다]
+
+<XPosts posts={[
+  { id: '1945444118924272018', title: '2025년 7월 16일' },
+  { id: '2074204365121077700', title: '2026년 7월 7일' },
+  { id: '2074814988389359691', title: '2026년 7월 8일' },
+]} />
 
 </Slide>
 

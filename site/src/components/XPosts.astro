@@ -1,0 +1,65 @@
+---
+// X(트위터) 게시물 여러 개를 공식 임베드로 나란히 보인다. 게시물 하나와 글을 함께 둘 때는 XPost를 쓴다.
+//
+//   <XPosts posts={[{ id: '1945444118924272018', title: '2025년 7월 16일' }]} />
+//
+// 캡처를 저장소에 넣지 않고 X에서 바로 불러온다. 슬라이드에서는 단추 하나를 누르면 모두 불러온다.
+interface Props {
+  posts: { id: string; title: string }[];
+  run?: string;
+}
+const { posts, run = '원문 불러오기' } = Astro.props;
+const src = (id: string) =>
+  `https://platform.twitter.com/embed/Tweet.html?id=${id}&dnt=true&hideThread=true&lang=ko&theme=light`;
+---
+
+<div class="x-posts" data-xps-run={run}>
+  {
+    posts.map(({ id, title }) => (
+      <div class="post">
+        <a href={`https://x.com/i/status/${id}`}>{title} ↗</a>
+        <iframe src={src(id)} title={title} loading="lazy" />
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  /* 테마가 iframe마다 단추를 만든 뒤에 글자를 바꾸고, 하나를 누르면 나머지도 누른다. */
+  window.addEventListener('load', () => {
+    for (const group of document.querySelectorAll<HTMLElement>('[data-xps-run]')) {
+      const buttons = [...group.querySelectorAll<HTMLButtonElement>('.aas-embed-run')];
+      for (const button of buttons) {
+        button.lastChild!.textContent = ` ${group.dataset.xpsRun}`;
+        button.addEventListener('click', (event) => {
+          if (!event.isTrusted) return;
+          for (const other of buttons) if (other !== button) other.click();
+        });
+      }
+    }
+  });
+</script>
+
+<style>
+  .x-posts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.2rem;
+    margin: 3vh 0 0;
+  }
+  .post {
+    min-width: 0;
+    text-align: center;
+  }
+  .post a {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+  }
+  iframe {
+    width: 100%;
+    height: 58vh;
+    border: 0;
+    color-scheme: light;
+  }
+</style>

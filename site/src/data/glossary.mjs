@@ -231,4 +231,20 @@ export const glossary = {
     label: { ko: '멤버', en: 'Member' },
     def: { ko: '구조체를 이루는 칸 하나. `slime.hp`처럼 점으로 고르고, 포인터에서는 `p->hp`로 고른다.' },
   },
+  'dynamic-memory': {
+    label: { ko: '동적 메모리', en: 'Dynamic memory' },
+    def: { ko: '실행하는 동안 크기를 정해 빌리는 메모리. `malloc`으로 빌리고 `free`로 돌려준다. 함수가 끝나도 남아 있다.' },
+  },
+  'memory-leak': {
+    label: { ko: '메모리 누수', en: 'Memory leak' },
+    def: { ko: '빌린 메모리의 주소를 잃어버려 돌려줄 수 없게 된 것. 오래 도는 프로그램에서는 쓸 수 있는 메모리가 점점 줄어든다.' },
+  },
+  'linked-list': {
+    label: { ko: '연결 리스트', en: 'Linked list' },
+    def: { ko: '값과 다음 노드의 주소를 가진 노드를 이은 것. 첫 노드에서 시작해 `next`를 따라가고, `NULL`을 만나면 끝난다.' },
+  },
+  node: {
+    label: { ko: '노드', en: 'Node' },
+    def: { ko: '연결 리스트를 이루는 하나. 값과 다음 노드의 주소를 묶은 구조체로 만든다.' },
+  },
 };

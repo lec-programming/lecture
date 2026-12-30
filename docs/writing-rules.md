@@ -276,6 +276,11 @@ algorithm-lecture의 같은 문서에서 가져와 이 과정에 맞게 고쳤�
   - 그림 옆의 글 칸(`Pictures`, `Shot`)은 세로로 긴 창에서 가장 좁아진다. 그 자리의 글은 12자 안팎으로 줄인다.
   - 한 줄에 들어가는 문장은 중간에서 나누지 않는다.
 
+- **슬라이드의 인용문(`>`)은 AI에게 하는 부탁에만 쓴다.** `code.css`가 “AI에게” 이름표를 붙인다.
+- 실습의 데모는 `AskBuilder`(부탁 조각), `ChatOrAgent`(채팅과 에이전트), `PickQuiz`(하나씩 풀어 보는 문제),
+  `CheckList`(점검표), `FlowLab`(브랜치에서 릴리스까지)이고 모양은 `labs.css`에 모여 있다.
+  슬라이드에서는 `slide`를 붙인다.
+
 ## 커밋 전 검증
 
 - 사이트 콘텐츠를 고쳤으면 `cd site && pnpm build && pnpm check`가 통과해야

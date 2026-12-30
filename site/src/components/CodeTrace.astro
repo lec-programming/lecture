@@ -295,10 +295,16 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
       if (step?.note) {
         note.textContent = step.note;
         lines[step.line - 1].append(note);
-        /* 좁은 화면에서 줄 끝의 말이 잘리면 보일 만큼만 민다. */
-        const over = note.getBoundingClientRect().right - pre.getBoundingClientRect().right;
+      }
+      /* 좁은 화면에서 짚은 부분과 줄 끝의 말이 잘리면 보일 만큼만 민다. */
+      const shown = step?.note ? note : part;
+      if (shown) {
+        const view = pre.getBoundingClientRect();
+        const over = shown.getBoundingClientRect().right - view.right;
         if (over > 0) pre.scrollLeft += over + 8;
-      } else if (!step) {
+        const under = view.left - (part ?? shown).getBoundingClientRect().left;
+        if (under > 0) pre.scrollLeft -= under + 8;
+      } else {
         pre.scrollLeft = 0;
       }
       count.textContent = `${at + 1} / ${steps.length}`;

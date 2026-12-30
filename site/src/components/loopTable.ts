@@ -1,6 +1,6 @@
 // 실행 기록에서 루프 표를 만든다. 열 하나가 조건을 한 번 확인한 때다.
 // 값은 모두 기록에서 뽑으므로 표를 손으로 적지 않는다.
-import { evaluate, namesAt } from './cExpr';
+import { evaluate } from './cExpr';
 import { splitSteps } from './callSteps';
 import { doLine, lastLine, type Step, type Trace } from './loopSteps';
 
@@ -53,7 +53,7 @@ export function loopTable(trace: Trace, spec: TableSpec): { starts: number[]; ro
     !!step && (step.frames.length > depth || (step.frames.length === depth && step.line >= first && step.line <= last));
 
   const read = (i: number, name: string) => {
-    const value = steps[i].gone?.[name] ?? evaluate(name, namesAt(trace, steps[i]));
+    const value = steps[i].gone?.[name] ?? evaluate(name, trace, steps[i]);
     return value === undefined ? '' : String(value);
   };
   const checks = steps.flatMap((step, i) =>

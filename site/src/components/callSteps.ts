@@ -8,7 +8,7 @@
 //   double a = …;                      그 줄의 나머지(대입, 출력)를 마친다
 //
 // 돌려주는 값이 없는 함수는 부른 줄로 돌아온 것만 보인다.
-import { lastLine, splitLoops, type Part, type Step, type Trace } from './loopSteps';
+import { lastLine, splitLoops, type Part, type Step, type Trace, type Value } from './loopSteps';
 
 interface Call {
   line: number;
@@ -30,6 +30,11 @@ function callsIn(text: string, name: string): Part[] {
 }
 
 const whole = (text: string): Part => [text.length - text.trimStart().length, text.trimEnd().length];
+/** 구조체는 {"dragon", 90}처럼, 주소는 끝 네 자리만 적는다. */
+const shown = (value: Value): string =>
+  typeof value === 'string'
+    ? value.replace(/^0x\w*(?=\w{4}$)/, '…')
+    : `{${Object.values(value).map(shown).join(', ')}}`;
 const same = (a: Step['frames'], b: Step['frames']) => JSON.stringify(a) === JSON.stringify(b);
 
 export function splitCalls(trace: Trace): Trace {
@@ -40,7 +45,7 @@ export function splitCalls(trace: Trace): Trace {
   /* 함수마다 닫는 중괄호의 줄 */
   const ends = new Map<string, number>();
   lines.forEach((text, i) => {
-    const name = text.match(/^\w[\w\s]*?(\w+)\(.*\)\s*{/)?.[1];
+    const name = text.match(/^\w[\w\s*]*?(\w+)\(.*\)\s*{/)?.[1];
     if (name) ends.set(name, lastLine(lines, i + 1));
   });
 
@@ -51,7 +56,7 @@ export function splitCalls(trace: Trace): Trace {
     const part = callsIn(lines[line - 1], name)[nth];
     if (!part) throw new Error(`splitCalls: ${trace.file} ${line}번째 줄에서 ${name}을(를) 부르는 곳을 찾지 못했습니다`);
     stack.push({ line, part, nth });
-    return { line, frames: step.frames, out: step.out, part, call: 'enter' as const, note: '호출' };
+    return { line, frames: step.frames, heap: step.heap, out: step.out, part, call: 'enter' as const, note: '호출' };
   };
 
   trace.steps.forEach((step, i) => {
@@ -70,15 +75,17 @@ export function splitCalls(trace: Trace): Trace {
       result.push({ ...step, line: call.line, part: call.part, call: 'leave', note: '돌아옴' });
       return;
     }
-    last.note = `돌려줄 값: ${step.returned}`;
+    const returned = shown(step.returned);
+    last.note = `돌려줄 값: ${returned}`;
     last.part ??= whole(lines[last.line - 1]);
     result.push({
       line: call.line,
       frames: outer,
+      heap: step.heap,
       out: last.out,
       part: call.part,
       call: 'leave',
-      note: `받은 값: ${step.returned}`,
+      note: `받은 값: ${returned}`,
     });
     if (step.frames.length === before.length) {
       /* 같은 줄에서 또 부른다. 이름이 같으면 다음 것, 다르면 첫 번째 것이다. */
@@ -88,7 +95,7 @@ export function splitCalls(trace: Trace): Trace {
     }
     /* 부른 줄에 할 일이 남지 않았으면(if의 조건 등) 단계를 더하지 않는다. */
     if (!same(outer, step.frames) || step.out !== last.out) {
-      result.push({ line: call.line, frames: step.frames, out: step.out, gone: step.gone });
+      result.push({ line: call.line, frames: step.frames, heap: step.heap, out: step.out, gone: step.gone });
     }
   });
   return { ...trace, steps: result };

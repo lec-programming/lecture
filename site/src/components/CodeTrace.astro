@@ -50,10 +50,10 @@
 import { Code } from 'astro:components';
 import { followed, usedCells } from './cExpr';
 import { splitSteps } from './callSteps';
-import type { Trace } from './loopSteps';
+import type { Step, Trace, Value } from './loopSteps';
 import LoopTable from './LoopTable.astro';
 import { loopTable, type TableSpec } from './loopTable';
-import { mainStart, markRest, mostTips, stateHeight, widest } from './traceLayout';
+import { hasFields, mainStart, markRest, mostTips, stateHeight, widest } from './traceLayout';
 import { varMarks } from './varMarks';
 
 interface Props {
@@ -82,10 +82,10 @@ const partOf = (line: number, text: string): [number, number] => {
   return [from, from + text.length];
 };
 if (table && Object.keys(work).length) throw new Error(`${file}: table과 work는 함께 쓸 수 없습니다.`);
-let steps = splitSteps(trace).steps.flatMap((step, i, all) => {
+let steps: Step[] = splitSteps(trace).steps.flatMap((step, i, all) => {
   const whole = {
     ...step,
-    cells: usedCells(trace, step),
+    cells: usedCells(trace, step, all[i - 1]),
     follows: followed(trace, step),
     note: step.crash ? '여기서 강제로 끝남' : step.note,
   };
@@ -144,14 +144,14 @@ const place = {
   },
 };
 // 한 화면에 배열이 둘 이상이면 0번 칸이 같은 자리에서 시작하게 맞춘다. 6칸 이상인데 좁으면 이름 아래로 내린다.
-const isRow = (value: unknown) => Array.isArray(value) && !Array.isArray(value[0]);
+const isRow = (value: unknown): value is Value[] => Array.isArray(value) && typeof value[0] !== 'object';
 const frames = trace.steps.flatMap((step) => step.frames.map((frame) => frame.vars.filter((v) => isRow(v.value) && !v.of)));
 const lineHeight = hasFoot ? 1.4 : 1.6;
 const hasAddress = trace.steps.some((step) => step.frames.some((frame) => frame.vars.some((v) => v.at)));
 const hasArrays = !hasAddress && frames.some((rows) => rows.length > 1);
 // 변수의 종류를 이름 옆과 코드에 적는 것은 포인터를 처음 배우는 주제 06뿐이다.
 const hasKinds = hasAddress && trace.file.includes('/topic-06-');
-const longest = Math.max(0, ...frames.flat().map((v) => v.value.length));
+const longest = Math.max(0, ...frames.flat().map((v) => (v.value as Value[]).length));
 const arrays = [hasArrays && 'has-arrays', hasArrays && longest > 5 && 'has-long-arrays', longest > 7 && 'has-longer-arrays'];
 const tips = mostTips(steps);
 // 주소까지 적으면 자리가 좁아, 칸이 넷을 넘는 배열은 이름 아래에 그린다.
@@ -164,7 +164,10 @@ const marks = {
 const transformers = [...(from ? [place] : []), ...(hasKinds ? [marks] : [])];
 // 변수 칸이 가장 길 때의 높이를 미리 잡아 두고, 코드보다 길어지면 그만큼 글자를 줄인다.
 const space = room * 0.86 * lineHeight + (hasFoot ? 1.2 : 1.8);
-const hasCalls = steps.some((step) => step.frames.length > 1);
+const hasHeap = steps.some((step) => step.heap);
+const hasCalls = hasHeap || steps.some((step) => step.frames.length > 1);
+// 구조체가 있으면 변수 칸을 넓힌다. 멤버를 옆으로 늘어놓기 때문이다.
+const hasStruct = steps.some((step) => [...step.frames.flatMap((frame) => frame.vars), ...(step.heap ?? [])].some((v) => hasFields(v.value)));
 const dense = slide && hasCalls;
 const outLines = output ? Math.max(slide ? 2 : 3, ...steps.map((step) => step.out.replace(/\n$/, '').split('\n').length)) : 0;
 const look = { article: !slide, tight: slide && hasFoot, dense, longArrays: hasArrays && longest > 5, outLines, tips, wide };
@@ -179,7 +182,7 @@ const layout = `--ct-fit:${fit.toFixed(3)};--ct-state-fit:${stateFit.toFixed(3)}
 const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.vars.length > 0));
 ---
 
-<div class:list={['aas-code-trace', slide && 'is-slide', hasFoot && 'has-foot', from && 'is-side', dense && 'is-dense', hasCalls && 'has-calls', hasAddress && 'has-address', hasKinds && 'has-kinds', tips > 0 && 'has-tips', wide && 'has-wide', arrays]} style={layout} data-ct-steps={data}>
+<div class:list={['aas-code-trace', slide && 'is-slide', hasFoot && 'has-foot', from && 'is-side', dense && 'is-dense', hasCalls && 'has-calls', hasAddress && 'has-address', hasKinds && 'has-kinds', tips > 0 && 'has-tips', wide && 'has-wide', hasStruct && 'has-struct', arrays]} style={layout} data-ct-steps={data}>
   <div class="ct-bar">
     <a class="ct-file" href={source} target="_blank" rel="noopener noreferrer">{file}</a>
     <div class="ct-controls">
@@ -232,7 +235,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
 </div>
 
 <script>
-  import type { Step, Value } from './loopSteps';
+  import type { Fields, Path, Step, Target, Value, Variable } from './loopSteps';
 
   const make = (tag: string, cls: string, text = '') => {
     const el = document.createElement(tag);
@@ -245,15 +248,41 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   const short = (address: string) => (address === 'NULL' ? address : `…${address.slice(-4)}`);
 
   /* 배열은 칸을 나란히, 배열의 배열은 행과 열로, 나머지는 값 하나로 그린다.
-     used는 방금 쓴 칸의 번호들, tips는 칸마다 그 칸을 가리키는 포인터의 이름이다. */
-  function drawValue(value: Value, before: Value | undefined, used: number[][] = [], tips = new Map<number, string[]>()): HTMLElement {
-    if (!Array.isArray(value)) {
-      const box = make('span', 'ct-value', value);
+     구조체는 멤버를 나란히 놓고 아래에 이름을 적는다. 구조체 배열은 멤버가 열인 표다.
+     used는 방금 쓴 칸의 번호들, tips는 칸마다 그 칸을 가리키는 포인터의 이름이다.
+     keep은 화살표를 이을 수 있게 그린 칸을 자리와 함께 알려 준다. */
+  function drawValue(
+    value: Value,
+    before: Value | undefined,
+    used: Path[] = [],
+    tips = new Map<number, string[]>(),
+    keep: (path: Path, box: HTMLElement) => void = () => {},
+  ): HTMLElement {
+    if (typeof value === 'string') {
+      const isAddress = /^0x|^NULL$/.test(value);
+      const box = make('span', 'ct-value', isAddress ? short(value) : value);
       if (before !== value) box.classList.add('is-changed');
+      box.classList.toggle('is-address', isAddress);
       return box;
     }
-    const inside = (i: number) => used.filter((path) => path[0] === i).map((path) => path.slice(1));
-    const old = (i: number) => (Array.isArray(before) ? before[i] : undefined);
+    const inside = (i: number | string) => used.filter((path) => path[0] === i).map((path) => path.slice(1));
+    const old = (i: number | string) =>
+      typeof before === 'object' ? (before as unknown as Record<string, Value>)[i] : undefined;
+    const under = (i: number | string) => (path: Path, box: HTMLElement) => keep([i, ...path], box);
+    if (!Array.isArray(value)) return drawFields(value, old, inside, under);
+    if (typeof value[0] === 'object' && !Array.isArray(value[0])) {
+      const names = Object.keys(value[0]);
+      const table = make('span', 'ct-table');
+      table.style.setProperty('--ct-columns', String(names.length));
+      (value as Fields[]).forEach((item, i) => {
+        const row = make('span', 'ct-entry');
+        const cells = drawFields(item, (name) => (old(i) as Fields | undefined)?.[name], (name) => inside(i).filter((path) => path[0] === name).map((path) => path.slice(1)), (name) => (path, box) => keep([i, name, ...path], box));
+        row.append(make('span', 'ct-index', String(i)), ...cells.childNodes);
+        table.append(row);
+        keep([i], row.lastElementChild!.querySelector<HTMLElement>('.ct-value')!);
+      });
+      return table;
+    }
     if (Array.isArray(value[0])) {
       const grid = make('span', 'ct-grid');
       value.forEach((item, i) => {
@@ -292,6 +321,28 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     return row;
   }
 
+  /* 구조체 하나. 멤버마다 칸을 그리고 아래에 이름을 적는다. */
+  function drawFields(
+    fields: Fields,
+    old: (name: string) => Value | undefined,
+    inside: (name: string) => Path[],
+    under: (name: string) => (path: Path, box: HTMLElement) => void,
+  ): HTMLElement {
+    const row = make('span', 'ct-array ct-fields');
+    for (const [name, item] of Object.entries(fields)) {
+      const cell = make('span', 'ct-cell');
+      const paths = inside(name);
+      const box = drawValue(item, old(name), paths, new Map(), under(name));
+      if (typeof item === 'string') {
+        if (paths.length) cell.classList.add('is-used');
+        under(name)([], box);
+      }
+      cell.append(box, make('span', 'ct-index', name));
+      row.append(cell);
+    }
+    return row;
+  }
+
   /* 이 배열의 칸을 가리키는 포인터들의 이름. 칸 번호마다 모은다. */
   function tipsOf(frames: Step['frames'], depth: number, name: string): Map<number, string[]> {
     const tips = new Map<number, string[]>();
@@ -325,24 +376,32 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
      가리키면 끝이 한 점으로 모인다. 위쪽 변수로 가는 것일수록 바깥으로 돌아 남의 화살촉을 지나지 않는다. */
   function drawArrows(vars: HTMLElement, step: Step | undefined, boxes: Map<string, HTMLElement>) {
     const top = (step?.frames.length ?? 0) - 1;
-    const pointers = (step?.frames ?? []).flatMap((frame, depth) =>
-      frame.vars.flatMap((v) => (v.to && !v.rest ? [{ v, depth, to: v.to }] : [])),
-    );
+    const linksOf = (v: Variable, depth: number) => [
+      ...(v.to && !v.rest ? [{ from: `${depth}:${v.name}`, name: v.name, depth, to: v.to }] : []),
+      /* 구조체 속의 포인터. 배열이면 '1.next'처럼 칸 번호가 앞에 붙는다. */
+      ...Object.entries(v.links ?? {}).map(([path, to]) => ({ from: `${depth}:${v.name}:${path}`, name: '', depth, to })),
+    ];
+    const pointers = [
+      ...(step?.frames ?? []).flatMap((frame, depth) => frame.vars.flatMap((v) => linksOf(v, depth))),
+      ...(step?.heap ?? []).flatMap((v) => (v.freed ? [] : linksOf(v, -1))),
+    ];
     if (!pointers.length) return;
     const em = parseFloat(getComputedStyle(vars).fontSize);
     const base = vars.getBoundingClientRect();
     const svg = document.createElementNS(SVG, 'svg');
     svg.classList.add('ct-arrows');
     svg.setAttribute('aria-hidden', 'true');
-    const links = pointers.flatMap(({ v, depth, to }) => {
-      const from = boxes.get(`${depth}:${v.name}`);
-      const target = boxes.get(`${to.depth}:${to.name}`);
-      /* 배열의 칸을 가리키면 칸 아래에 이름을 적었다. */
-      if (!from || !target || to.index !== undefined) return [];
+    const links = pointers.flatMap(({ from: key, name, depth, to }) => {
+      const from = boxes.get(key);
+      const place = `${to.depth}:${to.name}`;
+      /* 배열의 칸을 가리키면 칸 아래에 이름을 적었다. 구조체 배열은 그 줄의 끝을 가리킨다. */
+      const target = boxes.get(to.index === undefined ? place : `${place}:${to.index}`);
+      if (!from || !target) return [];
       const a = from.getBoundingClientRect();
       const b = target.getBoundingClientRect();
-      const isUsed = depth === top && !!step?.follows?.includes(v.name);
-      if (isUsed) target.classList.add('is-followed');
+      const isUsed = depth === top && !!step?.follows?.includes(name);
+      /* 구조체는 쓴 멤버에만 테두리를 두른다. */
+      if (isUsed && target.matches('.ct-value') && to.index === undefined) target.classList.add('is-followed');
       return [{
         isUsed,
         x1: a.right - base.left,
@@ -367,6 +426,38 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     /* 지금 따라가는 화살표가 다른 것에 가리지 않게 맨 위에 그린다. */
     svg.append(...paths.filter((_, i) => !links[i].isUsed), ...paths.filter((_, i) => links[i].isUsed));
     vars.append(svg);
+  }
+
+  /* 빌린 메모리. 어느 함수의 것도 아니므로 따로 모아 그린다. 돌려준 것은 가리키는 포인터가 남아
+     있거나 방금 돌려줬을 때만 보인다. 가리키는 포인터가 없으면 잃어버린 것이다. */
+  function drawHeap(step: Step, prev: Step | undefined, boxes: Map<string, HTMLElement>): HTMLElement {
+    const card = make('div', 'ct-frame is-heap');
+    const name = make('div', 'ct-frame-name', '빌린 메모리');
+    const box = make('div', 'ct-frame-body');
+    card.append(name, box);
+    const blocks = step.heap ?? [];
+    const targets = (list: Variable[]) => list.flatMap((v) => [v.to, ...Object.values(v.links ?? {})]).filter((to): to is Target => to?.depth === -1).map((to) => to.name);
+    /* 함수의 변수에서 시작해 따라갈 수 있는 것 */
+    const reached = new Set(targets(step.frames.flatMap((frame) => frame.vars)));
+    for (const id of reached) for (const next of targets(blocks.filter((b) => b.name === id && !b.freed))) reached.add(next);
+    for (const v of blocks) {
+      const was = prev?.heap?.find((b) => b.name === v.name);
+      if (v.freed && was?.freed && !reached.has(v.name)) continue;
+      const isLost = !v.freed && !reached.has(v.name);
+      const row = make('div', 'ct-var');
+      row.classList.toggle('is-freed', !!v.freed);
+      row.classList.toggle('is-lost', isLost);
+      const label = make('span', 'ct-label');
+      label.append(make('span', 'ct-type', v.type));
+      if (v.freed || isLost) label.append(make('span', 'ct-state-note', v.freed ? '돌려줌' : '가리키는 포인터가 없음'));
+      const key = `-1:${v.name}`;
+      const shown = drawValue(v.freed ? '' : v.value, v.freed ? '' : was?.value, step.cells?.[key], tipsOf(step.frames, -1, v.name), (path, el) => boxes.set(`${key}:${path.join('.')}`, el));
+      boxes.set(key, shown);
+      row.append(label, make('span', 'ct-at', short(v.at!)), shown);
+      box.append(row);
+    }
+    if (!box.childNodes.length) box.append(make('span', 'ct-none', '없음'));
+    return card;
   }
 
   function setup(root: HTMLElement) {
@@ -446,7 +537,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
         for (const v of frame.vars) {
           if (v.rest) {
             const item = make('span', v.type.endsWith('*') ? 'is-pointer' : '', `${v.name} `);
-            item.append(make('b', '', v.of ? `${frames[v.of.depth].name}의 ${v.of.name}` : v.type.endsWith('*') ? short(String(v.value)) : String(v.value)));
+            item.append(make('b', '', v.of ? `${frames[v.of.depth].name}의 ${v.of.name}` : v.type.endsWith('*') ? short(String(v.value)) : typeof v.value === 'object' ? '…' : v.value));
             rest.append(item);
             continue;
           }
@@ -458,11 +549,12 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
           /* 디버거는 `int *`로 적지만, 이 수업의 코드처럼 `int*`로 붙인다. */
           label.append(make('span', 'ct-type', type.replace(' *', '*')), make('span', 'ct-name', v.name + size));
           const old = same?.vars.find((p) => p.name === v.name)?.value;
+          const key = `${depth}:${v.name}`;
           const shown = v.of
             ? make('span', 'ct-of', `${frames[v.of.depth].name}의 ${v.of.name}`)
-            : drawValue(v.value, old, step?.cells?.[`${depth}:${v.name}`], tipsOf(frames, depth, v.name));
+            : drawValue(v.value, old, step?.cells?.[key], tipsOf(frames, depth, v.name), (path, el) => boxes.set(`${key}:${path.join('.')}`, el));
           if (isPointer) shown.textContent = v.text === undefined ? short(String(v.value)) : `${short(String(v.value))} "${v.text}"`;
-          boxes.set(`${depth}:${v.name}`, shown);
+          boxes.set(key, shown);
           row.append(label);
           /* 포인터를 쓰는 프로그램에서는 값을 담는 변수인지 주소를 담는 포인터인지 이름 옆에 적는다.
              배열은 칸이 보이므로 적지 않는다. */
@@ -480,6 +572,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
         if (!frame.vars.length && root.classList.contains('has-calls')) box.append(make('span', 'ct-none', '없음'));
         vars?.append(card);
       });
+      if (step?.heap) vars?.append(drawHeap(step, prev, boxes));
       if (!frames.some((f) => f.vars.length) && !(frames.length && root.classList.contains('has-calls'))) {
         /* 루프가 끝나면 그 안에서 만든 변수는 사라진다. */
         const gone = steps.slice(0, Math.max(at, 0)).some((s) => s.frames.some((f) => f.vars.length));
@@ -1038,6 +1131,12 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   .aas-code-trace.has-longer-arrays .ct-cell .ct-value {
     min-width: 2.1em;
   }
+  @container (max-width: 26em) {
+    .aas-code-trace.has-longer-arrays .ct-cell .ct-value {
+      min-width: 1.75em;
+      padding-inline: 0.1em;
+    }
+  }
   .aas-code-trace .ct-cell + .ct-cell .ct-value {
     margin-left: -1px;
   }
@@ -1116,6 +1215,80 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     min-width: 0;
     padding-inline: 0;
     text-align: center;
+  }
+  /* 구조체. 멤버를 나란히 놓고 이름을 아래에 적는다. 칸의 너비는 값에 맞춘다. */
+  .aas-code-trace .ct-fields,
+  .aas-code-trace.has-wide .ct-var > .ct-fields {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+  .aas-code-trace .ct-fields .ct-cell .ct-value,
+  .aas-code-trace.has-wide .ct-fields > .ct-cell > .ct-value {
+    width: 100%;
+    min-width: 2.6em;
+    padding-inline: 0.5em;
+    white-space: nowrap;
+  }
+  .aas-code-trace.has-wide .ct-fields > .ct-cell {
+    flex: 0 0 auto;
+  }
+  /* struct Monster* target처럼 이름이 길면 칸이 모자라므로 좁을 때 타입의 글자를 줄인다. */
+  @container (max-width: 24em) {
+    .aas-code-trace.has-struct.has-address .ct-type {
+      margin-right: 0.3em;
+      font-size: 0.8em;
+    }
+    .aas-code-trace.has-struct.has-address .ct-var {
+      column-gap: 0.3em;
+    }
+  }
+  .aas-code-trace.has-struct .ct-var:has(> .ct-array, > .ct-table) {
+    flex-wrap: wrap;
+    row-gap: 0.25em;
+  }
+  .aas-code-trace.has-struct .ct-var > :is(.ct-array, .ct-table) {
+    flex: 0 0 100%;
+    justify-content: flex-end;
+  }
+  .aas-code-trace .ct-table {
+    display: grid;
+    grid-template-columns: auto repeat(var(--ct-columns), max-content);
+    align-items: center;
+  }
+  .aas-code-trace .ct-entry {
+    display: contents;
+  }
+  .aas-code-trace .ct-entry > .ct-index {
+    padding-right: 0.6em;
+  }
+  .aas-code-trace .ct-entry:not(:last-child) .ct-cell .ct-index {
+    display: none;
+  }
+  .aas-code-trace .ct-entry:last-child > .ct-index {
+    align-self: start;
+    line-height: 2.6;
+  }
+  .aas-code-trace .ct-entry + .ct-entry .ct-value {
+    margin-top: -1px;
+  }
+  .aas-code-trace .ct-cell .ct-value.is-address {
+    border-color: var(--aas-accent);
+    color: var(--aas-accent);
+  }
+  .aas-code-trace .ct-frame.is-heap {
+    --tone: var(--aas-role-tool);
+  }
+  .aas-code-trace .ct-state-note {
+    color: var(--aas-role-guard);
+    font-family: var(--aas-font-sans, inherit);
+    font-weight: 700;
+  }
+  .aas-code-trace .ct-var.is-freed .ct-value {
+    border-style: dashed;
+    background: transparent;
+  }
+  .aas-code-trace .ct-var.is-freed .ct-type {
+    text-decoration: line-through;
   }
   .aas-code-trace .ct-grid {
     display: flex;

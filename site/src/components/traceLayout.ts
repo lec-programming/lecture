@@ -1,18 +1,23 @@
 // 슬라이드에서 CodeTrace가 한 장에 들어가도록 자리를 미리 셈한다. 단위는 모두 CodeTrace 글자
 // 크기에 대한 em이다. 끝 상태만 보면 안 된다. 함수 안에 있을 때 변수 칸이 가장 길다.
-import type { Step, Trace, Variable } from './loopSteps';
+import type { Fields, Step, Trace, Value, Variable } from './loopSteps';
 
-const isRow = (value: unknown) => Array.isArray(value) && !Array.isArray(value[0]);
+const isFields = (value: Value | undefined): value is Fields => typeof value === 'object' && !Array.isArray(value);
+/** 구조체나 구조체 배열인가 */
+export const hasFields = (value: Value) => isFields(value) || (Array.isArray(value) && isFields(value[0]));
+const isRow = (value: Value) => Array.isArray(value) && typeof value[0] !== 'object';
 
 /** 기다리는 함수의 변수 가운데 한 줄에 모아 적을 것에 표를 한다. 배열은 함께 쓰는 함수가 바꿀 수
     있고, 포인터가 가리키는 변수는 화살표가 닿아야 하므로 따로 그린다. */
 export function markRest(step: Step, few = 4): Step['frames'] {
-  const targets = step.frames.flatMap((frame) => frame.vars.flatMap((v) => (v.to ? [`${v.to.depth}:${v.to.name}`] : [])));
+  const targets = step.frames.flatMap((frame) =>
+    frame.vars.flatMap((v) => [v.to, ...Object.values(v.links ?? {})].flatMap((to) => (to ? [`${to.depth}:${to.name}`] : []))),
+  );
   return step.frames.map((frame, depth) => {
     if (depth === step.frames.length - 1) return frame;
     /* 변수가 몇 개 안 되면 모두 따로 그려, 부른 함수의 변수와 견주어 보기 쉽게 한다. */
     const all = frame.vars.length <= few;
-    const rest = (v: Variable) => !!v.of || (!Array.isArray(v.value) && !all && !targets.includes(`${depth}:${v.name}`));
+    const rest = (v: Variable) => !!v.of || (typeof v.value !== 'object' && !all && !targets.includes(`${depth}:${v.name}`));
     return { ...frame, vars: frame.vars.map((v) => ({ ...v, rest: rest(v) })) };
   });
 }
@@ -37,14 +42,18 @@ interface Look {
 /** 변수 한 줄의 높이 */
 function varHeight({ value, of, at }: Variable, { article, dense, longArrays, tips, wide }: Look): number {
   const one = article ? 2.45 : dense ? (at ? 2.1 : 1.85) : 2.2;
-  if (of || !Array.isArray(value)) return one;
+  if (of || typeof value !== 'object') return one;
+  /* 이름 아래에 멤버를 한 줄로 놓는다. 구조체 속의 구조체는 이름이 한 줄 더 있다. */
+  if (isFields(value)) return one + 2.4 + (Object.values(value).some(isFields) ? 0.7 : 0);
+  if (isFields(value[0])) return one + 1.75 * value.length + 0.7;
   if (!isRow(value)) return value.length * 2 + 1.4;
   return one + 1.1 + (longArrays || wide ? 1.1 : 0) + (wide ? 0.4 : 0) + tips * 0.95;
 }
 
 /** 이 단계에서 변수들이 차지하는 높이 */
 function varsHeight(step: Step, look: Look): number {
-  return step.frames.reduce((sum, frame, depth) => {
+  const heap = step.heap ? 2.75 + step.heap.reduce((height, v) => height + (v.freed && !v.type ? 0 : varHeight(v, look)), 0) : 0;
+  return heap + step.frames.reduce((sum, frame, depth) => {
     const rows = frame.vars.filter((v) => !v.rest);
     return (
       sum +
@@ -96,6 +105,8 @@ export function mostTips(steps: Step[]): number {
       const count = new Map<string, number>();
       for (const { to } of step.frames.flatMap((frame) => frame.vars)) {
         if (to?.index === undefined) continue;
+        const owner = (to.depth < 0 ? step.heap : step.frames[to.depth].vars)?.find((v) => v.name === to.name);
+        if (!owner || hasFields(owner.value)) continue;
         const key = `${to.depth}:${to.name}:${to.index}`;
         count.set(key, (count.get(key) ?? 0) + 1);
       }

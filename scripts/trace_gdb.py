@@ -15,6 +15,10 @@
   to      포인터가 가리키는 변수 (함수의 깊이, 이름, 배열이면 칸 번호). 배열의 끝을 막 지났으면
           칸 번호가 칸 수와 같다
   text    문자열 상수를 가리키는 포인터면 그 글자들
+  links   구조체나 배열 속의 포인터가 가리키는 변수. {"next": …}, 구조체 배열이면 {"1.next": …}
+
+구조체의 값은 {멤버: 값}으로 적는다. malloc을 쓰는 프로그램이면 단계마다 빌린 메모리를 적는다.
+  heap    [{name, type, value, at, links, freed}]. 가리키는 곳(to)의 깊이는 -1이다
 """
 
 import json
@@ -28,21 +32,38 @@ OUTPUT = os.environ["TRACE_OUTPUT"]
 STDIN = os.environ.get("TRACE_STDIN", "/dev/null")
 MAX_STEPS = int(os.environ.get("TRACE_MAX_STEPS", "300"))
 STDOUT = "/tmp/trace.stdout"
-# 문자열을 배우는 주제 07부터는 글자 배열도 `\\0`까지 칸으로 그린다.
+# 문자열을 배우는 주제 07부터는 글자 배열도 `\0`까지 칸으로 그린다.
 CELLS = int(re.search(r"topic-(\d+)", os.environ["TRACE_NAME"]).group(1)) >= 7
 
 with open(SOURCE, encoding="utf-8") as f:
     code = f.read().split("\n")
 
 
-def text_of(value):
-    """값을 C 코드에 적는 모양으로 바꾼다."""
+# trace_heap.c가 아직 값을 넣지 않은 자리에 채워 둔 바이트
+UNSET = 0xA5
+
+
+def is_unset(value):
+    size = value.type.sizeof
+    if value.address is None or "alloc(" not in "".join(code):
+        return False
+    return bytes(gdb.selected_inferior().read_memory(int(value.address), size)) == bytes([UNSET]) * size
+
+
+def text_of(value, inner=False):
+    """값을 C 코드에 적는 모양으로 바꾼다. inner는 구조체 안이라는 뜻이고, 글자 배열을 문자열로 적는다."""
     kind = value.type.strip_typedefs()
+    if kind.code == gdb.TYPE_CODE_STRUCT:
+        return {field.name: text_of(value[field], True) for field in kind.fields()}
+    if is_unset(value) and kind.code != gdb.TYPE_CODE_ARRAY:
+        return "?"
     if kind.code == gdb.TYPE_CODE_ARRAY:
-        if kind.target().strip_typedefs().sizeof == 1 and not CELLS:
+        if kind.target().strip_typedefs().sizeof == 1 and (inner or not CELLS):
+            if is_unset(value):
+                return "?"
             return '"' + value.string(errors="replace").split("\0")[0] + '"'
         low, high = kind.range()
-        return [text_of(value[i]) for i in range(low, high + 1)]
+        return [text_of(value[i], inner) for i in range(low, high + 1)]
     if kind.code == gdb.TYPE_CODE_FLT:
         # float은 유효 숫자 6자리, double은 15자리까지만 믿을 수 있다.
         return "%.*g" % (6 if kind.sizeof == 4 else 15, float(value))
@@ -83,8 +104,109 @@ def owner_of(frame, value):
 walked = {}  # 포인터가 마지막으로 가리킨 배열. (함수의 깊이, 이름) → 가리킨 곳
 
 
+blocks = []  # 예제가 빌린 메모리. trace_heap.c의 기록에서 읽는다
+kinds = {}  # 빌린 메모리에 담는 타입. 그곳을 가리킨 포인터의 타입으로 알아낸다
+
+
+def read_blocks():
+    """trace_heap.c가 남긴 기록을 읽는다. 같은 자리를 다시 빌렸으면 새것만 남긴다."""
+    try:
+        count = int(gdb.parse_and_eval("*(long*)&trace_count"))
+    except gdb.error:
+        return
+    blocks.clear()
+    for i in range(count):
+        at, size, freed = (int(gdb.parse_and_eval(f"((long*)&trace_blocks)[{i * 3 + k}]")) for k in range(3))
+        for old in [b for b in blocks if b["at"] == at]:
+            blocks.remove(old)
+        blocks.append({"id": i + 1, "at": at, "size": size, "freed": bool(freed)})
+
+
+def block_of(pointer):
+    for block in blocks:
+        if block["at"] <= int(pointer) < block["at"] + block["size"]:
+            return block
+    return None
+
+
+def learn(value):
+    """포인터들을 따라가며 빌린 메모리에 무엇을 담는지 알아낸다."""
+    kind = value.type.strip_typedefs()
+    if kind.code == gdb.TYPE_CODE_STRUCT:
+        for field in kind.fields():
+            learn(value[field])
+    elif kind.code == gdb.TYPE_CODE_ARRAY and kind.target().strip_typedefs().sizeof > 1:
+        for i in range(*kind.range()):
+            learn(value[i])
+    elif kind.code == gdb.TYPE_CODE_PTR and int(value) and kind.target().sizeof > 0:
+        block = block_of(value)
+        if block and block["at"] == int(value) and (block["id"], block["at"]) not in kinds:
+            if kind.target().strip_typedefs().code == gdb.TYPE_CODE_VOID:
+                return
+            kinds[(block["id"], block["at"])] = kind.target()
+            if not block["freed"]:
+                for i in range(block["size"] // kind.target().sizeof):
+                    if not is_unset(value[i]):
+                        learn(value[i])
+
+
+def value_in(block):
+    """빌린 메모리를 배열이나 값 하나로 읽는다."""
+    kind = kinds.get((block["id"], block["at"]))
+    if kind is None:
+        return None
+    count = block["size"] // kind.sizeof
+    if count > 1:
+        kind = kind.array(count - 1)
+    return gdb.Value(block["at"]).cast(kind.pointer()).dereference()
+
+
+def links_of(frame, value, path=""):
+    """구조체나 배열 속에 든 포인터가 가리키는 곳을 모은다."""
+    kind = value.type.strip_typedefs()
+    found = {}
+    if kind.code == gdb.TYPE_CODE_STRUCT:
+        for field in kind.fields():
+            found.update(links_of(frame, value[field], f"{path}.{field.name}".strip(".")))
+    elif kind.code == gdb.TYPE_CODE_ARRAY and kind.target().strip_typedefs().sizeof > 1:
+        low, high = kind.range()
+        for i in range(low, high + 1):
+            found.update(links_of(frame, value[i], f"{path}.{i}".strip(".")))
+    elif kind.code == gdb.TYPE_CODE_PTR and path and int(value) and not is_unset(value):
+        target = target_of(frame, value, path)
+        if target:
+            found[path] = target
+    return found
+
+
+def heap(frame):
+    """지금까지 빌린 메모리. 돌려준 것은 값을 적지 않는다."""
+    found = []
+    for block in blocks:
+        value = value_in(block)
+        item = {"name": f"#{block['id']}", "type": "", "value": "?", "at": hex(block["at"])}
+        if value is not None:
+            item["type"] = str(value.type)
+        if block["freed"]:
+            item["freed"] = True
+        elif value is not None:
+            item["value"] = text_of(value)
+            links = links_of(frame, value)
+            if links:
+                item["links"] = links
+        found.append(item)
+    return found
+
+
 def target_of(frame, pointer, name=""):
-    """포인터가 가리키는 변수를 지금 함수와 부른 함수들에서 찾는다."""
+    """포인터가 가리키는 변수를 지금 함수와 부른 함수들, 빌린 메모리에서 찾는다."""
+    block = block_of(pointer)
+    if block:
+        target = {"depth": -1, "name": f"#{block['id']}"}
+        value = value_in(block)
+        if value is not None and value.type.code == gdb.TYPE_CODE_ARRAY:
+            target["index"] = (int(pointer) - block["at"]) // value.type.target().sizeof
+        return target
     chain = []
     while frame and frame.is_valid() and frame.function():
         chain.insert(0, frame)
@@ -159,6 +281,10 @@ def variables(frame, line, before):
                     found[symbol.name]["to"] = target
                 elif value.type.strip_typedefs().target().strip_typedefs().sizeof == 1:
                     found[symbol.name]["text"] = value.string(errors="replace")
+            else:
+                links = links_of(frame, value)
+                if links:
+                    found[symbol.name]["links"] = links
         if block.function:
             break
         block = block.superblock
@@ -221,8 +347,26 @@ def advance(line):
     return value
 
 
+def learn_all():
+    """모든 함수의 변수에서 빌린 메모리의 타입을 알아낸다."""
+    frame = gdb.selected_frame()
+    while frame and frame.is_valid():
+        block = frame.block() if frame.function() else None
+        while block and not block.is_global and not block.is_static:
+            for symbol in block:
+                if symbol.is_variable or symbol.is_argument:
+                    learn(symbol.value(frame))
+            if block.function:
+                break
+            block = block.superblock
+        frame = frame.older()
+
+
 def snapshot(before):
     frames = []
+    read_blocks()
+    if blocks:
+        learn_all()
     frame = gdb.selected_frame()
     while frame and frame.is_valid():
         sal = frame.find_sal()
@@ -291,7 +435,8 @@ gdb.execute("call (int)setvbuf(*(void**)&stdout, 0, 2, 0)", to_string=True)
 gdb.execute("call (int)setvbuf(*(void**)&stdin, 0, 2, 0)", to_string=True)
 
 # 포인터를 만들거나 주소를 출력하는가. scanf의 &만으로는 켜지 않는다.
-HAS_POINTERS = any(re.search(r"\b(int|double|char)\s*\*\s*\w+\s*[=;,)]|%p", text) for text in code)
+NAMES = "|".join(["int", "double", "char", r"struct\s+\w+", *re.findall(r"^}\s*(\w+);", "\n".join(code), re.M)])
+HAS_POINTERS = any(re.search(rf"\b({NAMES})\s*\*\s*\w+\s*[=;,()]|%p", text) for text in code)
 
 steps = []
 line = current_line()
@@ -316,6 +461,8 @@ while line is not None and len(steps) < MAX_STEPS:
         before = line if there == here and returned is None else None
     frames, out = snapshot(before)
     step = {"line": line, "frames": frames, "out": out}
+    if blocks:
+        step["heap"] = heap(gdb.selected_frame())
     gone = last_values(steps[-1]["frames"] if steps else None, frames)
     if gone:
         step["gone"] = gone

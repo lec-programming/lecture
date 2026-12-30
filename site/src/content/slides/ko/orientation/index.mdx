@@ -12,6 +12,7 @@ import Slide from 'stack-site-builder/components/Slide.astro';
 import Flow from '@components/Flow.astro';
 import FlowArrow from '@components/FlowArrow.astro';
 import FlowCard from '@components/FlowCard.astro';
+import XPost from '@components/XPost.astro';
 
 {/* 날짜, 비중, 진도의 기준은 docs/syllabus.md다. 출석 감점 규칙은 이 덱과
     소개 페이지(pages/ko/about.mdx) 두 곳에 있으므로 함께 고친다. */}
@@ -44,15 +45,18 @@ import FlowCard from '@components/FlowCard.astro';
 ## AI가 다 만들어 주는데 왜 배우나요
 ::sub[AI로 만들었다고 소개한 눈길 자동차 경주 영상입니다]
 
-<Flow slide height="8em">
-  <FlowCard tone="trace" title="같이 볼 영상" name="Claude Opus 5.6 made this snow rally" note="Julien Brévalune, X, 2026년 12월 27일" center><span style="text-align:center">[영상 보기 ↗](https://x.com/JulienBrevalun/status/2137212620511817939)</span></FlowCard>
-  <FlowCard tone="model" title="생각해 봅시다" name="뭐라고 부탁해야 할까요" note="이런 화면이 나오게 하려면" center><span style="text-align:center">“눈길 자동차 경주 게임을<br/>만들어 줘.”</span></FlowCard>
-</Flow>
+<XPost slide id="2137212620511817939" title="Julien Brévalune의 눈길 자동차 경주 영상">
+
+- 이런 화면이 나오게 하려면 **뭐라고 부탁해야 할까요?**
+  - “눈길 자동차 경주 게임을 만들어 줘.”
+- 이 한마디로 원하는 화면이 나올까요?
+- 마음에 들지 않으면 무엇을 고쳐 달라고 할까요?
 
 <br/>
 
-- 이 한마디로 **원하는 화면**이 나올까요?
-- 마음에 들지 않으면 무엇을 고쳐 달라고 할까요?
+[X에서 영상 보기 ↗](https://x.com/JulienBrevalun/status/2137212620511817939)
+
+</XPost>
 
 </Slide>
 

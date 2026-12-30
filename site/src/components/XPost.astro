@@ -1,0 +1,70 @@
+---
+// X(트위터)의 게시물을 공식 임베드로 보인다. 영상이면 그 자리에서 재생된다. 왼쪽에는 slot의
+// 글이, 오른쪽에는 게시물이 놓이고, 좁은 화면에서는 위아래로 놓인다.
+//
+//   <XPost slide id="2137212620511817939" title="눈길 자동차 경주 영상">
+//
+//   - 왼쪽에 둘 글
+//
+//   </XPost>
+//
+// 남의 영상이나 캡처를 저장소에 넣지 않고 X에서 바로 불러온다. 슬라이드에서는 테마가 iframe을
+// 단추로 가려 두었다가 누를 때 불러오고, 다음 장으로 넘어가면 다시 끈다. dnt는 방문 기록으로
+// 맞춤 광고를 만들지 말라는 표시다. 원래 글이 지워지면 보이지 않으므로 slot에 링크도 적는다.
+interface Props {
+  id: string;
+  /** 화면을 읽어 주는 프로그램이 읽을 제목 */
+  title: string;
+  slide?: boolean;
+  /** 슬라이드에서 불러오는 단추의 글자 */
+  run?: string;
+}
+const { id, title, slide = false, run = '영상 불러오기' } = Astro.props;
+const src = `https://platform.twitter.com/embed/Tweet.html?id=${id}&dnt=true&hideThread=true&lang=ko&theme=light`;
+---
+
+<div class:list={['x-post', slide && 'is-slide']} data-xp-run={run}>
+  <div class="text"><slot /></div>
+  <iframe src={src} title={title} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<script>
+  /* 테마의 단추 글자는 '데모 실행' 하나뿐이다. 테마가 단추를 만든 뒤에 바꾼다. */
+  window.addEventListener('load', () => {
+    for (const post of document.querySelectorAll<HTMLElement>('[data-xp-run]')) {
+      const button = post.querySelector('.aas-embed-run');
+      if (button) button.lastChild!.textContent = ` ${post.dataset.xpRun}`;
+    }
+  });
+</script>
+
+<style>
+  .x-post {
+    --w: 20rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--w);
+    gap: 2.5rem;
+    align-items: start;
+    margin: 1.5rem 0;
+  }
+  .x-post.is-slide {
+    --w: clamp(250px, 38vh, 520px);
+    margin: 0;
+  }
+  /* 정사각형 영상 위아래로 이름과 단추가 180px쯤 붙는다. */
+  iframe {
+    width: var(--w);
+    height: calc(var(--w) + 185px);
+    border: 0;
+    color-scheme: light;
+  }
+  @media (max-width: 760px) {
+    .x-post {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+    .text {
+      justify-self: stretch;
+    }
+  }
+</style>

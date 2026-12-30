@@ -107,18 +107,18 @@ import writeThroughTrace from '@aas-data/traces/topic-06-pointers/writeThrough.j
 
 <Slide class="compact">
 
-### 파일을 보낼까요, 링크를 보낼까요
-::sub[친구가 내 보고서를 고쳐 주기로 했습니다]
+### 베껴 줄까요, 번호를 알려 줄까요
+::sub[내 사물함 속 종이를 친구가 고쳐 주기로 했습니다]
 
 <Flow slide height="10.2em">
-  <FlowCard tone="eval" title="파일 보내기" name="내 보고서는 그대로" note="친구는 사본을 고쳤습니다" rows={[{ text: '친구가 받은 것', value: '사본' }, { text: '친구가 고친 것', value: '사본' }]} />
-  <FlowCard tone="tool" title="공유 링크 보내기" name="내 보고서가 바뀜" note="친구가 링크를 열어 원본을 고쳤습니다" rows={[{ text: '친구가 받은 것', value: '링크' }, { text: '친구가 고친 것', value: '원본', tone: 'trace' }]} />
+  <FlowCard tone="eval" title="종이를 베껴 주기" name="내 종이는 그대로" note="친구는 베낀 종이를 고쳤습니다" rows={[{ text: '친구가 받은 것', value: '베낀 종이' }, { text: '친구가 고친 것', value: '베낀 종이' }]} />
+  <FlowCard tone="tool" title="사물함 번호 알려 주기" name="내 종이가 바뀜" note="친구가 사물함을 열어 고쳤습니다" rows={[{ text: '친구가 받은 것', value: '12번' }, { text: '친구가 고친 것', value: '내 종이', tone: 'trace' }]} />
 </Flow>
 
 <br/>
 
-- 지금까지 함수에는 **사본**을 보냈습니다.
-- 변수의 **링크**를 보내면 함수가 원본을 고칠 수 있습니다.
+- 지금까지 함수에는 **베낀 종이**를 주었습니다.
+- **사물함 번호**를 주면 함수가 내 종이를 고칠 수 있습니다.
 
 </Slide>
 
@@ -128,8 +128,8 @@ import writeThroughTrace from '@aas-data/traces/topic-06-pointers/writeThrough.j
 ::sub[메모리에는 자리마다 번호가 있습니다]
 
 <Flow slide height="10.2em">
-  <FlowCard tone="tool" title="아파트" name="호수로 찾아갑니다" note="안에 누가 사는지와 호수는 다릅니다" monoTitle={false} mono center>
-    <Cells values={['민지', '도윤', '서준']} labels={['301호', '302호', '303호']} wide />
+  <FlowCard tone="tool" title="사물함" name="번호로 찾아갑니다" note="안에 든 종이와 번호는 다릅니다" monoTitle={false} mono center>
+    <Cells values={['175', '20']} labels={['11번', '12번']} wide />
   </FlowCard>
   <FlowCard tone="model" title="메모리" name="주소로 찾아갑니다" note="담긴 값과 주소는 다릅니다" monoTitle={false} mono center>
     <Cells values={['175', '20']} labels={['…fb08', '…fb0c']} wide />
@@ -280,34 +280,34 @@ int* p = &age;
 
 <Slide class="compact">
 
-### 공유 문서로 생각해 봅시다
-::sub[링크를 복사해서 메모에 적어 둡니다]
+### 사물함으로 생각해 봅시다
+::sub[사물함 번호를 쪽지에 적어 둡니다]
 
 <Flow slide height="7.8em">
-  <FlowCard tone="model" title="보고서" name="문서" note="내용이 들어 있습니다" monoTitle={false} center>
-    내용
+  <FlowCard tone="model" title="12번 사물함" name="종이가 들어 있는 곳" note="종이에 20이 적혀 있습니다" monoTitle={false} mono center>
+    20
   </FlowCard>
-  <FlowArrow label="링크 복사" />
-  <FlowCard tone="trace" title="복사한 링크" name="문서가 있는 곳" note="문서의 내용은 아닙니다" monoTitle={false} mono center>
-    …/a1b2
+  <FlowArrow label="번호 보기" />
+  <FlowCard tone="trace" title="사물함 번호" name="어디에 있는지" note="종이에 적힌 20이 아닙니다" monoTitle={false} mono center>
+    12번
   </FlowCard>
   <FlowArrow label="적어 두기" />
-  <FlowCard tone="tool" title="메모" name="링크를 적어 둔 곳" note="언제든 열 수 있습니다" monoTitle={false} mono center>
-    …/a1b2
+  <FlowCard tone="tool" title="쪽지" name="번호를 적어 둔 곳" note="보고 찾아갈 수 있습니다" monoTitle={false} mono center>
+    12번
   </FlowCard>
 </Flow>
 
 <br/>
 
-- 메모에는 보고서가 아니라 **링크**가 적혀 있습니다.
-- 링크를 열면 **진짜 보고서**가 나오고, 거기서 고치면 보고서가 바뀝니다.
+- 쪽지에는 20이 아니라 **사물함 번호**가 적혀 있습니다.
+- 그 번호의 사물함을 열면 **진짜 종이**가 있고, 거기서 고치면 종이가 바뀝니다.
 
 </Slide>
 
 <Slide class="compact">
 
 ### &를 붙이면 int 포인터가 됩니다
-::sub[`&`는 '링크 복사'입니다]
+::sub[`&`는 사물함 번호를 보는 것입니다]
 
 <Flow slide height="7.8em">
   <FlowCard tone="model" title="age" name="int 변수" note="20이 담겨 있습니다" mono center>
@@ -424,19 +424,19 @@ int* p = &age;
 
 <Slide class="compact">
 
-### 공유 문서와 견주면
+### 사물함과 견주면
 
-| 공유 문서 | C | 하는 일 |
+| 사물함 | C | 하는 일 |
 | --- | --- | --- |
-| 보고서 | `age` | 내용이 들어 있습니다 |
-| 링크 복사 | `&age` | 어디에 있는지 알아냅니다 |
-| 메모에 적기 | `int* p = &age;` | 그 주소를 담아 둡니다 |
-| 링크를 열어 읽기 | `*p` | 따라가서 값을 봅니다 |
-| 링크를 열어 고치기 | `*p = 21;` | 따라가서 값을 바꿉니다 |
+| 사물함 속 종이 | `age` | 값이 적혀 있습니다 |
+| 사물함 번호 보기 | `&age` | 어디에 있는지 알아냅니다 |
+| 번호를 쪽지에 적기 | `int* p = &age;` | 그 주소를 담아 둡니다 |
+| 그 번호의 사물함을 열어 읽기 | `*p` | 따라가서 값을 봅니다 |
+| 열어서 종이를 고치기 | `*p = 21;` | 따라가서 값을 바꿉니다 |
 
 <br/>
 
-- 헷갈리면 `&`는 **링크 복사**, `*`는 **링크 열기**로 읽어 봅니다.
+- 헷갈리면 `&`는 **번호 보기**, `*`는 **그 번호의 사물함 열기**로 읽어 봅니다.
 
 </Slide>
 
@@ -500,9 +500,9 @@ error: invalid type argument of unary ‘*’ (have ‘int’)
 <br/>
 
 - `p`에는 **주소**를 넣습니다.  
-  메모에 다른 링크를 적는 것과 같습니다.
+  쪽지에 다른 번호를 적는 것과 같습니다.
 - `*p`에는 **값**을 넣습니다.  
-  링크를 열어 문서를 고치는 것과 같습니다.
+  그 번호의 사물함을 열어 종이를 고치는 것과 같습니다.
 
 </Slide>
 
@@ -571,7 +571,7 @@ error: initialization of ‘int *’ from incompatible pointer type ‘double *�
 <Slide class="compact">
 
 ### 아직 가리킬 곳이 없으면 NULL
-::sub[메모에 아직 링크를 적지 않은 것과 같습니다]
+::sub[쪽지에 아직 번호를 적지 않은 것과 같습니다]
 
 <CodeTrace trace={nullCheckTrace} slide>
 
@@ -651,7 +651,7 @@ error: initialization of ‘int *’ from incompatible pointer type ‘double *�
 
 | | 값을 넘기기 | 주소를 넘기기 |
 | --- | --- | --- |
-| 문서라면 | 파일 보내기 | 링크 보내기 |
+| 사물함이라면 | 종이를 베껴 주기 | 사물함 번호 알려 주기 |
 | 부르기 | `addOne(score)` | `addOne(&score)` |
 | 매개변수 | `int number` | `int* number` |
 | 바꾸기 | `number = number + 1` | `*number = *number + 1` |

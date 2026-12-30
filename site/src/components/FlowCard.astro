@@ -1,0 +1,134 @@
+---
+// 그림 속 카드 한 장. 얇은 테두리에 점과 제목이 붙은 머리, 흰 본문, 카드 아래 설명으로
+// 이루어진다. Flow 안에서 쓴다.
+//
+// 본문은 rows로 주거나 slot으로 직접 쓴다.
+// rows의 no는 앞 번호, value는 오른쪽 끝 값, tone은 줄 앞에 찍는 점의 색이다.
+interface Row {
+  text: string;
+  no?: string;
+  value?: string;
+  tone?: string;
+}
+interface Props {
+  /** 테마의 --aas-role-* 이름 */
+  tone: string;
+  title: string;
+  /** 카드 아래 굵은 글자와 그 밑의 작은 설명 */
+  name?: string;
+  note?: string;
+  rows?: Row[];
+  /** 본문을 등폭 글꼴로 (코드, 터미널) */
+  mono?: boolean;
+  /** 본문을 가운데로 */
+  center?: boolean;
+}
+const { tone, title, name, note, rows, mono = false, center = false } = Astro.props;
+const color = (role: string) => `--tone:var(--aas-role-${role})`;
+---
+
+<div class="item" style={color(tone)}>
+  <div class="card">
+    <div class:list={['head', mono && 'is-mono']}><span class="dot"></span>{title}</div>
+    <div class:list={['body', mono && 'is-mono', center && 'is-center']}>
+      {rows?.map((row) => (
+        <span class="row">
+          {row.no && <span class="no">{row.no}</span>}
+          {row.tone && <span class="dot" style={color(row.tone)}></span>}
+          <span class="text">{row.text}</span>
+          {row.value && <span class="value">{row.value}</span>}
+        </span>
+      ))}
+      <slot />
+    </div>
+  </div>
+  {name && <strong>{name}</strong>}
+  {note && <small>{note}</small>}
+</div>
+
+<style>
+  .item {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+  }
+  .card {
+    height: var(--flow-h);
+    margin-bottom: 0.9em;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--tone) 55%, var(--aas-border));
+    border-radius: 0.8em;
+    background: var(--aas-panel);
+    box-shadow: 0 0.5em 1.4em color-mix(in srgb, var(--tone) 14%, transparent);
+    text-align: left;
+  }
+  .head {
+    display: flex;
+    gap: 0.5em;
+    align-items: center;
+    padding: 0.55em 0.9em;
+    background: color-mix(in srgb, var(--tone) 14%, transparent);
+    font-weight: 700;
+  }
+  .dot {
+    flex: none;
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: var(--tone);
+  }
+  .is-mono {
+    font-family: var(--aas-code-font, ui-monospace, Menlo, Consolas, monospace);
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    padding: 0.8em 0.9em;
+    font-size: 1.05em;
+    line-height: 1.75;
+    white-space: nowrap;
+  }
+  .body.is-mono {
+    font-size: 0.92em;
+  }
+  .is-center {
+    align-items: center;
+    letter-spacing: 0.04em;
+  }
+  .row {
+    display: flex;
+    gap: 0.6em;
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .no {
+    flex: none;
+    min-width: 1.4em;
+    text-align: right;
+    color: var(--aas-muted);
+  }
+  .value {
+    margin-left: auto;
+    font-weight: 700;
+  }
+  .item strong,
+  .item small {
+    display: block;
+  }
+  .item strong {
+    font-size: 1.15em;
+  }
+  .item small {
+    margin-top: 0.2em;
+    font-size: 0.92em;
+    color: var(--aas-muted);
+  }
+  @container (max-width: 640px) {
+    .item {
+      width: min(100%, 19em);
+    }
+    .card {
+      height: auto;
+    }
+  }
+</style>

@@ -9,9 +9,9 @@ toc_open: false
 ---
 
 import Slide from 'stack-site-builder/components/Slide.astro';
-import AbsenceScale from '@components/AbsenceScale.astro';
-import GradeBar from '@components/GradeBar.astro';
-import SemesterMap from '@components/SemesterMap.astro';
+import Flow from '@components/Flow.astro';
+import FlowArrow from '@components/FlowArrow.astro';
+import FlowCard from '@components/FlowCard.astro';
 
 {/* 날짜, 비중, 진도의 기준은 docs/syllabus.md다. 출석 감점 규칙은 이 덱과
     소개 페이지(pages/ko/about.mdx) 두 곳에 있으므로 함께 고친다. */}
@@ -44,24 +44,28 @@ import SemesterMap from '@components/SemesterMap.astro';
 ## 한 학기의 흐름
 ::sub[중간고사 뒤에는 C 수업과 실습을 번갈아 합니다]
 
-<SemesterMap weeks={[
-  { kind: 'c', text: '소개와 C 기초' },
-  { kind: 'c', text: '입출력, 표현식' },
-  { kind: 'c', text: '선택문, 루프' },
-  { kind: 'c', text: '루프, 기본 타입' },
-  { kind: 'c', text: '배열' },
-  { kind: 'c', text: '함수' },
-  { kind: 'c', text: '포인터' },
-  { kind: 'exam', text: '중간고사' },
-  { kind: 'lab', text: 'AI 에이전트 입문' },
-  { kind: 'c', text: '포인터와 배열' },
-  { kind: 'lab', text: '설계 문서, 릴리스' },
-  { kind: 'c', text: '문자열, 구조체' },
-  { kind: 'lab', text: 'AI 에이전트 활용' },
-  { kind: 'c', text: '동적 메모리\n연결 리스트' },
-  { kind: 'lab', text: '보고서와 영상\nC 총정리' },
-  { kind: 'exam', text: '기말고사' },
-]} />
+<Flow slide height="19.4em">
+  <FlowCard tone="model" title="전반 8주" name="C 기초" note="처음부터 차근차근 배웁니다" rows={[
+    { no: '1', tone: 'model', text: '소개와 C 기초' },
+    { no: '2', tone: 'model', text: '입출력, 표현식' },
+    { no: '3', tone: 'model', text: '선택문, 루프' },
+    { no: '4', tone: 'model', text: '루프, 기본 타입' },
+    { no: '5', tone: 'model', text: '배열' },
+    { no: '6', tone: 'model', text: '함수' },
+    { no: '7', tone: 'model', text: '포인터' },
+    { no: '8', tone: 'guard', text: '중간고사', value: '4월 26일' },
+  ]} />
+  <FlowCard tone="tool" title="후반 8주" name="C 수업과 실습" note="번갈아 하면서 개인 프로젝트를 만듭니다" rows={[
+    { no: '9', tone: 'tool', text: 'AI 에이전트 입문', value: '실습' },
+    { no: '10', tone: 'model', text: '포인터와 배열' },
+    { no: '11', tone: 'tool', text: '설계 문서, 릴리스', value: '실습' },
+    { no: '12', tone: 'model', text: '문자열, 구조체' },
+    { no: '13', tone: 'tool', text: 'AI 에이전트 활용', value: '실습' },
+    { no: '14', tone: 'model', text: '동적 메모리, 연결 리스트' },
+    { no: '15', tone: 'tool', text: '보고서와 영상, C 총정리', value: '실습' },
+    { no: '16', tone: 'guard', text: '기말고사', value: '6월 21일' },
+  ]} />
+</Flow>
 
 </Slide>
 
@@ -76,36 +80,50 @@ import SemesterMap from '@components/SemesterMap.astro';
 ### 평가 비율
 ::sub[절대평가입니다]
 
-<GradeBar groups={[
-  { name: '시험', tone: 'guard', note: '중간고사 4월 26일\n기말고사 6월 21일', items: [
-    { label: '중간고사', value: 20 },
-    { label: '기말고사', value: 35 },
-  ] },
-  { name: '과제', tone: 'model', note: '배달비 계산기\n공부 시간 기록장', items: [
-    { label: '과제1', value: 5 },
-    { label: '과제2', value: 5 },
-  ] },
-  { name: '개인 프로젝트', tone: 'tool', note: '설계와 완성\n두 번 제출', items: [
-    { label: '개인 프로젝트', value: 30 },
-  ] },
-  { name: '출석', tone: 'eval', note: '6시수까지\n감점 없음', items: [
-    { label: '출석', value: 5 },
-  ] },
-]} />
+<Flow slide height="8.3em">
+  <FlowCard tone="guard" title="시험" name="55%" note="4월 26일, 6월 21일" rows={[
+    { text: '중간고사', value: '20%' },
+    { text: '기말고사', value: '35%' },
+  ]} />
+  <FlowCard tone="model" title="과제" name="10%" note="3월 21일, 4월 18일 마감" rows={[
+    { text: '배달비 계산기', value: '5%' },
+    { text: '공부 시간 기록장', value: '5%' },
+  ]} />
+  <FlowCard tone="tool" title="개인 프로젝트" name="30%" note="두 번 제출합니다" rows={[
+    { text: '설계', value: '5월 23일' },
+    { text: '완성', value: '6월 13일' },
+  ]} />
+  <FlowCard tone="eval" title="출석" name="5%" note="시수로 셉니다" rows={[
+    { text: '6시수까지', value: '감점 없음' },
+    { text: '7시수부터', value: '감점' },
+  ]} />
+</Flow>
 
 </Slide>
 
 <Slide class="compact">
 
 ### 출석은 시수로 셉니다
-::sub[월요일 7·8교시는 2시수, 수요일 8교시는 1시수입니다]
+::sub[6시수를 넘으면 1시수마다 총점에서 0.25점을 뺍니다]
 
-<AbsenceScale free={6} step={0.25} shown={10} />
-
-<br/>
-
-6시수를 넘으면 **1시수마다 총점에서 0.25점**을 뺍니다.  
-월요일 수업을 한 번 빠지면 2시수입니다.
+<Flow slide height="12.2em">
+  <FlowCard tone="model" title="결석 한 번" name="시수를 셉니다" note="수업 시간만큼 셉니다" rows={[
+    { text: '월요일 7·8교시', value: '2시수' },
+    { text: '수요일 8교시', value: '1시수' },
+  ]} />
+  <FlowArrow label="모두 더해서" chip="한 학기" />
+  <FlowCard tone="eval" title="6시수까지" name="감점 없음" note="한 학기 결석을 모두 더한 시수" rows={[
+    { text: '월요일만 빠지면', value: '3번' },
+    { text: '수요일만 빠지면', value: '6번' },
+  ]} />
+  <FlowArrow label="넘으면" chip="1시수마다" />
+  <FlowCard tone="guard" title="7시수부터" name="총점에서 감점" note="1시수마다 0.25점" rows={[
+    { text: '7시수', value: '−0.25점' },
+    { text: '8시수', value: '−0.5점' },
+    { text: '9시수', value: '−0.75점' },
+    { text: '10시수', value: '−1점' },
+  ]} />
+</Flow>
 
 </Slide>
 

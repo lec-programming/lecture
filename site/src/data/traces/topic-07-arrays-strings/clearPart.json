@@ -1,0 +1,395 @@
+{
+ "file": "src/topic-07-arrays-strings/05_parameter/clearPart.c",
+ "code": "#include <stdio.h>\n\nvoid clear(int* cells, int count) {\n    for (int i = 0; i < count; i++) {\n        cells[i] = 0;\n    }\n}\n\nint main(void) {\n    int seats[5] = {1, 1, 1, 1, 1};\n\n    clear(seats + 2, 2);\n    printf(\"%d %d %d\\n\", seats[1], seats[2], seats[4]);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "seats",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "seats",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "clear",
+     "vars": [
+      {
+       "name": "cells",
+       "type": "int *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "seats",
+        "index": 2
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffab4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "seats",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "clear",
+     "vars": [
+      {
+       "name": "cells",
+       "type": "int *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "seats",
+        "index": 2
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffab4"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffacc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "seats",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "1",
+        "0",
+        "1",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "clear",
+     "vars": [
+      {
+       "name": "cells",
+       "type": "int *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "seats",
+        "index": 2
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffab4"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffacc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "seats",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "1",
+        "0",
+        "1",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "clear",
+     "vars": [
+      {
+       "name": "cells",
+       "type": "int *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "seats",
+        "index": 2
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffab4"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffacc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "seats",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "clear",
+     "vars": [
+      {
+       "name": "cells",
+       "type": "int *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "seats",
+        "index": 2
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffab4"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffacc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "seats",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "clear",
+     "vars": [
+      {
+       "name": "cells",
+       "type": "int *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "seats",
+        "index": 2
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffab4"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "i": "2"
+   }
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "seats",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "seats",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    }
+   ],
+   "out": "1 0 1\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "seats",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    }
+   ],
+   "out": "1 0 1\n"
+  }
+ ]
+}

@@ -1,0 +1,884 @@
+{
+ "file": "src/topic-07-arrays-strings/16_palindrome/palindrome.c",
+ "code": "#include <stdio.h>\n#include <string.h>\n\nint isPalindrome(char* word) {\n    char* left = word;\n    char* right = word + strlen(word) - 1;\n\n    while (left < right) {\n        if (*left != *right) {\n            return 0;\n        }\n        left++;\n        right--;\n    }\n    return 1;\n}\n\nint main(void) {\n    char word[8] = \"level\";\n\n    printf(\"%d\\n\", isPalindrome(word));\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "isPalindrome",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "isPalindrome",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "left",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "isPalindrome",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "left",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "right",
+       "type": "char *",
+       "value": "0xfffffffffafc",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 4
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "isPalindrome",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "left",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "right",
+       "type": "char *",
+       "value": "0xfffffffffafc",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 4
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "isPalindrome",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "left",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "right",
+       "type": "char *",
+       "value": "0xfffffffffafc",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 4
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "isPalindrome",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "left",
+       "type": "char *",
+       "value": "0xfffffffffaf9",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 1
+       }
+      },
+      {
+       "name": "right",
+       "type": "char *",
+       "value": "0xfffffffffafc",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 4
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "isPalindrome",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "left",
+       "type": "char *",
+       "value": "0xfffffffffaf9",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 1
+       }
+      },
+      {
+       "name": "right",
+       "type": "char *",
+       "value": "0xfffffffffafb",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 3
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "isPalindrome",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "left",
+       "type": "char *",
+       "value": "0xfffffffffaf9",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 1
+       }
+      },
+      {
+       "name": "right",
+       "type": "char *",
+       "value": "0xfffffffffafb",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 3
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "isPalindrome",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "left",
+       "type": "char *",
+       "value": "0xfffffffffaf9",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 1
+       }
+      },
+      {
+       "name": "right",
+       "type": "char *",
+       "value": "0xfffffffffafb",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 3
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "isPalindrome",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "left",
+       "type": "char *",
+       "value": "0xfffffffffafa",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 2
+       }
+      },
+      {
+       "name": "right",
+       "type": "char *",
+       "value": "0xfffffffffafb",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 3
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "isPalindrome",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "left",
+       "type": "char *",
+       "value": "0xfffffffffafa",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 2
+       }
+      },
+      {
+       "name": "right",
+       "type": "char *",
+       "value": "0xfffffffffafa",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 2
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "isPalindrome",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "left",
+       "type": "char *",
+       "value": "0xfffffffffafa",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 2
+       }
+      },
+      {
+       "name": "right",
+       "type": "char *",
+       "value": "0xfffffffffafa",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 2
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "isPalindrome",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "left",
+       "type": "char *",
+       "value": "0xfffffffffafa",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 2
+       }
+      },
+      {
+       "name": "right",
+       "type": "char *",
+       "value": "0xfffffffffafa",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 2
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    }
+   ],
+   "out": "1\n",
+   "returned": "1"
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'l'",
+        "'e'",
+        "'v'",
+        "'e'",
+        "'l'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    }
+   ],
+   "out": "1\n"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "file": "src/topic-07-arrays-strings/12_read/readLine.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    char line[12] = \"\";\n\n    printf(\"이름: \");\n    fgets(line, 12, stdin);\n    printf(\"안녕, %s!\\n\", line);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "line",
+       "type": "char [12]",
+       "value": [
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "line",
+       "type": "char [12]",
+       "value": [
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "이름: "
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "line",
+       "type": "char [12]",
+       "value": [
+        "'M'",
+        "'i'",
+        "'n'",
+        "'a'",
+        "' '",
+        "'K'",
+        "'i'",
+        "'m'",
+        "'\\n'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "이름: Mina Kim\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "line",
+       "type": "char [12]",
+       "value": [
+        "'M'",
+        "'i'",
+        "'n'",
+        "'a'",
+        "' '",
+        "'K'",
+        "'i'",
+        "'m'",
+        "'\\n'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "이름: Mina Kim\n안녕, Mina Kim\n!\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "line",
+       "type": "char [12]",
+       "value": [
+        "'M'",
+        "'i'",
+        "'n'",
+        "'a'",
+        "' '",
+        "'K'",
+        "'i'",
+        "'m'",
+        "'\\n'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "이름: Mina Kim\n안녕, Mina Kim\n!\n"
+  }
+ ]
+}

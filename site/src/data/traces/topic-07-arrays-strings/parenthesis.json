@@ -1,0 +1,160 @@
+{
+ "file": "src/topic-07-arrays-strings/03_offset/parenthesis.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int scores[4] = {80, 95, 70, 60};\n    int* p = scores;\n\n    printf(\"%d\\n\", *(p + 1));\n    printf(\"%d\\n\", *p + 1);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "95\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "95\n81\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "95\n81\n"
+  }
+ ]
+}

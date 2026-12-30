@@ -1,0 +1,815 @@
+{
+ "file": "src/topic-07-arrays-strings/11_walk/countLetter.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    char word[8] = \"banana\";\n    int count = 0;\n\n    for (char* p = word; *p != '\\0'; p++) {\n        if (*p == 'a') {\n            count++;\n        }\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffae9",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 1
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffae9",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 1
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffae9",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 1
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffaea",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 2
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffaea",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 2
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffaeb",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 3
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffaeb",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 3
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffaeb",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 3
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 4
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 4
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffaed",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 5
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffaed",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 5
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffaed",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 5
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "p": "0xfffffffffaee"
+   },
+   "goneTo": {
+    "p": {
+     "depth": 0,
+     "name": "word",
+     "index": 6
+    }
+   }
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "3\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'b'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "3\n"
+  }
+ ]
+}

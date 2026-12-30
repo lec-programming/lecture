@@ -1,0 +1,409 @@
+{
+ "file": "src/topic-07-arrays-strings/11_walk/upper.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    char word[8] = \"hello\";\n\n    for (int i = 0; word[i] != '\\0'; i++) {\n        word[i] = word[i] - 'a' + 'A';\n    }\n    printf(\"%s\\n\", word);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'h'",
+        "'e'",
+        "'l'",
+        "'l'",
+        "'o'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'h'",
+        "'e'",
+        "'l'",
+        "'l'",
+        "'o'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'H'",
+        "'e'",
+        "'l'",
+        "'l'",
+        "'o'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'H'",
+        "'e'",
+        "'l'",
+        "'l'",
+        "'o'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'H'",
+        "'E'",
+        "'l'",
+        "'l'",
+        "'o'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'H'",
+        "'E'",
+        "'l'",
+        "'l'",
+        "'o'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'H'",
+        "'E'",
+        "'L'",
+        "'l'",
+        "'o'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'H'",
+        "'E'",
+        "'L'",
+        "'l'",
+        "'o'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'H'",
+        "'E'",
+        "'L'",
+        "'L'",
+        "'o'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'H'",
+        "'E'",
+        "'L'",
+        "'L'",
+        "'o'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'H'",
+        "'E'",
+        "'L'",
+        "'L'",
+        "'O'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'H'",
+        "'E'",
+        "'L'",
+        "'L'",
+        "'O'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "i": "5"
+   }
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'H'",
+        "'E'",
+        "'L'",
+        "'L'",
+        "'O'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "HELLO\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'H'",
+        "'E'",
+        "'L'",
+        "'L'",
+        "'O'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "HELLO\n"
+  }
+ ]
+}

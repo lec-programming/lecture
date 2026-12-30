@@ -1,0 +1,385 @@
+{
+ "file": "src/topic-07-arrays-strings/18_string_mistakes/stringMistakes.c",
+ "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char word[8] = \"cat\";\n    char copy[8] = \"cat\";\n    char* p = word;\n\n    if (strcmp(word, \"dog\")) {\n        printf(\"cat과 dog은 같다\\n\");\n    }\n    if (p == copy) {\n        printf(\"cat과 cat은 같다\\n\");\n    }\n    printf(\"%zu글자\\n\", sizeof(word));\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "copy",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffad8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "copy",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffae0",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "copy",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffae0",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "copy",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffae0",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "cat과 dog은 같다\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "copy",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffae0",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "cat과 dog은 같다\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "copy",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffae0",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "cat과 dog은 같다\n8글자\n"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "copy",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xfffffffffae0",
+       "at": "0xfffffffffae8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "cat과 dog은 같다\n8글자\n"
+  }
+ ]
+}

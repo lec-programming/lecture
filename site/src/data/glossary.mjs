@@ -215,4 +215,12 @@ export const glossary = {
     label: { ko: '세그멘테이션 오류', en: 'Segmentation fault' },
     def: { ko: '쓸 수 없는 주소를 읽거나 쓰려고 해서 프로그램이 강제로 끝나는 것.' },
   },
+  string: {
+    label: { ko: '문자열', en: 'String' },
+    def: { ko: '글자를 늘어놓고 끝에 널 문자 `\\0`을 둔 `char` 배열. 큰따옴표로 쓰고 `%s`로 출력한다.' },
+  },
+  'null-character': {
+    label: { ko: '널 문자', en: 'Null character' },
+    def: { ko: '문자열의 끝을 알리는 글자 `\\0`. 아스키 코드는 0이고 화면에 나오지 않는다.' },
+  },
 };

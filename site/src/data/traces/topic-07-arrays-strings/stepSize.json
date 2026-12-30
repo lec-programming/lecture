@@ -1,0 +1,401 @@
+{
+ "file": "src/topic-07-arrays-strings/02_next/stepSize.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int scores[2] = {80, 95};\n    double heights[2] = {175.5, 162.0};\n    int* p = scores;\n    double* q = heights;\n\n    printf(\"%p\\n\", p);\n    printf(\"%p\\n\", p + 1);\n    printf(\"%p\\n\", q);\n    printf(\"%p\\n\", q + 1);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2]",
+       "value": [
+        "80",
+        "95"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2]",
+       "value": [
+        "80",
+        "95"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "heights",
+       "type": "double [2]",
+       "value": [
+        "175.5",
+        "162"
+       ],
+       "at": "0xfffffffffad8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2]",
+       "value": [
+        "80",
+        "95"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "heights",
+       "type": "double [2]",
+       "value": [
+        "175.5",
+        "162"
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2]",
+       "value": [
+        "80",
+        "95"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "heights",
+       "type": "double [2]",
+       "value": [
+        "175.5",
+        "162"
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      },
+      {
+       "name": "q",
+       "type": "double *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "heights",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2]",
+       "value": [
+        "80",
+        "95"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "heights",
+       "type": "double [2]",
+       "value": [
+        "175.5",
+        "162"
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      },
+      {
+       "name": "q",
+       "type": "double *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "heights",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffae8\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2]",
+       "value": [
+        "80",
+        "95"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "heights",
+       "type": "double [2]",
+       "value": [
+        "175.5",
+        "162"
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      },
+      {
+       "name": "q",
+       "type": "double *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "heights",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffae8\n0xfffffffffaec\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2]",
+       "value": [
+        "80",
+        "95"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "heights",
+       "type": "double [2]",
+       "value": [
+        "175.5",
+        "162"
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      },
+      {
+       "name": "q",
+       "type": "double *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "heights",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffae8\n0xfffffffffaec\n0xfffffffffad8\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2]",
+       "value": [
+        "80",
+        "95"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "heights",
+       "type": "double [2]",
+       "value": [
+        "175.5",
+        "162"
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      },
+      {
+       "name": "q",
+       "type": "double *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "heights",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffae8\n0xfffffffffaec\n0xfffffffffad8\n0xfffffffffae0\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [2]",
+       "value": [
+        "80",
+        "95"
+       ],
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "heights",
+       "type": "double [2]",
+       "value": [
+        "175.5",
+        "162"
+       ],
+       "at": "0xfffffffffad8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      },
+      {
+       "name": "q",
+       "type": "double *",
+       "value": "0xfffffffffad8",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "heights",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "0xfffffffffae8\n0xfffffffffaec\n0xfffffffffad8\n0xfffffffffae0\n"
+  }
+ ]
+}

@@ -34,7 +34,8 @@
 // `*p`로 따라간 변수에는 테두리를 두른다. 주소와 가리키는 곳은 기록에 들어 있다.
 //
 // 이름 옆에는 `int 변수`, `int 포인터`라고 적어 구분한다. 포인터는 화살표와 같은 색이다. 칸이
-// 좁으면 표의 글을 줄이고, 더 좁으면 포인터에만 남긴다. 주소가 있는 기록(주제 06)에만 나온다.
+// 좁으면 표의 글을 줄이고, 더 좁으면 포인터에만 남긴다. 코드 속의 변수 이름도 int 변수는 테두리로,
+// 포인터는 채워서 표시한다(varMarks.ts). 주소가 있는 기록(주제 06)에만 나온다.
 //
 // 배열은 칸을 늘어놓고, 지금 실행한 줄이 쓰는 칸(`scores[i]`)에 테두리를 두른다. 없는
 // 칸이면 점선으로 그린다. 어느 칸인지는 cExpr.ts가 기록의 값으로 계산한다.
@@ -50,6 +51,7 @@ import type { Trace } from './loopSteps';
 import LoopTable from './LoopTable.astro';
 import { loopTable, type TableSpec } from './loopTable';
 import { mainStart, markRest, stateHeight, widest } from './traceLayout';
+import { varMarks } from './varMarks';
 
 interface Props {
   trace: Trace;
@@ -146,6 +148,12 @@ const hasArrays = frames.some((rows) => rows.length > 1);
 const hasAddress = trace.steps.some((step) => step.frames.some((frame) => frame.vars.some((v) => v.at)));
 const longest = Math.max(0, ...frames.flat().map((v) => v.value.length));
 const arrays = hasArrays && (longest > 5 ? 'has-arrays has-long-arrays' : 'has-arrays');
+const marks = {
+  preprocess(_code: string, options: { decorations?: unknown[] }) {
+    options.decorations = [...(options.decorations ?? []), ...varMarks(trace)];
+  },
+};
+const transformers = [...(from ? [place] : []), ...(hasAddress ? [marks] : [])];
 // 변수 칸이 가장 길 때의 높이를 미리 잡아 두고, 코드보다 길어지면 그만큼 글자를 줄인다.
 const space = room * 0.86 * lineHeight + (hasFoot ? 1.2 : 1.8);
 const hasCalls = steps.some((step) => step.frames.length > 1);
@@ -175,7 +183,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     </div>
   </div>
   <div class="ct-body">
-    <div class="ct-code"><Code code={trace.code.trimEnd()} lang="c" transformers={from ? [place] : []} /></div>
+    <div class="ct-code"><Code code={trace.code.trimEnd()} lang="c" transformers={transformers} /></div>
     <div class="ct-state">
       {hasVars && (
         <section>
@@ -813,6 +821,26 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     border-color: var(--aas-accent);
     background: var(--aas-accent);
     color: var(--aas-bg);
+    font-weight: 700;
+  }
+  /* 코드 속의 변수 이름도 같은 모양으로 구분한다. 글자 자리가 밀리지 않게 여백 대신 그림자를 쓴다. */
+  .aas-code-trace .ct-mark {
+    border-radius: 0.2em;
+  }
+  .aas-code-trace .ct-mark:empty {
+    display: none;
+  }
+  .aas-code-trace .ct-mark.is-plain {
+    box-shadow: 0 0 0 0.09em rgb(255 255 255 / 45%);
+  }
+  .aas-code-trace .ct-mark.is-pointer {
+    background: #6d63d6;
+    /* 앞의 *를 덮지 않게 위아래로만 넓힌다. */
+    box-shadow: 0 0.1em 0 #6d63d6, 0 -0.1em 0 #6d63d6;
+  }
+  .aas-code-trace .ct-mark.is-pointer,
+  .aas-code-trace .ct-mark.is-pointer span {
+    color: #fff !important;
     font-weight: 700;
   }
   .aas-code-trace .is-pointer .ct-type {

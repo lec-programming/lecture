@@ -221,7 +221,10 @@ if (age >= 65);
 같은 일을 되풀이하는 문장을 [[loop|루프]]라고 합니다. `while`은 조건이 참인 동안
 되풀이합니다.
 
-<CodeTrace trace={countdownTrace} />
+<CodeTrace trace={countdownTrace} table={{ line: 6, at: ['n'], out: true }} />
+
+아래 표는 조건을 확인할 때마다 한 칸씩 채워집니다. 루프가 헷갈리면 이런 표를 직접 그려
+보는 것이 가장 확실합니다.
 
 3, 2, 1을 출력하는 동안 조건은 **네 번** 확인했습니다. 마지막에 거짓인 것을 확인해야
 루프를 나올 수 있기 때문입니다.
@@ -242,11 +245,11 @@ if (age >= 65);
 `while`은 몇 번 되풀이할지 미리 알 수 없을 때 잘 맞습니다. 종이를 반으로 접으면
 그때마다 겹이 두 배가 됩니다. 몇 번 접어야 20겹이 넘을까요?
 
-<CodeTrace trace={doublingTrace} />
+<CodeTrace trace={doublingTrace} table={{ line: 7, at: ['layers', 'folds'] }} />
 
 입력이 끝날 때까지 받는 일도 그렇습니다. 0을 칠 때까지 더해 봅니다.
 
-<CodeTrace trace={sumUntilZeroTrace} />
+<CodeTrace trace={sumUntilZeroTrace} table={{ line: 9, at: ['number'], after: ['sum'] }} />
 
 `scanf`가 두 번 나오는 까닭은 조건을 확인하기 **전에** 값이 있어야 하기 때문입니다.
 
@@ -254,16 +257,16 @@ if (age >= 65);
 
 끝자리를 하나씩 버리면서 몇 자리 수인지 셉니다.
 
-<CodeTrace trace={countDigitsTrace} />
+<CodeTrace trace={countDigitsTrace} table={{ line: 10, at: ['number', 'count'] }} />
 
 잘 되는 것 같지만 0을 넣으면 틀립니다. 0은 한 자리 수인데 0자리라고 나옵니다. 처음부터
 조건이 거짓이라 한 번도 실행하지 않았습니다.
 
-<CodeTrace trace={countDigitsZeroTrace} />
+<CodeTrace trace={countDigitsZeroTrace} table={{ line: 10, at: ['number', 'count'] }} />
 
 `do`는 먼저 실행하고 나서 조건을 묻습니다. 그래서 **적어도 한 번**은 실행합니다.
 
-<CodeTrace trace={countDigitsDoTrace} />
+<CodeTrace trace={countDigitsDoTrace} table={{ line: 13, at: ['number', 'count'] }} />
 
 `while (number > 0);`처럼 끝에 세미콜론이 붙는 것도 다릅니다. 대부분은 `while`로 충분하고,
 적어도 한 번은 해야 하는 일에만 `do`를 씁니다.
@@ -273,7 +276,7 @@ if (age >= 65);
 몇 번 할지 알 때는 `for`가 읽기 쉽습니다. 세는 변수를 만들고, 확인하고, 늘리는 일이 한
 줄에 모입니다.
 
-<CodeTrace trace={countTrace} />
+<CodeTrace trace={countTrace} table={{ line: 4, at: ['i'], out: true }} />
 
 <LoopFlow
   cards={[
@@ -306,12 +309,12 @@ error: ‘i’ undeclared (first use in this function)
 
 ### 더해서 모으기 \{#accumulate}
 
-<CodeTrace trace={sumTrace} />
+<CodeTrace trace={sumTrace} table={{ line: 6, at: ['i'], after: ['sum'] }} />
 
 `sum`은 루프 **밖에서** 0으로 만들어 두고, 안에서 더합니다. 준비하는 줄이 루프 안에 있으면
 이렇게 됩니다.
 
-<CodeTrace trace={sumWrongTrace} />
+<CodeTrace trace={sumWrongTrace} table={{ line: 7, at: ['i'], after: ['sum'] }} />
 
 되풀이할 때마다 0으로 돌아가서 마지막 5만 남았습니다. 경고는 나오지 않습니다.
 
@@ -323,7 +326,7 @@ error: ‘i’ undeclared (first use in this function)
 
 되풀이하면서 조건에 맞는 것만 고릅니다. 6을 나누어떨어지게 하는 수를 찾습니다.
 
-<CodeTrace trace={divisorsTrace} />
+<CodeTrace trace={divisorsTrace} table={{ line: 6, at: ['i'], out: true }} />
 
 | 하고 싶은 것 | 루프 밖 | 루프 안 |
 | --- | --- | --- |
@@ -335,35 +338,35 @@ error: ‘i’ undeclared (first use in this function)
 
 `break`는 루프를 끝냅니다. 찾던 것을 찾았으면 더 볼 필요가 없습니다.
 
-<CodeTrace trace={firstMultipleTrace} />
+<CodeTrace trace={firstMultipleTrace} table={{ line: 5, at: ['i'], out: true }} />
 
 `continue`는 이번 한 번만 그만두고 다음으로 넘어갑니다.
 
-<CodeTrace trace={skipTrace} />
+<CodeTrace trace={skipTrace} table={{ line: 4, at: ['i'], out: true }} />
 
 `for`에서는 `continue` 다음에 `i++`로 갑니다. `while`에서는 바로 조건으로 가므로, 조건을
 바꾸는 줄까지 건너뛰면 무한 루프가 됩니다.
 
 ## 루프 안의 루프 \{#nested-loop}
 
-<CodeTrace trace={pairsTrace} />
+<CodeTrace trace={pairsTrace} table={{ line: 5, at: ['i', 'j'] }} />
 
 안쪽 루프가 다 돌아야 바깥쪽이 한 번 나아갑니다. 시계의 분침이 한 바퀴를 돌아야 시침이 한
 칸 가는 것과 같습니다. 바깥쪽이 2번, 안쪽이 3번이면 모두 6번입니다.
 
 안쪽 루프의 조건에 바깥쪽 변수를 쓰면 줄마다 횟수가 달라집니다.
 
-<CodeTrace trace={starsTrace} />
+<CodeTrace trace={starsTrace} table={{ line: 5, at: ['row', 'i'] }} />
 
 **`break`는 자기를 감싼 루프 하나만** 끝냅니다. 바깥쪽 루프는 계속 돕니다.
 
-<CodeTrace trace={breakNestedTrace} />
+<CodeTrace trace={breakNestedTrace} table={{ line: 5, at: ['i', 'j'] }} />
 
 ## 모두 모으기: 숫자 맞히기 \{#guess}
 
 입력, 비교, 선택, 루프를 모두 쓰는 프로그램입니다. 50, 25, 37을 차례로 쳤습니다.
 
-<CodeTrace trace={guessTrace} />
+<CodeTrace trace={guessTrace} table={{ line: 8, at: ['guess', 'tries'] }} />
 
 몇 번 만에 맞힐지 알 수 없으므로 `while`을 씁니다. 정답이 코드에 적혀 있지만, 짜임은
 진짜 게임과 같습니다.

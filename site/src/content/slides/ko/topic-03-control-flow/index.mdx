@@ -13,6 +13,7 @@ import BranchFlow from '@components/BranchFlow.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
 import LoopFlow from '@components/LoopFlow.astro';
+import LoopTable from '@components/LoopTable.astro';
 import breakNestedTrace from '@aas-data/traces/topic-03-control-flow/breakNested.json';
 import compareTrace from '@aas-data/traces/topic-03-control-flow/compare.json';
 import countTrace from '@aas-data/traces/topic-03-control-flow/count.json';
@@ -394,7 +395,7 @@ printf("3번째\n");
 ### 참인 동안 되풀이하기
 ::sub[while의 조건은 몇 번 확인할까요?]
 
-<CodeTrace trace={countdownTrace} slide />
+<CodeTrace trace={countdownTrace} slide table={{ line: 6, at: ['n'], out: true }} />
 
 </Slide>
 
@@ -438,7 +439,7 @@ while (n > 0) {
 ### 몇 번 할지 모를 때
 ::sub[종이를 몇 번 접어야 20겹이 넘을까요?]
 
-<CodeTrace trace={doublingTrace} slide />
+<CodeTrace trace={doublingTrace} slide table={{ line: 7, at: ['layers', 'folds'] }} />
 
 </Slide>
 
@@ -453,10 +454,33 @@ while (n > 0) {
 
 <Slide class="compact">
 
+### 표로 따라가기
+::sub[sumUntilZero.c에 3, 5, 2, 0을 쳤을 때]
+
+<LoopTable trace={sumUntilZeroTrace} slide table={{ line: 9, at: ['number'], after: ['sum'] }} />
+
+0을 확인하는 순간 루프를 나가므로 **0은 더하지 않습니다.**
+
+</Slide>
+
+<Slide class="compact">
+
 ### 몇 자리 수일까
 ::sub[끝자리를 버리면서 셉니다]
 
 <CodeTrace trace={countDigitsTrace} slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 끝자리를 버리는 과정
+::sub[countDigits.c에 2027을 쳤을 때]
+
+<LoopTable trace={countDigitsTrace} slide table={{ line: 10, at: ['number', 'count'] }} />
+
+`number`가 0이 되면 더 버릴 자리가 없습니다.  
+그때의 `count`가 답입니다.
 
 </Slide>
 
@@ -519,7 +543,7 @@ while (n > 0) {
 ### 횟수가 정해졌을 때
 ::sub[i가 언제 늘어나는지 보세요]
 
-<CodeTrace trace={countTrace} slide />
+<CodeTrace trace={countTrace} slide table={{ line: 4, at: ['i'], out: true }} />
 
 </Slide>
 
@@ -583,7 +607,7 @@ for (int i = 1; i <= 5; i++) {
 ### 더해서 모으기
 ::sub[sum은 루프 밖에서 0으로 시작합니다]
 
-<CodeTrace trace={sumTrace} slide />
+<CodeTrace trace={sumTrace} slide table={{ line: 6, at: ['i'], after: ['sum'] }} />
 
 </Slide>
 
@@ -592,7 +616,7 @@ for (int i = 1; i <= 5; i++) {
 ### 틀린 곳 찾기
 ::sub[15가 나와야 하는데 5가 나옵니다]
 
-<CodeTrace trace={sumWrongTrace} slide />
+<CodeTrace trace={sumWrongTrace} slide table={{ line: 7, at: ['i'], after: ['sum'] }} />
 
 </Slide>
 
@@ -610,7 +634,7 @@ for (int i = 1; i <= 5; i++) {
 ### 루프 안의 if
 ::sub[6을 나누어떨어지게 하는 수만 출력합니다]
 
-<CodeTrace trace={divisorsTrace} slide />
+<CodeTrace trace={divisorsTrace} slide table={{ line: 6, at: ['i'], out: true }} />
 
 </Slide>
 
@@ -686,7 +710,7 @@ for (int i = 0; i < 10; i += 2)
 ### 찾으면 그만두기
 ::sub[20까지 다 볼까요?]
 
-<CodeTrace trace={firstMultipleTrace} slide />
+<CodeTrace trace={firstMultipleTrace} slide table={{ line: 5, at: ['i'], out: true }} />
 
 </Slide>
 
@@ -695,7 +719,7 @@ for (int i = 0; i < 10; i += 2)
 ### 이번만 건너뛰기
 ::sub[3과 6에서 무슨 일이 생기나요?]
 
-<CodeTrace trace={skipTrace} slide />
+<CodeTrace trace={skipTrace} slide table={{ line: 4, at: ['i'], out: true }} />
 
 </Slide>
 
@@ -720,7 +744,7 @@ for (int i = 0; i < 10; i += 2)
 ### 루프 안의 루프
 ::sub[안쪽이 다 돌아야 바깥쪽이 한 번 나아갑니다]
 
-<CodeTrace trace={pairsTrace} slide />
+<CodeTrace trace={pairsTrace} slide table={{ line: 5, at: ['i', 'j'] }} />
 
 </Slide>
 
@@ -729,7 +753,7 @@ for (int i = 0; i < 10; i += 2)
 ### 별 찍기
 ::sub[줄마다 별은 몇 개일까요?]
 
-<CodeTrace trace={starsTrace} slide />
+<CodeTrace trace={starsTrace} slide table={{ line: 5, at: ['row', 'i'] }} />
 
 </Slide>
 
@@ -756,7 +780,7 @@ for (int i = 0; i < 10; i += 2)
 ### break는 어디까지 나갈까요
 ::sub[루프가 둘인데 break는 하나입니다]
 
-<CodeTrace trace={breakNestedTrace} slide />
+<CodeTrace trace={breakNestedTrace} slide table={{ line: 5, at: ['i', 'j'] }} />
 
 </Slide>
 
@@ -766,6 +790,18 @@ for (int i = 0; i < 10; i += 2)
 ::sub[50, 25, 37을 차례로 칩니다]
 
 <CodeTrace trace={guessTrace} slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 숫자 맞히기를 표로
+::sub[조건은 네 번 확인했고, 세 번 만에 맞혔습니다]
+
+<LoopTable trace={guessTrace} slide table={{ line: 8, at: ['guess', 'tries'] }} />
+
+첫 번째 확인은 아무것도 치기 **전**입니다.  
+그래서 `guess`를 정답이 아닌 0으로 시작했습니다.
 
 </Slide>
 

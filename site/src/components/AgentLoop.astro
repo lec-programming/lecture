@@ -15,7 +15,7 @@ const steps: { inside: boolean; text: string; note: string }[] = [
   { inside: false, text: '파일을 읽어 내용을 넣어 줍니다', note: 'while (guess != answer) {' },
   { inside: true, text: '어디를 바꿀지 씁니다', note: '고치기: guess.c' },
   { inside: false, text: '파일을 고치고 알려 줍니다', note: '고쳤음' },
-  { inside: true, text: '돌려 보겠다고 씁니다', note: '실행: make guess.out' },
+  { inside: true, text: '돌려 보겠다고 씁니다', note: '실행: make guess.out && ./guess.out' },
   { inside: false, text: '나에게 허락을 받고, 나온 글자를 넣어 줍니다', note: '졌습니다. 답은 37입니다' },
   { inside: true, text: '더 시킬 것이 없으면 답을 씁니다', note: '다섯 번이 지나면 끝나게 했습니다' },
 ];

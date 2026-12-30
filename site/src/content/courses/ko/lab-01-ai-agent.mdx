@@ -44,7 +44,8 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 ## 준비 \{#setup}
 
-1. [`programming-code`](https://github.com/lec-programming/programming-code)에서 [[codespace]]를 엽니다.
+1. [`programming-code`](https://github.com/lec-programming/programming-code)에서 [[codespace]]를 엽니다. 전에 만든 것이면 터미널에서 `git pull`을 해
+   새 예제를 받습니다.
 2. 위쪽의 Copilot 아이콘을 눌러 채팅 창을 엽니다.
 3. 입력창 아래에서 모드는 **Interactive**, 권한은 **Manual permissions**인지 확인합니다.
 
@@ -107,8 +108,11 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 git restore src/lab-01-ai-agent/01_fix/split.c
 ```
 
-`git restore`는 커밋해 둔 모습으로만 돌아갑니다. 그래서 에이전트에게 맡기기 전에 커밋해 두는 습관이 중요합니다. 이미
-보낸 메일이나 올린 글처럼 바깥에 나간 것은 되돌아오지 않습니다.
+`git restore`는 그 파일을 커밋해 둔 모습으로 되돌립니다. 그래서 내 프로젝트에서는 에이전트에게 맡기기 전에 커밋해 두는
+습관이 중요합니다. `programming-code`에는 커밋하지 않습니다. 받은 모습이 이미 마지막 커밋입니다. 에이전트가 새로 만든
+파일은 남으므로 `git status`로 확인하고, 대화는 새 채팅으로 다시 시작합니다.
+
+터미널 명령이 한 일이나 이미 보낸 메일, 올린 글은 어느 방법으로도 되돌아오지 않습니다.
 
 ## 설명 부탁하기 \{#explain}
 

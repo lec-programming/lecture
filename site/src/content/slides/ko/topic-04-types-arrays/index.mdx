@@ -11,12 +11,14 @@ toc_open: false
 import Slide from 'stack-site-builder/components/Slide.astro';
 import AsciiTable from '@components/AsciiTable.astro';
 import Cells from '@components/Cells.astro';
+import CharTape from '@components/CharTape.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
 import Flow from '@components/Flow.astro';
 import FlowArrow from '@components/FlowArrow.astro';
 import FlowCard from '@components/FlowCard.astro';
 import LoopTable from '@components/LoopTable.astro';
+import SeatLab from '@components/SeatLab.astro';
 import alphabetTrace from '@aas-data/traces/topic-04-types-arrays/alphabet.json';
 import arrayLengthTrace from '@aas-data/traces/topic-04-types-arrays/arrayLength.json';
 import averageTempTrace from '@aas-data/traces/topic-04-types-arrays/averageTemp.json';
@@ -500,6 +502,15 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2
 
 0번부터 31번까지는 보이지 않는 글자입니다.  
 `'\n'`은 10번입니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 번호 줄을 걸어 봅시다
+::sub[Z에 1을 더하면 무엇이 나올까요?]
+
+<CharTape slide />
 
 </Slide>
 
@@ -1227,6 +1238,15 @@ error: assignment to expression with array type
     <Cells values={['1', '2', '3', '4', '5', '6']} labels={['0행', '', '', '1행', '', '']} />
   </FlowCard>
 </Flow>
+
+</Slide>
+
+<Slide class="compact">
+
+### 자리에 앉아 봅시다
+::sub[2행 1열은 메모리에서 몇 번 칸일까요?]
+
+<SeatLab slide />
 
 </Slide>
 

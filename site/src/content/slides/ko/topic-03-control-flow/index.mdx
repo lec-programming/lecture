@@ -12,6 +12,7 @@ import Slide from 'stack-site-builder/components/Slide.astro';
 import BranchFlow from '@components/BranchFlow.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
+import LoopCount from '@components/LoopCount.astro';
 import LoopFlow from '@components/LoopFlow.astro';
 import LoopTable from '@components/LoopTable.astro';
 import breakNestedTrace from '@aas-data/traces/topic-03-control-flow/breakNested.json';
@@ -711,6 +712,15 @@ for (int i = 0; i < 10; i += 2)
 <br/>
 
 헷갈리면 **처음 값과 마지막 값**을 넣어 봅니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 머리를 바꿔 봅시다
+::sub[누르기 전에 몇 번 돌지 먼저 말해 봅니다]
+
+<LoopCount slide />
 
 </Slide>
 

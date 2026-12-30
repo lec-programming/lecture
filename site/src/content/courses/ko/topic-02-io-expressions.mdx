@@ -11,8 +11,10 @@ slides: ["topic-02-io-expressions"]
 
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
+import FormatLab from '@components/FormatLab.astro';
 import LeftoverEnter from '@components/LeftoverEnter.astro';
 import PrintfFill from '@components/PrintfFill.astro';
+import ShareLab from '@components/ShareLab.astro';
 import arithmeticTrace from '@aas-data/traces/topic-02-io-expressions/arithmetic.json';
 import averageTrace from '@aas-data/traces/topic-02-io-expressions/average.json';
 import compoundTrace from '@aas-data/traces/topic-02-io-expressions/compound.json';
@@ -90,6 +92,10 @@ hello.c:5:17: warning: format ‘%d’ expects a matching ‘int’ argument [-W
 - `%.2f`는 소수점 아래를 **두 자리까지** 보여 줍니다.
 - `%6d`는 여섯 칸을 잡고 **오른쪽에 맞춥니다.** 여러 줄의 숫자를 표처럼 맞출 때 씁니다.
 - 보이는 모양만 바뀝니다. 변수에 담긴 값은 그대로입니다.
+
+너비와 소수 자리를 바꿔 보세요. 칸이 모자라면 잘라 내지 않고 필요한 만큼 더 씁니다.
+
+<FormatLab />
 
 ### 그대로 칠 수 없는 글자 \{#escapes}
 
@@ -259,7 +265,12 @@ scanf("%c", &blood);
 
 <CodeTrace trace={minutesTrace} />
 
-135분에는 60분이 두 번 들어 있고 15분이 남습니다. `%`는 이럴 때도 씁니다.
+135분에는 60분이 두 번 들어 있고 15분이 남습니다. 사탕을 나눠 주는 것과 같습니다. 한 사람에게 돌아가는
+개수가 몫이고, 더 나눌 수 없어 남은 것이 나머지입니다.
+
+<ShareLab />
+
+`%`는 이럴 때도 씁니다.
 
 | 알고 싶은 것 | 식 | 예 |
 | --- | --- | --- |

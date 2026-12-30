@@ -11,10 +11,12 @@ slides: ["topic-04-types-arrays"]
 
 import AsciiTable from '@components/AsciiTable.astro';
 import Cells from '@components/Cells.astro';
+import CharTape from '@components/CharTape.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
 import Flow from '@components/Flow.astro';
 import FlowCard from '@components/FlowCard.astro';
+import SeatLab from '@components/SeatLab.astro';
 import alphabetTrace from '@aas-data/traces/topic-04-types-arrays/alphabet.json';
 import arrayLengthTrace from '@aas-data/traces/topic-04-types-arrays/arrayLength.json';
 import averageTempTrace from '@aas-data/traces/topic-04-types-arrays/averageTemp.json';
@@ -194,6 +196,10 @@ C만의 문제가 아닙니다. CPU 칩이 실수를 이렇게 처리합니다. 
 화면에 보이는 글자는 32번부터 126번까지입니다. 0번부터 31번까지는 줄바꿈처럼 보이지 않는 글자입니다.
 
 <AsciiTable />
+
+번호 줄 위를 한 칸씩 걸어 보세요. `Z` 다음에는 무엇이 있을까요?
+
+<CharTape />
 
 번호를 외울 필요는 없습니다. 코드에는 65 대신 `'A'`라고 씁니다. 번호가 이어져 있어서 루프로 셀 수도
 있습니다.
@@ -426,6 +432,10 @@ error: assignment to expression with array type
 <CodeTrace trace={rowSumTrace} table={{ line: 8, at: ['row', 'col', 'scores[row][col]'], after: ['sum'] }} />
 
 행과 열은 사람이 보기 좋게 그린 것입니다. 메모리에는 0번 행 다음에 1번 행이 한 줄로 이어집니다.
+
+극장 자리에 앉아 보세요. 누른 자리가 메모리에서는 몇 번 칸인지 함께 나옵니다.
+
+<SeatLab />
 
 ### 그림 그리기 \{#picture}
 

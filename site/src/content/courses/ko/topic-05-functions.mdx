@@ -12,6 +12,7 @@ slides: ["topic-05-functions"]
 import breakpointShot from '@assets/debugger/breakpoint.png';
 import stepIntoShot from '@assets/debugger/step-into.png';
 import DebugIcon from '@components/DebugIcon.astro';
+import PaperCopy from '@components/PaperCopy.astro';
 import Shot from '@components/Shot.astro';
 import Cells from '@components/Cells.astro';
 import CodeTrace from '@components/CodeTrace.astro';
@@ -253,6 +254,10 @@ collect2: error: ld returned 1 exit status
 바꾸고 싶으면 돌려받은 값을 다시 넣습니다.
 
 <CodeTrace trace={returnNewTrace} />
+
+종이에 적힌 값을 베껴 건넨다고 생각하면 쉽습니다. 함수가 자기 종이를 고쳐도 내 종이는 바뀌지 않습니다.
+
+<PaperCopy />
 
 함수가 다른 함수의 변수를 직접 바꾸는 방법은 주제 06에서 다룹니다.
 

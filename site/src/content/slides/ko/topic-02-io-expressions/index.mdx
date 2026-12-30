@@ -11,8 +11,10 @@ toc_open: false
 import Slide from 'stack-site-builder/components/Slide.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
+import FormatLab from '@components/FormatLab.astro';
 import LeftoverEnter from '@components/LeftoverEnter.astro';
 import PrintfFill from '@components/PrintfFill.astro';
+import ShareLab from '@components/ShareLab.astro';
 import arithmeticTrace from '@aas-data/traces/topic-02-io-expressions/arithmetic.json';
 import averageTrace from '@aas-data/traces/topic-02-io-expressions/average.json';
 import compoundTrace from '@aas-data/traces/topic-02-io-expressions/compound.json';
@@ -146,6 +148,15 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has 
 
 보이는 모양만 바뀝니다.  
 **변수의 값은 그대로**입니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 칸을 바꿔 봅시다
+::sub[너비를 3으로 줄이면 어떻게 될까요?]
+
+<FormatLab slide />
 
 </Slide>
 
@@ -398,6 +409,15 @@ printf("%d\n", age + 3);
 ::sub[135분은 60분이 두 번, 그리고 15분]
 
 <CodeTrace trace={minutesTrace} slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 사탕을 나눠 봅시다
+::sub[사탕이 사람보다 적으면 몫은 몇일까요?]
+
+<ShareLab slide />
 
 </Slide>
 

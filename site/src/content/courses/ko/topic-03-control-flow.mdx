@@ -12,6 +12,7 @@ slides: ["topic-03-control-flow"]
 import BranchFlow from '@components/BranchFlow.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
+import LoopCount from '@components/LoopCount.astro';
 import LoopFlow from '@components/LoopFlow.astro';
 import breakNestedTrace from '@aas-data/traces/topic-03-control-flow/breakNested.json';
 import compareTrace from '@aas-data/traces/topic-03-control-flow/compare.json';
@@ -312,6 +313,10 @@ error: ‘i’ undeclared (first use in this function)
 
 한 번 더 돌거나 덜 도는 실수가 아주 흔합니다. 헷갈리면 **처음 값과 마지막 값**을 넣어
 보세요. 0부터 시작해 `<`로 끝내는 첫 번째 모양은 주제 04의 배열에서 늘 쓰게 됩니다.
+
+머리를 바꿔 보세요. 누르기 전에 몇 번 돌지 먼저 말해 봅니다.
+
+<LoopCount />
 
 ### 더해서 모으기 \{#accumulate}
 

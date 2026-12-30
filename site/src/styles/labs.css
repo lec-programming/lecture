@@ -140,6 +140,9 @@
 .aas-locker.is-dense .lb-diff {
   line-height: 1.45;
 }
+.aas-locker.is-long.is-slide .lb-code {
+  font-size: 0.85em;
+}
 @container (min-width: 40em) {
   /* 코드가 길면 고를 것과 까닭을 옆에 둔다. */
   .aas-locker.is-dense .lb-cards > section:has(.lb-code) {

@@ -140,6 +140,29 @@
 .aas-locker.is-dense .lb-diff {
   line-height: 1.45;
 }
+@container (min-width: 40em) {
+  /* 코드가 길면 고를 것과 까닭을 옆에 둔다. */
+  .aas-locker.is-dense .lb-cards > section:has(.lb-code) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 1.4em;
+  }
+  .aas-locker.is-dense .lb-say {
+    grid-column: 1 / -1;
+  }
+  .aas-locker.is-dense .lb-code {
+    grid-row: 2 / 4;
+    align-self: start;
+  }
+  .aas-locker.is-dense section:has(.lb-code) .lb-why {
+    display: block;
+    padding-top: 0.4em;
+  }
+  .aas-locker.is-dense section:has(.lb-code) .lb-why b {
+    display: block;
+  }
+}
 .aas-locker.is-one .lk-controls {
   display: none;
 }

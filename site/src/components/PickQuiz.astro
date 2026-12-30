@@ -27,7 +27,7 @@ interface Props {
 }
 const { items, title = '하나를 고릅니다', slide = false } = Astro.props;
 /* 슬라이드 한 장에 들어가도록 줄이 많으면 글자를 줄인다. */
-const isDense = items.some(({ diff = [] }) => diff.length > 7);
+const isDense = items.some(({ diff = [], code = '' }) => diff.length > 7 || code.split('\n').length > 7);
 ---
 
 <div class:list={['aas-locker is-lab is-pick', slide && 'is-slide', isDense && 'is-dense', items.length === 1 && 'is-one']} data-pick-quiz>

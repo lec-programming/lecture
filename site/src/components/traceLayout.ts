@@ -50,7 +50,8 @@ function varHeight({ value, of, at }: Variable, { article, dense, longArrays, ti
   if (isFields(value)) return one + 2.4 + (Object.values(value).some(isFields) ? 0.7 : 0);
   if (isFields(value[0])) return one + 1.75 * value.length + 0.7;
   if (!isRow(value)) return value.length * 2 + 1.4;
-  return one + 1.1 + (longArrays || wide ? 1.1 : 0) + (wide ? 0.4 : 0) + tips * 0.95;
+  /* 포인터를 쓰는 프로그램이면 칸 위에 주소를 적는다. */
+  return one + 1.1 + (at ? 1 : 0) + (longArrays || wide ? 1.1 : 0) + (wide ? 0.4 : 0) + tips * 0.95;
 }
 
 /** 이어진 구조체들은 마지막 것 아래에만 멤버의 이름을 적는다. 그 줄이 몇 번 나오는지 */

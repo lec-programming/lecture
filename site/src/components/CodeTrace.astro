@@ -33,9 +33,9 @@
 // 포인터는 가리키는 변수까지 화살표로 잇는다. 변수마다 주소의 끝 네 자리를 함께 적고, 이 줄에서
 // `*p`로 따라간 변수에는 테두리를 두른다. 주소와 가리키는 곳은 기록에 들어 있다.
 //
-// 이름 옆에는 `int 변수`, `int 포인터`라고 적어 구분한다. 포인터는 화살표와 같은 색이다. 칸이
-// 좁으면 표의 글을 줄이고, 더 좁으면 포인터에만 남긴다. 코드 속의 변수 이름도 int 변수는 테두리로,
-// 포인터는 채워서 표시한다(varMarks.ts). 포인터를 처음 배우는 주제 06에만 나온다.
+// 이름 옆에는 `int 변수`, `int 배열`, `int 포인터`라고 적어 구분한다. 포인터는 화살표와 같은 색이다.
+// 칸이 좁으면 표의 글을 줄이고, 더 좁으면 포인터에만 남긴다. 코드 속의 변수와 배열 이름은 테두리로,
+// 포인터는 채워서 표시한다(varMarks.ts). 포인터를 배우는 주제 06과 배열을 가리키는 주제 07에만 나온다.
 //
 // 배열의 주소는 이름 옆이 아니라 칸 위에 적는다. 포인터가 가리키는 칸의 주소는 포인터와 색이 같다.
 // 글자 배열은 칸이 좁아 0번 칸의 주소만 적는다.
@@ -152,8 +152,8 @@ const frames = trace.steps.flatMap((step) => step.frames.map((frame) => frame.va
 const lineHeight = hasFoot ? 1.4 : 1.6;
 const hasAddress = trace.steps.some((step) => step.frames.some((frame) => frame.vars.some((v) => v.at)));
 const hasArrays = !hasAddress && frames.some((rows) => rows.length > 1);
-// 변수의 종류를 이름 옆과 코드에 적는 것은 포인터를 처음 배우는 주제 06뿐이다.
-const hasKinds = hasAddress && trace.file.includes('/topic-06-');
+// 변수의 종류를 이름 옆과 코드에 적는 것은 포인터를 배우는 주제 06과 07뿐이다.
+const hasKinds = hasAddress && /\/topic-0[67]-/.test(trace.file);
 const longest = Math.max(0, ...frames.flat().map((v) => (v.value as Value[]).length));
 const arrays = [hasArrays && 'has-arrays', hasArrays && longest > 5 && 'has-long-arrays', longest > 7 && 'has-longer-arrays'];
 const tips = mostTips(steps);
@@ -591,10 +591,11 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
           boxes.set(key, shown);
           row.append(label);
           /* 포인터를 쓰는 프로그램에서는 값을 담는 변수인지 주소를 담는 포인터인지 이름 옆에 적는다.
-             배열은 칸이 보이므로 적지 않는다. */
-          if (root.classList.contains('has-kinds') && !size) {
+             배열은 칸이 자리를 차지하므로 이름 아래에 적는다. */
+          if (root.classList.contains('has-kinds')) {
             const kind = make('span', 'ct-kind');
-            kind.append(make('span', '', `${type.replace(/\s*\*$/, '')} `), isPointer ? '포인터' : '변수');
+            kind.append(make('span', '', `${type.replace(/\s*\*$/, '')} `), isPointer ? '포인터' : size ? '배열' : '변수');
+            kind.classList.toggle('is-array', !!size);
             label.append(kind);
           }
           if (root.classList.contains('has-address')) row.classList.toggle('is-pointer', isPointer);
@@ -984,6 +985,11 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     font-size: 0.8em;
     line-height: 1.55;
     white-space: nowrap;
+  }
+  .aas-code-trace:not(.has-wide) .ct-kind.is-array {
+    display: block;
+    width: fit-content;
+    margin: 0.35em 0 0;
   }
   .aas-code-trace .is-pointer .ct-kind {
     border-color: var(--aas-accent);

@@ -351,10 +351,15 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   /* 한 칸의 크기(바이트). 글자는 칸이 좁아 0번 칸의 주소만 적으므로 넣지 않는다. */
   const sizes: Record<string, number> = { short: 2, int: 4, float: 4, long: 8, double: 8 };
 
-  /* 주소를 적는다. 배열이면 칸마다 그 위에, 나머지는 값 앞에 놓는다. */
-  function addAddress(row: HTMLElement, v: Variable, shown: HTMLElement) {
+  /* 주소를 적는다. 배열이면 칸마다 그 위에, 구조체면 첫 멤버 위에, 구조체 배열이면 0번 줄 앞에,
+     나머지는 값 앞에 놓는다. 이어진 구조체는 한 줄로 그리므로 값 앞에 둔다. */
+  function addAddress(row: HTMLElement, v: Variable, shown: HTMLElement, isLinked: boolean) {
     if (!v.at) return;
-    if (!shown.matches('.ct-array:not(.ct-fields)')) {
+    if (shown.matches('.ct-table')) {
+      shown.querySelector('.ct-index')!.prepend(make('span', 'ct-at', short(v.at)));
+      return;
+    }
+    if (!shown.matches('.ct-array') || (isLinked && shown.matches('.ct-fields'))) {
       row.append(make('span', 'ct-at', short(v.at)));
       return;
     }
@@ -455,7 +460,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
 
   /* 빌린 메모리. 어느 함수의 것도 아니므로 따로 모아 그린다. 돌려준 것은 가리키는 포인터가 남아
      있거나 방금 돌려줬을 때만 보인다. 가리키는 포인터가 없으면 잃어버린 것이다. */
-  function drawHeap(step: Step, prev: Step | undefined, boxes: Map<string, HTMLElement>): HTMLElement {
+  function drawHeap(step: Step, prev: Step | undefined, boxes: Map<string, HTMLElement>, isLinked: boolean): HTMLElement {
     const card = make('div', 'ct-frame is-heap');
     const name = make('div', 'ct-frame-name', '빌린 메모리');
     const box = make('div', 'ct-frame-body');
@@ -480,7 +485,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
       const shown = drawValue(v.freed ? '' : v.value, v.freed ? '' : was?.value, step.cells?.[key], tipsOf(step.frames, -1, v.name), (path, el) => boxes.set(`${key}:${path.join('.')}`, el));
       boxes.set(key, shown);
       row.append(label);
-      addAddress(row, v, shown);
+      addAddress(row, v, shown, isLinked);
       row.append(shown);
       box.append(row);
     }
@@ -490,6 +495,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
 
   function setup(root: HTMLElement) {
     const steps: Step[] = JSON.parse(root.dataset.ctSteps ?? '[]');
+    const isLinked = root.classList.contains('has-nodes');
     const lines = [...root.querySelectorAll<HTMLElement>('.ct-code .line')];
     const pre = root.querySelector<HTMLElement>('.ct-code pre')!;
     const vars = root.querySelector<HTMLElement>('[data-ct-vars]');
@@ -592,7 +598,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
             label.append(kind);
           }
           if (root.classList.contains('has-address')) row.classList.toggle('is-pointer', isPointer);
-          addAddress(row, v, shown);
+          addAddress(row, v, shown, isLinked);
           row.append(shown);
           box.append(row);
         }
@@ -600,7 +606,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
         if (!frame.vars.length && root.classList.contains('has-calls')) box.append(make('span', 'ct-none', '없음'));
         vars?.append(card);
       });
-      if (step?.heap) vars?.append(drawHeap(step, prev, boxes));
+      if (step?.heap) vars?.append(drawHeap(step, prev, boxes, isLinked));
       if (!frames.some((f) => f.vars.length) && !(frames.length && root.classList.contains('has-calls'))) {
         /* 루프가 끝나면 그 안에서 만든 변수는 사라진다. */
         const gone = steps.slice(0, Math.max(at, 0)).some((s) => s.frames.some((f) => f.vars.length));
@@ -1087,7 +1093,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     margin-left: auto;
     padding-top: 1em;
   }
-  .aas-code-trace:not(.has-wide) .has-at > .ct-cell > .ct-value {
+  .aas-code-trace:not(.has-wide) .has-at:not(.ct-fields) > .ct-cell > .ct-value {
     min-width: 2.75em;
   }
   .aas-code-trace .ct-cell > .ct-at {
@@ -1101,7 +1107,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
     .aas-code-trace .ct-cell > .ct-at {
       font-size: 0.55em;
     }
-    .aas-code-trace:not(.has-wide) .has-at > .ct-cell > .ct-value {
+    .aas-code-trace:not(.has-wide) .has-at:not(.ct-fields) > .ct-cell > .ct-value {
       min-width: 2.2em;
       padding-inline: 0.2em;
     }
@@ -1233,6 +1239,14 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   .aas-code-trace .ct-cell {
     position: relative;
   }
+  /* 옆 칸이 겹쳐 그려져 테두리의 오른쪽과 아래쪽을 가리지 않게 앞으로 꺼낸다. */
+  .aas-code-trace .ct-cell:has(> .is-changed) {
+    z-index: 1;
+  }
+  .aas-code-trace .ct-cell.is-used,
+  .aas-code-trace .ct-cell:has(> .is-followed) {
+    z-index: 2;
+  }
   .aas-code-trace .ct-tip {
     position: absolute;
     top: 100%;
@@ -1333,6 +1347,18 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   }
   .aas-code-trace .ct-entry > .ct-index {
     padding-right: 0.6em;
+    text-align: right;
+  }
+  .aas-code-trace .ct-index > .ct-at {
+    margin-right: 0.9em;
+    font-size: 1em;
+  }
+  /* 값의 길이가 달라도 위아래 칸의 너비를 맞춘다. */
+  .aas-code-trace .ct-entry .ct-cell .ct-value {
+    box-sizing: border-box;
+    align-self: stretch;
+    text-align: center;
+    white-space: nowrap;
   }
   .aas-code-trace .ct-entry:not(:last-child) .ct-cell .ct-index {
     display: none;

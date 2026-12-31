@@ -47,7 +47,7 @@ function varHeight({ value, of, at }: Variable, { article, dense, longArrays, ti
   if (of || typeof value !== 'object') return one;
   if (nodes && isFields(value)) return one;
   /* 이름 아래에 멤버를 한 줄로 놓는다. 구조체 속의 구조체는 이름이 한 줄 더 있다. */
-  if (isFields(value)) return one + 2.4 + (Object.values(value).some(isFields) ? 0.7 : 0);
+  if (isFields(value)) return one + 2.4 + (at ? 1 : 0) + (Object.values(value).some(isFields) ? 0.7 : 0);
   if (isFields(value[0])) return one + 1.75 * value.length + 0.7;
   if (!isRow(value)) return value.length * 2 + 1.4;
   /* 포인터를 쓰는 프로그램이면 칸 위에 주소를 적는다. */

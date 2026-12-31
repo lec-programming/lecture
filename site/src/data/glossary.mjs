@@ -303,6 +303,10 @@ export const glossary = {
     label: { ko: '에이전트', en: 'AI agent' },
     def: { ko: '맡긴 일을 끝낼 때까지 파일을 읽고, 고치고, 명령을 실행하는 AI 프로그램' },
   },
+  'shared-agent': {
+    label: { ko: '공유 에이전트', en: 'Shared agent' },
+    def: { ko: '한 사람이 아니라 팀이 함께 쓰는 에이전트. 팀이 나눈 말을 함께 알고, 팀원 누구나 이어서 시킬 수 있다. multiplayer agent라고도 한다.' },
+  },
   'language-model': {
     label: { ko: '언어 모델', en: 'Language model' },
     def: { ko: '지금까지의 글을 보고 다음에 올 말을 골라 이어 붙이는 프로그램. Copilot, ChatGPT, Gemini 같은 AI의 바탕이다.' },

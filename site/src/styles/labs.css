@@ -1,4 +1,4 @@
-/* 실습 데모(AskBuilder, ChatOrAgent, PickQuiz, CheckList, FlowLab, NextWord, DeskLab, AgentLoop, MinuteFilm)의 모양.
+/* 실습 데모(AskBuilder, ChatOrAgent, PickQuiz, CheckList, FlowLab, NextWord, DeskLab, AgentLoop, MinuteFilm, TeamLab)의 모양.
    바깥 상자, 단추, 설명 칸은 lockers.css의 것을 그대로 쓴다. */
 .aas-locker.is-lab p,
 .aas-locker.is-lab ul,
@@ -128,6 +128,67 @@
   color: var(--aas-accent);
   font-size: 1.4em;
   line-height: 1;
+}
+
+/* TeamLab. 세 방식을 겹쳐 두어 바꿔도 높이가 같다. */
+.aas-locker .tm-modes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.aas-locker .tm-modes > section {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.aas-locker .tm-modes > .is-off,
+.aas-locker .tm-modes > .is-off *,
+.aas-locker.is-team .is-wait {
+  visibility: hidden;
+}
+.aas-locker.is-lab .tm-shared,
+.aas-locker.is-lab .tm-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2em 0.9em;
+  padding: 0.6em 1.1em;
+  word-break: keep-all;
+}
+.aas-locker.is-lab .tm-shared {
+  border-bottom: 1px solid var(--aas-border);
+}
+.aas-locker .tm-shared b {
+  color: var(--aas-role-tool);
+}
+.aas-locker .tm-shared.is-none,
+.aas-locker .tm-shared.is-none b {
+  color: var(--aas-muted);
+}
+.aas-locker .tm-sides:not(.lb-two) > section {
+  padding: 0.8em 1.1em 1em;
+}
+.aas-locker.is-lab .tm-knows {
+  margin-top: 0.7em;
+  color: var(--aas-muted);
+  word-break: keep-all;
+}
+.aas-locker .tm-knows b {
+  margin-left: 0.4em;
+  color: var(--aas-text);
+}
+.aas-locker.is-lab .tm-result {
+  border-top: 1px solid var(--aas-border);
+}
+.aas-locker.aas-locker .tm-result code {
+  padding: 0.15em 0.7em;
+  border: 1px solid var(--aas-accent);
+  border-radius: 0.3em;
+  color: var(--aas-accent);
+  font-weight: 700;
+}
+.aas-locker.aas-locker .tm-result.is-wrong code {
+  border-color: var(--aas-role-guard);
+  color: var(--aas-role-guard);
 }
 
 /* PickQuiz. 카드를 겹쳐 두어 문제마다 높이가 같다. */

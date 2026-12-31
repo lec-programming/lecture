@@ -1,11 +1,11 @@
 ---
 // 배열을 나란히 붙은 사물함으로 놓고 쪽지 p를 옮겨 보는 데모(주제 07). 쪽지는 늘 자기가 가리키는
-// 칸 아래에 있다. `p++`는 쪽지의 번호를 고쳐 옆 칸으로 가고, `*(p + 2)`는 쪽지를 그대로 둔 채
+// 칸 아래에 있다. `p++`는 쪽지의 주소를 고쳐 옆 칸으로 가고, `*(p + 2)`는 쪽지를 그대로 둔 채
 // 두 칸 뒤를 연다. 배열의 끝 바로 다음까지는 가리킬 수 있지만 열 수는 없다.
 //
 //   <LockerWalk slide />
 //
-// 주소는 firstCell.c를 실행한 기록의 끝 네 자리와 같다.
+// 칸의 번호는 실행 화면과 같이 0부터 센다. 주소는 firstCell.c를 실행한 기록의 끝 네 자리와 같다.
 import '../styles/lockers.css';
 
 interface Props {
@@ -13,7 +13,6 @@ interface Props {
 }
 const { slide = false } = Astro.props;
 const values = [80, 95, 70, 60];
-const first = 20;
 const address = 0xfae8;
 const at = (i: number) => `…${(address + i * 4).toString(16)}`;
 const actions = [
@@ -23,7 +22,7 @@ const actions = [
 ];
 ---
 
-<div class:list={['aas-locker', 'is-walk', slide && 'is-slide']} data-locker-walk={JSON.stringify({ values, first })}>
+<div class:list={['aas-locker', 'is-walk', slide && 'is-slide']} data-locker-walk={JSON.stringify({ values, address })}>
   <div class="lk-bar">
     <span>단추를 눌러 쪽지를 옮기고 사물함을 엽니다</span>
     <button type="button" class="lk-btn" data-lk-reset>처음으로</button>
@@ -33,7 +32,7 @@ const actions = [
       <div class="lk-cells">
         {[...values, null].map((value, i) => (
           <div class:list={['lk-locker', value === null && 'is-none']} data-lk-cell>
-            <div class="lk-top"><span class="lk-plate">{first + i}번<small>{at(i)}</small></span></div>
+            <div class="lk-top"><span class="lk-plate">{i}번<small>{at(i)}</small></span></div>
             <div class="lk-box">
               <span class="lk-paper" data-lk-paper>{value ?? '?'}</span>
               {value === null ? <span class="lk-none">배열 밖</span> : <span class="lk-door"><i></i></span>}
@@ -66,7 +65,7 @@ const actions = [
   import { writeLog } from './lockerLog';
 
   function setup(root: HTMLElement) {
-    const { values, first }: { values: number[]; first: number } = JSON.parse(root.dataset.lockerWalk!);
+    const { values, address }: { values: number[]; address: number } = JSON.parse(root.dataset.lockerWalk!);
     const get = (name: string) => root.querySelector<HTMLElement>(`[data-lk-${name}]`)!;
     const cells = [...root.querySelectorAll<HTMLElement>('[data-lk-cell]')];
     const end = values.length;
@@ -77,7 +76,7 @@ const actions = [
     let changed = -1;
     let lines: string[] = [];
 
-    const no = (i: number) => `${first + i}번`;
+    const no = (i: number) => `${i}번 칸`;
     const say = (text: string, mean: string) => {
       get('say').textContent = text;
       get('mean').textContent = mean;
@@ -90,7 +89,9 @@ const actions = [
         cell.classList.toggle('is-changed', changed === i);
         if (i < end) cell.querySelector('[data-lk-paper]')!.textContent = String(cards[i]);
       });
-      get('no').textContent = no(p);
+      const at = document.createElement('small');
+      at.textContent = `…${(address + p * 4).toString(16)}`;
+      get('no').replaceChildren(p === end ? '배열 밖' : no(p), at);
       get('walker').style.setProperty('--at', String(p));
       writeLog(get('log'), lines, 2);
     }
@@ -100,20 +101,20 @@ const actions = [
       p = 0;
       open = changed = -1;
       lines = [`int scores[4] = {${values.join(', ')}};`, 'int* p = scores;'];
-      say(`쪽지에 ${no(0)}이 적혀 있습니다`, 'p는 0번 칸을 가리킵니다');
+      say('쪽지에 0번 칸의 주소가 적혀 있습니다', 'p가 가리키는 칸은 scores[0]입니다');
       draw();
     }
 
-    /* 쪽지에 적힌 번호를 고친다. */
+    /* 쪽지에 적힌 주소를 고친다. */
     function move(to: number, code: string) {
       if (to < 0 || to > end) {
-        say('그 번호는 이 배열의 사물함이 아닙니다', to < 0 ? '0번 칸보다 앞은 가리키지 않습니다' : '끝 바로 다음까지만 가리킬 수 있습니다');
+        say('거기는 이 배열의 사물함이 아닙니다', to < 0 ? '0번 칸보다 앞은 가리키지 않습니다' : '끝 바로 다음까지만 가리킬 수 있습니다');
         return;
       }
       lines.push(code);
       p = to;
-      if (to === end) say(`${no(to)}은 배열의 끝 바로 다음입니다`, '가리킬 수는 있지만 열면 안 됩니다');
-      else say(`쪽지의 번호가 ${no(to)}이 됩니다`, `p가 가리키는 칸은 scores[${to}]이고, 종이는 그대로입니다`);
+      if (to === end) say('배열의 끝 바로 다음을 가리킵니다', '가리킬 수는 있지만 열면 안 됩니다');
+      else say(`쪽지에 ${no(to)}의 주소를 적습니다`, `p가 가리키는 칸은 scores[${to}]이고, 종이는 그대로입니다`);
     }
 
     /* i번 칸을 연다. value가 있으면 종이를 고친다. */
@@ -125,15 +126,15 @@ const actions = [
         say(value === undefined ? '배열의 사물함이 아니라 무엇이 나올지 모릅니다' : '남의 사물함에 쓰려고 합니다', 'C는 막아 주지 않습니다. 그냥 돌아가기도, 강제로 끝나기도 합니다');
         return;
       }
-      const kept = i === p ? '' : `쪽지는 ${no(p)} 그대로입니다. `;
+      const kept = i === p ? '' : `쪽지는 ${no(p)}의 주소 그대로이고, `;
       if (value === undefined) {
         lines.push(`printf("%d\\n", ${code}); // ${cards[i]}`);
-        say(`${no(i)} 사물함을 열어 종이를 읽습니다`, `${kept}scores[${i}]의 값은 ${cards[i]}입니다`);
+        say(`${no(i)}을 열어 종이를 읽습니다`, `${kept}scores[${i}]의 값은 ${cards[i]}입니다`);
       } else {
         cards[i] = value;
         changed = i;
         lines.push(code);
-        say(`${no(i)} 사물함을 열어 종이를 고칩니다`, `${kept}scores[${i}]의 값이 ${value}으로 바뀝니다`);
+        say(`${no(i)}을 열어 종이를 고칩니다`, `${kept}scores[${i}]의 값이 ${value}으로 바뀝니다`);
       }
     }
 

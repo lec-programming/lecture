@@ -81,19 +81,19 @@ import upperTrace from '@aas-data/traces/topic-07-arrays-strings/upper.json';
 ::sub[`int scores[4] = {80, 95, 70, 60};`]
 
 <Flow slide height="9em">
-  <FlowCard tone="model" title="사물함 네 칸" name="번호가 이어집니다" note="20번 옆은 21번, 그 옆은 22번입니다" monoTitle={false} mono center>
-    <Cells values={['80', '95', '70', '60']} labels={['20번', '21번', '22번', '23번']} wide />
+  <FlowCard tone="model" title="사물함 네 칸" name="빈틈없이 붙어 있습니다" note="0번 칸 옆은 1번, 그 옆은 2번 칸입니다" monoTitle={false} mono center>
+    <Cells values={['80', '95', '70', '60']} labels={['0번', '1번', '2번', '3번']} wide />
   </FlowCard>
-  <FlowArrow label="첫 번호" chip="20번" />
-  <FlowCard tone="tool" title="쪽지" name="첫 칸의 번호만" note="나머지는 세어서 찾아갑니다" monoTitle={false} mono center>
-    20번
+  <FlowArrow label="맨 앞" chip="0번 칸" />
+  <FlowCard tone="tool" title="쪽지" name="맨 앞 칸의 자리만" note="나머지는 세어서 찾아갑니다" center>
+    0번 칸의 주소
   </FlowCard>
 </Flow>
 
 <br/>
 
-- 네 칸의 번호를 모두 적을 필요가 없습니다.
-- **첫 번호**만 알면 옆 칸도 찾을 수 있습니다.
+- 네 칸의 주소를 모두 적을 필요가 없습니다.
+- **0번 칸의 주소**만 알면 옆 칸도 찾을 수 있습니다.
 
 </Slide>
 
@@ -145,7 +145,7 @@ import upperTrace from '@aas-data/traces/topic-07-arrays-strings/upper.json';
 <CodeTrace trace={stepSizeTrace} slide>
 
 `+ 1`은 1바이트가 아니라 **한 칸**입니다.  
-사물함 번호로는 1이지만, 실제 주소는 `int`면 4, `double`이면 8이 늘어납니다.
+바로 옆 칸이지만 주소는 `int`면 4, `double`이면 8이 늘어납니다.
 
 </CodeTrace>
 
@@ -244,7 +244,7 @@ import upperTrace from '@aas-data/traces/topic-07-arrays-strings/upper.json';
 
 - 배열의 **바로 다음 자리**까지는 가리켜도 됩니다.
 - 거기서 `*p`로 읽거나 쓰면 안 됩니다.
-- 사물함이 23번까지인데 24번을 열려는 것과 같습니다.
+- 3번 칸까지인 사물함에서 4번 칸을 열려는 것과 같습니다.
 
 </Slide>
 
@@ -331,7 +331,7 @@ warning: ‘sizeof’ on array function parameter ‘cells’ will return size o
       |                           ^
 ```
 
-- 쪽지에는 **첫 번호**만 있고, 몇 칸짜리인지는 적혀 있지 않습니다.
+- 쪽지에는 **0번 칸의 주소**만 있고, 몇 칸짜리인지는 적혀 있지 않습니다.
 - 함수 안에서 `sizeof`로 재면 배열이 아니라 **포인터의 크기**가 나옵니다.
 - 네 칸짜리 배열을 넘겼는데 8 ÷ 4라서 2가 나왔습니다.
 - 그래서 `count`를 따로 넘깁니다.
@@ -365,7 +365,7 @@ warning: ‘sizeof’ on array function parameter ‘cells’ will return size o
 <br/>
 
 - 함수는 **받은 주소**부터 셉니다.
-- "22번 사물함부터 두 칸을 비워 주세요"라고 부탁한 셈입니다.
+- "2번 칸부터 두 칸을 비워 주세요"라고 부탁한 셈입니다.
 
 </Slide>
 
@@ -382,11 +382,11 @@ error: lvalue required as increment operand
 
 | | `int scores[4]` | `int* p` |
 | --- | --- | --- |
-| 무엇인가 | 붙어 있는 네 칸 | 번호를 적은 쪽지 |
+| 무엇인가 | 붙어 있는 네 칸 | 주소를 적은 쪽지 |
 | 다른 곳을 가리키기 | 안 됩니다 | `p = scores + 2;` |
 | `sizeof` | 16 (네 칸 모두) | 8 (주소 하나) |
 
-사물함의 **자리**는 옮길 수 없고, **쪽지의 번호**는 고쳐 적을 수 있습니다.
+사물함의 **자리**는 옮길 수 없고, **쪽지의 주소**는 고쳐 적을 수 있습니다.
 
 </Slide>
 
@@ -479,7 +479,7 @@ for (int i = 0; i < 3; i++) {
 
 <Flow slide height="9em">
   <FlowCard tone="tool" title="낱말 카드" name="한 칸에 한 장씩" note="마지막에 '끝' 카드를 꽂습니다" monoTitle={false} mono center>
-    <Cells values={['M', 'i', 'n', 'a', '끝']} labels={['20번', '21번', '22번', '23번', '24번']} />
+    <Cells values={['M', 'i', 'n', 'a', '끝']} />
   </FlowCard>
   <FlowArrow label="C로 쓰면" />
   <FlowCard tone="model" title={'char name[5] = "Mina";'} name="char 배열" note="'끝' 카드가 \0입니다" mono center>
@@ -815,10 +815,10 @@ AI가 만든 코드에 `scanf("%s", …)`가 있으면 **몇 글자까지 받는
 ::sub[내용이 아니라 자리를 견줍니다]
 
 <Flow slide height="9em">
-  <FlowCard tone="model" title="answer" name="20번 사물함부터" note="yes가 들어 있습니다" mono center>
+  <FlowCard tone="model" title="answer" name="1층 사물함" note="yes가 들어 있습니다" mono center>
     <Cells values={['y', 'e', 's', '\\0']} />
   </FlowCard>
-  <FlowCard tone="trace" title="input" name="40번 사물함부터" note="여기에도 yes가 들어 있습니다" mono center>
+  <FlowCard tone="trace" title="input" name="2층 사물함" note="여기에도 yes가 들어 있습니다" mono center>
     <Cells values={['y', 'e', 's', '\\0']} />
   </FlowCard>
 </Flow>

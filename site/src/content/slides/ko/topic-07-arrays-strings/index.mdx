@@ -305,6 +305,28 @@ import upperTrace from '@aas-data/traces/topic-07-arrays-strings/upper.json';
 
 <Slide class="compact">
 
+### seats와 seats[0]
+::sub[함수에 무엇을 넘겨야 할까요?]
+
+| 부르는 줄 | 넘어가는 것 | 결과 |
+| --- | --- | --- |
+| `clear(seats, 4);` | 0번 칸의 **주소** | 네 칸이 0이 됩니다 |
+| `clear(&seats[0], 4);` | 0번 칸의 **주소** | 위와 같습니다 |
+| `clear(seats[0], 4);` | 0번 칸에 든 **값** 1 | 컴파일되지 않습니다 |
+
+```console
+error: passing argument 1 of ‘clear’ makes pointer from integer without a cast
+   12 |     clear(seats[0], 4);
+      |           ~~~~~^~~
+```
+
+- 사물함의 자리를 적어 줘야 하는데, 안에 든 종이를 꺼내 준 셈입니다.
+- `printf`에는 값을 출력하려고 `seats[0]`을 넘겼습니다.
+
+</Slide>
+
+<Slide class="compact">
+
 ### int cells[]와 int* cells
 ::sub[매개변수에서는 같은 뜻입니다]
 

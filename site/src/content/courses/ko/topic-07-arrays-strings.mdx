@@ -104,6 +104,17 @@ import upperTrace from '@aas-data/traces/topic-07-arrays-strings/upper.json';
 
 <CodeTrace trace={clearTrace} />
 
+부를 때 `seats`를 넘기는 것과 `&seats[0]`을 넘기는 것은 같습니다. 둘 다 0번 칸의 주소입니다. `seats[0]`은 0번 칸에 든
+값이라서 `clear(seats[0], 4)`라고 쓰면 컴파일되지 않습니다. `printf`에는 값을 출력하려고 `seats[0]`을 넘겼습니다.
+
+```console
+error: passing argument 1 of ‘clear’ makes pointer from integer without a cast [-Wint-conversion]
+   12 |     clear(seats[0], 4);
+      |           ~~~~~^~~
+      |                |
+      |                int
+```
+
 매개변수에서 `int cells[]`와 `int* cells`는 같은 뜻입니다. 주제 05에서 쓴 `int scores[]`도 사실은 포인터였습니다.
 
 받은 것이 주소 하나뿐이라 함수는 배열이 몇 칸인지 모릅니다. 함수 안에서 `sizeof`로 재면 배열이 아니라 포인터의 크기가

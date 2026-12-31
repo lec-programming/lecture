@@ -14,9 +14,11 @@ import AskBuilder from '@components/AskBuilder.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import ContextFilm from '@components/ContextFilm.astro';
 import Flow from '@components/Flow.astro';
+import FlowArrow from '@components/FlowArrow.astro';
 import FlowCard from '@components/FlowCard.astro';
 import PickQuiz from '@components/PickQuiz.astro';
 import RealFilm from '@components/RealFilm.astro';
+import Screen from '@components/Screen.astro';
 import Shot from '@components/Shot.astro';
 import TeamFilm from '@components/TeamFilm.astro';
 import approveShot from '@assets/agent/approve.png';
@@ -631,12 +633,248 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 
 <Slide class="compact">
 
-### 주제를 고르는 질문
+### 샘플: 독서 기록
+::sub[이만한 크기면 충분합니다. 눌러 보세요]
+
+<div class="lab-side">
+<Screen slide file="samples/reading-log/design/list.html" title="독서 기록" height="58vh" />
+<div>
+
+읽은 책을 한 줄 느낌과 함께 적어 두고,  
+**올해 몇 권** 읽었는지 보여 줍니다.
+
+- 책 넣기
+- 목록과 올해 권수 보기
+- 고치고 지우기
+
+할 일은 이 **셋뿐**입니다.  
+아직 코드가 없는 **화면 모형**이라 저장은 되지 않습니다.
+
+저장소: [`reading-log`](https://github.com/lec-programming/reading-log)
+
+</div>
+</div>
+
+</Slide>
+
+<Slide class="compact">
+
+### 세 번에 나누어 또렷하게
+::sub[코드를 쓰기 전에 여기까지 합니다]
+
+<Flow slide height="8.6em">
+  <FlowCard tone="trace" title="docs/text" name="① 글로 계획" note="무엇을 만들고 무엇을 안 만들지" monoTitle rows={[{ text: '형식', value: 'md' }, { text: '쓰는 사람', value: '나' }]} />
+  <FlowArrow label="AI와 함께" />
+  <FlowCard tone="model" title="docs/html" name="② 구체화한 설계" note="무엇을 저장하고 무엇을 고려할지" monoTitle rows={[{ text: '형식', value: 'HTML' }, { text: '정하는 사람', value: '나' }]} />
+  <FlowArrow label="AI와 함께" />
+  <FlowCard tone="tool" title="docs/design" name="③ 화면 모형" note="눌러 보고 다시 ②에 넣습니다" monoTitle rows={[{ text: '형식', value: 'HTML' }, { text: '눌러 보는 사람', value: '나' }]} />
+</Flow>
+
+<br/>
+
+- 앞에서 고칠수록 **쉽습니다.**  
+  글 한 줄이 나중에는 코드 백 줄입니다.
+- AI는 그리고 적습니다.  
+  **정하는 것**은 모두 내가 합니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 저장소는 이런 모습입니다
+
+```plaintext
+reading-log
+├── README.md      무엇을, 왜 만드나
+├── AGENTS.md      에이전트가 지킬 규칙
+└── docs
+    ├── text       plan.md       할 일, 안 할 일, 화면
+    │              decisions.md  물음과 답, 그렇게 정한 까닭
+    ├── html       index.html    화면의 흐름, 만드는 순서
+    │              data.html     자료 구조
+    │              rules.html    움직임과 예외
+    │              screens.html  화면 모형과 설명
+    └── design     list.html     목록
+                   book.html     한 권 보기
+                   edit.html     책 쓰기
+```
+
+글은 **두 쪽**, 설계는 **네 장**, 화면은 **셋**입니다.  
+더 많이 쓰지 않아도 됩니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### ① 글로 계획하기
+::sub[`docs/text/plan.md`에서 옮겼습니다]
+
+```md
+## 한 문장
+읽은 책을 한 줄 느낌과 함께 적어 두고, 올해 몇 권 읽었는지 보여 준다.
+
+## 꼭 만들 것
+1. 책을 넣는다. 제목, 지은이, 다 읽은 날, 별점, 한 줄 느낌
+2. 목록을 본다. 최근에 읽은 책이 위에 오고, 맨 위에 올해 읽은 권수가 나온다
+3. 고치고 지운다
+
+## 안 만들 것
+- 회원 가입, 다른 기기와 맞추기: 서버가 필요하다
+- 책 표지와 책 정보 불러오기: 인터넷과 다른 회사의 서비스가 필요하다
+- 책 추천
+```
+
+서툴러도 **내 말로** 씁니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### AI에게 빈 곳을 묻게 합니다
+::sub[대신 써 달라고 하지 않고, 물어봐 달라고 합니다]
+
+> `docs/text/plan.md`를 읽고, 만들기 전에 정해야 하는데 **적혀 있지 않은 것**을 하나씩 물어봐 줘.  
+> 다 물으면 물음과 내 답, 그 까닭을 `docs/text/decisions.md`에 표로 적어 줘.
+
+| 물음 | 내 답 | 까닭 |
+| --- | --- | --- |
+| 읽는 중인 책도 넣나? | 넣는다. 다 읽은 날을 비워 둔다 | 다 읽을 때까지 기다리면 잊는다 |
+| 같은 책을 두 번 읽으면? | 두 번 넣는다 | 읽을 때마다 느낌이 다르다 |
+| 꼭 적어야 하는 것은? | 제목 하나 | 적을 것이 많으면 안 쓰게 된다 |
+| 작년에 읽은 책은? | 올해 권수에는 세지 않는다 | 해가 바뀌면 0권부터 센다 |
+
+</Slide>
+
+<Slide class="compact">
+
+### ② 구체화 부탁하기
+
+> `docs/text`의 `plan.md`와 `decisions.md`를 읽고, `docs/html`에 설계 문서를 HTML로 만들어 줘.  
+> **자료 구조, 움직임과 예외, 만드는 순서**를 나누어 적고, 그렇게 정한 까닭도 적어 줘.  
+> 계획에 없는 기능은 넣지 마. 정해지지 않은 것이 있으면 나에게 물어봐.
+
+<br/>
+
+| | 글 `md` | 설계 `html` |
+| --- | --- | --- |
+| 좋은 점 | 쓰고 고치기 쉽다 | 표와 그림, **눌러 보는 화면**까지 넣는다 |
+| 누가 고치나 | 내가 직접 | 에이전트에게 시킨다 |
+| GitHub에서 | 바로 읽힌다 | 코드로 보인다. 브라우저로 연다 |
+
+</Slide>
+
+<Slide class="compact is-view">
+
+### 무엇을 저장할까요
+
+<Screen slide file="samples/reading-log/html/data.html" title="독서 기록 설계: 자료 구조" height="80vh" />
+
+조금 내려가서  
+책을 바꿔 가며 눌러 보세요.
+
+“읽는 중”과 올해 권수는  
+**저장하지 않습니다.**  
+다 읽은 날을 보고 셉니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 어떻게 될까요
+::sub[오늘은 5월 17일이고, 올해 3권을 읽었습니다. 먼저 정해 보세요]
+
+<PickQuiz slide title="계획에 적지 않으면 AI가 마음대로 정합니다" items={[
+  { say: '제목만 적고 저장했습니다', picks: ['올해 4권이 된다', '“읽는 중”에 나온다', '저장하지 않는다'], answer: 1, why: '다 읽은 날이 비었으면 읽는 중입니다. 다 읽으면 그때 날짜를 적습니다', hint: '다 읽은 날이 비어 있습니다' },
+  { say: '작년 12월 31일에 다 읽은 책을 넣었습니다', picks: ['목록에 나오고 올해는 3권 그대로', '목록에 나오고 올해 4권', '저장하지 않는다'], answer: 0, why: '올해 읽은 것만 셉니다. 해가 바뀌는 날이 틀리기 쉬운 경계입니다', hint: '맨 위의 수는 무엇을 센 것인가요?' },
+  { say: '다 읽은 날로 내일을 골랐습니다', picks: ['내일 저절로 옮겨 간다', '그대로 저장한다', '까닭을 알리고 저장하지 않는다'], answer: 2, why: '잘못 고른 것입니다. 말없이 막지 않고 “아직 오지 않은 날입니다”라고 알려 줍니다', hint: '아직 읽지 않은 날입니다. 잘못 고른 것이겠지요?' },
+  { say: '이미 있는 “어린 왕자”를 또 넣었습니다', picks: ['하나로 합친다', '둘 다 남긴다', '저장하지 않는다'], answer: 1, why: '두 번 읽은 것입니다. 답은 프로그램마다 다르니 내가 정해서 적습니다', hint: '앞에서 정한 것 가운데 있었습니다' },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### ③ 화면 모형 부탁하기
+
+> `docs/html`의 설계대로 화면 셋의 모형을 `docs/design`에 만들어 줘. **화면마다 HTML 파일 하나씩**이야.  
+> 예시 책 다섯 권이 들어 있고, 단추를 누르면 화면 사이를 오가게 해 줘.  
+> 진짜로 저장하지는 않아도 돼. 설계에 없는 단추와 메뉴는 넣지 마.  
+> 책이 **하나도 없을 때**와 **잘못 넣었을 때**의 모습도 볼 수 있게 해 줘.
+
+<br/>
+
+- 색과 모양보다 **무엇이 어디에 있는지**를 봅니다.
+- 예시는 지어낸 것으로 넣습니다.
+- 빈 화면과 틀렸을 때의 화면은 부탁하지 않으면 **빠집니다.**
+
+</Slide>
+
+<Slide class="compact">
+
+### 눌러 보고 고칩니다
+::sub[종이 그림과 다른 점입니다]
+
+<div class="lab-side">
+<Screen slide file="samples/reading-log/design/edit.html" title="독서 기록: 책 쓰기" height="56vh" />
+<div>
+
+1. 제목을 **비우고** 저장해 봅니다.
+2. 다 읽은 날로 **5월 18일**을 골라 봅니다.
+3. **그만두기**로 목록에 가서 책을 지워 봅니다.
+4. 목록 맨 아래의 **책이 없을 때 보기**를 눌러 봅니다.
+
+<br/>
+
+불편한 것이 있나요?  
+빠진 것이 있나요?  
+지금 고치면 **부탁 한 줄**이면 됩니다.
+
+</div>
+</div>
+
+</Slide>
+
+<Slide class="compact is-view">
+
+### 화면을 설계 문서에
+
+<Screen slide file="samples/reading-log/html/screens.html" title="독서 기록 설계: 화면" height="80vh" />
+
+> `docs/html`에 화면 문서를 더해 줘.  
+> `docs/design`의 모형을 불러오고, 옆에 설명을 붙여 줘.
+
+모형을 고치면 문서도  
+**함께 바뀝니다.**
+
+</Slide>
+
+<Slide class="compact">
+
+### 바뀌면 글부터 고칩니다
+::sub[별점을 빼기로 했다면]
+
+| 차례 | 고칠 곳 |
+| --- | --- |
+| ① 글 | `plan.md`의 “꼭 만들 것”에서 별점을 지운다 |
+| ② 설계 | `data.html`의 `stars`를 지운다 |
+| ③ 화면 | `list.html`, `book.html`, `edit.html`에서 별을 지운다 |
+
+> `plan.md`에서 별점을 뺐어.  
+> `docs/html`과 `docs/design`에서 함께 바꿔야 할 곳을 찾아 줘. 아직 고치지는 마.
+
+화면만 고치면 문서와 **어긋납니다.**  
+다음에 온 에이전트는 문서를 읽고 별점을 다시 넣습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 이제 내 차례: 주제를 고르는 질문
 
 1. **내가 쓸** 것인가요?  
    쓸 사람이 나라면 무엇이 불편한지 바로 압니다.
 2. **한 문장**으로 말할 수 있나요?  
-   “냉장고에 있는 것의 유통기한이 다가오면 알려 준다”
+   “읽은 책을 적어 두고 올해 몇 권인지 보여 준다”
 3. **첫 화면**이 그려지나요?  
    종이에 그려 봅니다.
 4. 컴퓨터 **한 대**에서 돌아가나요?  
@@ -686,9 +924,10 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 
 1. 이번 주에 **귀찮았던 일** 다섯 가지를 적습니다.
 2. 그 가운데 하나를 골라 **한 문장**으로 씁니다.
-3. 첫 화면을 **종이에** 그려 사진을 찍어 둡니다.
+3. `plan.md`처럼 **꼭 만들 것 셋**과 **안 만들 것**을 적어 둡니다.
+4. 첫 화면을 **종이에** 그려 사진을 찍어 둡니다.
 
-다음 실습에서 이 문장과 그림으로 **설계 문서**를 만듭니다.
+다음 실습에서 저장소를 만들고, AI와 함께 **설계 문서**와 **화면 모형**으로 구체화합니다.
 
 </Slide>
 
@@ -705,5 +944,7 @@ git restore src/lab-01-ai-agent/01_fix/split.c
   엉키면 되돌리고 **새 채팅에서** 다시 부탁합니다.
 - 내 에이전트는 나와 나눈 말만 압니다.  
   함께 알아야 할 것은 **함께 읽는 곳에** 적습니다.
+- 프로젝트는 **글, 설계, 화면 모형** 차례로 구체화합니다.  
+  정하는 것은 내가 합니다.
 
 </Slide>

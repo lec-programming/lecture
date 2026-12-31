@@ -144,23 +144,24 @@ import Screen from '@components/Screen.astro';
 <Slide class="compact">
 
 ### 파일은 이렇게 둡니다
-::sub[글은 `docs/design`에, 화면은 `docs/mockup`에]
+::sub[지난 실습의 샘플과 같습니다. 글, 설계, 화면 모형 차례입니다]
 
 ```plaintext
 내 저장소
 ├── README.md            무엇을, 누구를 위해 만드나
 ├── AGENTS.md            에이전트가 지킬 규칙 (실습 3에서 만듭니다)
 └── docs
-    ├── design           설계 문서
-    │   ├── features.md  꼭 만들 것, 여유가 되면, 안 만들 것
-    │   ├── behavior.md  어떻게 움직이나, 잘못 넣으면
-    │   └── plan.md      쓸 언어와 도구, 만드는 순서
-    └── mockup           눌러 보는 화면
+    ├── text             글로 쓴 계획
+    │   ├── plan.md      꼭 만들 것, 여유가 되면, 안 만들 것, 쓸 언어와 도구
+    │   └── decisions.md 물음과 답, 그렇게 정한 까닭
+    ├── html             구체화한 설계
+    │   ├── data.html    무엇을 저장하나
+    │   └── rules.html   어떻게 움직이나, 잘못 넣으면
+    └── design           눌러 보는 화면 모형
         └── main.html    첫 화면
 ```
 
-- 파일을 나누면 에이전트에게 **볼 것만** 콕 집어 줄 수 있습니다.
-- 표나 그림이 많으면 `.md` 대신 `.html`로 써도 됩니다.
+샘플: [`reading-log`](https://github.com/lec-programming/reading-log)
 
 </Slide>
 
@@ -170,9 +171,9 @@ import Screen from '@components/Screen.astro';
 ::sub[대신 써 달라고 하지 말고, 물어봐 달라고 합니다]
 
 > 냉장고 속 음식의 유통기한을 알려 주는 작은 프로그램을 만들려고 해.  
-> 설계 문서를 쓰기 전에, 아직 정하지 않은 것을 **하나씩 물어봐 줘.**  
+> 계획을 쓰기 전에, 아직 정하지 않은 것을 **하나씩 물어봐 줘.**  
 > 내가 대답하면 다음 질문을 하고, 열 개를 넘기지 마.  
-> 다 물으면 내 대답만으로 `docs/design`에 `features.md`, `behavior.md`, `plan.md`로 정리해 줘.  
+> 다 물으면 내 대답만으로 `docs/text`에 `plan.md`와 `decisions.md`로 정리해 줘.  
 > **내가 말하지 않은 기능은 넣지 마.**
 
 <br/>
@@ -208,7 +209,7 @@ import Screen from '@components/Screen.astro';
 - 진짜 프로그램이 아니라 **모형**입니다.  
   버려도 됩니다.
 
-> 이 설계 문서로 첫 화면의 모형을 `docs/mockup/main.html` **한 파일**로 만들어 줘.  
+> 이 설계 문서로 첫 화면의 모형을 `docs/design/main.html` **한 파일**로 만들어 줘.  
 > 음식 세 개가 미리 들어 있고, 넣기와 먹음 단추가 움직이면 돼.  
 > 저장은 하지 않아도 돼. 문서에 없는 단추와 메뉴는 넣지 마.
 
@@ -222,7 +223,7 @@ import Screen from '@components/Screen.astro';
 ### 눌러 보고 설계를 고칩니다
 ::sub[앞 장의 부탁으로 만든 것과 같은 모형입니다. 직접 넣어 보세요]
 
-<Screen slide file="fridge.html" title="냉장고 지킴이" height="20.5em" />
+<Screen slide file="labs/fridge.html" title="냉장고 지킴이" height="20.5em" />
 
 이름을 비우고 넣으면? 지난 날짜를 넣으면? 모두 먹으면?  
 써 보고 불편한 것은 **코드가 아니라 문서에** 먼저 적습니다.
@@ -263,11 +264,12 @@ import Screen from '@components/Screen.astro';
 - 터미널에서
 
 ```sh
-python3 -m http.server --directory docs/mockup
+python3 -m http.server --directory docs
 ```
 
 1. 터미널에 나온 주소나 알림의 단추를 누르면 **새 탭**이 열립니다.
-2. `main.html`을 누릅니다.
+2. `design`, `main.html`을 차례로 누릅니다.  
+   `html`을 누르면 설계 문서가 나옵니다.
 3. 다 봤으면 터미널에서 `Ctrl + C`를 누릅니다.
 
 이 주소는 **나만** 열 수 있습니다.  
@@ -301,8 +303,9 @@ C template에는 Python이 없습니다.
 
 1. 프로젝트 저장소를 만들고 codespace를 엽니다.
 2. 에이전트에게 **나를 인터뷰하게** 합니다.
-3. `docs/design`의 문서에서 **내가 말하지 않은 줄**을 찾아 지웁니다.
-4. 첫 화면을 HTML 한 장으로 만들어 눌러 봅니다.
+3. `docs/text`의 계획에서 **내가 말하지 않은 줄**을 찾아 지웁니다.
+4. 계획을 `docs/html`의 **설계 문서**로 구체화합니다.
+5. 첫 화면을 HTML 한 장으로 만들어 눌러 봅니다.
 
 아직 커밋하지 않습니다.  
 다음 절에서 **브랜치**를 만들어 올립니다.
@@ -407,7 +410,7 @@ C template에는 `gh`가 없어서 GitHub 화면에서 합니다.
 
 ```md
 ## 무엇을 바꿨나
-첫 화면의 모형을 더했습니다. `docs/mockup/main.html`
+첫 화면의 모형을 더했습니다. `docs/design/main.html`
 
 ## 왜
 글로만 적으니 "급한 것"이 어떻게 보일지 정해지지 않았습니다.
@@ -610,7 +613,7 @@ gh release create v0.1.0 --title "v0.1.0 설계" --generate-notes
 ## v0.1.0 설계
 
 - 냉장고 지킴이가 할 일 세 가지와 하지 않을 일을 정했습니다.
-- 첫 화면을 눌러 볼 수 있습니다. `docs/mockup/main.html`
+- 첫 화면을 눌러 볼 수 있습니다. `docs/design/main.html`
 
 아직 저장은 되지 않습니다.
 ```
@@ -648,8 +651,8 @@ gh release create v0.1.0 --title "v0.1.0 설계" --generate-notes
 
 - 할 수 있는 일: 넣기, 급한 것부터 보기, 먹으면 지우기
 - 지금 상태: 설계 중 (v0.1.0)
-- 설계 문서: docs/design
-- 화면 모형: docs/mockup
+- 계획과 설계 문서: docs/text, docs/html
+- 화면 모형: docs/design
 - 실행 방법: 아직 없습니다. v1.0.0에 적습니다
 ```
 

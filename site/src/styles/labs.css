@@ -655,7 +655,8 @@
 .aas-locker .lb-picks .lk-btn {
   font-size: 1em;
 }
-.aas-locker .lb-picks .is-right {
+.aas-locker .lb-picks .is-right,
+.aas-locker .lb-picks .is-right:hover:not(:disabled) {
   border-color: var(--aas-accent);
   background: var(--aas-accent);
   color: var(--aas-bg);
@@ -1345,4 +1346,39 @@
   .aas-locker.is-real .rf-screen:has(.is-middle:not([hidden])) {
     margin-left: -38%;
   }
+}
+
+/* 슬라이드에서 눌러 보는 화면을 왼쪽에, 설명을 오른쪽에 둔다. */
+.lab-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.6em;
+  align-items: start;
+}
+.lab-side .aas-screen {
+  margin: 0;
+}
+/* 설계 문서처럼 넓은 화면은 슬라이드를 채우고, 제목과 글을 오른쪽 칸에 둔다. */
+.aas-slide.is-view {
+  padding: 5.5vh 2.5vw 8vh;
+}
+.aas-slide.is-view .aas-slide-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17.5rem;
+  grid-template-rows: repeat(6, auto) 1fr;
+  column-gap: 2vw;
+  max-width: none;
+}
+.aas-slide.is-view .aas-slide-inner > * {
+  grid-column: 2;
+  min-width: 0;
+}
+.aas-slide.is-view .aas-slide-inner > h3:first-child {
+  margin: 1.4em 0 0.8em;
+  font-size: clamp(1.4rem, min(2.4vw, 4vh), 2.6rem);
+}
+.aas-slide.is-view .aas-slide-inner > .aas-screen {
+  grid-area: 1 / 1 / -1 / 2;
+  max-width: none;
+  margin: 0;
 }

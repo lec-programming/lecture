@@ -70,22 +70,25 @@ import Screen from '@components/Screen.astro';
 
 ### 파일은 이렇게 둡니다 \{#files}
 
-글은 `docs/design`에, 눌러 보는 화면은 `docs/mockup`에 둡니다. 파일을 나누면 에이전트에게 볼 것만 콕 집어 줄 수 있습니다.
+[실습 1](/course/lab-01-ai-agent/#sample)의 샘플처럼 글로 쓴 계획은 `docs/text`, 구체화한 설계는 `docs/html`, 눌러 보는 화면 모형은 `docs/design`에 둡니다. 파일을 나누면 에이전트에게 볼 것만 콕 집어 줄 수 있습니다.
 
 ```plaintext
 내 저장소
 ├── README.md            무엇을, 누구를 위해 만드나
 ├── AGENTS.md            에이전트가 지킬 규칙 (실습 3에서 만듭니다)
 └── docs
-    ├── design           설계 문서
-    │   ├── features.md  꼭 만들 것, 여유가 되면, 안 만들 것
-    │   ├── behavior.md  어떻게 움직이나, 잘못 넣으면
-    │   └── plan.md      쓸 언어와 도구, 만드는 순서
-    └── mockup           눌러 보는 화면
+    ├── text             글로 쓴 계획
+    │   ├── plan.md      꼭 만들 것, 여유가 되면, 안 만들 것, 쓸 언어와 도구
+    │   └── decisions.md 물음과 답, 그렇게 정한 까닭
+    ├── html             구체화한 설계
+    │   ├── index.html   화면의 흐름, 만드는 순서
+    │   ├── data.html    무엇을 저장하나
+    │   └── rules.html   어떻게 움직이나, 잘못 넣으면
+    └── design           눌러 보는 화면 모형
         └── main.html    첫 화면
 ```
 
-설계 문서는 `.md`로 쓰고, 표나 그림이 많으면 `.html`로 써도 됩니다. 화면이 여럿이면 `docs/mockup`에 화면마다 파일을 하나씩
+계획은 `.md`로 내가 쓰고, 설계는 AI와 함께 `.html`로 만듭니다. 화면이 여럿이면 `docs/design`에 화면마다 파일을 하나씩
 만듭니다. `AGENTS.md`는 실습 3에서 만듭니다.
 
 ### AI에게 나를 인터뷰하게 하기 \{#interview}
@@ -96,9 +99,9 @@ import Screen from '@components/Screen.astro';
 
 ```plaintext
 냉장고 속 음식의 유통기한을 알려 주는 작은 프로그램을 만들려고 해.
-설계 문서를 쓰기 전에, 아직 정하지 않은 것을 하나씩 물어봐 줘.
+계획을 쓰기 전에, 아직 정하지 않은 것을 하나씩 물어봐 줘.
 내가 대답하면 다음 질문을 하고, 열 개를 넘기지 마.
-다 물으면 내 대답만으로 docs/design에 features.md, behavior.md, plan.md로 정리해 줘.
+다 물으면 내 대답만으로 docs/text에 plan.md와 decisions.md로 정리해 줘.
 내가 말하지 않은 기능은 넣지 마.
 ```
 
@@ -118,14 +121,14 @@ import Screen from '@components/Screen.astro';
 - 부탁
 
 ```plaintext
-이 설계 문서로 첫 화면의 모형을 docs/mockup/main.html 한 파일로 만들어 줘.
+이 설계 문서로 첫 화면의 모형을 docs/design/main.html 한 파일로 만들어 줘.
 음식 세 개가 미리 들어 있고, 넣기와 먹음 단추가 움직이면 돼.
 저장은 하지 않아도 돼. 문서에 없는 단추와 메뉴는 넣지 마.
 ```
 
 이런 모형이 나옵니다. 이름을 비우고 넣거나 지난 날짜를 넣어 보세요.
 
-<Screen file="fridge.html" title="냉장고 지킴이" />
+<Screen file="labs/fridge.html" title="냉장고 지킴이" />
 
 써 보고 불편한 것은 코드가 아니라 **문서에 먼저** 적습니다. 터미널에서 도는 프로그램이면 검은 화면에 나올 글자를 그대로
 그립니다.
@@ -135,10 +138,10 @@ import Screen from '@components/Screen.astro';
 - C로 만들면 [`programming-env`](https://github.com/lec-programming/programming-env)에서 **Use this template**을 누릅니다.
 - 다른 언어나 웹으로 만들면 GitHub 오른쪽 위의 `+` 단추에서 **New repository**를 누릅니다. **Public**으로 두고 README를 넣습니다. README가 없으면 codespace를 열 수 없고, 비공개이면 다른 사람이 볼 수 없습니다. 비공개로 만들었다면 **Settings** 맨 아래의 **Change visibility**에서 바꿉니다. 이 codespace에는 Python, Node.js, Java, C++가 들어 있습니다.
 
-모형을 보려면 터미널에서 다음을 실행하고, 나온 주소를 눌러 새 탭에서 엽니다. 다 봤으면 `Ctrl + C`를 누릅니다.
+모형과 설계 문서를 보려면 터미널에서 다음을 실행하고, 나온 주소를 눌러 새 탭에서 엽니다. `design`에 모형이, `html`에 설계 문서가 있습니다. 다 봤으면 `Ctrl + C`를 누릅니다.
 
 ```sh
-python3 -m http.server --directory docs/mockup
+python3 -m http.server --directory docs
 ```
 
 C template에는 Python이 없습니다. 파일을 오른쪽 클릭해 **Download**한 뒤 엽니다.
@@ -191,7 +194,7 @@ C template에는 Python이 없습니다. 파일을 오른쪽 클릭해 **Downloa
 
 ```md
 ## 무엇을 바꿨나
-첫 화면의 모형을 더했습니다. `docs/mockup/main.html`
+첫 화면의 모형을 더했습니다. `docs/design/main.html`
 
 ## 왜
 글로만 적으니 "급한 것"이 어떻게 보일지 정해지지 않았습니다.

@@ -42,8 +42,13 @@ interface Look {
 }
 
 /** 변수 한 줄의 높이 */
-function varHeight({ value, of, at }: Variable, { article, dense, longArrays, tips, wide, nodes }: Look): number {
+function varHeight({ type, value, of, at, text }: Variable, { article, dense, longArrays, tips, wide, nodes }: Look): number {
   const one = article ? 2.45 : dense ? (at ? 2.1 : 1.85) : 2.2;
+  /* 문자열을 가리키면 종류를 이름 아래에, 자릿수가 많은 값은 다음 줄에 적는다. */
+  if (at && !of && text !== undefined) return one + 0.7;
+  if (at && !of && typeof value === 'string' && !/^0x/.test(value) && value.length > 12) return one + 1.9;
+  /* 구조체를 가리키는 포인터도 칸이 좁으면 종류를 이름 아래에 적는다. */
+  if (at && !of && !nodes && /^struct .*\*$/.test(type)) return one + 0.5;
   if (of || typeof value !== 'object') return one;
   if (nodes && isFields(value)) return one;
   /* 이름 아래에 멤버를 한 줄로 놓는다. 구조체 속의 구조체는 이름이 한 줄 더 있다. */

@@ -47,6 +47,12 @@ export const site = {
         tags: ['C'],
       },
       {
+        href: '/course/category/labs/',
+        name: { ko: 'AI 에이전트와 프로젝트 실습' },
+        description: { ko: 'AI에게 일을 맡기고 확인하는 방법<br>설계부터 GitHub에 공개하기까지' },
+        tags: ['AI 에이전트', 'GitHub'],
+      },
+      {
         href: '/slides/',
         name: { ko: '슬라이드' },
         description: { ko: '수업에서 쓰는 발표 자료<br>브라우저에서 바로 넘겨 봅니다.' },

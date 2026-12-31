@@ -1,4 +1,4 @@
-// 실제 codespace에서 차례대로 찍은 화면. RealFilm이 쓴다. 두 번 모두 2026년 12월에 한 번 부탁한 것이다.
+// 실제 codespace에서 차례대로 찍은 화면. RealFilm이 쓴다. 모두 2026년 12월에 찍었다.
 //
 // 좌표는 캡처의 픽셀이다. 다시 찍으면 함께 고친다. AI 말은 찍힌 그대로고, 설명만 내가 붙였다.
 import type { Step } from './film';
@@ -274,4 +274,281 @@ const build: Session = {
   },
 };
 
-export const sessions = { steps, build };
+/** 짧게 부탁한 것과 네 조각을 넣은 것을 견준다. 화면은 assets/agent/pieces에 있다. */
+const pieces: Session = {
+  title: '두 번 부탁',
+  frames: [
+    {
+      file: 'start',
+      half: 'code',
+      mark: [78, 106, 396, 208],
+      step: { who: '나', say: '같은 파일을 두 번 부탁합니다.\n처음은 짧게,\n다음은 네 조각을 넣습니다.', path: ['input'] },
+    },
+    {
+      file: 'asked',
+      half: 'chat',
+      mark: [641, 881, 543, 94],
+      step: { who: '나', say: '권한은 Allow all로 바꿉니다.\n짧게 한 줄만 적습니다.', path: ['mode', 'input'] },
+    },
+    {
+      file: 'reading',
+      half: 'chat',
+      mark: [647, 336, 506, 302],
+      step: { who: '나', say: '보냅니다.\nAI가 다른 파일까지\n두루 읽습니다.', path: ['send'], isSame: true },
+    },
+    {
+      file: 'edited',
+      half: 'chat',
+      mark: [647, 639, 240, 84],
+      step: { who: 'AI', say: 'split.c만 고치지 않았습니다.\n말하지 않은 README.md도\n고쳤습니다.', path: ['work'] },
+    },
+    {
+      file: 'done',
+      half: 'chat',
+      mark: [647, 268, 537, 140],
+      step: { who: 'AI', say: '30초 만에 끝났습니다.\n교안과 슬라이드는 없어서\n못 고쳤다고 합니다.', path: ['work'] },
+    },
+    {
+      file: 'ran',
+      half: 'code',
+      mark: [22, 793, 204, 53],
+      step: { who: '나', say: '10000원은 맞습니다.\n그런데 누가 더 낼지도,\n나오는 말도 AI가 정했습니다.', path: ['run'] },
+    },
+    {
+      file: 'confirm',
+      half: 'middle',
+      mark: [301, 441, 547, 122],
+      step: { who: '나', say: '바라던 것이 아니니 되돌립니다.\n실행 취소를 누르면\n정말 되돌릴지 묻습니다.', path: ['undo'], isSame: true },
+    },
+    {
+      file: 'undone',
+      half: 'code',
+      mark: [78, 106, 396, 208],
+      step: { who: '나', say: '예를 누릅니다.\n두 파일이 처음 모습으로\n돌아왔습니다.', path: ['yes'], isSame: true },
+    },
+    {
+      file: 'asked-again',
+      half: 'chat',
+      mark: [641, 808, 543, 167],
+      step: { who: '나', say: '새 채팅을 엽니다.\n이번에는 문제, 바라는 결과,\n건드리지 말 것,\n확인하는 방법을 다 적습니다.', path: ['new', 'input'] },
+    },
+    {
+      file: 'working',
+      half: 'chat',
+      step: { who: '나', say: '보냅니다.\n새 채팅은 권한도 처음으로\n돌아가 다시 바꿔 두었습니다.', path: ['send'], isSame: true },
+    },
+    {
+      file: 'edited-again',
+      half: 'code',
+      mark: [86, 218, 445, 110],
+      step: { who: 'AI', say: '이번에는 split.c만 고칩니다.\n변수 이름도 그대로입니다.', path: ['lines'] },
+    },
+    {
+      file: 'done-again',
+      half: 'chat',
+      mark: [655, 388, 525, 88],
+      step: { who: 'AI', say: '부탁한 대로 실행한 결과까지\n보여 줍니다.', path: ['work'] },
+    },
+    {
+      file: 'ran-again',
+      half: 'code',
+      mark: [22, 792, 262, 54],
+      step: { who: '나', say: '그래도 직접 실행합니다.\n첫 사람이 1원을 더 내고\n모은 돈은 10000원입니다.', path: ['run'] },
+    },
+    {
+      file: 'kept',
+      half: 'code',
+      step: { who: '나', say: '바라던 대로이니 유지합니다.\n적은 만큼만 내 뜻대로 됩니다.', path: ['keep'], isSame: true },
+    },
+  ],
+  spots: {
+    mode: [860, 985, 110, 18],
+    input: [1110, 912, 0, 0],
+    send: [1150, 941, 24, 24],
+    work: [1140, 770, 0, 0],
+    lines: [545, 225, 0, 0],
+    run: [527, 8, 22, 22],
+    undo: [1078, 818, 62, 25],
+    yes: [805, 523, 28, 26],
+    new: [1048, 8, 22, 22],
+    keep: [1029, 818, 38, 25],
+  },
+};
+
+/** 모르는 함수를 설명받고 직접 확인한다. 화면은 assets/agent/explain에 있다. */
+const explain: Session = {
+  title: '설명 부탁하기',
+  frames: [
+    {
+      file: 'start',
+      half: 'code',
+      mark: [78, 106, 352, 202],
+      step: { who: '나', say: 'mystery는 무엇을 할까요?\n묻기 전에 먼저 짐작해 봅니다.', path: ['input'] },
+    },
+    {
+      file: 'asked',
+      half: 'chat',
+      mark: [641, 833, 543, 142],
+      step: { who: '나', say: '설명과 예를 부탁합니다.\n읽기만 할 때는\n고치지 말라고 꼭 적습니다.', path: ['input'] },
+    },
+    {
+      file: 'answer',
+      half: 'chat',
+      mark: [647, 314, 480, 142],
+      step: { who: '나', say: '보냅니다.\n자릿수를 거꾸로 뒤집는답니다.\n1200은 21이 된다고 합니다.', path: ['send'], isSame: true },
+    },
+    {
+      file: 'ran',
+      half: 'code',
+      mark: [22, 793, 56, 53],
+      step: { who: '나', say: '믿기 전에 실행합니다.\n0021이 아니라 21입니다.\nAI가 든 예가 모두 맞습니다.', path: ['run'] },
+    },
+    {
+      file: 'asked-diagram',
+      half: 'chat',
+      mark: [641, 825, 543, 150],
+      step: { who: '나', say: '어떻게 움직이는지도 봅니다.\nmermaid 구조도로\n그려 달라고 합니다.', path: ['input'] },
+    },
+    {
+      file: 'diagram',
+      half: 'chat',
+      mark: [657, 330, 336, 452],
+      step: { who: '나', say: '보냅니다. 그림이 나옵니다.\nn이 0보다 크면\n왼쪽 길을 돌고 돌아옵니다.', path: ['send'], isSame: true },
+    },
+    {
+      file: 'diagram',
+      half: 'chat',
+      mark: [980, 460, 195, 195],
+      step: { who: '나', say: '-5를 넣으면 어느 길일까요?\n바로 아니요로 갑니다.\n그러면 0이 나올 것입니다.', path: ['no'], isSame: true },
+    },
+    {
+      file: 'changed',
+      half: 'code',
+      mark: [114, 393, 262, 24],
+      step: { who: '나', say: '정말 그런지 해 봅니다.\n1200을 -5로 직접 바꿉니다.', path: ['line'] },
+    },
+    {
+      file: 'ran-again',
+      half: 'code',
+      mark: [22, 826, 40, 20],
+      step: { who: '나', say: '실행하니 0입니다.\n이 함수는 음수에 쓸 수 없습니다.\nAI가 양의 정수라고 한 것이\n이 뜻이었습니다.', path: ['run'], isSame: true },
+    },
+  ],
+  spots: {
+    input: [1110, 912, 0, 0],
+    send: [1150, 941, 24, 24],
+    run: [527, 8, 22, 22],
+    no: [1120, 555, 0, 0],
+    line: [400, 405, 0, 0],
+  },
+};
+
+/** 기능을 하나 더하다 엉켜서 되돌리고 다시 부탁한다. 화면은 assets/agent/add에 있다. */
+const add: Session = {
+  title: '기능 더하기',
+  frames: [
+    {
+      file: 'start',
+      half: 'code',
+      mark: [116, 130, 152, 24],
+      step: { who: '나', say: '수를 맞히는 게임입니다.\n답이 늘 37이라\n두 번째부터 재미없습니다.', path: ['input'] },
+    },
+    {
+      file: 'asked',
+      half: 'chat',
+      mark: [641, 808, 543, 167],
+      step: { who: '나', say: '네 조각을 갖춰 부탁합니다.\n할 때마다 답이 달라지게 합니다.', path: ['input'] },
+    },
+    {
+      file: 'hard',
+      half: 'code',
+      mark: [78, 196, 456, 133],
+      step: { who: '나', say: '보냅니다.\n배운 적 없는 코드가\n여섯 줄이나 생깁니다.', path: ['send'], isSame: true },
+    },
+    {
+      file: 'done',
+      half: 'chat',
+      mark: [647, 386, 344, 102],
+      step: { who: 'AI', say: '두 번 실행하니 44와 10입니다.\n부탁한 대로 되기는 했습니다.', path: ['work'] },
+    },
+    {
+      file: 'asked-easy',
+      half: 'chat',
+      mark: [641, 801, 543, 174],
+      step: { who: '나', say: '읽지 못하는 줄은\n그냥 두지 않습니다.\n더 쉽게 고쳐 달라고 합니다.', path: ['input'] },
+    },
+    {
+      file: 'shorter',
+      half: 'code',
+      mark: [78, 306, 456, 23],
+      step: { who: '나', say: '보냅니다.\n11번 줄만 짧아졌습니다.\n나머지는 그대로 어렵습니다.', path: ['send'], isSame: true },
+    },
+    {
+      file: 'asked-line',
+      half: 'chat',
+      mark: [641, 849, 543, 126],
+      step: { who: '나', say: '여섯 줄을 한 줄로\n줄여 달라고 합니다.', path: ['input'] },
+    },
+    {
+      file: 'question',
+      half: 'chat',
+      mark: [641, 498, 543, 307],
+      step: { who: '나', say: '보냅니다. AI가 되묻습니다.\n줄이면 같은 초에는\n답이 같을 수 있답니다.', path: ['send'], isSame: true },
+    },
+    {
+      file: 'answered',
+      half: 'chat',
+      mark: [662, 712, 502, 36],
+      step: { who: '나', say: '보기에 바라는 것이 없습니다.\n그래도 괜찮다고 직접 적습니다.', path: ['answer'] },
+    },
+    {
+      file: 'same',
+      half: 'chat',
+      mark: [647, 656, 537, 98],
+      step: { who: '나', say: '제출합니다.\n완료라는데 바뀐 줄이 없습니다.\n읽어 보니 고치지 않았답니다.', path: ['submit'], isSame: true },
+    },
+    {
+      file: 'undone',
+      half: 'code',
+      mark: [116, 130, 152, 24],
+      step: { who: '나', say: '한 번 더 부탁해도 똑같습니다.\n붙잡고 있지 않고\n실행 취소로 되돌립니다.', path: ['undo'] },
+    },
+    {
+      file: 'asked-again',
+      half: 'chat',
+      mark: [641, 833, 543, 142],
+      step: { who: '나', say: '새 채팅에서 다시 부탁합니다.\n처음에 빠뜨린 것을 넣습니다.\n짧고 쉬운 코드로 해 줘.', path: ['new', 'input'] },
+    },
+    {
+      file: 'easy',
+      half: 'code',
+      mark: [78, 86, 456, 157],
+      step: { who: '나', say: '보냅니다.\n이번에는 네 줄만 더했습니다.\n읽을 수 있는 코드입니다.', path: ['send'], isSame: true },
+    },
+    {
+      file: 'played',
+      half: 'code',
+      mark: [22, 775, 214, 174],
+      step: { who: '나', say: '직접 해 봅니다.\n답은 37이 아니라 93입니다.\n7번 만에 맞혔습니다.', path: ['run'] },
+    },
+    {
+      file: 'kept',
+      half: 'code',
+      mark: [56, 86, 346, 134],
+      step: { who: '나', say: '유지합니다.\n모르는 줄이 남았으면\n하나 골라 더 물어봅니다.', path: ['keep'], isSame: true },
+    },
+  ],
+  spots: {
+    input: [1110, 912, 0, 0],
+    send: [1150, 941, 24, 24],
+    work: [1140, 770, 0, 0],
+    answer: [1120, 730, 0, 0],
+    submit: [1134, 774, 40, 26],
+    undo: [1078, 818, 62, 25],
+    new: [1048, 8, 22, 22],
+    run: [527, 8, 22, 22],
+    keep: [1029, 818, 38, 25],
+  },
+};
+
+export const sessions = { steps, build, pieces, explain, add };

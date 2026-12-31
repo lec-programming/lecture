@@ -22,12 +22,9 @@ import TeamFilm from '@components/TeamFilm.astro';
 import approveShot from '@assets/agent/approve.png';
 import diffShot from '@assets/agent/diff.png';
 import inputShot from '@assets/agent/input.png';
-import mermaidShot from '@assets/agent/mermaid.png';
 import permissionsShot from '@assets/agent/permissions.png';
 import sevenShot from '@assets/agent/seven.png';
 import undoShot from '@assets/agent/undo.png';
-import guessTrace from '@aas-data/traces/lab-01-ai-agent/guess.json';
-import mysteryTrace from '@aas-data/traces/lab-01-ai-agent/mystery.json';
 import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 {/* 작성 규칙은 docs/writing-rules.md의 "슬라이드 규칙"을 따른다. 코드와 출력은
@@ -472,87 +469,27 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 
 </Slide>
 
-<Slide>
+<Slide class="compact is-real">
 
-### 직접 해 보기 ①
+### 짧게, 그리고 네 조각으로
 
-[`split.c`](https://github.com/lec-programming/programming-code/blob/main/src/lab-01-ai-agent/01_fix/split.c)를 에이전트와 고칩니다.
-
-1. `1원이 모자라. 고쳐 줘`라고만 부탁합니다.  
-   어떻게 고쳤나요?
-2. 되돌립니다.
-3. 네 조각을 모두 넣어 다시 부탁합니다.  
-   결과가 어떻게 달라졌나요?
-4. 옆 사람의 결과와 견주어 봅니다.  
-   처음 부탁의 답이 서로 같은가요?
+<RealFilm session="pieces" slide />
 
 </Slide>
 
-<Slide class="compact">
-
-### 설명 부탁하기
-::sub[`mystery`는 무엇을 하는 함수일까요?]
-
-<CodeTrace trace={mysteryTrace} slide />
-
-</Slide>
-
-<Slide class="compact">
+<Slide class="compact is-real">
 
 ### 설명도 확인합니다
 
-> `mystery` 함수가 하는 일을 한 문장으로 설명하고,  
-> 넣은 값과 나온 값의 예를 세 개 들어 줘. 파일은 고치지 마.
-
-<br/>
-
-- “숫자를 거꾸로 뒤집습니다”라고 하면 **반만 맞은** 설명입니다.
-- 1200을 넣으면 0021이 아니라 **21**이 나옵니다.
-- 설명을 들으면 **틀릴 만한 값을 하나 골라** 직접 넣어 봅니다.  
-  0, 음수, 0으로 끝나는 수
-
-읽기만 할 때는 “파일은 고치지 마”를 **꼭 붙입니다.**
+<RealFilm session="explain" slide />
 
 </Slide>
 
-<Slide class="compact">
-
-### 설명도 확인합니다 2
-
-> `mystery` 함수가 움직이는 순서를 mermaid 구조도로 보여 줘. 파일은 고치지 마.
-
-<Shot slide max="42vh" src={mermaidShot} alt="채팅창에 그려진 mystery 함수의 구조도. n이 0보다 크면 끝자리를 붙이고 떼는 일을 되풀이한다" marks={[
-  { at: [272, 0, 200, 196], name: '물어보는 곳', text: '되풀이할지 여기서 정합니다' },
-  { at: [208, 402, 208, 62], name: '되돌아가는 길', text: '값을 하나 골라 따라가 봅니다' },
-]} />
-
-- **mermaid**로 적은 글은 채팅창과 GitHub에서 그림으로 보입니다.
-- -5를 넣으면 어느 길로 가서 무엇이 나올까요?
-
-</Slide>
-
-<Slide class="compact">
+<Slide class="compact is-real">
 
 ### 기능 더하기
-::sub[50, 25, 37을 쳤습니다]
 
-<CodeTrace trace={guessTrace} slide />
-
-</Slide>
-
-<Slide>
-
-### 직접 해 보기 ②
-
-[`guess.c`](https://github.com/lec-programming/programming-code/blob/main/src/lab-01-ai-agent/03_add/guess.c)에 기능을 하나 더합니다.
-
-1. 하나를 고릅니다.
-   - 열 번 안에 못 맞히면 끝나기
-   - 할 때마다 답이 달라지기
-   - 맞힌 뒤에 다시 할지 묻기
-2. **네 조각**을 갖춘 부탁을 먼저 적습니다.
-3. 에이전트에게 맡기고, 허락을 묻는 창을 읽습니다.
-4. 바뀐 줄에서 **모르는 것 하나**를 골라 물어봅니다.
+<RealFilm session="add" slide />
 
 </Slide>
 
@@ -764,7 +701,8 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 - 적지 않은 것은 AI가 **마음대로 정합니다.**
 - 부탁에는 문제, 바라는 결과, 건드리지 말 것, **확인하는 방법**을 넣습니다.
 - 출력이 맞아 보여도 **바뀐 줄을 읽고** 다른 값으로 실행해 봅니다.
-- 맡기기 전에 **되돌아올 자리**를 만들어 둡니다.
+- 맡기기 전에 **되돌아올 자리**를 만들어 둡니다.  
+  엉키면 되돌리고 **새 채팅에서** 다시 부탁합니다.
 - 내 에이전트는 나와 나눈 말만 압니다.  
   함께 알아야 할 것은 **함께 읽는 곳에** 적습니다.
 

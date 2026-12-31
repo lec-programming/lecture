@@ -986,6 +986,21 @@ printf("%d\\n", p->x);`,
     link: 'topic-08-structs/#pointer',
   },
   {
+    id: 'read-only',
+    group: '포인터와 구조체',
+    find: /in read-only object|of read-only (?:location|variable|parameter)/i,
+    message: `error: assignment of member ‘x’ in read-only object`,
+    mean: 'const를 붙인 것을 고치려고 했습니다',
+    why: 'const는 고치지 않겠다는 약속입니다. 고쳐야 하는 함수라면 const를 빼고, 아니라면 고치는 줄을 뺍니다.',
+    bad: `void moveRight(const Point* p) {
+    p->x = p->x + 1;
+}`,
+    good: `void moveRight(Point* p) {
+    p->x = p->x + 1;
+}`,
+    link: 'topic-08-structs/#pointer',
+  },
+  {
     id: 'use-after-free',
     group: '포인터와 구조체',
     find: /used after 'free'/i,

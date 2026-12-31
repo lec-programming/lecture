@@ -95,6 +95,7 @@ tags: ["문법", "복습"]
 | 길이 재기 | `int length = strlen(word);` | [주제 07](/course/topic-07-arrays-strings/#length) |
 | 같은지 견주기 | `strcmp(word, "cat") == 0` | [주제 07](/course/topic-07-arrays-strings/#compare) |
 | 복사하기 | `strcpy(copy, word);` | [주제 07](/course/topic-07-arrays-strings/#copy) |
+| 이름 세 개 담기 | `char names[3][8] = {"Mina", "Jun", "Sora"};` | [주제 07](/course/topic-07-arrays-strings/#names) |
 | 끝까지 한 글자씩 돌기 | `for (int i = 0; word[i] != '\0'; i++) { … }` | [주제 07](/course/topic-07-arrays-strings/#letters) |
 
 `strlen`, `strcmp`, `strcpy`를 쓰려면 파일 맨 위에 `#include <string.h>`를 적습니다. 복사할 때는 받는 배열이 충분히 길어야
@@ -108,6 +109,8 @@ tags: ["문법", "복습"]
 | 구조체 변수 만들기 | `Point p = {3, 4};` | [주제 08](/course/topic-08-structs/#define) |
 | 칸 하나 읽기 | `p.x` | [주제 08](/course/topic-08-structs/#define) |
 | 포인터로 칸 하나 읽기 | `p->x` | [주제 08](/course/topic-08-structs/#pointer) |
+| 구조체 배열에 입력받기 | `scanf("%d", &line[i].x);` | [주제 08](/course/topic-08-structs/#array) |
+| 구조체를 고치지 않고 받기 | `void show(const Point* p) { … }` | [주제 08](/course/topic-08-structs/#pointer) |
 | int n칸 빌리기 | `int* a = malloc(n * sizeof(int));` | [주제 09](/course/topic-09-dynamic-memory/#array) |
 | 빌리지 못했는지 확인하기 | `if (a == NULL) { return 1; }` | [주제 09](/course/topic-09-dynamic-memory/#null) |
 | 돌려주기 | `free(a);` | [주제 09](/course/topic-09-dynamic-memory/#free) |

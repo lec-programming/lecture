@@ -3,6 +3,26 @@
 이 저장소(강의 자료)의 변경 기록. 형식은
 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따른다.
 
+## [0.7.0] - 2026-12-31
+
+### Added
+
+- 주제 07 "포인터와 배열, 문자열" 강의 문서와 슬라이드 78장
+- 주제 08 "구조체" 강의 문서와 슬라이드 56장
+- 주제 09 "동적 메모리와 연결 리스트" 강의 문서와 슬라이드 67장
+- 주제 01부터 09까지를 문제로 훑어보는 "C 총정리" 강의 문서와 슬라이드 27장
+- 주제마다 확인 문제 다섯 개
+- 앞 주제의 데모: 대입, 입력, 조건, 비트, 함수를 눌러 보며 확인한다.
+- 찾아보는 글 셋: 눌러 보는 데모, 컴파일러 메시지 사전, C 문법 표
+- 오리엔테이션에 AI 서비스를 갈아탈 수 있게 도구를 고르는 이야기
+
+### Changed
+
+- `CodeTrace`가 배열의 주소를 칸 위에 적고, 구조체와 빌린 메모리, 연결 리스트를 그린다.
+- 주제 06부터 09까지 변수, 배열, 포인터를 코드와 변수 칸에서 구분해 보인다.
+- 구조체는 모두 `typedef struct { … } 이름;`으로 쓴다.
+- 주제 01부터 06까지의 설명과 자주 하는 실수를 다듬었다.
+
 ## [0.6.0] - 2026-12-30
 
 ### Added
@@ -101,6 +121,7 @@
 - GitHub Release를 발행하면 GitHub Pages에 배포하는 워크플로
 - 수업계획서, 주제 목록, 작성 규칙과 스타일 검사 스크립트
 
+[0.7.0]: https://github.com/lec-programming/lecture/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/lec-programming/lecture/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/lec-programming/lecture/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/lec-programming/lecture/compare/v0.3.0...v0.4.0

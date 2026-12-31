@@ -16,6 +16,7 @@ import ContextFilm from '@components/ContextFilm.astro';
 import Flow from '@components/Flow.astro';
 import FlowCard from '@components/FlowCard.astro';
 import PickQuiz from '@components/PickQuiz.astro';
+import RealFilm from '@components/RealFilm.astro';
 import Shot from '@components/Shot.astro';
 import TeamFilm from '@components/TeamFilm.astro';
 import approveShot from '@assets/agent/approve.png';
@@ -23,7 +24,6 @@ import diffShot from '@assets/agent/diff.png';
 import inputShot from '@assets/agent/input.png';
 import mermaidShot from '@assets/agent/mermaid.png';
 import permissionsShot from '@assets/agent/permissions.png';
-import resultShot from '@assets/agent/result.png';
 import sevenShot from '@assets/agent/seven.png';
 import undoShot from '@assets/agent/undo.png';
 import guessTrace from '@aas-data/traces/lab-01-ai-agent/guess.json';
@@ -369,19 +369,11 @@ printf("모은 돈 %.0f원\n", each * people);
 
 </Slide>
 
-<Slide class="compact">
+<Slide class="compact is-real">
 
 ### 실제로 시켜 보았습니다
-::sub[“1원이 모자라. 고쳐 줘”라고만 했습니다]
 
-<Shot slide max="46vh" src={resultShot} alt="Copilot의 답. 나머지 1원을 첫 번째 사람이 부담하도록 고쳤고, 컴파일하고 실행해 확인했다고 한다" marks={[
-  { at: [28, 162, 304, 36], name: '여덟 단계', text: '읽고, 고치고, 빌드하고, 실행했습니다' },
-  { at: [28, 230, 826, 80], name: 'AI가 정한 것', text: '1원은 첫 사람이 내기로 했습니다' },
-  { at: [28, 340, 728, 46], name: '확인한 방법', text: '정말인지 나도 실행해 봅니다' },
-]} />
-
-이번에는 맞게 고쳤습니다.  
-다음에도, 옆 사람도 **같은 답을 받는다는 보장은 없습니다.**
+<RealFilm slide />
 
 </Slide>
 
@@ -415,6 +407,9 @@ printf("모은 돈 %.0f원\n", each * people);
   { at: [363, 452, 62, 44], name: '유지', text: '읽어 보고 마음에 들 때', badge: 'left' },
   { at: [437, 452, 98, 44], name: '실행 취소', text: '고치기 전으로', badge: 'top' },
 ]} />
+
+다른 채팅에서 **똑같이** 부탁한 결과입니다.  
+앞에서는 `first`를, 여기서는 `extra`를 만들었습니다.
 
 </Slide>
 

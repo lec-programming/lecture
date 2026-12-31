@@ -1,4 +1,4 @@
-/* 실습 데모(AskBuilder, AgentFilm, TeamFilm, ContextFilm, PickQuiz, CheckList, FlowLab, NextWord, DeskLab, AgentLoop, MinuteFilm)의 모양.
+/* 실습 데모(AskBuilder, AgentFilm, TeamFilm, ContextFilm, RealFilm, PickQuiz, CheckList, FlowLab, NextWord, DeskLab, AgentLoop, MinuteFilm)의 모양.
    바깥 상자, 단추, 설명 칸은 lockers.css의 것을 그대로 쓴다. */
 .aas-locker.is-lab p,
 .aas-locker.is-lab ul,
@@ -76,7 +76,7 @@
   text-decoration: line-through;
 }
 
-/* Film(AgentFilm, TeamFilm, ContextFilm). 방식을 겹쳐 두어 바꿔도 높이가 같다.
+/* Film(AgentFilm, TeamFilm, ContextFilm, RealFilm). 방식을 겹쳐 두어 바꿔도 높이가 같다.
    채팅은 창이 둘로 떨어져 있고, 에이전트는 한 창에 붙어 있다. */
 .aas-locker .af-modes {
   display: grid;
@@ -1209,5 +1209,126 @@
   .aas-locker.is-swap-ai .lb-two > section + section {
     border-top: 1px solid var(--aas-border);
     border-left: 0;
+  }
+}
+
+/* RealFilm. 캡처 위에 볼 곳과 커서를 퍼센트로 얹는다. 화면은 라이트 테마로 찍은 것이라 표시 색도 고정한다. */
+.aas-locker.is-real .af-screen {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+}
+/* 캡처의 글을 가리지 않게 쉬는 커서는 감춘다. */
+.aas-locker.is-real .af-cursor.is-idle {
+  opacity: 0;
+}
+.aas-locker.is-real .af-say p {
+  white-space: pre-line;
+}
+.aas-locker .rf-screen {
+  position: relative;
+  aspect-ratio: 1316 / 906;
+}
+.aas-locker .rf-frame {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  print-color-adjust: exact;
+}
+.aas-locker .rf-mark,
+.aas-locker .rf-spot {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.aas-locker .rf-mark {
+  border: 0.16em solid #e11d48;
+  border-radius: 0.4em;
+}
+.aas-locker.is-real .rf-spot.is-look {
+  outline: 0.2em solid #e11d48;
+  outline-offset: 0.15em;
+  border-radius: 0.2em;
+}
+.aas-locker.is-real .rf-spot.is-point {
+  outline: 0;
+}
+.aas-locker.is-real:not(.is-slide) .af-say {
+  min-height: 5.2em;
+}
+.aas-locker.is-real:not(.is-slide) .af-say p:first-child {
+  display: flex;
+  align-items: flex-start;
+}
+.aas-locker.is-real:not(.is-slide) .af-say i {
+  flex: none;
+  margin-top: 0.15em;
+}
+/* 슬라이드에서는 캡처를 화면 높이에 맞춰 키우고, 제목과 설명과 단추를 오른쪽 칸에 둔다. */
+.aas-slide.is-real {
+  padding: 5.5vh 2.5vw 8vh;
+}
+.aas-slide.is-real .aas-slide-inner {
+  display: grid;
+  grid-template-columns: min(86vh * 1316 / 906, 95vw - 17.5rem) minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: 2vw;
+  align-content: center;
+  max-width: none;
+  min-height: 86vh;
+}
+.aas-slide.is-real .aas-slide-inner > h3:first-child {
+  grid-area: 1 / 2;
+  margin: 1.4em 0 1em;
+  font-size: clamp(1.4rem, min(2.4vw, 4vh), 2.6rem);
+}
+.aas-locker.is-real.is-slide {
+  display: contents;
+  font-size: clamp(0.95rem, min(1.6vw, 2.6vh), 1.9rem);
+}
+.aas-locker.is-real.is-slide .af-modes {
+  grid-area: 1 / 1 / -1 / 2;
+  align-self: center;
+  border: 1px solid color-mix(in srgb, var(--aas-muted) 45%, transparent);
+  border-radius: 0.6rem;
+}
+.aas-locker.is-real.is-slide .rf-frame {
+  border-radius: 0.55rem;
+}
+.aas-locker.is-real.is-slide .af-say {
+  grid-area: 2 / 2;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 13em;
+  padding: 0;
+  border: 0;
+}
+.aas-locker.is-real.is-slide .af-say i {
+  display: block;
+  width: fit-content;
+  margin: 0 0 0.6em;
+}
+.aas-locker.is-real.is-slide .lk-bar {
+  grid-area: 3 / 2;
+  margin-top: 1.2em;
+  padding: 0;
+  border: 0;
+}
+.aas-locker.is-real.is-slide .lk-bar > span {
+  display: none;
+}
+.aas-locker.is-real.is-slide .lk-controls {
+  flex-wrap: wrap;
+}
+/* 좁은 화면에서는 글자가 보이도록 볼 곳이 있는 반쪽만 크게 보여 준다. */
+@container (max-width: 40em) {
+  .aas-locker.is-real:not(.is-slide) .af-say {
+    min-height: 7.4em;
+  }
+  .aas-locker.is-real .rf-screen {
+    width: 176%;
+  }
+  .aas-locker.is-real .rf-screen:has(.is-chat:not([hidden])) {
+    margin-left: -76%;
   }
 }

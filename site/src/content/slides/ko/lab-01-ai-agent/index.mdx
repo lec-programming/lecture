@@ -16,7 +16,16 @@ import ContextFilm from '@components/ContextFilm.astro';
 import Flow from '@components/Flow.astro';
 import FlowCard from '@components/FlowCard.astro';
 import PickQuiz from '@components/PickQuiz.astro';
+import Shot from '@components/Shot.astro';
 import TeamFilm from '@components/TeamFilm.astro';
+import approveShot from '@assets/agent/approve.png';
+import diffShot from '@assets/agent/diff.png';
+import inputShot from '@assets/agent/input.png';
+import mermaidShot from '@assets/agent/mermaid.png';
+import permissionsShot from '@assets/agent/permissions.png';
+import resultShot from '@assets/agent/result.png';
+import sevenShot from '@assets/agent/seven.png';
+import undoShot from '@assets/agent/undo.png';
 import guessTrace from '@aas-data/traces/lab-01-ai-agent/guess.json';
 import mysteryTrace from '@aas-data/traces/lab-01-ai-agent/mystery.json';
 import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
@@ -207,16 +216,30 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
    전에 만든 것이면 터미널에서 `git pull`을 합니다.
 2. 위쪽의 **Copilot 아이콘**을 눌러 채팅 창을 엽니다.  
    로그인하라고 하면 GitHub 계정으로 합니다.
-3. 입력창 아래의 메뉴를 확인합니다.
+3. `split.c`를 열어 둡니다.  
+   열어 둔 파일을 채팅에 붙이기 쉽습니다.
 
-| 메뉴 | 오늘 고를 것 | 뜻 |
-| --- | --- | --- |
-| 모드 | **Interactive** | 한 걸음씩 묻고 답하며 일합니다 |
-| 권한 | **Manual permissions** | 정해 둔 것이 아니면 실행하기 전에 묻습니다 |
-| 모델 | 그대로 | 학생 플랜은 모델을 저절로 고릅니다 |
+<br/>
 
-메뉴의 이름은 자주 바뀝니다.  
-2026년 12월에 확인한 이름입니다.
+- 단추 이름은 브라우저의 언어에 따라 한국어이거나 영어입니다.
+- 이름과 자리는 자주 바뀝니다.  
+  다음 화면은 2026년 12월에 찍었습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 입력창 살펴보기
+::sub[보내기 전에 네 곳을 봅니다]
+
+<Shot slide max="26vh" src={inputShot} alt="codespace의 Copilot 채팅 입력창. 1원이 모자라 고쳐 줘라고 쓰고 split.c를 붙였다" marks={[
+  { at: [260, 32, 151, 40], name: '붙인 파일', text: '파일 이름 앞의 +를 눌러 붙입니다', badge: 'top' },
+  { at: [212, 110, 190, 34], name: '모델', text: '그대로 둡니다', badge: 'top' },
+  { at: [163, 177, 152, 34], name: 'Interactive', text: '한 걸음씩 묻고 답하며 일합니다', badge: 'top' },
+  { at: [338, 177, 212, 34], name: 'Manual permissions', text: '실행하기 전에 묻습니다', badge: 'top' },
+]} />
+
+- 모델 이름은 플랜에 따라 다르게 보입니다.
 
 </Slide>
 
@@ -225,19 +248,15 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 ### 허락을 묻는 창
 ::sub[누르기 전에 무엇을 하려는지 읽습니다]
 
-| 단추 | 뜻 |
-| --- | --- |
-| **Allow Once** | 이번 한 번만 허락합니다 |
-| **Skip** | 실행하지 않습니다 |
-| In this Session | 이 대화에서는 같은 일을 묻지 않습니다 |
-| Always Allow | 앞으로 계속 묻지 않습니다 |
+<Shot slide max="30vh" src={approveShot} alt="Copilot이 gcc로 빌드하고 실행하는 명령을 보여 주며 허락을 묻는 창" marks={[
+  { at: [14, 80, 750, 142], name: '하려는 명령', text: '빌드해서 실행하고, 그 실행 파일을 지웁니다' },
+  { at: [20, 240, 146, 44], name: 'Allow Once', text: '이번 한 번만 허락합니다', badge: 'bottom' },
+  { at: [174, 240, 120, 44], name: 'Skip', text: '실행하지 않습니다', badge: 'bottom' },
+  { at: [302, 240, 120, 44], name: '설명', text: '새 채팅에서 명령을 풀어 줍니다', badge: 'bottom' },
+]} />
 
-<br/>
-
-- 처음에는 **Allow Once만** 씁니다.
-- 무슨 명령인지 모르면 에이전트에게 묻습니다.
-
-> 이 명령이 무엇을 하는지, 되돌릴 수 있는지 알려 줘.
+- `rm`은 **지우는** 명령입니다.
+- 다음부터 묻지 않겠다는 단추가 보여도 처음에는 **Allow Once만** 씁니다.
 
 </Slide>
 
@@ -246,13 +265,11 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 ### 얼마나 물어보게 할까요
 ::sub[입력창 아래의 권한 메뉴에서 고릅니다]
 
-| 권한 | 뜻 | 어울리는 때 |
-| --- | --- | --- |
-| **Manual permissions** | 정해 둔 것이 아니면 물어봅니다 | 처음 배울 때, 오늘 |
-| **Assisted permissions** | 다른 AI가 살펴보고 필요한 것만 묻습니다 | 익숙해진 뒤 |
-| **Allow all** | 지우는 명령도 묻지 않고 합니다 | 망가져도 되는 곳에서만 |
-
-<br/>
+<Shot slide max="40vh" src={permissionsShot} alt="입력창 아래의 권한 메뉴. Manual permissions, Assisted permissions, Allow all이 있다" marks={[
+  { at: [8, 110, 602, 96], name: 'Manual permissions', text: '정해 둔 것이 아니면 묻습니다. 오늘은 이것' },
+  { at: [8, 212, 602, 86], name: 'Assisted permissions', text: '다른 AI가 살펴보고 필요한 것만 묻습니다' },
+  { at: [8, 308, 602, 82], name: 'Allow all', text: '지우는 명령도 묻지 않고 합니다' },
+]} />
 
 - 묻지 않을수록 **편하고**, 잘못됐을 때 **늦게 압니다.**
 - Allow all은 두 가지를 갖춘 뒤에 씁니다.  
@@ -267,6 +284,7 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 - 학생 플랜은 **자동완성**은 마음껏, 채팅과 에이전트는 **정해진 양**만큼 씁니다.
 - 긴 대화와 큰 파일일수록 빨리 줄어듭니다.
+- 답에 마우스를 올리면 그 답에 **쓴 양**(크레딧)이 보입니다.
 
 <br/>
 
@@ -353,6 +371,22 @@ printf("모은 돈 %.0f원\n", each * people);
 
 <Slide class="compact">
 
+### 실제로 시켜 보았습니다
+::sub[“1원이 모자라. 고쳐 줘”라고만 했습니다]
+
+<Shot slide max="46vh" src={resultShot} alt="Copilot의 답. 나머지 1원을 첫 번째 사람이 부담하도록 고쳤고, 컴파일하고 실행해 확인했다고 한다" marks={[
+  { at: [28, 162, 304, 36], name: '여덟 단계', text: '읽고, 고치고, 빌드하고, 실행했습니다' },
+  { at: [28, 230, 826, 80], name: 'AI가 정한 것', text: '1원은 첫 사람이 내기로 했습니다' },
+  { at: [28, 340, 728, 46], name: '확인한 방법', text: '정말인지 나도 실행해 봅니다' },
+]} />
+
+이번에는 맞게 고쳤습니다.  
+다음에도, 옆 사람도 **같은 답을 받는다는 보장은 없습니다.**
+
+</Slide>
+
+<Slide class="compact">
+
 ### 확인하는 세 가지
 ::sub[“다 됐습니다”는 확인이 아닙니다]
 
@@ -372,12 +406,54 @@ printf("모은 돈 %.0f원\n", each * people);
 
 <Slide class="compact">
 
+### 바뀐 줄 읽기
+::sub[편집기에 색으로 보입니다]
+
+<Shot slide max="50vh" src={diffShot} alt="편집기에 보이는 바뀐 줄. 더한 줄은 초록, 지운 줄은 빨강이다" marks={[
+  { at: [90, 217, 624, 38], name: '초록', text: '더한 줄' },
+  { at: [90, 290, 624, 73], name: '빨강', text: '지운 줄' },
+  { at: [363, 452, 62, 44], name: '유지', text: '읽어 보고 마음에 들 때', badge: 'left' },
+  { at: [437, 452, 98, 44], name: '실행 취소', text: '고치기 전으로', badge: 'top' },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 다른 수로 해 보기
+
+> 7명일 때도 실행해서 표로 보여 줘
+
+<Shot slide max="38vh" src={sevenShot} alt="7명으로 실행한 결과 표. 첫 번째 사람 1,432원, 나머지 6명 각 1,428원, 합계 10,000원" marks={[
+  { at: [13, 204, 302, 56], name: '첫 번째 사람', text: '혼자 4원을 더 냅니다' },
+  { at: [13, 318, 302, 56], name: '합계', text: '10000원으로 맞습니다' },
+]} />
+
+- 합계는 맞지만, 이대로 **괜찮은가요?**
+- 네 사람이 1원씩 더 내는 방법도 있습니다.  
+  어느 쪽인지는 AI가 아니라 **내가 정합니다.**
+
+</Slide>
+
+<Slide class="compact">
+
 ### 되돌리기
 ::sub[마음에 들지 않으면 고쳐 달라고 하기 전에 되돌립니다]
 
-- 채팅에서 되돌리고 싶은 **부탁 위에 마우스**를 올리고 **Restore Checkpoint**를 누릅니다.  
-  그때의 파일과 대화로 돌아갑니다.
-- 터미널에서는
+<Shot slide max="50vh" src={undoShot} alt="첫 부탁 위의 다시 시작과 입력창 위의 유지, 실행 취소 단추" marks={[
+  { at: [366, 8, 130, 44], name: '다시 시작', text: '채팅을 지우고 파일도 되돌립니다' },
+  { at: [586, 786, 66, 44], name: '유지', text: '고친 것을 받아들입니다', badge: 'left' },
+  { at: [664, 786, 110, 44], name: '실행 취소', text: '고친 것만 되돌립니다', badge: 'top' },
+]} />
+
+두 번째 부탁부터는 그 위에 **검사점 복원**(Restore Checkpoint)이 보입니다.  
+그 부탁을 하기 전의 파일과 대화로 돌아갑니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 터미널에서 되돌리기
 
 ```sh
 git restore src/lab-01-ai-agent/01_fix/split.c
@@ -386,6 +462,8 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 - `git restore`는 그 파일을 **마지막 커밋**의 모습으로 되돌립니다.
 - 내 프로젝트에서는 맡기기 전에 **커밋해 둡니다.**  
   `programming-code`에는 커밋하지 않습니다.
+
+<br/>
 
 터미널 명령이 한 일이나 이미 보낸 메일은 되돌아오지 않습니다.
 
@@ -440,18 +518,13 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 
 > `mystery` 함수가 움직이는 순서를 mermaid 구조도로 보여 줘. 파일은 고치지 마.
 
-```mermaid
-flowchart LR
-  A["result = 0"] --> B{"n > 0 인가?"}
-  B -- 예 --> C["n의 끝자리를<br/>result 뒤에 붙이기"]
-  C --> D["n에서<br/>끝자리 떼기"]
-  D --> B
-  B -- 아니요 --> E["result 돌려주기"]
-```
+<Shot slide max="42vh" src={mermaidShot} alt="채팅창에 그려진 mystery 함수의 구조도. n이 0보다 크면 끝자리를 붙이고 떼는 일을 되풀이한다" marks={[
+  { at: [272, 0, 200, 196], name: '물어보는 곳', text: '되풀이할지 여기서 정합니다' },
+  { at: [208, 402, 208, 62], name: '되돌아가는 길', text: '값을 하나 골라 따라가 봅니다' },
+]} />
 
 - **mermaid**로 적은 글은 채팅창과 GitHub에서 그림으로 보입니다.
-- 그림도 값을 하나 골라 **길을 따라가며** 확인합니다.  
-  -5를 넣으면 어느 길로 가서 무엇이 나올까요?
+- -5를 넣으면 어느 길로 가서 무엇이 나올까요?
 
 </Slide>
 

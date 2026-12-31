@@ -6,13 +6,13 @@
 //     { at: [10, 60, 470, 185], name: '변수', text: '지금 이 함수의 변수와 값' },
 //   ]} />
 //
-// at은 캡처의 픽셀로 [왼쪽, 위, 너비, 높이]다. 작은 곳은 badge로 번호를 위나 왼쪽에 빼서 가리지
+// at은 캡처의 픽셀로 [왼쪽, 위, 너비, 높이]다. 작은 곳은 badge로 번호를 위, 왼쪽, 아래에 빼서 가리지
 // 않게 한다. 계정 이름과 주소가 보이면 잘라 내고 넣는다.
 import type { ImageMetadata } from 'astro';
 interface Props {
   src: ImageMetadata;
   alt: string;
-  marks?: { at: [number, number, number, number]; name: string; text?: string; badge?: 'top' | 'left' }[];
+  marks?: { at: [number, number, number, number]; name: string; text?: string; badge?: 'top' | 'left' | 'bottom' }[];
   slide?: boolean;
   /** 슬라이드에서 캡처의 최대 높이 */
   max?: string;
@@ -21,7 +21,7 @@ const { src, alt, marks = [], slide = false, max = '44vh' } = Astro.props;
 const pct = (value: number, whole: number) => `${((value / whole) * 100).toFixed(2)}%`;
 ---
 
-<figure class:list={['shot', slide && 'is-slide']} style={`--fit:calc(${max} * ${(src.width / src.height).toFixed(3)})`}>
+<figure class:list={['shot', slide && 'is-slide']} style={`--own:${Math.round(src.width * 0.8)}px;--fit:calc(${max} * ${(src.width / src.height).toFixed(3)})`}>
   <div class="frame">
     <img src={src.src} width={src.width} height={src.height} alt={alt} />
     {
@@ -66,11 +66,15 @@ const pct = (value: number, whole: number) => `${((value / whole) * 100).toFixed
     grid-template-columns: minmax(0, var(--fit)) minmax(15em, 1fr);
     gap: 1.6em;
     align-items: center;
-    margin: 3vh 0 0;
+    margin: 3vh 0 2vh;
     font-size: clamp(0.8rem, min(1.42vw, 2.5vh), 1.7rem);
   }
   .frame {
     position: relative;
+  }
+  /* 교안에서 작은 캡처가 원본보다 커져 흐려지지 않게 한다. */
+  .shot:not(.is-slide) .frame {
+    max-width: var(--own);
   }
   .shot img {
     display: block;
@@ -105,6 +109,11 @@ const pct = (value: number, whole: number) => `${((value / whole) * 100).toFixed
   .is-top b {
     top: -2.1em;
     right: calc(50% - 0.8em);
+  }
+  .is-bottom b {
+    top: auto;
+    right: calc(50% - 0.8em);
+    bottom: -1.3em;
   }
   .is-left b {
     top: calc(50% - 0.8em);

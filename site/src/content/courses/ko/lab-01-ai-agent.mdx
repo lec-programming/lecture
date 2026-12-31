@@ -14,6 +14,15 @@ import AskBuilder from '@components/AskBuilder.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import ContextFilm from '@components/ContextFilm.astro';
 import PickQuiz from '@components/PickQuiz.astro';
+import Shot from '@components/Shot.astro';
+import approveShot from '@assets/agent/approve.png';
+import diffShot from '@assets/agent/diff.png';
+import inputShot from '@assets/agent/input.png';
+import mermaidShot from '@assets/agent/mermaid.png';
+import permissionsShot from '@assets/agent/permissions.png';
+import resultShot from '@assets/agent/result.png';
+import sevenShot from '@assets/agent/seven.png';
+import undoShot from '@assets/agent/undo.png';
 import TeamFilm from '@components/TeamFilm.astro';
 import guessTrace from '@aas-data/traces/lab-01-ai-agent/guess.json';
 import mysteryTrace from '@aas-data/traces/lab-01-ai-agent/mystery.json';
@@ -100,11 +109,28 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 2. 위쪽의 Copilot 아이콘을 눌러 채팅 창을 엽니다.
 3. 입력창 아래에서 모드는 **Interactive**, 권한은 **Manual permissions**인지 확인합니다.
 
-메뉴의 이름은 자주 바뀝니다. 여기에는 2026년 12월에 확인한 이름을 적었습니다.
+<Shot src={inputShot} alt="codespace의 Copilot 채팅 입력창. 1원이 모자라 고쳐 줘라고 쓰고 split.c를 붙였다" marks={[
+  { at: [260, 32, 151, 40], name: '붙인 파일', text: '파일 이름 앞의 +를 눌러 붙입니다', badge: 'top' },
+  { at: [212, 110, 190, 34], name: '모델', text: '그대로 둡니다', badge: 'top' },
+  { at: [163, 177, 152, 34], name: 'Interactive', text: '한 걸음씩 묻고 답하며 일합니다', badge: 'top' },
+  { at: [338, 177, 212, 34], name: 'Manual permissions', text: '실행하기 전에 묻습니다', badge: 'top' },
+]} />
 
-에이전트가 명령을 실행하려고 하면 허락을 묻는 창이 뜹니다. **Allow Once**는 이번 한 번만 허락하고, **Skip**은
-실행하지 않습니다. In this Session과 Always Allow는 다음부터 묻지 않으므로 처음에는 쓰지 않습니다. 무슨 명령인지
-모르면 누르기 전에 에이전트에게 묻습니다.
+단추 이름은 브라우저의 언어에 따라 한국어이거나 영어이고 자주 바뀝니다. 이 글의 화면은 2026년 12월에 한국어 브라우저로
+codespace에서 찍었습니다.
+
+에이전트가 명령을 실행하려고 하면 허락을 묻는 창이 뜹니다.
+
+<Shot src={approveShot} alt="Copilot이 gcc로 빌드하고 실행하는 명령을 보여 주며 허락을 묻는 창" marks={[
+  { at: [14, 80, 750, 142], name: '하려는 명령', text: '누르기 전에 읽습니다' },
+  { at: [20, 240, 146, 44], name: 'Allow Once', text: '이번 한 번만 허락합니다', badge: 'bottom' },
+  { at: [174, 240, 120, 44], name: 'Skip', text: '실행하지 않습니다', badge: 'bottom' },
+  { at: [302, 240, 120, 44], name: '설명', text: '새 채팅에서 명령을 풀어 줍니다', badge: 'bottom' },
+]} />
+
+이 명령은 고친 `split.c`를 임시 폴더에 빌드해서 실행하고, 다 쓴 실행 파일을 지웁니다. `rm`은 지우는 명령이므로 무엇을 지우는지
+꼭 봅니다. 다음부터 묻지 않겠다는 단추가 보여도 처음에는 쓰지 않습니다. 무슨 명령인지 모르면 **설명**을 누르거나 에이전트에게
+묻습니다.
 
 - 부탁
 
@@ -116,11 +142,13 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 입력창 아래의 권한 메뉴에서 고릅니다.
 
-| 권한 | 뜻 | 어울리는 때 |
-| --- | --- | --- |
-| Manual permissions | 정해 둔 것이 아니면 물어봅니다 | 처음 배울 때 |
-| Assisted permissions | 다른 AI가 살펴보고 필요한 것만 묻습니다 | 익숙해진 뒤 |
-| Allow all | 지우는 명령도 묻지 않고 합니다 | 망가져도 되는 곳에서만 |
+<Shot src={permissionsShot} alt="입력창 아래의 권한 메뉴. Manual permissions, Assisted permissions, Allow all이 있다" marks={[
+  { at: [8, 110, 602, 96], name: 'Manual permissions', text: '정해 둔 것이 아니면 묻습니다. 오늘은 이것' },
+  { at: [8, 212, 602, 86], name: 'Assisted permissions', text: '다른 AI가 살펴보고 필요한 것만 묻습니다' },
+  { at: [8, 308, 602, 82], name: 'Allow all', text: '지우는 명령도 묻지 않고 합니다' },
+]} />
+
+메뉴는 Assisted permissions를 권하지만, 처음 배울 때는 묻는 것을 하나씩 읽어 보는 편이 낫습니다.
 
 묻지 않을수록 편하고, 잘못됐을 때 늦게 압니다. Allow all은 내 컴퓨터가 아닌 codespace에서, 맡기기 전에 커밋해 둔 뒤에만
 씁니다. 오늘은 Manual permissions로 합니다.
@@ -129,7 +157,7 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 학생 플랜에서 자동완성은 마음껏 쓰지만, 채팅과 에이전트는 달마다 쓸 수 있는 양이 정해져 있습니다. 다 쓰면 다음 달
 1일까지 기다려야 합니다. 부탁을 구체적으로 쓰고, 오류 메시지를 그대로 주고, 일이 바뀌면 새 채팅을 여는 것만으로도
-많이 아낄 수 있습니다.
+많이 아낄 수 있습니다. 답에 마우스를 올리면 그 답에 쓴 양(크레딧)이 보입니다.
 
 ## 작은 일 맡기기 \{#ask}
 
@@ -153,6 +181,19 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 <AskBuilder />
 
+### 실제로 시켜 보면 \{#tried}
+
+codespace에서 `split.c`를 붙이고 `1원이 모자라. 고쳐 줘`라고만 해 보았습니다.
+
+<Shot src={resultShot} alt="Copilot의 답. 나머지 1원을 첫 번째 사람이 부담하도록 고쳤고, 컴파일하고 실행해 확인했다고 한다" marks={[
+  { at: [28, 162, 304, 36], name: '여덟 단계', text: '읽고, 고치고, 빌드하고, 실행했습니다' },
+  { at: [28, 230, 826, 80], name: 'AI가 정한 것', text: '1원은 첫 사람이 내기로 했습니다' },
+  { at: [28, 340, 728, 46], name: '확인한 방법', text: '정말인지 나도 실행해 봅니다' },
+]} />
+
+이번에는 맞게 고쳤습니다. 하지만 1원을 첫 사람이 내기로 한 것은 AI입니다. 같은 부탁을 다시 하거나 다른 사람이 하면 다른 답이
+나올 수 있습니다.
+
 ### 확인하기 \{#check}
 
 에이전트가 “다 됐습니다”라고 해도 확인한 것이 아닙니다.
@@ -161,12 +202,40 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 2. **직접 실행합니다.** 사람이 7명이거나 1명일 때도 해 봅니다.
 3. **손으로 계산해 견줍니다.** 3334 + 3333 + 3333은 얼마인가요?
 
+바뀐 줄은 편집기에 색으로 보입니다.
+
+<Shot src={diffShot} alt="편집기에 보이는 바뀐 줄. 더한 줄은 초록, 지운 줄은 빨강이다" marks={[
+  { at: [90, 217, 624, 38], name: '초록', text: '더한 줄' },
+  { at: [90, 290, 624, 73], name: '빨강', text: '지운 줄' },
+  { at: [363, 452, 62, 44], name: '유지', text: '읽어 보고 마음에 들 때', badge: 'left' },
+  { at: [437, 452, 98, 44], name: '실행 취소', text: '고치기 전으로', badge: 'top' },
+]} />
+
+이어서 `7명일 때도 실행해서 표로 보여 줘`라고 부탁했습니다.
+
+<Shot src={sevenShot} alt="7명으로 실행한 결과 표. 첫 번째 사람 1,432원, 나머지 6명 각 1,428원, 합계 10,000원" marks={[
+  { at: [13, 204, 302, 56], name: '첫 번째 사람', text: '혼자 4원을 더 냅니다' },
+  { at: [13, 318, 302, 56], name: '합계', text: '10000원으로 맞습니다' },
+]} />
+
+합계는 맞습니다. 그런데 첫 사람 혼자 4원을 더 냅니다. 네 사람이 1원씩 더 내는 방법도 있습니다. 어느 쪽이 좋은지는 AI가 아니라
+내가 정합니다.
+
 ### 되돌리기 \{#undo}
 
 마음에 들지 않으면 또 고쳐 달라고 하기 전에 되돌립니다. 틀린 코드 위에 고치면 점점 엉킵니다.
 
-- 채팅에서는 되돌리고 싶은 부탁 위에 마우스를 올리고 **Restore Checkpoint**를 누릅니다.
+- 채팅에서는 아래 화면의 단추를 누릅니다. 두 번째 부탁부터는 그 위에 마우스를 올리면 **검사점 복원**(Restore Checkpoint)이
+  보이고, 누르면 그 부탁을 하기 전의 파일과 대화로 돌아갑니다.
 - 터미널에서는 `git restore`로 마지막 커밋의 모습으로 되돌립니다.
+
+<Shot src={undoShot} alt="첫 부탁 위의 다시 시작과 입력창 위의 유지, 실행 취소 단추" marks={[
+  { at: [366, 8, 130, 44], name: '다시 시작', text: '채팅을 지우고 파일도 되돌립니다' },
+  { at: [586, 786, 66, 44], name: '유지', text: '고친 것을 받아들입니다', badge: 'left' },
+  { at: [664, 786, 110, 44], name: '실행 취소', text: '고친 것만 되돌립니다', badge: 'top' },
+]} />
+
+- 터미널에서 되돌리기
 
 ```sh
 git restore src/lab-01-ai-agent/01_fix/split.c
@@ -205,26 +274,24 @@ mystery 함수가 하는 일을 한 문장으로 설명하고,
 mystery 함수가 움직이는 순서를 mermaid 구조도로 보여 줘. 파일은 고치지 마.
 ```
 
-- 답으로 받는 글
+- 답
+
+<Shot src={mermaidShot} alt="채팅창에 그려진 mystery 함수의 구조도. n이 0보다 크면 끝자리를 붙이고 떼는 일을 되풀이한다" marks={[
+  { at: [272, 0, 200, 196], name: '물어보는 곳', text: '되풀이할지 여기서 정합니다' },
+  { at: [208, 402, 208, 62], name: '되돌아가는 길', text: '값을 하나 골라 따라가 봅니다' },
+]} />
+
+1234를 넣으면 4321, 1200을 넣으면 21이 된다는 예도 함께 들었습니다. 이런 값은 직접 실행해 견줍니다.
+
+에이전트가 실제로 적은 것은 그림이 아니라 글입니다. 이런 모양입니다.
 
 ```plaintext
-flowchart LR
-  A["result = 0"] --> B{"n > 0 인가?"}
-  B -- 예 --> C["n의 끝자리를<br/>result 뒤에 붙이기"]
-  C --> D["n에서<br/>끝자리 떼기"]
+flowchart TD
+  A["result = 0"] --> B{"n > 0?"}
+  B -- 예 --> C["n의 마지막 자릿수를 result 뒤에 붙이기"]
+  C --> D["n의 마지막 자릿수 제거"]
   D --> B
-  B -- 아니요 --> E["result 돌려주기"]
-```
-
-- 채팅창에 보이는 그림
-
-```mermaid
-flowchart LR
-  A["result = 0"] --> B{"n > 0 인가?"}
-  B -- 예 --> C["n의 끝자리를<br/>result 뒤에 붙이기"]
-  C --> D["n에서<br/>끝자리 떼기"]
-  D --> B
-  B -- 아니요 --> E["result 돌려주기"]
+  B -- 아니요 --> E["result 반환"]
 ```
 
 mermaid는 글로 적으면 그림이 되는 언어입니다. VS Code의 채팅창이 그림으로 바꿔 보여 주고, `.md` 파일에 ` ```mermaid `로

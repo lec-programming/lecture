@@ -844,6 +844,22 @@
   font-weight: 700;
   white-space: nowrap;
 }
+/* 식 아래에 점이나 화살표를 쓴 까닭을 적는다. 왼쪽이 주소면 포인터의 색으로 칠한다. */
+.aas-locker .lk-forms dd > span {
+  display: grid;
+  gap: 0.15em;
+}
+.aas-locker .lk-forms small {
+  font-family: var(--aas-font-sans, inherit);
+  color: var(--aas-muted);
+  font-size: 0.85em;
+}
+.aas-locker .lk-forms code b {
+  font-weight: inherit;
+}
+.aas-locker .lk-forms code b.is-address {
+  color: var(--aas-accent);
+}
 .aas-locker .lk-forms.is-asking {
   grid-template-columns: minmax(0, 1fr);
   gap: 0.3em;

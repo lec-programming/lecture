@@ -146,7 +146,7 @@ export function usedCells(trace: Trace, step: Step, before?: Step): Record<strin
   const seen = isMoved && before?.frames.length === step.frames.length ? before : step;
   const reached = new Set<number>();
   /* 이름에서 시작하는 식을 왼쪽부터 하나씩 읽는다. `*p`, `(*p).hp`, `*(p + 2)`는 별표부터 읽는다. */
-  for (const m of code.matchAll(/(?<![\w.>\])]\s*)\*\s*\(?\s*[A-Za-z_]\w*|(?<!->\s*)(?<![\w.])\(\s*\*\s*\w+\s*\)|(?<!->\s*)(?<![\w.])[A-Za-z_]\w*(?=\s*(?:\[|\.|->))|\(\w+ \+ \w+\)->/g)) {
+  for (const m of code.matchAll(/(?<![\w.>\])]\s*)\*\s*\(?\s*[A-Za-z_]\w*|(?<!->\s*)(?<![\w.])\(\s*\*\s*(?:\w+|\(\w+ [+-] \w+\))\s*\)|(?<!->\s*)(?<![\w.])[A-Za-z_]\w*(?=\s*(?:\[|\.|->))|\(\w+ [+-] \w+\)->/g)) {
     if (reached.has(m.index)) continue;
     const used: Place[] = [];
     const { factor } = parser(code.slice(m.index), trace, seen, used);

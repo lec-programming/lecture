@@ -21,6 +21,7 @@ import arrowTrace from '@aas-data/traces/topic-08-structs/arrow.json';
 import battleTrace from '@aas-data/traces/topic-08-structs/battle.json';
 import copyMonsterTrace from '@aas-data/traces/topic-08-structs/copyMonster.json';
 import countAliveTrace from '@aas-data/traces/topic-08-structs/countAlive.json';
+import dotArrowTrace from '@aas-data/traces/topic-08-structs/dotArrow.json';
 import healAllTrace from '@aas-data/traces/topic-08-structs/healAll.json';
 import hitTrace from '@aas-data/traces/topic-08-structs/hit.json';
 import hitCopyTrace from '@aas-data/traces/topic-08-structs/hitCopy.json';
@@ -565,6 +566,34 @@ mina의 생일의 일입니다.
 멤버가 몇 개든 신경 쓰지 않습니다.
 
 </CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 같은 칸을 네 가지로
+::sub[`p`는 2번 카드를 가리킵니다. 무엇이 나올까요?]
+
+<CodeTrace trace={dotArrowTrace} slide why={{ 15: 'party[1]은 카드라서 점을 씁니다', 16: 'p - 1을 따라가면 카드라서 점을 씁니다', 17: 'p - 1은 주소라서 화살표를 씁니다', 18: 'p[-1]은 이미 따라간 카드라서 점을 씁니다' }} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 점일까요, 화살표일까요
+::sub[바로 왼쪽이 카드인지 주소인지 봅니다]
+
+| 식 | 왼쪽 부분 | 왼쪽의 타입 | 쓰는 것 |
+| --- | --- | --- | --- |
+| `party[1].hp` | `party[1]` | `struct Monster`, 카드 | 점 |
+| `p[-1].hp` | `p[-1]` | `struct Monster`, 카드 | 점 |
+| `(p - 1)->hp` | `p - 1` | `struct Monster*`, 주소 | 화살표 |
+
+<br/>
+
+- **점**은 손에 든 카드에서 칸을 고릅니다.
+- **화살표**는 쪽지에 적힌 사물함까지 가서, 그 안의 카드에서 칸을 고릅니다.
+- 대괄호는 **이미 사물함을 연 것**이라 뒤에 점이 옵니다.
 
 </Slide>
 

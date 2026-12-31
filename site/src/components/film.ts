@@ -47,7 +47,9 @@ export interface Window {
   note?: string;
   messages?: Message[];
   input?: { spot: string; text: string };
-  knows?: (Range & { text: string })[];
+  /** 창마다 AI가 다르면 그 AI의 이름. 답을 쓰는 표시가 이 창에만 나온다. */
+  owner?: string;
+  knows?: (Range & { text: string; isWrong?: boolean })[];
   panes?: Pane[];
 }
 export interface Cursor {
@@ -158,7 +160,7 @@ function setup(root: HTMLElement) {
     for (const el of all('[data-af-cursor]')) el.classList.toggle('is-idle', el.dataset.afCursor !== who);
     const cursor = all('[data-af-cursor]').find((el) => el.dataset.afCursor === who);
     if (!path || !cursor) {
-      for (const el of all('[data-af-typing]')) el.hidden = false;
+      for (const el of all('[data-af-typing]')) el.hidden = (el.dataset.owner ?? who) !== who;
       for (const log of all('[data-af-log]')) log.scrollTop = log.scrollHeight;
       await wait(glide + hold);
       if (mine !== turn) return;

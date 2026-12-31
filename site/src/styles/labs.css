@@ -103,11 +103,17 @@
   gap: 2.4em;
 }
 .aas-locker.is-team .af-screen {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr);
-  gap: 1.4em;
+  grid-template: auto minmax(0, 1fr) / repeat(3, minmax(0, 1fr));
+  gap: 0.8em 1.4em;
 }
-.aas-locker.is-team .is-shared.af-screen {
-  grid-template-columns: minmax(0, 2fr) minmax(0, 0.8fr);
+.aas-locker.is-team .af-window:first-child {
+  grid-column: 1 / -1;
+}
+.aas-locker.is-team .is-shared > .af-window {
+  grid-row: 1 / -1;
+}
+.aas-locker.is-team .af-note {
+  min-height: 0;
 }
 .aas-locker.is-context .af-screen {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 0.62fr);
@@ -385,7 +391,17 @@
   margin-top: 0.2em;
 }
 .aas-locker.is-team .af-log {
-  min-height: 11em;
+  min-height: 7em;
+}
+.aas-locker.is-team .is-shared .af-log {
+  gap: 0.25em;
+  padding-block: 0.3em;
+}
+.aas-locker.is-team .is-shared .af-msg.is-me {
+  padding-block: 0.15em;
+}
+.aas-locker .af-msg p {
+  text-wrap: balance;
 }
 .aas-locker .af-msg.is-named {
   display: flex;
@@ -1000,8 +1016,11 @@
   .aas-locker .af-log {
     flex-basis: 19em;
   }
+  .aas-locker.is-team .af-screen.af-screen {
+    grid-template-rows: none;
+  }
   .aas-locker.is-team .af-log {
-    flex-basis: 11em;
+    flex-basis: 8em;
   }
   .aas-locker .af-code {
     min-height: 16em;

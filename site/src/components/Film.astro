@@ -39,7 +39,7 @@ const isError = (line: string) => line.includes('error:');
   <div class="af-modes">
     {modes.map(({ id, steps, cursors, windows }, i) => (
       <div class:list={[`af-screen is-${id}`, i > 0 && 'is-off']} data-af-mode={id} data-steps={JSON.stringify(steps)}>
-        {windows?.map(({ title, note, messages, input, knows, panes }) => (
+        {windows?.map(({ title, note, owner, messages, input, knows, panes }) => (
           <section class="af-window">
             {(title || messages) && <h4>{title}{note && <small>{note}</small>}</h4>}
             {messages && (
@@ -55,11 +55,11 @@ const isError = (line: string) => line.includes('error:');
                     {ask && <p class="af-allow"><b data-af-spot="allow">Allow Once</b><b>Skip</b></p>}
                   </div>
                 ))}
-                <div class="af-msg af-typing" data-af-typing hidden>쓰는 중…</div>
+                <div class="af-msg af-typing" data-af-typing data-owner={owner} hidden>쓰는 중…</div>
               </div>
             )}
-            {knows && <p class="af-knows"><small>아는 것</small>{knows.map(({ from, to = 99, text }) => <b data-from={from} data-to={to} hidden={from > 0}>{text}</b>)}</p>}
-            {input && <p class="af-input" data-af-spot={input.spot} data-aim-y="0.1">{input.text}</p>}
+            {knows && <p class="af-knows"><small>아는 것</small>{knows.map(({ from, to = 99, text, isWrong }) => <b class:list={[isWrong && 'is-error']} data-from={from} data-to={to} hidden={from > 0}>{text}</b>)}</p>}
+            {input && <p class="af-input" data-af-spot={input.spot} data-aim={owner ? 0.3 : 0.5} data-aim-y="0.1">{input.text}</p>}
             {panes?.map(({ title, spot, kind, shown, first = 1 }) => (
               <Fragment>
                 {title && <h4>{title}</h4>}

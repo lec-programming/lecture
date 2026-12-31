@@ -18,7 +18,9 @@ import ListLab from '@components/ListLab.astro';
 import LockerRent from '@components/LockerRent.astro';
 import PickQuiz from '@components/PickQuiz.astro';
 import addFrontTrace from '@aas-data/traces/topic-09-dynamic-memory/addFront.json';
+import findSongTrace from '@aas-data/traces/topic-09-dynamic-memory/findSong.json';
 import fixedTrace from '@aas-data/traces/topic-09-dynamic-memory/fixed.json';
+import forgotSizeTrace from '@aas-data/traces/topic-09-dynamic-memory/forgotSize.json';
 import freeAllTrace from '@aas-data/traces/topic-09-dynamic-memory/freeAll.json';
 import growTrace from '@aas-data/traces/topic-09-dynamic-memory/grow.json';
 import insertAfterTrace from '@aas-data/traces/topic-09-dynamic-memory/insertAfter.json';
@@ -29,6 +31,7 @@ import newMonsterTrace from '@aas-data/traces/topic-09-dynamic-memory/newMonster
 import noLeakTrace from '@aas-data/traces/topic-09-dynamic-memory/noLeak.json';
 import oneNumberTrace from '@aas-data/traces/topic-09-dynamic-memory/oneNumber.json';
 import playlistTrace from '@aas-data/traces/topic-09-dynamic-memory/playlist.json';
+import removeFrontTrace from '@aas-data/traces/topic-09-dynamic-memory/removeFront.json';
 import removeNextTrace from '@aas-data/traces/topic-09-dynamic-memory/removeNext.json';
 import scoresTrace from '@aas-data/traces/topic-09-dynamic-memory/scores.json';
 import tooBigTrace from '@aas-data/traces/topic-09-dynamic-memory/tooBig.json';
@@ -172,6 +175,36 @@ int* p = malloc(sizeof(int));
 - 칸 수는 어디에도 적혀 있지 않으므로 `count`를 **함께** 가지고 다닙니다.
 - `count`만 쓰면 바이트 수가 모자랍니다.  
   `sizeof(int)`를 곱하는 것을 잊지 않습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### sizeof를 빠뜨리면
+::sub[네 칸을 부탁했고 맞는 답이 나왔습니다. 무엇이 문제일까요?]
+
+<CodeTrace trace={forgotSizeTrace} slide why={{ 9: '4칸이 아니라 4바이트를 빌렸습니다', 12: '1번 칸부터는 빌리지 않은 자리에 씁니다', 14: '맞는 답이 나와서 알아채기 어렵습니다' }} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 네 칸과 4바이트
+::sub[`malloc`은 칸 수가 아니라 **바이트 수**를 받습니다]
+
+<Flow slide height="9em">
+  <FlowCard tone="guard" title="malloc(count)" name="4바이트, 곧 한 칸" note="나머지 셋은 남의 자리입니다" mono center>
+    <Cells values={['0', '10', '20', '30']} labels={['0', '밖', '밖', '밖']} mark={[1, 2, 3]} />
+  </FlowCard>
+  <FlowCard tone="model" title="malloc(count * sizeof(int))" name="16바이트, 곧 네 칸" note="모두 빌린 자리입니다" mono center>
+    <Cells values={['0', '10', '20', '30']} />
+  </FlowCard>
+</Flow>
+
+- 사물함 한 칸을 빌리고 **옆 칸 세 개까지** 짐을 넣은 셈입니다.
+- 옆 칸에 주인이 생기면 서로의 짐이 섞입니다.
+- 컴파일러는 알려 주지 않습니다.  
+  뒤에 나오는 `-fsanitize=address`를 쓰면 찾아 줍니다.
 
 </Slide>
 
@@ -725,6 +758,24 @@ head = addFront(head, 10);
 
 <Slide class="compact">
 
+### 맨 앞 빼기
+::sub[`removeNext`는 앞 노드가 있어야 합니다. 맨 앞에는 앞이 없습니다]
+
+<ListLab show={['pop']} slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 실행해서 확인하기
+::sub[removeFront.c]
+
+<CodeTrace trace={removeFrontTrace} slide why={{ 29: '맨 앞의 10을 빼고, 새 맨 앞을 받아 적습니다', 32: 'head가 NULL이라 빈 리스트입니다' }} />
+
+</Slide>
+
+<Slide class="compact">
+
 ### 모두 돌려주기
 ::sub[`free(head)`부터 하면 안 되나요?]
 
@@ -798,6 +849,8 @@ while (head != NULL) {
    `free`는 어떻게 고쳐야 할까요?
 3. [`removeNext.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/13_remove/removeNext.c)에서 마지막 노드를 가리키며 `removeNext`를 부르면 어떻게 될까요?  
    막으려면 무엇을 확인해야 하나요?
+4. [`removeFront.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/13_remove/removeFront.c)의 `removeFront`를 `head`가 `NULL`이 될 때까지 부릅니다.  
+   `freeAll`과 무엇이 같은가요?
 
 </Slide>
 
@@ -830,6 +883,19 @@ while (head != NULL) {
 
 `list->next = addFront(list->next, "Rain");`은  
 왜 맨 앞이 아니라 **사이에** 들어갈까요?
+
+</Slide>
+
+<Slide class="compact">
+
+### 노래 찾기
+::sub[하나는 있고 하나는 없습니다. 무엇을 돌려줄까요?]
+
+<CodeTrace trace={findSongTrace} slide>
+
+찾으면 주소, 없으면 `NULL`이 오므로 **따라가기 전에** 확인합니다.
+
+</CodeTrace>
 
 </Slide>
 

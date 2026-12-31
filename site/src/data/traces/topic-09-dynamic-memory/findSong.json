@@ -1,0 +1,2164 @@
+{
+ "file": "src/topic-09-dynamic-memory/15_playlist/findSong.c",
+ "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct Song {\n    char title[8];\n    struct Song* next;\n} Song;\n\nSong* addFront(Song* head, char* title) {\n    Song* song = malloc(sizeof(Song));\n    strcpy(song->title, title);\n    song->next = head;\n    return song;\n}\n\nSong* findSong(Song* head, char* title) {\n    for (Song* p = head; p != NULL; p = p->next) {\n        if (strcmp(p->title, title) == 0) {\n            return p;\n        }\n    }\n    return NULL;\n}\n\nint main(void) {\n    Song* list = addFront(NULL, \"Dawn\");\n    list = addFront(list, \"Blue\");\n\n    Song* found = findSong(list, \"Dawn\");\n    if (found != NULL) {\n        printf(\"%s 찾음\\n\", found->title);\n    }\n    if (findSong(list, \"Rain\") == NULL) {\n        printf(\"Rain 없음\\n\");\n    }\n\n    free(list->next);\n    free(list);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 27,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "NULL",
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "NULL",
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      },
+      {
+       "name": "song",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "?",
+      "next": "?"
+     },
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "NULL",
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      },
+      {
+       "name": "song",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "?"
+     },
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "NULL",
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      },
+      {
+       "name": "song",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "NULL",
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      },
+      {
+       "name": "song",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    }
+   ],
+   "returned": "0xaaaaaaac12a0"
+  },
+  {
+   "line": 28,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d70",
+       "at": "0xfffffffffac0",
+       "text": "Blue"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d70",
+       "at": "0xfffffffffac0",
+       "text": "Blue"
+      },
+      {
+       "name": "song",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "?",
+      "next": "?"
+     },
+     "at": "0xaaaaaaac12c0"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d70",
+       "at": "0xfffffffffac0",
+       "text": "Blue"
+      },
+      {
+       "name": "song",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "?"
+     },
+     "at": "0xaaaaaaac12c0"
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d70",
+       "at": "0xfffffffffac0",
+       "text": "Blue"
+      },
+      {
+       "name": "song",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "addFront",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d70",
+       "at": "0xfffffffffac0",
+       "text": "Blue"
+      },
+      {
+       "name": "song",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ],
+   "returned": "0xaaaaaaac12c0"
+  },
+  {
+   "line": 30,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    },
+    {
+     "name": "findSong",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    },
+    {
+     "name": "findSong",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      },
+      {
+       "name": "p",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    },
+    {
+     "name": "findSong",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      },
+      {
+       "name": "p",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    },
+    {
+     "name": "findSong",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      },
+      {
+       "name": "p",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    },
+    {
+     "name": "findSong",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      },
+      {
+       "name": "p",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 20,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    },
+    {
+     "name": "findSong",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d68",
+       "at": "0xfffffffffac0",
+       "text": "Dawn"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ],
+   "gone": {
+    "p": "0xaaaaaaac12a0"
+   },
+   "goneTo": {
+    "p": {
+     "depth": -1,
+     "name": "#1"
+    }
+   }
+  },
+  {
+   "line": 24,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "found",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ],
+   "returned": "0xaaaaaaac12a0"
+  },
+  {
+   "line": 31,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "found",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 32,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "found",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Dawn 찾음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 34,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "found",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "findSong",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d88",
+       "at": "0xfffffffffac0",
+       "text": "Rain"
+      }
+     ]
+    }
+   ],
+   "out": "Dawn 찾음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "found",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "findSong",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d88",
+       "at": "0xfffffffffac0",
+       "text": "Rain"
+      },
+      {
+       "name": "p",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Dawn 찾음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "found",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "findSong",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d88",
+       "at": "0xfffffffffac0",
+       "text": "Rain"
+      },
+      {
+       "name": "p",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Dawn 찾음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "found",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "findSong",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d88",
+       "at": "0xfffffffffac0",
+       "text": "Rain"
+      },
+      {
+       "name": "p",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Dawn 찾음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "found",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "findSong",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d88",
+       "at": "0xfffffffffac0",
+       "text": "Rain"
+      },
+      {
+       "name": "p",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Dawn 찾음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "found",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "findSong",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d88",
+       "at": "0xfffffffffac0",
+       "text": "Rain"
+      }
+     ]
+    }
+   ],
+   "out": "Dawn 찾음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ],
+   "gone": {
+    "p": "NULL"
+   }
+  },
+  {
+   "line": 23,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "found",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "findSong",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "title",
+       "type": "char *",
+       "value": "0xaaaaaaaa0d88",
+       "at": "0xfffffffffac0",
+       "text": "Rain"
+      }
+     ]
+    }
+   ],
+   "out": "Dawn 찾음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "found",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Dawn 찾음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ],
+   "returned": "NULL"
+  },
+  {
+   "line": 35,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "found",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Dawn 찾음\nRain 없음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": {
+      "title": "\"Dawn\"",
+      "next": "NULL"
+     },
+     "at": "0xaaaaaaac12a0"
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 38,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "found",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Dawn 찾음\nRain 없음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": {
+      "title": "\"Blue\"",
+      "next": "0xaaaaaaac12a0"
+     },
+     "at": "0xaaaaaaac12c0",
+     "links": {
+      "next": {
+       "depth": -1,
+       "name": "#1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "line": 39,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "found",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Dawn 찾음\nRain 없음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": "?",
+     "at": "0xaaaaaaac12c0",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 40,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "list",
+       "type": "Song *",
+       "value": "0xaaaaaaac12c0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#2"
+       }
+      },
+      {
+       "name": "found",
+       "type": "Song *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Dawn 찾음\nRain 없음\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Song",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    },
+    {
+     "name": "#2",
+     "type": "Song",
+     "value": "?",
+     "at": "0xaaaaaaac12c0",
+     "freed": true
+    }
+   ]
+  }
+ ]
+}

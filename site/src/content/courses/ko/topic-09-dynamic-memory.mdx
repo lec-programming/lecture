@@ -14,7 +14,9 @@ import ListLab from '@components/ListLab.astro';
 import LockerRent from '@components/LockerRent.astro';
 import PickQuiz from '@components/PickQuiz.astro';
 import addFrontTrace from '@aas-data/traces/topic-09-dynamic-memory/addFront.json';
+import findSongTrace from '@aas-data/traces/topic-09-dynamic-memory/findSong.json';
 import fixedTrace from '@aas-data/traces/topic-09-dynamic-memory/fixed.json';
+import forgotSizeTrace from '@aas-data/traces/topic-09-dynamic-memory/forgotSize.json';
 import freeAllTrace from '@aas-data/traces/topic-09-dynamic-memory/freeAll.json';
 import growTrace from '@aas-data/traces/topic-09-dynamic-memory/grow.json';
 import insertAfterTrace from '@aas-data/traces/topic-09-dynamic-memory/insertAfter.json';
@@ -25,6 +27,7 @@ import newMonsterTrace from '@aas-data/traces/topic-09-dynamic-memory/newMonster
 import noLeakTrace from '@aas-data/traces/topic-09-dynamic-memory/noLeak.json';
 import oneNumberTrace from '@aas-data/traces/topic-09-dynamic-memory/oneNumber.json';
 import playlistTrace from '@aas-data/traces/topic-09-dynamic-memory/playlist.json';
+import removeFrontTrace from '@aas-data/traces/topic-09-dynamic-memory/removeFront.json';
 import removeNextTrace from '@aas-data/traces/topic-09-dynamic-memory/removeNext.json';
 import scoresTrace from '@aas-data/traces/topic-09-dynamic-memory/scores.json';
 import tooBigTrace from '@aas-data/traces/topic-09-dynamic-memory/tooBig.json';
@@ -72,6 +75,18 @@ import wrongOrderTrace from '@aas-data/traces/topic-09-dynamic-memory/wrongOrder
 
 칸 수는 어디에도 적혀 있지 않으므로 `count`를 함께 가지고 다닙니다. `sizeof(scores)`는 배열 전체가 아니라 포인터의
 크기입니다.
+
+`malloc`은 칸 수가 아니라 바이트 수를 받습니다. `sizeof(int)`를 빠뜨리면 어떻게 될까요?
+
+<CodeTrace trace={forgotSizeTrace} why={{ 9: '4칸이 아니라 4바이트를 빌렸습니다', 12: '1번 칸부터는 빌리지 않은 자리에 씁니다', 14: '맞는 답이 나와서 알아채기 어렵습니다' }} />
+
+네 칸이 아니라 4바이트, 곧 `int` 한 칸만 빌렸습니다. 사물함 한 칸을 빌리고 옆 칸 세 개까지 짐을 넣은 셈입니다. 맞는 답이 나오고
+컴파일러도 알려 주지 않아서 더 위험합니다. `-fsanitize=address`를 더해 빌드하면 이런 메시지로 찾아 줍니다.
+
+```console
+ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000014
+WRITE of size 4 at 0x502000000014 thread T0
+```
 
 ### 빌리지 못할 때 \{#null}
 
@@ -253,6 +268,11 @@ error: unknown type name ‘Node’
 
 <CodeTrace trace={removeNextTrace} />
 
+`removeNext`는 앞 노드의 번호를 고치는 함수라서 맨 앞의 노드는 뺄 수 없습니다. 맨 앞은 따로 뺍니다. 다음 번호를 옮겨 적고 나서
+돌려주고, 그 번호를 새 `head`로 받아 적습니다.
+
+<CodeTrace trace={removeFrontTrace} why={{ 29: '맨 앞의 10을 빼고, 새 맨 앞을 받아 적습니다', 30: '이제 맨 앞은 20입니다', 31: '하나 남은 노드도 같은 방법으로 뺍니다', 32: 'head가 NULL이라 빈 리스트입니다' }} />
+
 ### 모두 돌려주기 \{#free-all}
 
 `free(head)`를 먼저 하면 돌려준 종이에서 다음 번호를 읽게 됩니다. 보물찾기 쪽지를 버리기 전에 다음 장소를 외워 두듯이,
@@ -278,6 +298,13 @@ error: unknown type name ‘Node’
 
 긴 코드는 처음부터 읽지 않습니다. 구조체를 먼저 보고, `main`에서 무엇을 부르는지 본 다음, 궁금한 함수 하나를 골라
 그림을 그리며 따라갑니다.
+
+### 노래 찾기 \{#find}
+
+처음부터 걸으며 제목을 `strcmp`로 견줍니다. 찾으면 그 노드의 주소를, 끝까지 없으면 `NULL`을 돌려줍니다. 돌려받은 주소는 따라가기
+전에 `NULL`인지 먼저 봅니다.
+
+<CodeTrace trace={findSongTrace} />
 
 ### 자주 하는 실수 \{#mistakes}
 
@@ -328,12 +355,14 @@ AI가 만든 C 코드에서는 `malloc`과 `free`의 짝과 `NULL` 확인을 먼
 7. [`walk.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/10_walk/walk.c)의 루프로 노드가 몇 개인지 세세요.
 8. [`addFront.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/11_front/addFront.c)에 `freeAll`을 옮겨 와 빌린 것을 모두 돌려주세요.
 9. [`insertAfter.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/12_insert/insertAfter.c)로 10과 20 사이에 15를 더 넣으세요. 빌린 노드가 둘이 되면 `free`는 어떻게 고쳐야 할까요? `first`와 `last`는 빌린 것이 아니니 돌려주지 않습니다.
+10. [`removeFront.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/13_remove/removeFront.c)의 `removeFront`를 `head`가 `NULL`이 될 때까지 불러 모두 돌려주세요.
 
 - 모두 모으기
 
-10. [`playlist.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/15_playlist/playlist.c)에서 노래가 몇 곡인지 세는 함수를 만드세요.
-11. [`listMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/16_mistakes/listMistakes.c)의 두 실수를 고치고, 빌린 노드도 모두 돌려주세요.
-12. [`playlist.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/15_playlist/playlist.c)에서 `freeAll`을 지우고 `-fsanitize=address`로 빌드하면 무엇이 나오나요?
+11. [`playlist.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/15_playlist/playlist.c)에서 노래가 몇 곡인지 세는 함수를 만드세요.
+12. [`listMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/16_mistakes/listMistakes.c)의 두 실수를 고치고, 빌린 노드도 모두 돌려주세요.
+13. [`playlist.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/15_playlist/playlist.c)에서 `freeAll`을 지우고 `-fsanitize=address`로 빌드하면 무엇이 나오나요?
+14. [`findSong.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-09-dynamic-memory/15_playlist/findSong.c)를 찾을 제목을 입력받게 고치세요.
 
 ## 정리 \{#summary}
 

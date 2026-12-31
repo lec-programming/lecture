@@ -253,6 +253,9 @@
   border: solid #24292e;
   border-width: 0.6em 0;
   overflow: auto;
+  /* 스크롤 막대가 늘 보이는 컴퓨터에서 막대가 희게 나오지 않게 한다. */
+  color-scheme: dark;
+  scrollbar-width: thin;
   background: #24292e;
   color: #e1e4e8;
   font-family: var(--lk-mono);
@@ -560,6 +563,10 @@
   color: var(--aas-muted);
   font-size: 0.85em;
   line-height: 1.8;
+}
+.aas-locker.is-walk .lk-locker > code.is-sum {
+  color: var(--aas-accent);
+  font-weight: 700;
 }
 .aas-locker .lk-walker {
   align-self: center;

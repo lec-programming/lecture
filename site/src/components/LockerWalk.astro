@@ -1,7 +1,7 @@
 ---
 // 배열을 나란히 붙은 사물함으로 놓고 쪽지 p를 옮겨 보는 데모(주제 07). 쪽지는 늘 자기가 가리키는
 // 칸 아래에 있다. `p++`는 쪽지의 주소를 고쳐 옆 칸으로 가고, `*(p + 2)`는 쪽지를 그대로 둔 채
-// 두 칸 뒤를 연다. 배열의 끝 바로 다음까지는 가리킬 수 있지만 열 수는 없다.
+// 두 칸 뒤를 연다. `*p + 1`은 옆 칸이 아니라 읽은 값에 1을 더하는 것이라, 칸 아래에 셈을 적는다. 배열의 끝 바로 다음까지는 가리킬 수 있지만 열 수는 없다.
 //
 //   <LockerWalk slide />
 //
@@ -17,7 +17,8 @@ const address = 0xfae8;
 const at = (i: number) => `…${(address + i * 4).toString(16)}`;
 const actions = [
   { label: '쪽지 고치기', codes: ['p = scores;', 'p++;', 'p--;', 'p = p + 2;'] },
-  { label: '열어서 읽기', codes: ['*p', '*(p + 2)', 'p[2]', '*p + 1'] },
+  { label: '열어서 읽기', codes: ['*p', '*(p + 2)', 'p[2]'] },
+  { label: '괄호 견주기', codes: ['*(p + 1)', '*p + 1'] },
   { label: '열어서 고치기', codes: ['*p = 100;', 'p[1] = 0;'] },
 ];
 ---
@@ -37,7 +38,7 @@ const actions = [
               <span class="lk-paper" data-lk-paper>{value ?? '?'}</span>
               {value === null ? <span class="lk-none">배열 밖</span> : <span class="lk-door"><i></i></span>}
             </div>
-            <code>{value === null ? ' ' : `scores[${i}]`}</code>
+            <code data-lk-name>{value === null ? ' ' : `scores[${i}]`}</code>
           </div>
         ))}
       </div>
@@ -75,6 +76,8 @@ const actions = [
     let open = -1;
     let changed = -1;
     let lines: string[] = [];
+    /* 읽은 값으로 한 셈. 연 칸의 이름 자리에 잠깐 적는다. */
+    let sum = '';
 
     const no = (i: number) => `${i}번 칸`;
     const say = (text: string, mean: string) => {
@@ -87,7 +90,12 @@ const actions = [
         cell.classList.toggle('is-open', open === i);
         cell.classList.toggle('is-looked', open === i);
         cell.classList.toggle('is-changed', changed === i);
-        if (i < end) cell.querySelector('[data-lk-paper]')!.textContent = String(cards[i]);
+        if (i === end) return;
+        cell.querySelector('[data-lk-paper]')!.textContent = String(cards[i]);
+        const name = cell.querySelector<HTMLElement>('[data-lk-name]')!;
+        const isSum = open === i && sum !== '';
+        name.textContent = isSum ? sum : `scores[${i}]`;
+        name.classList.toggle('is-sum', isSum);
       });
       const at = document.createElement('small');
       at.textContent = `…${(address + p * 4).toString(16)}`;
@@ -100,6 +108,7 @@ const actions = [
       cards = [...values];
       p = 0;
       open = changed = -1;
+      sum = '';
       lines = [`int scores[4] = {${values.join(', ')}};`, 'int* p = scores;'];
       say('쪽지에 0번 칸의 주소가 적혀 있습니다', 'p가 가리키는 칸은 scores[0]입니다');
       draw();
@@ -140,6 +149,7 @@ const actions = [
 
     function run(code: string) {
       open = changed = -1;
+      sum = '';
       if (code === 'p = scores;') move(0, code);
       else if (code === 'p++;') move(p + 1, code);
       else if (code === 'p--;') move(p - 1, code);
@@ -148,11 +158,15 @@ const actions = [
       else if (code === '*(p + 2)' || code === 'p[2]') visit(p + 2, code);
       else if (code === '*p = 100;') visit(p, code, 100);
       else if (code === 'p[1] = 0;') visit(p + 1, code, 0);
-      else {
+      else if (code === '*(p + 1)') {
+        visit(p + 1, code);
+        if (p + 1 < end) say(`괄호가 먼저라 옆의 ${no(p + 1)}을 엽니다`, `쪽지는 그대로이고, scores[${p + 1}]의 값은 ${cards[p + 1]}입니다`);
+      } else {
         visit(p, code);
         if (p < end) {
+          sum = `${cards[p]}+1=${cards[p] + 1}`;
           lines[lines.length - 1] = `printf("%d\\n", *p + 1); // ${cards[p] + 1}`;
-          say(`종이에서 읽은 ${cards[p]}에 1을 더해 ${cards[p] + 1}입니다`, '옆 칸을 읽으려면 *(p + 1)이라고 씁니다');
+          say(`*가 먼저라 ${no(p)}을 열고, 읽은 ${cards[p]}에 1을 더합니다`, '옆 칸을 열려면 괄호를 써서 *(p + 1)이라고 적습니다');
         }
       }
       draw();

@@ -415,12 +415,71 @@
 }
 
 /* ContextFilm */
-.aas-locker .af-files .af-note + .af-note {
+.aas-locker .af-settings > div {
+  padding: 0.6em 0.9em 0.7em;
+  word-break: keep-all;
+}
+.aas-locker .af-settings > div + div {
   border-top: 1px solid var(--aas-border);
 }
-.aas-locker .af-files small {
+.aas-locker.aas-locker .af-settings h5 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  margin: 0 0 0.4em;
+  font-size: 0.95em;
+}
+.aas-locker .af-settings small {
+  color: var(--aas-muted);
   font-family: inherit;
   font-size: 0.85em;
+  font-weight: 400;
+}
+.aas-locker.is-lab .af-settings .af-field {
+  min-height: 3.6em;
+  padding: 0.4em 0.7em;
+  border-radius: 0.5em;
+  background: var(--aas-border);
+}
+.aas-locker.is-lab .af-settings li {
+  padding-left: 0.9em;
+  text-indent: -0.9em;
+}
+.aas-locker .af-settings li::before {
+  content: '-';
+  display: inline-block;
+  width: 0.9em;
+  text-indent: 0;
+}
+.aas-locker .af-settings li:has(> [hidden])::before {
+  visibility: hidden;
+}
+.aas-locker.is-lab .af-settings .af-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+  margin-bottom: 0.4em;
+  color: var(--aas-muted);
+  font-size: 0.9em;
+}
+.aas-locker .af-switch i {
+  position: relative;
+  flex: none;
+  width: 2em;
+  height: 1.15em;
+  border-radius: 1em;
+  background: var(--aas-role-model);
+}
+.aas-locker .af-switch i::after {
+  content: '';
+  position: absolute;
+  top: 0.15em;
+  right: 0.15em;
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 50%;
+  background: var(--aas-bg);
 }
 .aas-locker .af-later {
   min-height: 1.5em;

@@ -312,7 +312,7 @@ export const glossary = {
     def: { ko: '지금까지의 글을 보고 다음에 올 말을 골라 이어 붙이는 프로그램. Copilot, ChatGPT, Gemini 같은 AI의 바탕이다.' },
   },
   context: {
-    label: { ko: '맥락', en: 'Context' },
+    label: { ko: '컨텍스트', en: 'Context' },
     def: { ko: '언어 모델이 답을 만들 때 한 번에 보는 글 전체. 한도가 있어서 길어지면 앞의 것이 요약되거나 빠진다.' },
   },
   'prompt-injection': {

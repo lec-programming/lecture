@@ -90,7 +90,6 @@ const start: Step[] = [
   { who: '나', say: '한 번 부탁합니다. 코드는 붙이지 않습니다.', path: ['input'] },
   { who: 'AI', say: 'split.c를 직접 열어 읽습니다.', path: ['editor'] },
 ];
-const check: Step = { who: '나', say: '바뀐 줄과 결과를 확인합니다.', path: ['editor'] };
 const opening: Message[] = [
   { from: 1, who: '나', text: `split.c에서 ${request}` },
   { from: 2, who: 'AI', text: 'split.c를 읽었습니다.' },
@@ -110,7 +109,6 @@ const agent: Mode[] = [
       { who: 'AI', say: '묻지 않고 바로 실행합니다. 오류도 직접 읽습니다.', path: ['terminal'] },
       { who: 'AI', say: '빠진 줄을 더합니다.', path: ['editor'] },
       { who: 'AI', say: '다시 실행하고, 무엇을 바꿨는지 알려 줍니다.', path: ['terminal'] },
-      check,
     ],
     windows: [
       talk([
@@ -135,7 +133,6 @@ const agent: Mode[] = [
       { who: 'AI', say: '빠진 줄을 더하고 다시 묻습니다.', path: ['editor'] },
       { who: '나', say: '한 번 더 허락합니다.', path: ['allow'] },
       { who: 'AI', say: '다시 실행하고, 무엇을 바꿨는지 알려 줍니다.', path: ['terminal'] },
-      check,
     ],
     windows: [
       talk([

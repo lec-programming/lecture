@@ -12,9 +12,11 @@ import Slide from 'stack-site-builder/components/Slide.astro';
 import AgentFilm from '@components/AgentFilm.astro';
 import AskBuilder from '@components/AskBuilder.astro';
 import CodeTrace from '@components/CodeTrace.astro';
+import ContextFilm from '@components/ContextFilm.astro';
 import Flow from '@components/Flow.astro';
 import FlowCard from '@components/FlowCard.astro';
-import TeamLab from '@components/TeamLab.astro';
+import PickQuiz from '@components/PickQuiz.astro';
+import TeamFilm from '@components/TeamFilm.astro';
 import guessTrace from '@aas-data/traces/lab-01-ai-agent/guess.json';
 import mysteryTrace from '@aas-data/traces/lab-01-ai-agent/mystery.json';
 import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
@@ -36,7 +38,7 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 ## 오늘 할 것
 
-1. **채팅**과 **에이전트**가 어떻게 다른지 봅니다.
+1. **채팅**과 **에이전트**가 어떻게 다른지, 어떻게 움직이는지 봅니다.
 2. 에이전트에게 **작은 일**을 맡겨 봅니다.
 3. 결과가 맞는지 **확인하고 되돌립니다.**
 4. 여럿이 **함께 쓰는 에이전트**를 봅니다.
@@ -74,7 +76,7 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 <Slide class="compact">
 
 ### 채팅에 부탁하면
-::sub[재생을 누르고, 내 커서가 무엇을 옮기는지 봅니다]
+::sub[다음을 누를 때마다 내가 한 번씩 나섭니다]
 
 <AgentFilm slide side="chat" />
 
@@ -83,7 +85,7 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 <Slide class="compact">
 
 ### 에이전트에게 부탁하면
-::sub[같은 부탁입니다. 이번에는 누구의 커서가 움직이나요?]
+::sub[같은 부탁입니다. 얼마나 물어보게 할지 고를 수 있습니다]
 
 <AgentFilm slide side="agent" />
 
@@ -125,7 +127,74 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 <Slide class="center">
 
-## 2. 준비
+## 2. 에이전트는 어떻게 움직이나요
+
+</Slide>
+
+<Slide class="compact">
+
+### 책상과 연장통
+::sub[기술자가 일을 잘하려면 두 가지가 필요합니다]
+
+<Flow slide height="9.4em">
+  <FlowCard tone="model" title="컨텍스트" name="일감을 펼쳐 둔 책상" note="올라와 있는 것만 보고 판단합니다" rows={[{ text: '올라오는 것', value: '지침, 부탁, 읽은 파일' }, { text: '자리가 차면', value: '요약해서 줄임' }]} />
+  <FlowCard tone="tool" title="도구" name="골라 쓰는 연장통" note="지금 필요한 것을 하나씩 꺼내 씁니다" rows={[{ text: '들어 있는 것', value: '읽기, 고치기, 실행' }, { text: '쓰고 나면', value: '결과가 책상으로' }]} />
+</Flow>
+
+<br/>
+
+- 책상을 보고 → 도구를 고르고 → 결과를 책상에 올립니다.  
+  **일이 끝날 때까지** 되풀이합니다.
+- 채팅과 다른 점은 이 **도구**와 **되풀이**입니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 책상 위에서 벌어지는 일
+::sub[다음을 눌러 컨텍스트에 무엇이 오르고 내리는지 봅니다]
+
+<ContextFilm slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 컨텍스트에 올라오는 것
+
+| | 누가 쓰나 | 새 채팅을 열면 |
+| --- | --- | --- |
+| **나의 지침**, `AGENTS.md`나 `CLAUDE.md` | 내가 파일에 적습니다 | 다시 올라옵니다 |
+| **메모리** | AI가 필요할 때 적습니다 | 다시 올라옵니다 |
+| **대화**, 읽은 파일, 실행 결과 | 일하면서 쌓입니다 | **사라집니다** |
+
+<br/>
+
+- 자리가 차면 대화를 요약해 **압축**(compact)합니다.  
+  요약에서 빠진 자세한 말은 잊습니다.
+- 꼭 지킬 것은 말로만 하지 말고 **지침에** 적습니다.
+- 메모리에 틀린 것이 적힐 수도 있습니다.  
+  가끔 열어 보고 지웁니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 내가 에이전트라면
+::sub[어떤 도구를 꺼낼까요?]
+
+<PickQuiz slide title="도구를 고릅니다" items={[
+  { say: '“split.c에서 1원이 모자라”라는 부탁을 받았습니다. 코드를 아직 본 적이 없습니다', picks: ['파일 읽기', '파일 고치기', '명령 실행', '웹 검색'], answer: 0, why: '보지 않고 고치면 짐작이 됩니다. 읽은 내용이 컨텍스트에 올라와야 압니다', hint: '무엇이 적혀 있는지 아나요?' },
+  { say: '나머지를 더하는 줄이 없다는 것을 알았습니다', picks: ['파일 읽기', '파일 고치기', '명령 실행', '웹 검색'], answer: 1, why: '어디를 어떻게 바꿀지 정했으니 고칩니다', hint: '이미 읽었고, 바꿀 곳도 압니다' },
+  { say: '고쳤습니다. 정말 10000원이 되는지 알고 싶습니다', picks: ['파일 읽기', '파일 고치기', '명령 실행', '웹 검색'], answer: 2, why: '빌드하고 실행한 결과가 컨텍스트로 돌아옵니다. 오류가 나면 그것도 보고 다시 고칩니다', hint: '눈으로 읽는 것보다 확실한 방법이 있습니다' },
+  { say: '“올해 과자 값이 얼마나 올랐는지 넣어 줘”라는 부탁을 받았습니다', picks: ['파일 읽기', '파일 고치기', '명령 실행', '웹 검색'], answer: 3, why: '내 폴더에도, 모델이 배운 것에도 없는 새 소식입니다. 찾지 않으면 그럴듯하게 지어냅니다', hint: '내 폴더에 적혀 있을까요?' },
+]} />
+
+</Slide>
+
+<Slide class="center">
+
+## 3. 준비
 
 </Slide>
 
@@ -173,6 +242,25 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 <Slide class="compact">
 
+### 얼마나 물어보게 할까요
+::sub[입력창 아래의 권한 메뉴에서 고릅니다]
+
+| 권한 | 뜻 | 어울리는 때 |
+| --- | --- | --- |
+| **Manual permissions** | 정해 둔 것이 아니면 물어봅니다 | 처음 배울 때, 오늘 |
+| **Assisted permissions** | 다른 AI가 살펴보고 필요한 것만 묻습니다 | 익숙해진 뒤 |
+| **Allow all** | 지우는 명령도 묻지 않고 합니다 | 망가져도 되는 곳에서만 |
+
+<br/>
+
+- 묻지 않을수록 **편하고**, 잘못됐을 때 **늦게 압니다.**
+- Allow all은 두 가지를 갖춘 뒤에 씁니다.  
+  내 컴퓨터가 아닌 **codespace**, 그리고 맡기기 전의 **커밋**
+
+</Slide>
+
+<Slide class="compact">
+
 ### 한 달에 쓸 수 있는 양
 ::sub[다 쓰면 다음 달 1일까지 기다려야 합니다]
 
@@ -192,7 +280,7 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 <Slide class="center">
 
-## 3. 작은 일 맡기기
+## 4. 작은 일 맡기기
 
 </Slide>
 
@@ -372,7 +460,7 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 
 <Slide class="center">
 
-## 4. 함께 쓰는 에이전트
+## 5. 함께 쓰는 에이전트
 
 </Slide>
 
@@ -400,7 +488,7 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 ### 둘이서 만드는 냉장고 프로그램
 ::sub[나는 저장하기를, 팀원은 알려 주기를 맡았습니다]
 
-<TeamLab slide />
+<TeamFilm slide />
 
 에이전트마다 **아는 것**이 어떻게 다른가요?
 
@@ -499,7 +587,7 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 
 <Slide class="center">
 
-## 5. 개인 프로젝트 시작
+## 6. 개인 프로젝트 시작
 
 </Slide>
 
@@ -592,6 +680,7 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 ## 정리
 
 - 에이전트는 파일을 **직접 읽고, 고치고, 실행합니다.**
+- **컨텍스트**에 올라온 것만 알고, **도구**를 골라 일합니다.
 - 적지 않은 것은 AI가 **마음대로 정합니다.**
 - 부탁에는 문제, 바라는 결과, 건드리지 말 것, **확인하는 방법**을 넣습니다.
 - 출력이 맞아 보여도 **바뀐 줄을 읽고** 다른 값으로 실행해 봅니다.

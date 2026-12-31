@@ -1,0 +1,93 @@
+---
+// 화면 녹화처럼 움직이는 데모의 틀. AgentFilm, TeamFilm, ContextFilm이 쓴다. 움직임은 film.ts에 있다.
+//
+// windows를 준 방식은 창을 그려 주고, 주지 않으면 안에 넣은 것을 그대로 화면으로 쓴다(방식이 하나일 때만).
+import { isAI, type Mode } from './film';
+import '../styles/lockers.css';
+import '../styles/labs.css';
+
+interface Props {
+  name: string;
+  title: string;
+  modes: Mode[];
+  /** 사람이 개입한 횟수를 세는 말 */
+  tally?: string;
+  /** 걸음마다 멈춘다. 사람이 나서지 않는 데모에서 쓴다. */
+  every?: boolean;
+  slide?: boolean;
+}
+const { name, title, modes, tally, every = false, slide = false } = Astro.props;
+const isError = (line: string) => line.includes('error:');
+---
+
+<div class:list={['aas-locker is-lab is-film', `is-${name}`, slide && 'is-slide']} data-film data-every={every || undefined}>
+  <div class="lk-bar">
+    {modes.length > 1
+      ? <div class="lk-ways">{modes.map(({ id, label, note }) => <button type="button" class="lk-btn" data-af-pick={id} aria-pressed="false">{label}{note && <small>{note}</small>}</button>)}</div>
+      : <span>{title}</span>}
+    <div class="lk-controls">
+      <span data-lk-count></span>
+      <button type="button" class="lk-btn" data-lk-act="back">이전</button>
+      <button type="button" class="lk-btn" data-lk-act="next">다음</button>
+      <button type="button" class="lk-btn is-main" data-lk-act="play">재생</button>
+    </div>
+  </div>
+  <div class="af-say">
+    <p aria-live="polite"><i data-af-who></i><span data-af-say></span></p>
+    {tally && <p class="lb-tally">{tally} <b data-af-tally>0</b></p>}
+  </div>
+  <div class="af-modes">
+    {modes.map(({ id, steps, cursors, windows }, i) => (
+      <div class:list={[`af-screen is-${id}`, i > 0 && 'is-off']} data-af-mode={id} data-steps={JSON.stringify(steps)}>
+        {windows?.map(({ title, note, messages, input, knows, panes }) => (
+          <section class="af-window">
+            {(title || messages) && <h4>{title}{note && <small>{note}</small>}</h4>}
+            {messages && (
+              <div class="af-log" data-af-log>
+                {messages.map(({ from, to = 99, who, name, chip, text, code, ask, ran, spot }) => (
+                  <div class:list={['af-msg', !isAI(who) && 'is-me', name && 'is-named']} data-from={from} data-to={to} hidden={from > 0} data-af-spot={spot}>
+                    {name && <small>{name}</small>}
+                    {chip && <span class="af-chip">{chip}</span>}
+                    {text && <p>{text}</p>}
+                    {code && <pre data-af-spot="answer">{code}</pre>}
+                    {(ask || ran) && <p>{ask ? '이 명령을 실행해도 될까요?' : '실행한 명령'}</p>}
+                    {(ask || ran) && <pre>{ask ?? ran}</pre>}
+                    {ask && <p class="af-allow"><b data-af-spot="allow">Allow Once</b><b>Skip</b></p>}
+                  </div>
+                ))}
+                <div class="af-msg af-typing" data-af-typing hidden>쓰는 중…</div>
+              </div>
+            )}
+            {knows && <p class="af-knows"><small>아는 것</small>{knows.map(({ from, to = 99, text }) => <b data-from={from} data-to={to} hidden={from > 0}>{text}</b>)}</p>}
+            {input && <p class="af-input" data-af-spot={input.spot} data-aim-y="0.1">{input.text}</p>}
+            {panes?.map(({ title, spot, kind, shown, first = 1 }) => (
+              <Fragment>
+                {title && <h4>{title}</h4>}
+                <div class={`af-${kind}`} data-af-spot={spot} data-aim={kind === 'note' ? 0.6 : 0.74}>
+                  {shown.map(({ from, to = 99, lines, fresh = [] }) =>
+                    kind === 'code' ? (
+                      <ol data-from={from} data-to={to} hidden={from > 0}>
+                        {lines.map((line, i) => <li class:list={[fresh.includes(i) && 'is-new']}><i>{i + first}</i><code>{line}</code></li>)}
+                      </ol>
+                    ) : (
+                      <pre data-from={from} data-to={to} hidden={from > 0}>{lines.map((line, i) => <span class:list={[(isError(line) || (kind === 'note' && fresh.includes(i))) && 'is-error']}>{line}</span>)}</pre>
+                    ),
+                  )}
+                </div>
+              </Fragment>
+            ))}
+          </section>
+        ))}
+        {!windows && <slot />}
+        {cursors.map(({ who, home, shift }) => (
+          <div class:list={['af-cursor', isAI(who) && 'is-ai']} data-af-cursor={who} data-home={home} data-shift={shift} hidden aria-hidden="true"><b>{who}</b><em data-af-carry hidden></em></div>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { setupFilms } from './film';
+  setupFilms();
+</script>

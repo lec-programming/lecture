@@ -1,0 +1,77 @@
+---
+// 에이전트의 컨텍스트에 무엇이 올라오고, 언제 메모리에 적고, 언제 압축하는지 보여 주는 데모(실습 1).
+//
+//   <ContextFilm slide />
+//
+// Claude Code의 방식(2026년 12월 문서)을 줄여 그렸다. 차오르는 정도는 보기 쉽게 정한 것이다.
+import Film from './Film.astro';
+import type { Mode } from './film';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+
+const modes: Mode[] = [
+  {
+    id: 'context',
+    cursors: [{ who: '나', home: 'context' }, { who: 'AI', home: 'context' }],
+    steps: [
+      { who: '나', say: '새 채팅을 엽니다. 책상은 비어 있습니다.', path: ['context'] },
+      { who: 'AI', say: '나의 지침과 메모리부터 책상에 올립니다.', path: ['files', 'context'], carry: '지침과 메모리' },
+      { who: '나', say: '부탁합니다. “1원이 모자라. 앞으로 설명은 짧게 해 줘.”', path: ['context'] },
+      { who: 'AI', say: '코드를 봐야 합니다. 파일 읽기를 고릅니다.', path: ['read', 'context'], carry: 'split.c' },
+      { who: 'AI', say: '고칠 곳을 찾았습니다. 파일 고치기를 고릅니다.', path: ['edit', 'context'], carry: '고친 줄' },
+      { who: 'AI', say: '맞는지 봐야 합니다. 명령 실행을 고릅니다.', path: ['run', 'context'], carry: '실행 결과' },
+      { who: 'AI', say: '“설명은 짧게”는 다음에도 필요합니다. 메모리에 적습니다.', path: ['asked', 'memory'], carry: '설명은 짧게' },
+      { who: '나', say: '다른 일도 이어서 시킵니다. 책상이 거의 찼습니다.', path: ['context'] },
+      { who: 'AI', say: '압축합니다. 나눈 대화를 요약 한 장으로 줄입니다.', path: ['context'] },
+      { who: '나', say: '다음 날 새 채팅을 엽니다. 대화는 없지만 메모리는 남았습니다.', path: ['context'] },
+    ],
+  },
+];
+/* 책상 위의 종이. kind는 파일에서 온 것(file), 대화(talk), 요약(sum) */
+const papers: { from: number; to?: number; text: string; note: string; kind: 'file' | 'talk' | 'sum'; spot?: string }[] = [
+  { from: 1, text: '나의 지침', note: 'CLAUDE.md', kind: 'file' },
+  { from: 1, to: 7, text: '메모리', note: '1학년, C를 배우는 중', kind: 'file' },
+  { from: 8, text: '메모리', note: '1학년, C를 배우는 중. 설명은 짧게', kind: 'file' },
+  { from: 2, to: 7, text: '나의 부탁', note: '1원이 모자라. 앞으로 설명은 짧게', kind: 'talk', spot: 'asked' },
+  { from: 3, to: 7, text: '읽은 파일', note: 'split.c', kind: 'talk' },
+  { from: 4, to: 7, text: '고친 줄', note: 'int rest = total % people;', kind: 'talk' },
+  { from: 5, to: 7, text: '실행 결과', note: '모은 돈 10000원', kind: 'talk' },
+  { from: 7, to: 7, text: '이어서 한 일', note: '파일 셋과 긴 실행 결과', kind: 'talk' },
+  { from: 8, to: 8, text: '요약', note: 'split.c의 1원을 고쳤고, 다른 일을 하는 중', kind: 'sum' },
+];
+const fills = [0, 14, 20, 36, 46, 58, 58, 96, 26, 14];
+const tools = [
+  { spot: 'read', name: '파일 읽기' },
+  { spot: 'edit', name: '파일 고치기' },
+  { spot: 'run', name: '명령 실행' },
+  { spot: 'web', name: '웹 검색' },
+];
+---
+
+<Film name="context" title="Claude Code의 예" {modes} every {slide}>
+  <section class="af-window">
+    <h4>파일<small>채팅을 닫아도 남음</small></h4>
+    <div class="af-files" data-af-spot="files">
+      <div class="af-note"><small>나의 지침 CLAUDE.md</small><p>변수 이름은 영어로 짓는다.</p></div>
+      <div class="af-note" data-af-spot="memory" data-aim="0.3">
+        <small>메모리 MEMORY.md</small>
+        <p>1학년, C를 배우는 중</p>
+        <p class="af-later"><span data-from="6" data-to="99" hidden>설명은 짧게</span></p>
+      </div>
+    </div>
+  </section>
+  <section class="af-window">
+    <h4>컨텍스트<small>AI가 지금 보는 책상</small></h4>
+    <div class="af-gauge">{fills.map((fill, i) => <i class:list={[fill > 90 && 'is-full']} style={`width:${fill}%`} data-from={i} data-to={i} hidden={i > 0}></i>)}</div>
+    <ul class="af-papers" data-af-spot="context" data-aim="0.7">
+      {papers.map(({ from, to = 99, text, note, kind, spot }) => <li class={`is-${kind}`} data-from={from} data-to={to} hidden={from > 0} data-af-spot={spot}><b>{text}</b><span>{note}</span></li>)}
+    </ul>
+  </section>
+  <section class="af-window">
+    <h4>도구<small>골라서 씀</small></h4>
+    <ul class="af-tools">{tools.map(({ spot, name }) => <li data-af-spot={spot} data-aim="0.4">{name}</li>)}</ul>
+  </section>
+</Film>

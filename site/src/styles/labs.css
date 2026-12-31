@@ -1,4 +1,4 @@
-/* 실습 데모(AskBuilder, AgentFilm, PickQuiz, CheckList, FlowLab, NextWord, DeskLab, AgentLoop, MinuteFilm, TeamLab)의 모양.
+/* 실습 데모(AskBuilder, AgentFilm, TeamFilm, ContextFilm, PickQuiz, CheckList, FlowLab, NextWord, DeskLab, AgentLoop, MinuteFilm)의 모양.
    바깥 상자, 단추, 설명 칸은 lockers.css의 것을 그대로 쓴다. */
 .aas-locker.is-lab p,
 .aas-locker.is-lab ul,
@@ -76,51 +76,24 @@
   text-decoration: line-through;
 }
 
-/* 누가 무엇을 하는지 적은 줄(TeamLab) */
-.aas-locker .lb-rows {
+/* Film(AgentFilm, TeamFilm, ContextFilm). 방식을 겹쳐 두어 바꿔도 높이가 같다.
+   채팅은 창이 둘로 떨어져 있고, 에이전트는 한 창에 붙어 있다. */
+.aas-locker .af-modes {
   display: grid;
-  gap: 0.25em;
+  grid-template-columns: minmax(0, 1fr);
 }
-.aas-locker.is-lab .lb-rows {
-  margin-top: 0.5em;
-}
-.aas-locker .lb-rows li {
-  display: grid;
-  grid-template-columns: 2.6em minmax(0, 1fr);
-  align-items: center;
-  gap: 0.6em;
-  min-height: 1.9em;
-  padding: 0.1em 0.4em;
-  border-radius: 0.4em;
-  word-break: keep-all;
-}
-.aas-locker .lb-rows i {
-  border: 1px solid var(--aas-role-model);
-  border-radius: 0.3em;
-  color: var(--aas-role-model);
-  font-size: 0.85em;
-  font-style: normal;
-  font-weight: 700;
-  text-align: center;
-}
-.aas-locker .lb-rows .is-ai {
-  border-color: var(--aas-role-tool);
-  color: var(--aas-role-tool);
-}
-.aas-locker.aas-locker .lb-rows code {
-  margin-left: 0.7em;
-  color: var(--aas-muted);
-  font-size: 0.85em;
-}
-.aas-locker .lb-rows .is-wait {
+.aas-locker .af-modes > .is-off {
   visibility: hidden;
 }
-.aas-locker .lb-rows .is-now {
-  background: color-mix(in srgb, var(--aas-role-trace) 16%, transparent);
+.aas-locker.is-film .lk-ways small {
+  display: inline;
+  margin-left: 0.5em;
+  font-family: inherit;
+  font-size: 0.85em;
 }
-/* AgentFilm. 채팅은 창이 둘로 떨어져 있고, 에이전트는 한 창에 붙어 있다. */
 .aas-locker .af-screen {
   position: relative;
+  grid-area: 1 / 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   padding: 0.6em;
@@ -128,6 +101,17 @@
 }
 .aas-locker.is-chat .af-screen {
   gap: 2.4em;
+}
+.aas-locker.is-team .af-screen {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 1.4em;
+}
+.aas-locker.is-team .is-shared.af-screen {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 0.8fr);
+}
+.aas-locker.is-context .af-screen {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 0.62fr);
+  gap: 1.4em;
 }
 .aas-locker .af-window {
   display: flex;
@@ -138,11 +122,11 @@
   border-radius: 0.5em;
   background: var(--aas-bg);
 }
-.aas-locker.is-agent .af-talk {
+.aas-locker.is-agent .af-window:first-child {
   border-right: 0;
   border-radius: 0.5em 0 0 0.5em;
 }
-.aas-locker.is-agent .af-work {
+.aas-locker.is-agent .af-window:nth-child(2) {
   border-radius: 0 0.5em 0.5em 0;
 }
 .aas-locker.is-film h4 {
@@ -151,7 +135,7 @@
   border-bottom: 1px solid var(--aas-border);
   font-size: 0.85em;
 }
-.aas-locker .af-file + h4 {
+.aas-locker .af-window > div + h4 {
   border-top: 1px solid var(--aas-border);
 }
 .aas-locker .af-log {
@@ -224,19 +208,19 @@
   color: var(--aas-muted);
   font-size: 0.85em;
 }
-.aas-locker .af-file {
+.aas-locker .af-code {
   flex: 1 0 auto;
   min-height: 11.4em;
   padding: 0.3em 0;
 }
-.aas-locker .af-file li {
+.aas-locker .af-code li {
   display: flex;
   gap: 1em;
   padding: 0 0.9em;
   font-size: 0.88em;
   line-height: 1.5;
 }
-.aas-locker .af-file i {
+.aas-locker .af-code i {
   flex: none;
   width: 1.4em;
   color: var(--aas-muted);
@@ -244,18 +228,19 @@
   font-style: normal;
   text-align: right;
 }
-.aas-locker .af-file li code {
+.aas-locker .af-code li code {
   min-height: 1.5em;
   white-space: pre-wrap;
 }
-.aas-locker .af-file .is-new {
+.aas-locker .af-code .is-new {
   background: rgb(46 160 67 / 20%);
 }
 .aas-locker .af-term {
   min-height: 5.8em;
   padding: 0.25em 0.9em;
 }
-.aas-locker.aas-locker .af-term pre {
+.aas-locker.aas-locker .af-term pre,
+.aas-locker.aas-locker .af-note pre {
   margin: 0;
   padding: 0;
   border: 0;
@@ -267,13 +252,14 @@
   line-height: 1.45;
   white-space: pre-wrap;
 }
-.aas-locker .af-term span {
+.aas-locker .af-term span,
+.aas-locker .af-note span {
   display: block;
 }
 .aas-locker .af-term span:first-child {
   color: var(--aas-muted);
 }
-.aas-locker .af-term .is-error {
+.aas-locker .af-window .is-error {
   color: var(--aas-role-guard);
 }
 .aas-locker.is-film .is-look {
@@ -344,6 +330,7 @@
   display: inline-block;
   min-width: 2.4em;
   margin-right: 0.7em;
+  padding: 0 0.4em;
   border: 1px solid var(--aas-role-model);
   border-radius: 0.3em;
   color: var(--aas-role-model);
@@ -367,66 +354,117 @@
   line-height: 1;
   text-align: right;
 }
-
-/* TeamLab. 세 방식을 겹쳐 두어 바꿔도 높이가 같다. */
-.aas-locker .tm-modes {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+.aas-locker .lb-tally .is-up {
+  animation: af-up 0.5s ease-out;
 }
-.aas-locker .tm-modes > section {
-  grid-area: 1 / 1;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
+@keyframes af-up {
+  40% {
+    transform: scale(1.5);
+  }
 }
-.aas-locker .tm-modes > .is-off,
-.aas-locker .tm-modes > .is-off *,
-.aas-locker.is-team .is-wait {
-  visibility: hidden;
+.aas-locker .af-note {
+  min-height: 3.6em;
+  padding: 0.4em 0.9em 0.6em;
+  word-break: keep-all;
 }
-.aas-locker.is-lab .tm-shared,
-.aas-locker.is-lab .tm-result {
+.aas-locker.is-lab .af-knows {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.2em 0.9em;
-  padding: 0.6em 1.1em;
+  align-items: baseline;
+  gap: 0.6em;
+  padding: 0.35em 0.9em;
+  border-top: 1px solid var(--aas-border);
+  font-size: 0.88em;
   word-break: keep-all;
 }
-.aas-locker.is-lab .tm-shared {
-  border-bottom: 1px solid var(--aas-border);
+.aas-locker .af-knows small {
+  flex: none;
+  font-family: inherit;
+  font-size: 0.92em;
 }
-.aas-locker .tm-shared b {
-  color: var(--aas-role-tool);
+.aas-locker.is-team .af-input {
+  margin-top: 0.2em;
 }
-.aas-locker .tm-shared.is-none,
-.aas-locker .tm-shared.is-none b {
-  color: var(--aas-muted);
+.aas-locker.is-team .af-log {
+  min-height: 11em;
 }
-.aas-locker .tm-sides:not(.lb-two) > section {
-  padding: 0.8em 1.1em 1em;
+.aas-locker .af-msg.is-named {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7em;
 }
-.aas-locker.is-lab .tm-knows {
-  margin-top: 0.7em;
-  color: var(--aas-muted);
-  word-break: keep-all;
+.aas-locker .af-msg > small {
+  flex: none;
+  font-family: inherit;
+  font-size: 0.85em;
 }
-.aas-locker .tm-knows b {
-  margin-left: 0.4em;
-  color: var(--aas-text);
-}
-.aas-locker.is-lab .tm-result {
+
+/* ContextFilm */
+.aas-locker .af-files .af-note + .af-note {
   border-top: 1px solid var(--aas-border);
 }
-.aas-locker.aas-locker .tm-result code {
-  padding: 0.15em 0.7em;
-  border: 1px solid var(--aas-accent);
-  border-radius: 0.3em;
-  color: var(--aas-accent);
+.aas-locker .af-files small {
+  font-family: inherit;
+  font-size: 0.85em;
+}
+.aas-locker .af-later {
+  min-height: 1.5em;
+  color: var(--aas-role-tool);
   font-weight: 700;
 }
-.aas-locker.aas-locker .tm-result.is-wrong code {
-  border-color: var(--aas-role-guard);
-  color: var(--aas-role-guard);
+.aas-locker .af-gauge {
+  height: 0.7em;
+  margin: 0.7em 0.9em 0.2em;
+  overflow: hidden;
+  border-radius: 0.35em;
+  background: color-mix(in srgb, var(--aas-muted) 22%, transparent);
+}
+.aas-locker .af-gauge i {
+  display: block;
+  height: 100%;
+  background: var(--aas-role-trace);
+}
+.aas-locker .af-gauge .is-full {
+  background: var(--aas-role-guard);
+}
+.aas-locker .af-papers {
+  display: grid;
+  align-content: start;
+  gap: 0.3em;
+  min-height: 17em;
+}
+.aas-locker.is-lab .af-papers,
+.aas-locker.is-lab .af-tools {
+  padding: 0.5em 0.9em 0.8em;
+}
+.aas-locker .af-papers li {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  gap: 0.6em;
+  padding: 0.15em 0.7em;
+  border: 1px solid var(--aas-border);
+  border-radius: 0.35em;
+  background: var(--aas-panel);
+  font-size: 0.88em;
+  word-break: keep-all;
+}
+.aas-locker .af-papers .is-file {
+  border-color: var(--aas-role-tool);
+}
+.aas-locker .af-papers .is-sum {
+  border-style: dashed;
+  border-color: var(--aas-text);
+}
+.aas-locker .af-papers span {
+  color: var(--aas-muted);
+}
+.aas-locker .af-tools {
+  display: grid;
+  gap: 0.6em;
+}
+.aas-locker .af-tools li {
+  padding: 0.5em 0.8em;
+  border: 1px solid var(--aas-border);
+  border-radius: 0.4em;
 }
 
 /* PickQuiz. 카드를 겹쳐 두어 문제마다 높이가 같다. */
@@ -945,24 +983,27 @@
   .aas-locker.is-ask .lb-two > section {
     min-height: 0;
   }
-  .aas-locker .af-screen {
+  .aas-locker.is-film .af-screen.af-screen {
     grid-template-columns: minmax(0, 1fr);
   }
   .aas-locker.is-chat .af-screen {
     gap: 1.2em;
   }
-  .aas-locker.is-agent .af-talk {
+  .aas-locker.is-agent .af-window:first-child {
     border: 1px solid color-mix(in srgb, var(--aas-muted) 45%, transparent);
     border-bottom: 0;
     border-radius: 0.5em 0.5em 0 0;
   }
-  .aas-locker.is-agent .af-work {
+  .aas-locker.is-agent .af-window:nth-child(2) {
     border-radius: 0 0 0.5em 0.5em;
   }
   .aas-locker .af-log {
     flex-basis: 19em;
   }
-  .aas-locker .af-file {
+  .aas-locker.is-team .af-log {
+    flex-basis: 11em;
+  }
+  .aas-locker .af-code {
     min-height: 16em;
   }
   .aas-locker .af-say {
@@ -970,10 +1011,6 @@
     min-height: 6em;
     flex-direction: column;
     gap: 0;
-  }
-  .aas-locker.aas-locker .lb-rows code {
-    display: block;
-    margin-left: 0;
   }
   .aas-locker .lb-lane > div {
     gap: 0.6em;

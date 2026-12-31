@@ -1,0 +1,129 @@
+---
+// 두 사람이 한 프로그램을 만들 때 에이전트가 무엇을 알고 일하는지 세 방식으로 견주는 데모(실습 1).
+//
+//   <TeamFilm slide />
+//
+// 05/12는 월/일로 읽으면 5월 12일, 일/월로 읽으면 12월 5일이다. 일하는 차례를 보이려고 만든 예다.
+import Film from './Film.astro';
+import type { Mode, Pane, Step } from './film';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+
+const rule = '날짜는 월/일로';
+const alarm = '기한이 가까우면 알려 줘.';
+const start: Step = { who: '나', say: '나는 저장하기를, 팀원은 알려 주기를 맡았습니다.', path: ['mine'] };
+/** 저장소의 파일. 저장한 걸음, 알림이 나온 걸음, 규칙을 적은 걸음 */
+const repo = (saved: number, told: number, result: string, isWrong: boolean, ruled?: number): Pane[] => [
+  { title: 'AGENTS.md', spot: 'rules', kind: 'note', shown: ruled ? [{ from: 0, to: ruled - 1, lines: ['비어 있음'] }, { from: ruled, lines: ['날짜는 월/일로 적는다.', '05/12는 5월 12일이다.'] }] : [{ from: 0, lines: ['없음'] }] },
+  { title: 'fridge.txt', spot: 'file', kind: 'note', shown: [{ from: 0, to: saved - 1, lines: [' '] }, { from: saved, lines: ['우유 05/12'] }] },
+  { title: '알림 화면', spot: 'alarm', kind: 'note', shown: [{ from: 0, to: told - 1, lines: [' '] }, { from: told, lines: [result], fresh: isWrong ? [0] : [] }] },
+];
+const pair = [
+  { who: '나', home: 'mine' },
+  { who: '팀원', home: 'theirs' },
+  { who: '내 AI', home: 'mine' },
+  { who: '팀원 AI', home: 'theirs' },
+];
+const input = (spot: string) => ({ spot, text: '무엇을 할까요?' });
+
+const modes: Mode[] = [
+  {
+    id: 'own',
+    label: '각자 에이전트',
+    cursors: pair,
+    steps: [
+      start,
+      { who: '나', say: '내 에이전트에게 저장을 부탁합니다. 날짜는 월/일로 정했습니다.', path: ['mine'] },
+      { who: '내 AI', say: '월/일로 저장합니다. 05/12는 5월 12일입니다.', path: ['file'] },
+      { who: '팀원', say: '자기 에이전트에게 알림을 부탁합니다. 날짜 이야기는 하지 않습니다.', path: ['theirs'] },
+      { who: '팀원 AI', say: '05/12를 읽고, 일/월이라고 짐작합니다.', path: ['file'] },
+      { who: '팀원 AI', say: '12월 5일까지라고 알림을 만듭니다.', path: ['alarm'] },
+      { who: '나', say: '합쳐 보고서야 틀린 것을 압니다. 5월 12일까지인 우유입니다.', path: ['alarm'] },
+    ],
+    windows: [
+      {
+        title: '나',
+        note: '내 에이전트',
+        input: input('mine'),
+        knows: [{ from: 0, to: 0, text: '아직 없음' }, { from: 1, text: rule }],
+        messages: [{ from: 1, who: '나', text: `우유를 저장해 줘. ${rule}.` }, { from: 2, who: 'AI', text: '월/일로 저장했습니다.' }],
+      },
+      { title: '함께 쓰는 저장소', panes: repo(2, 5, '우유: 12월 5일까지', true) },
+      {
+        title: '팀원',
+        note: '팀원의 에이전트',
+        input: input('theirs'),
+        knows: [{ from: 0, to: 2, text: '아직 없음' }, { from: 3, text: '알려 달라는 말뿐' }],
+        messages: [{ from: 3, who: '팀원', text: alarm }, { from: 4, who: 'AI', text: '05/12는 12월 5일이겠네요.' }, { from: 5, who: 'AI', text: '알림을 만들었습니다.' }],
+      },
+    ],
+  },
+  {
+    id: 'docs',
+    label: '각자 에이전트 + 함께 읽는 문서',
+    cursors: pair,
+    steps: [
+      start,
+      { who: '나', say: '둘이 정한 것을 AGENTS.md에 적습니다.', path: ['rules'] },
+      { who: '나', say: '저장을 부탁합니다. 날짜 이야기는 하지 않습니다.', path: ['mine'] },
+      { who: '내 AI', say: 'AGENTS.md부터 읽습니다.', path: ['rules', 'mine'], carry: '월/일' },
+      { who: '내 AI', say: '적힌 대로 월/일로 저장합니다.', path: ['file'] },
+      { who: '팀원', say: '알림을 부탁합니다. 역시 날짜 이야기는 하지 않습니다.', path: ['theirs'] },
+      { who: '팀원 AI', say: '이쪽도 AGENTS.md부터 읽습니다.', path: ['rules', 'theirs'], carry: '월/일' },
+      { who: '팀원 AI', say: '05/12를 월/일로 읽어 알림을 만듭니다.', path: ['file', 'alarm'], carry: '05/12' },
+      { who: '나', say: '맞습니다. 에이전트는 둘이지만 같은 것을 읽었습니다.', path: ['alarm'] },
+    ],
+    windows: [
+      {
+        title: '나',
+        note: '내 에이전트',
+        input: input('mine'),
+        knows: [{ from: 0, to: 2, text: '아직 없음' }, { from: 3, text: rule }],
+        messages: [{ from: 2, who: '나', text: '우유를 저장해 줘.' }, { from: 3, who: 'AI', text: 'AGENTS.md를 읽었습니다.' }, { from: 4, who: 'AI', text: '월/일로 저장했습니다.' }],
+      },
+      { title: '함께 쓰는 저장소', panes: repo(4, 7, '우유: 5월 12일까지', false, 1) },
+      {
+        title: '팀원',
+        note: '팀원의 에이전트',
+        input: input('theirs'),
+        knows: [{ from: 0, to: 5, text: '아직 없음' }, { from: 6, text: rule }],
+        messages: [{ from: 5, who: '팀원', text: alarm }, { from: 6, who: 'AI', text: 'AGENTS.md를 읽었습니다.' }, { from: 7, who: 'AI', text: '알림을 만들었습니다.' }],
+      },
+    ],
+  },
+  {
+    id: 'shared',
+    label: '공유 에이전트 하나',
+    cursors: [{ who: '나', home: 'mine' }, { who: '팀원', home: 'mine', shift: 0.2 }, { who: '공유 AI', home: 'mine' }],
+    steps: [
+      start,
+      { who: '나', say: '팀 대화방에서 공유 에이전트에게 부탁합니다.', path: ['mine'] },
+      { who: '공유 AI', say: '월/일로 저장합니다.', path: ['file'] },
+      { who: '팀원', say: '같은 대화방에서 이어서 부탁합니다.', path: ['mine'] },
+      { who: '공유 AI', say: '앞의 대화를 봅니다. 날짜는 월/일로 정했습니다.', path: ['said'] },
+      { who: '공유 AI', say: '05/12를 월/일로 읽어 알림을 만듭니다.', path: ['file', 'alarm'], carry: '05/12' },
+      { who: '나', say: '맞습니다. 팀원이 다시 설명하지 않아도 되었습니다.', path: ['alarm'] },
+    ],
+    windows: [
+      {
+        title: '팀 대화방',
+        note: '나, 팀원, 공유 에이전트',
+        input: { spot: 'mine', text: '팀에게 말하기' },
+        knows: [{ from: 0, to: 0, text: '아직 없음' }, { from: 1, to: 2, text: '내가 한 말' }, { from: 3, text: '두 사람이 이 대화방에서 한 말' }],
+        messages: [
+          { from: 1, who: '나', name: '나', text: `@에이전트 우유를 저장해 줘. ${rule}.`, spot: 'said' },
+          { from: 2, who: 'AI', name: '공유 에이전트', text: '월/일로 저장했습니다.' },
+          { from: 3, who: '팀원', name: '팀원', text: `@에이전트 ${alarm}` },
+          { from: 5, who: 'AI', name: '공유 에이전트', text: '알림을 만들었습니다. 날짜는 앞에서 정한 대로 월/일로 읽었습니다.' },
+        ],
+      },
+      { title: '함께 쓰는 저장소', panes: repo(2, 5, '우유: 5월 12일까지', false) },
+    ],
+  },
+];
+---
+
+<Film name="team" title="" {modes} {slide} />

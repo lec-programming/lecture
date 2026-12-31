@@ -1,0 +1,319 @@
+---
+// 같은 부탁을 채팅과 에이전트에 했을 때의 화면을 녹화한 것처럼 보여 주는 데모(실습 1).
+// 왼쪽은 AI와 말하는 곳, 오른쪽은 내 codespace다. 누구의 커서가 무엇을 들고 움직이는지 본다.
+//
+//   <AgentFilm slide side="chat" />
+//   <AgentFilm slide side="agent" />
+//
+// 코드, 오류, 출력은 실습 환경에서 실제로 돌린 것이다. AI의 말과 고치는 차례는 보이려고 만든 예다.
+import '../styles/lockers.css';
+import '../styles/labs.css';
+
+interface Props {
+  side: 'chat' | 'agent';
+  slide?: boolean;
+}
+const { side, slide = false } = Astro.props;
+const isChat = side === 'chat';
+
+type Spot = 'input' | 'answer' | 'editor' | 'terminal' | 'allow';
+interface Step {
+  who: '나' | 'AI';
+  say: string;
+  /** 커서가 차례로 가는 곳. 없으면 채팅창에 글만 쓴다. */
+  path?: Spot[];
+  /** 첫 곳에서 집어 마지막 곳에 내려놓는 것 */
+  carry?: string;
+}
+/* from부터 to까지의 걸음에서 보인다. */
+interface Message {
+  from: number;
+  to?: number;
+  who: '나' | 'AI';
+  chip?: string;
+  text?: string;
+  code?: string;
+  ask?: 'wait' | 'done';
+}
+interface Shown {
+  from: number;
+  to?: number;
+  lines: string[];
+  fresh?: number[];
+}
+
+const command = 'gcc split.c -o split && ./split';
+const request = '1원이 모자라. 남는 돈은 첫 사람이 내게 고쳐 줘.';
+const head = ['int total = 10000;', 'int people = 3;', 'int each = total / people;'];
+const rest = 'int rest = total % people;';
+const prints = [
+  String.raw`printf("첫 사람은 %d원\n", each + rest);`,
+  String.raw`printf("나머지는 %d원\n", each);`,
+  String.raw`printf("모은 돈 %d원\n", each * people + rest);`,
+];
+const before = [...head, '', String.raw`printf("한 사람이 %d원\n", each);`, String.raw`printf("모은 돈 %d원\n", each * people);`];
+const broken = [...head, '', ...prints];
+const fixed = [...head, rest, '', ...prints];
+const outBefore = ['한 사람이 3333원', '모은 돈 9999원'];
+const outBroken = ['split.c:8:39: error: ‘rest’ undeclared (first use in this function)'];
+const outFixed = ['첫 사람은 3334원', '나머지는 3333원', '모은 돈 10000원'];
+
+const steps: Step[] = isChat
+  ? [
+      { who: '나', say: '모은 돈이 9999원입니다. 채팅에 물어봅니다.', path: ['terminal'] },
+      { who: '나', say: '코드를 복사해 채팅창에 붙이고 묻습니다.', path: ['editor', 'input'], carry: '코드' },
+      { who: 'AI', say: '고친 코드를 글로 보여 줍니다. split.c는 그대로입니다.' },
+      { who: '나', say: '답을 복사해 split.c에 붙입니다.', path: ['answer', 'editor'], carry: '답' },
+      { who: '나', say: '실행해 봅니다. 오류가 납니다.', path: ['terminal'] },
+      { who: '나', say: '오류를 복사해 다시 묻습니다.', path: ['terminal', 'input'], carry: '오류' },
+      { who: 'AI', say: '빠진 줄을 글로 알려 줍니다.' },
+      { who: '나', say: '그 줄을 복사해 split.c에 붙입니다.', path: ['answer', 'editor'], carry: '한 줄' },
+      { who: '나', say: '다시 실행해 결과를 확인합니다.', path: ['terminal'] },
+    ]
+  : [
+      { who: '나', say: '모은 돈이 9999원입니다. 에이전트에게 부탁합니다.', path: ['terminal'] },
+      { who: '나', say: '한 번 부탁합니다. 코드는 붙이지 않습니다.', path: ['input'] },
+      { who: 'AI', say: 'split.c를 직접 열어 읽습니다.', path: ['editor'] },
+      { who: 'AI', say: 'split.c를 직접 고치고, 실행해도 되는지 묻습니다.', path: ['editor'] },
+      { who: '나', say: '무슨 명령인지 읽고 허락합니다.', path: ['allow'] },
+      { who: 'AI', say: '직접 실행하고, 오류도 직접 읽습니다.', path: ['terminal'] },
+      { who: 'AI', say: '빠진 줄을 더하고 다시 묻습니다.', path: ['editor'] },
+      { who: '나', say: '한 번 더 허락합니다.', path: ['allow'] },
+      { who: 'AI', say: '다시 실행하고, 무엇을 바꿨는지 알려 줍니다.', path: ['terminal'] },
+      { who: '나', say: '바뀐 줄과 결과를 확인합니다.', path: ['editor'] },
+    ];
+const messages: Message[] = isChat
+  ? [
+      { from: 1, who: '나', chip: '붙여 넣은 코드', text: request },
+      { from: 2, who: 'AI', text: '이렇게 고치세요.', code: prints.join('\n') },
+      { from: 5, who: '나', chip: '붙여 넣은 오류', text: '이런 오류가 나.' },
+      { from: 6, who: 'AI', text: 'each 아래에 이 줄이 빠졌습니다.', code: rest },
+    ]
+  : [
+      { from: 1, who: '나', text: `split.c에서 ${request}` },
+      { from: 2, who: 'AI', text: 'split.c를 읽었습니다.' },
+      { from: 3, to: 3, who: 'AI', ask: 'wait' },
+      { from: 4, who: 'AI', ask: 'done' },
+      { from: 5, who: 'AI', text: '오류가 났습니다. rest를 만드는 줄이 빠졌네요.' },
+      { from: 6, to: 6, who: 'AI', ask: 'wait' },
+      { from: 7, who: 'AI', ask: 'done' },
+      { from: 8, who: 'AI', text: '남는 1원을 첫 사람이 냅니다. 모은 돈은 10000원입니다.' },
+    ];
+/* 코드와 터미널이 바뀌는 걸음 */
+const at = isChat ? { edit: 3, fail: 4, fix: 7, pass: 8 } : { edit: 3, fail: 5, fix: 6, pass: 8 };
+const files: Shown[] = [
+  { from: 0, to: at.edit - 1, lines: before },
+  { from: at.edit, to: at.fix - 1, lines: broken, fresh: [4, 5, 6] },
+  { from: at.fix, lines: fixed, fresh: [3] },
+];
+const outputs: Shown[] = [
+  { from: 0, to: at.fail - 1, lines: outBefore },
+  { from: at.fail, to: at.pass - 1, lines: outBroken },
+  { from: at.pass, lines: outFixed },
+];
+const isError = (line: string) => line.includes('error:');
+---
+
+<div class:list={['aas-locker is-lab is-film', `is-${side}`, slide && 'is-slide']} data-agent-film data-steps={JSON.stringify(steps)}>
+  <div class="lk-bar">
+    <span>{isChat ? '채팅에 부탁하기' : '에이전트에게 부탁하기'}</span>
+    <div class="lk-controls">
+      <span data-lk-count></span>
+      <button type="button" class="lk-btn" data-lk-act="back">이전</button>
+      <button type="button" class="lk-btn" data-lk-act="next">다음</button>
+      <button type="button" class="lk-btn is-main" data-lk-act="play">재생</button>
+    </div>
+  </div>
+  <div class="af-say">
+    <p aria-live="polite"><i data-af-who></i><span data-af-say></span></p>
+    <p class="lb-tally">내가 옮긴 횟수 <b data-af-moved></b></p>
+  </div>
+  <div class="af-screen" data-af-screen>
+    <section class="af-window af-talk">
+      <h4>{isChat ? '웹 브라우저' : '내 codespace'}<small>{isChat ? '채팅' : '에이전트'}</small></h4>
+      <div class="af-log" data-af-log>
+        {messages.map(({ from, to = 99, who, chip, text, code, ask }) => (
+          <div class:list={['af-msg', who === '나' && 'is-me']} data-from={from} data-to={to}>
+            {chip && <span class="af-chip">{chip}</span>}
+            {text && <p>{text}</p>}
+            {code && <pre data-af-spot="answer">{code}</pre>}
+            {ask && (
+              <Fragment>
+                <p>{ask === 'wait' ? '이 명령을 실행해도 될까요?' : '허락받은 명령'}</p>
+                <pre>{command}</pre>
+                {ask === 'wait' && <p class="af-allow"><b data-af-spot="allow">Allow Once</b><b>Skip</b></p>}
+              </Fragment>
+            )}
+          </div>
+        ))}
+        <div class="af-msg af-typing" data-af-typing hidden>쓰는 중…</div>
+      </div>
+      <p class="af-input" data-af-spot="input">{isChat ? '무엇이든 물어보세요' : '무엇을 할까요?'}</p>
+    </section>
+    <section class="af-window af-work">
+      <h4>{isChat && '내 codespace'}<small>split.c</small></h4>
+      <div class="af-file" data-af-spot="editor">
+        {files.map(({ from, to = 99, lines, fresh = [] }) => (
+          <ol data-from={from} data-to={to}>
+            {lines.map((line, i) => <li class:list={[fresh.includes(i) && 'is-new']}><i>{i + 4}</i><code>{line}</code></li>)}
+          </ol>
+        ))}
+      </div>
+      <h4><small>터미널</small></h4>
+      <div class="af-term" data-af-spot="terminal">
+        {outputs.map(({ from, to = 99, lines }) => (
+          <pre data-from={from} data-to={to}><span>$ {command}</span>{lines.map((line) => <span class:list={[isError(line) && 'is-error']}>{line}</span>)}</pre>
+        ))}
+      </div>
+    </section>
+    {['나', 'AI'].map((who) => <div class:list={['af-cursor', who === 'AI' && 'is-ai']} data-af-cursor={who} hidden aria-hidden="true"><b>{who}</b><em data-af-carry hidden></em></div>)}
+  </div>
+</div>
+
+<script>
+  interface Step {
+    who: '나' | 'AI';
+    say: string;
+    path?: string[];
+    carry?: string;
+  }
+  const glide = 750;
+  const pause = 1500;
+
+  function setup(root: HTMLElement) {
+    const steps: Step[] = JSON.parse(root.dataset.steps!);
+    const last = steps.length - 1;
+    const one = <T extends HTMLElement>(query: string) => root.querySelector<T>(query)!;
+    const act = (name: string) => one<HTMLButtonElement>(`[data-lk-act="${name}"]`);
+    const screen = one('[data-af-screen]');
+    const log = one('[data-af-log]');
+    const typing = one('[data-af-typing]');
+    const parts = [...root.querySelectorAll<HTMLElement>('[data-from]')];
+    const cursors = [...root.querySelectorAll<HTMLElement>('[data-af-cursor]')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let at = 0;
+    let isPlaying = false;
+    /* 새로 누를 때마다 올린다. 앞에서 기다리던 움직임은 번호가 달라져 멈춘다. */
+    let turn = 0;
+
+    const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+    /* 보이는 것 가운데 마지막 것을 고른다(답이 둘이면 새 답). */
+    const spot = (name: string) => [...root.querySelectorAll<HTMLElement>(`[data-af-spot="${name}"]`)].filter((el) => el.offsetParent).at(-1);
+
+    function look(name: string | null) {
+      for (const el of root.querySelectorAll<HTMLElement>('[data-af-spot]')) el.classList.toggle('is-look', name !== null && el === spot(name));
+    }
+    function place(cursor: HTMLElement, name: string, isMoving: boolean) {
+      const target = spot(name);
+      if (!target) return;
+      const outer = screen.getBoundingClientRect();
+      const box = target.getBoundingClientRect();
+      if (!outer.width) return;
+      const [x, y] = name === 'editor' || name === 'terminal' ? [0.74, 0.5] : [0.55, 0.5];
+      cursor.hidden = false;
+      cursor.classList.toggle('is-moving', isMoving);
+      cursor.style.left = `${((box.left + box.width * x - outer.left) / outer.width) * 100}%`;
+      cursor.style.top = `${((box.top + box.height * y - outer.top) / outer.height) * 100}%`;
+    }
+    /* 걸음 n이 끝난 모습. 커서는 저마다 마지막으로 간 곳에 둔다. */
+    function draw(n: number) {
+      for (const part of parts) part.hidden = n < Number(part.dataset.from) || n > Number(part.dataset.to);
+      typing.hidden = true;
+      log.scrollTop = log.scrollHeight;
+      look(null);
+      for (const cursor of cursors) {
+        const path = steps.slice(0, n + 1).findLast((step) => step.who === cursor.dataset.afCursor && step.path)?.path;
+        cursor.hidden = !path;
+        cursor.querySelector<HTMLElement>('[data-af-carry]')!.hidden = true;
+        /* 허락하면 단추가 사라지므로 입력창에 둔다. */
+        if (path) place(cursor, path.at(-1) === 'allow' ? 'input' : path.at(-1)!, false);
+        cursor.classList.toggle('is-idle', cursor.dataset.afCursor !== steps[n].who);
+      }
+      one('[data-af-moved]').textContent = String(steps.slice(0, n + 1).filter((step) => step.carry).length);
+    }
+    function tell() {
+      const { who, say } = steps[at];
+      const badge = one('[data-af-who]');
+      badge.textContent = who;
+      badge.classList.toggle('is-ai', who === 'AI');
+      one('[data-af-say]').textContent = say;
+      one('[data-lk-count]').textContent = `${at} / ${last}`;
+      act('back').disabled = at === 0;
+      act('next').disabled = at === last;
+      act('play').textContent = isPlaying ? '멈춤' : at === last ? '다시 재생' : '재생';
+    }
+    function jump(to: number) {
+      turn += 1;
+      at = Math.max(0, Math.min(last, to));
+      tell();
+      draw(at);
+    }
+    async function forward() {
+      const mine = ++turn;
+      draw(at);
+      at += 1;
+      tell();
+      const { who, path, carry } = steps[at];
+      const cursor = cursors.find((el) => el.dataset.afCursor === who)!;
+      const card = cursor.querySelector<HTMLElement>('[data-af-carry]')!;
+      if (!still.matches) {
+        for (const el of cursors) el.classList.toggle('is-idle', el !== cursor);
+        if (!path) {
+          typing.hidden = false;
+          log.scrollTop = log.scrollHeight;
+          await wait(glide + 300);
+          if (mine !== turn) return;
+        }
+        for (const [i, name] of (path ?? []).entries()) {
+          if (cursor.hidden) {
+            /* AI의 커서는 말하는 곳에서 나온다. */
+            place(cursor, 'input', false);
+            cursor.getBoundingClientRect();
+          }
+          place(cursor, name, true);
+          await wait(glide);
+          if (mine !== turn) return;
+          look(name);
+          if (carry && i === 0) {
+            card.textContent = carry;
+            card.hidden = false;
+          }
+          await wait(500);
+          if (mine !== turn) return;
+        }
+      }
+      draw(at);
+    }
+    async function play() {
+      if (at === last) jump(0);
+      isPlaying = true;
+      tell();
+      while (isPlaying && at < last) {
+        await forward();
+        const mine = turn;
+        await wait(pause);
+        if (mine !== turn) return;
+      }
+      isPlaying = false;
+      tell();
+    }
+    function stop() {
+      isPlaying = false;
+      jump(at);
+    }
+
+    act('play').addEventListener('click', () => (isPlaying ? stop() : play()));
+    act('back').addEventListener('click', () => {
+      isPlaying = false;
+      jump(at - 1);
+    });
+    act('next').addEventListener('click', () => {
+      isPlaying = false;
+      if (at < last) forward();
+    });
+    /* 창 크기가 바뀌면 커서를 다시 놓는다. */
+    new ResizeObserver(() => jump(at)).observe(screen);
+    jump(0);
+  }
+  document.querySelectorAll<HTMLElement>('[data-agent-film]').forEach(setup);
+</script>

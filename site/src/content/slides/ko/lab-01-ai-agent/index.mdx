@@ -9,8 +9,8 @@ toc_open: false
 ---
 
 import Slide from 'stack-site-builder/components/Slide.astro';
+import AgentFilm from '@components/AgentFilm.astro';
 import AskBuilder from '@components/AskBuilder.astro';
-import ChatOrAgent from '@components/ChatOrAgent.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import Flow from '@components/Flow.astro';
 import FlowCard from '@components/FlowCard.astro';
@@ -73,10 +73,19 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 <Slide class="compact">
 
-### 같은 부탁을 두 곳에
-::sub[다음을 눌러 누가 무엇을 하는지 봅니다]
+### 채팅에 부탁하면
+::sub[재생을 누르고, 내 커서가 무엇을 옮기는지 봅니다]
 
-<ChatOrAgent slide />
+<AgentFilm slide side="chat" />
+
+</Slide>
+
+<Slide class="compact">
+
+### 에이전트에게 부탁하면
+::sub[같은 부탁입니다. 이번에는 누구의 커서가 움직이나요?]
+
+<AgentFilm slide side="agent" />
 
 </Slide>
 
@@ -90,6 +99,7 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 | 고치기 | 답을 내가 옮깁니다 | 파일을 **직접 고칩니다** |
 | 실행 | 하지 않습니다 | 터미널에서 **돌려 봅니다** |
 | 틀렸을 때 | 내가 오류를 옮겨 줍니다 | 오류를 읽고 다시 고칩니다 |
+| 내가 옮긴 것 | 코드, 답, 오류, 빠진 줄 | **없습니다** |
 | 어울리는 일 | 개념 묻기, 생각 정리 | 코드 고치기, 기능 더하기 |
 
 <br/>

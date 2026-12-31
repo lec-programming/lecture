@@ -22,7 +22,7 @@ const modes: Mode[] = [
       { who: '나', say: '부탁합니다. “1원이 모자라. 앞으로 설명은 짧게 해 줘.”', path: ['context'] },
       { who: 'AI', say: '지침을 올립니다. 메모리에서는 관련 있는 것만 찾아 올립니다.', path: ['settings', 'context'], carry: '지침과 메모리' },
       { who: 'AI', say: '코드를 봐야 합니다. 파일 읽기를 고릅니다.', path: ['read', 'context'], carry: 'split.c' },
-      { who: 'AI', say: '고칠 곳을 찾았습니다. 파일 고치기를 고릅니다.', path: ['edit', 'context'], carry: '고친 줄' },
+      { who: 'AI', say: '파일 고치기를 고릅니다. 고치는 곳은 파일이고, 책상에는 기록이 남습니다.', path: ['edit', 'context'], carry: '고친 기록' },
       { who: 'AI', say: '맞는지 봐야 합니다. 명령 실행을 고릅니다.', path: ['run', 'context'], carry: '실행 결과' },
       { who: 'AI', say: '“설명은 짧게”는 다음에도 필요합니다. 메모리에 적습니다.', path: ['asked', 'memory'], carry: '설명은 짧게' },
       { who: '나', say: '다른 일도 이어서 시킵니다. 책상이 거의 찼습니다.', path: ['context'] },
@@ -38,7 +38,7 @@ const papers: { from: number; to?: number; text: string; note: string; kind: 'fi
   { from: 9, text: '메모리', note: '1학년, C를 배우는 중. 설명은 짧게', kind: 'file' },
   { from: 1, to: 7, text: '나의 부탁', note: '1원이 모자라. 앞으로 설명은 짧게', kind: 'talk', spot: 'asked' },
   { from: 3, to: 7, text: '읽은 파일', note: 'split.c', kind: 'talk' },
-  { from: 4, to: 7, text: '고친 줄', note: 'int rest = total % people;', kind: 'talk' },
+  { from: 4, to: 7, text: '고친 기록', note: '나머지 계산을 더했음', kind: 'talk' },
   { from: 5, to: 7, text: '실행 결과', note: '모은 돈 10000원', kind: 'talk' },
   { from: 7, to: 7, text: '이어서 한 일', note: '파일 셋과 긴 실행 결과', kind: 'talk' },
   { from: 8, to: 8, text: '요약', note: 'split.c의 1원을 고쳤고, 다른 일을 하는 중', kind: 'sum' },
@@ -75,7 +75,7 @@ const tools = [
   <section class="af-window">
     <h4>컨텍스트<small>AI가 지금 보는 책상</small></h4>
     <div class="af-gauge">{fills.map((fill, i) => <i class:list={[fill > 90 && 'is-full']} style={`width:${fill}%`} data-from={i} data-to={i} hidden={i > 0}></i>)}</div>
-    <ul class="af-papers" data-af-spot="context" data-aim="0.55">
+    <ul class="af-papers" data-af-spot="context" data-aim="0.55" data-aim-y="0.88">
       {papers.map(({ from, to = 99, text, note, kind, spot }) => <li class={`is-${kind}`} data-from={from} data-to={to} hidden={from > 0} data-af-spot={spot}><b>{text}</b><span>{note}</span></li>)}
     </ul>
   </section>

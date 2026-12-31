@@ -19,6 +19,7 @@ import copyMonsterTrace from '@aas-data/traces/topic-08-structs/copyMonster.json
 import countAliveTrace from '@aas-data/traces/topic-08-structs/countAlive.json';
 import dotArrowTrace from '@aas-data/traces/topic-08-structs/dotArrow.json';
 import healAllTrace from '@aas-data/traces/topic-08-structs/healAll.json';
+import hitOneTrace from '@aas-data/traces/topic-08-structs/hitOne.json';
 import hitTrace from '@aas-data/traces/topic-08-structs/hit.json';
 import hitCopyTrace from '@aas-data/traces/topic-08-structs/hitCopy.json';
 import makeMonsterTrace from '@aas-data/traces/topic-08-structs/makeMonster.json';
@@ -28,7 +29,9 @@ import partyTrace from '@aas-data/traces/topic-08-structs/party.json';
 import pointTrace from '@aas-data/traces/topic-08-structs/point.json';
 import printMonsterTrace from '@aas-data/traces/topic-08-structs/printMonster.json';
 import readHeroTrace from '@aas-data/traces/topic-08-structs/readHero.json';
+import readTeamTrace from '@aas-data/traces/topic-08-structs/readTeam.json';
 import separateTrace from '@aas-data/traces/topic-08-structs/separate.json';
+import showAllTrace from '@aas-data/traces/topic-08-structs/showAll.json';
 import sizeTrace from '@aas-data/traces/topic-08-structs/size.json';
 import structMistakesTrace from '@aas-data/traces/topic-08-structs/structMistakes.json';
 import studentTrace from '@aas-data/traces/topic-08-structs/student.json';
@@ -152,6 +155,10 @@ error: invalid operands to binary == (have ‘Monster’ and ‘Monster’)
 
 <CodeTrace trace={countAliveTrace} table={{ line: 15, at: ['i', 'party[i].hp', 'alive'] }} />
 
+입력받아 채울 때는 칸마다 `&`를 붙이고, 배열인 `name`에만 붙이지 않습니다. `&team[i].hp`는 i번 카드의 hp 칸의 주소입니다.
+
+<CodeTrace trace={readTeamTrace} why={{ 13: 'name은 배열이라 &가 없고, hp는 int라 &를 붙입니다', 16: '카드 두 장이 모두 채워졌습니다' }} />
+
 배열을 멤버마다 따로 만들면 두 마리의 차례를 맞바꿀 때 배열마다 맞바꿔야 하고, 하나를 빠뜨리면 체력이 남의 것이 됩니다.
 카드를 옮기면 적힌 것도 함께 갑니다.
 
@@ -192,6 +199,12 @@ error: invalid operands to binary == (have ‘Monster’ and ‘Monster’)
 고치지 않아도 구조체가 크면 베끼는 데 시간이 들어 주소만 넘깁니다. 이때 `const Monster* target`이라고 쓰면
 고치지 않겠다는 약속이 되고, 실수로 고치면 컴파일러가 막아 줍니다.
 
+```console
+error: assignment of member ‘hp’ in read-only object
+   11 |     target->hp = 0;
+      |                ^
+```
+
 구조체 배열을 포인터로 돌 수도 있습니다. `p++`는 카드 한 장만큼 옮겨 갑니다.
 
 <CodeTrace trace={healAllTrace} />
@@ -209,6 +222,15 @@ error: invalid operands to binary == (have ‘Monster’ and ‘Monster’)
 것이라 `p[-1]` 뒤에는 점이 옵니다.
 
 <CodeTrace trace={dotArrowTrace} why={{ 15: 'party[1]은 카드라서 점을 씁니다', 16: 'p - 1을 따라가면 카드라서 점을 씁니다', 17: 'p - 1은 주소라서 화살표를 씁니다', 18: 'p[-1]은 이미 따라간 카드라서 점을 씁니다' }} />
+
+구조체 배열을 함수에 넘기는 방법은 숫자 배열과 같습니다. 0번 카드의 주소와 장수를 넘깁니다. 배열의 이름이 이미 주소라 `&`가
+없습니다.
+
+<CodeTrace trace={showAllTrace} why={{ 11: 'party[i]는 카드라서 점을 씁니다', 22: '배열의 이름이 이미 0번 카드의 주소입니다' }} />
+
+한 장만 골라 고치게 할 때는 `&party[1]`을 넘깁니다. `party[1]`은 주소가 아니라 카드이므로 `&`를 붙입니다.
+
+<CodeTrace trace={hitOneTrace} why={{ 10: 'target이 가리키는 1번 카드의 hp를 고칩니다', 20: '1번 카드의 주소를 넘깁니다', 21: '0번 카드는 그대로이고 1번 카드만 바뀌었습니다' }} />
 
 점과 화살표를 바꿔 쓰면 컴파일러가 고칠 방법까지 알려 줍니다.
 
@@ -265,19 +287,20 @@ error: ‘p’ is a pointer; did you mean to use ‘->’?
 3. [`party.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/05_array/party.c)에 몬스터를 하나 더 넣고 모두 출력하세요.
 4. [`countAlive.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/05_array/countAlive.c)를 체력의 합을 구하게 고치세요.
 5. 세 마리 가운데 공격력이 5보다 큰 몬스터의 이름을 출력하세요.
+6. [`readTeam.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/05_array/readTeam.c)를 세 사람을 입력받게 고치세요. 몇 군데를 고쳤나요?
 
 - 함수와 포인터
 
-6. [`hit.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/08_change/hit.c)에 체력을 채우는 `heal`을 더하세요.
-7. 두 몬스터를 통째로 맞바꾸는 `swapMonster`를 만드세요.
-8. [`healAll.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/09_walk/healAll.c)의 루프를 `healAll(party, 3, 5)`처럼 부르는 함수로 옮기세요.
+7. [`hit.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/08_change/hit.c)에 체력을 채우는 `heal`을 더하세요.
+8. 두 몬스터를 통째로 맞바꾸는 `swapMonster`를 만드세요.
+9. [`healAll.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/09_walk/healAll.c)의 루프를 `healAll(party, 3, 5)`처럼 부르는 함수로 옮기세요.
 
 - 모두 모으기
 
-9. [`battle.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/14_battle/battle.c)에 방어력을 더하고, 방어력만큼 덜 깎이게 하세요.
-10. [`battle.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/14_battle/battle.c)를 몬스터 배열로 세 마리와 차례로 싸우게 고치세요.
-11. [`structMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/15_mistakes/structMistakes.c)의 세 실수를 고치세요.
-12. 내 프로젝트에 쓸 구조체를 하나 적어 보세요.
+10. [`battle.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/14_battle/battle.c)에 방어력을 더하고, 방어력만큼 덜 깎이게 하세요.
+11. [`battle.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/14_battle/battle.c)를 몬스터 배열로 세 마리와 차례로 싸우게 고치세요.
+12. [`structMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/15_mistakes/structMistakes.c)의 세 실수를 고치세요.
+13. 내 프로젝트에 쓸 구조체를 하나 적어 보세요.
 
 ## 정리 \{#summary}
 

@@ -1,0 +1,584 @@
+{
+ "file": "src/topic-08-structs/09_walk/showAll.c",
+ "code": "#include <stdio.h>\n\ntypedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nvoid showAll(Monster* party, int count) {\n    for (int i = 0; i < count; i++) {\n        printf(\"%s %d\\n\", party[i].name, party[i].hp);\n    }\n}\n\nint main(void) {\n    Monster party[3] = {\n        {\"slime\", 30, 5},\n        {\"bat\", 12, 3},\n        {\"wolf\", 45, 9}\n    };\n\n    showAll(party, 3);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    },
+    {
+     "name": "showAll",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster *",
+       "value": "0xfffffffffae0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffab4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    },
+    {
+     "name": "showAll",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster *",
+       "value": "0xfffffffffae0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffab4"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffacc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    },
+    {
+     "name": "showAll",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster *",
+       "value": "0xfffffffffae0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffab4"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffacc"
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    },
+    {
+     "name": "showAll",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster *",
+       "value": "0xfffffffffae0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffab4"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffacc"
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    },
+    {
+     "name": "showAll",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster *",
+       "value": "0xfffffffffae0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffab4"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffacc"
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\nbat 12\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    },
+    {
+     "name": "showAll",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster *",
+       "value": "0xfffffffffae0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffab4"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffacc"
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\nbat 12\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    },
+    {
+     "name": "showAll",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster *",
+       "value": "0xfffffffffae0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffab4"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffacc"
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\nbat 12\nwolf 45\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    },
+    {
+     "name": "showAll",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster *",
+       "value": "0xfffffffffae0",
+       "at": "0xfffffffffab8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffab4"
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\nbat 12\nwolf 45\n",
+   "gone": {
+    "i": "3"
+   }
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\nbat 12\nwolf 45\n"
+  },
+  {
+   "line": 23,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\nbat 12\nwolf 45\n"
+  }
+ ]
+}

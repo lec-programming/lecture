@@ -1226,13 +1226,17 @@
 }
 .aas-locker .rf-screen {
   position: relative;
-  aspect-ratio: 1316 / 906;
 }
 .aas-locker .rf-frame {
   position: absolute;
   inset: 0;
   background-size: 100% 100%;
   print-color-adjust: exact;
+}
+/* 숨길 때도 자리를 남겨, 넘기는 순간 비어 보이지 않게 캡처를 미리 받아 둔다. */
+.aas-locker .rf-frame[hidden] {
+  display: block;
+  visibility: hidden;
 }
 .aas-locker .rf-mark,
 .aas-locker .rf-spot {
@@ -1265,11 +1269,15 @@
 }
 /* 슬라이드에서는 캡처를 화면 높이에 맞춰 키우고, 제목과 설명과 단추를 오른쪽 칸에 둔다. */
 .aas-slide.is-real {
+  --rf-ratio: 1316 / 906;
   padding: 5.5vh 2.5vw 8vh;
+}
+.aas-slide.is-real:has(.rf-screen.is-build) {
+  --rf-ratio: 1276 / 952;
 }
 .aas-slide.is-real .aas-slide-inner {
   display: grid;
-  grid-template-columns: min(86vh * 1316 / 906, 95vw - 17.5rem) minmax(0, 1fr);
+  grid-template-columns: min(86vh * var(--rf-ratio), 95vw - 17.5rem) minmax(0, 1fr);
   grid-template-rows: auto auto auto 1fr;
   column-gap: 2vw;
   align-content: center;
@@ -1323,12 +1331,15 @@
 /* 좁은 화면에서는 글자가 보이도록 볼 곳이 있는 반쪽만 크게 보여 준다. */
 @container (max-width: 40em) {
   .aas-locker.is-real:not(.is-slide) .af-say {
-    min-height: 7.4em;
+    min-height: 7.9em;
   }
   .aas-locker.is-real .rf-screen {
     width: 176%;
   }
   .aas-locker.is-real .rf-screen:has(.is-chat:not([hidden])) {
     margin-left: -76%;
+  }
+  .aas-locker.is-real .rf-screen:has(.is-middle:not([hidden])) {
+    margin-left: -38%;
   }
 }

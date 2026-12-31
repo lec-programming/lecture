@@ -298,6 +298,7 @@ algorithm-lecture의 같은 문서에서 가져와 이 과정에 맞게 고쳤�
 - `AgentFilm`, `TeamFilm`, `ContextFilm`, `RealFilm`은 틀 `Film.astro`와 움직임 `film.ts`를 함께 쓴다. `다음`은 사람이 나서는 걸음으로만 가고,
   `every`를 주면 걸음마다 멈춘다.
 - 실제 화면을 차례대로 보일 때는 `RealFilm`처럼 만든다. 슬라이드에 `is-real`을 주면 캡처가 화면을 채우고 제목과 설명은 오른쪽 칸으로 간다.
+  화면의 차례와 좌표는 `realSessions.ts`에 적고 `session`으로 고른다.
   캡처는 창 크기를 바꾸지 않고 같은 자리에서 찍고, 끝나면 codespace를 원래대로 돌려놓는다.
 - 눌러 보는 화면 설계는 `site/public/labs/`에 HTML 한 장으로 두고 `Screen`으로 띄운다.
 

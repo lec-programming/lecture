@@ -435,6 +435,27 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 
 <Slide class="compact">
 
+### 설명도 확인합니다 2
+
+> `mystery` 함수가 움직이는 순서를 mermaid 구조도로 보여 줘. 파일은 고치지 마.
+
+```mermaid
+flowchart LR
+  A["result = 0"] --> B{"n > 0 인가?"}
+  B -- 예 --> C["n의 끝자리를<br/>result 뒤에 붙이기"]
+  C --> D["n에서<br/>끝자리 떼기"]
+  D --> B
+  B -- 아니요 --> E["result 돌려주기"]
+```
+
+- **mermaid**로 적은 글은 채팅창과 GitHub에서 그림으로 보입니다.
+- 그림도 값을 하나 골라 **길을 따라가며** 확인합니다.  
+  -5를 넣으면 어느 길로 가서 무엇이 나올까요?
+
+</Slide>
+
+<Slide class="compact">
+
 ### 기능 더하기
 ::sub[50, 25, 37을 쳤습니다]
 

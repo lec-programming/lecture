@@ -241,7 +241,12 @@ error: initialization of ‘char’ from ‘char *’ makes integer from pointer
 
 `scanf`의 `%s`로 낱말을 읽습니다. 배열의 이름이 이미 주소라 `&`를 붙이지 않습니다.
 
-<CodeTrace trace={readNameTrace} why={{ 7: '배열의 이름이 이미 주소라 &를 붙이지 않습니다', 8: 'scanf의 %s는 빈칸 앞에서 멈춥니다' }} />
+<CodeTrace trace={readNameTrace} why={{ 7: '배열의 이름이 이미 주소라 &를 붙이지 않습니다', 8: 'name에는 Mina만 들어 있습니다' }}>
+
+`scanf`의 `%s`는 **빈칸 앞에서 멈춥니다.**  
+남은 Kim은 버려지지 않고, 다음 `scanf`가 읽습니다.
+
+</CodeTrace>
 
 `%7s`의 7은 **일곱 글자까지만** 받으라는 뜻입니다. 여덟 칸에서 `\0`의 자리를 뺀 수입니다. 수를 적지 않으면 긴 낱말을 쳤을 때
 배열 밖까지 씁니다. 실제로 `%s`로 바꾸고 아홉 글자를 치니 멀쩡히 돌아갔지만, 스물여섯 글자를 치자 `Segmentation fault`로 끝났습니다.

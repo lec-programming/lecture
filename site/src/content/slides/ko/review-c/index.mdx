@@ -1,0 +1,370 @@
+---
+title: "C 총정리"
+description: "출력 맞히기, 틀린 곳 찾기, 컴파일러의 말 읽기, 한 프로그램에 모두 모으기"
+date: "C 총정리 · v1"
+order: 110
+transition: none
+toc_level: 3
+toc_open: false
+---
+
+import Slide from 'stack-site-builder/components/Slide.astro';
+import CodeTrace from '@components/CodeTrace.astro';
+import LockerDemo from '@components/LockerDemo.astro';
+import PickQuiz from '@components/PickQuiz.astro';
+import fridgeTrace from '@aas-data/traces/review-c/fridge.json';
+
+{/* 작성 규칙은 docs/writing-rules.md의 "슬라이드 규칙"을 따른다. 코드와 출력은
+    programming-code에서 실제로 돌린 것이다. 예제를 고치면 여기도 함께 고친다. */}
+
+<Slide class="cover">
+
+# C 총정리
+
+*고급프로그래밍*
+
+</Slide>
+
+<Slide>
+
+## 이번에 할 것
+
+1. **비유 한 장**으로 한 학기를 훑습니다.
+2. 짧은 코드의 **출력을 맞혀** 봅니다.
+3. **틀린 줄**과 컴파일러의 말을 읽습니다.
+4. 배운 것이 모두 든 **프로그램 하나**를 따라갑니다.
+
+먼저 **종이에 답을 적고** 누릅니다.  
+틀린 문제가 오늘 얻어 가는 것입니다.
+
+</Slide>
+
+<Slide class="compact">
+
+## 비유 한 장
+
+| C에서 | 사물함 이야기 | 다시 볼 곳 |
+| --- | --- | --- |
+| 변수 | 이름표가 붙은 사물함 한 칸, 안에는 값을 적은 종이 | 주제 01 |
+| 배열 | 나란히 붙은 사물함. 번호는 0부터 | 주제 04, 07 |
+| 함수에 값 넘기기 | 종이를 **베껴서** 건네기 | 주제 05 |
+| 주소와 포인터 | 사물함 번호, 그 번호를 적은 쪽지 | 주제 06 |
+| 문자열 | 한 칸에 글자 카드 한 장, 마지막에 '끝' 카드 | 주제 07 |
+| 구조체 | 함께 다니는 값을 적은 카드 한 장 | 주제 08 |
+| `malloc`과 `free` | 관리실에서 빌리고 반납하기 | 주제 09 |
+| 연결 리스트 | 다음 장소를 적어 둔 보물찾기 쪽지 | 주제 09 |
+
+</Slide>
+
+<Slide class="center">
+
+## 1. 무엇이 나올까요
+
+</Slide>
+
+<Slide class="compact">
+
+### 계산
+
+<PickQuiz slide title="무엇이 나올지 고릅니다" items={[
+  { say: "정수끼리 나누면?", code: "int a = 7;\nint b = 2;\nprintf(\"%d\\n\", a / b);", picks: ["3", "3.5", "4"], answer: 0, why: "정수끼리 나누면 몫만 남습니다. 반올림하지도 않습니다", hint: "a와 b는 무슨 타입인가요?" },
+  { say: "1.0을 곱했는데 3.5가 나올까요?", code: "printf(\"%.1f\\n\", 7 / 2 * 1.0);", picks: ["3.5", "3.0", "4.0"], answer: 1, why: "왼쪽부터 계산합니다. 7 / 2가 먼저 3이 되어 버립니다", hint: "곱하기와 나누기는 어느 쪽부터 계산하나요?" },
+  { say: "두 변수의 값을 바꾸려고 했습니다", code: "int a = 1;\nint b = 2;\na = b;\nb = a;\nprintf(\"%d %d\\n\", a, b);", picks: ["2 1", "1 2", "2 2"], answer: 2, why: "a = b를 하는 순간 1이 사라집니다. 잠시 둘 자리가 필요합니다", hint: "a = b를 한 다음 1은 어디에 남아 있나요?" },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 조건과 루프
+
+<PickQuiz slide title="무엇이 나올지 고릅니다" items={[
+  { say: "85점입니다", code: "int score = 85;\nif (score >= 60) {\n    printf(\"C\\n\");\n} else if (score >= 80) {\n    printf(\"B\\n\");\n}", picks: ["B", "C", "C와 B"], answer: 1, why: "위에서부터 묻고 처음 참인 곳만 합니다. 80을 먼저 물어야 합니다", hint: "첫 번째 조건은 참인가요?" },
+  { say: "루프가 끝난 뒤 n은 얼마일까요?", code: "int n = 5;\nwhile (n > 0) {\n    n = n - 2;\n}\nprintf(\"%d\\n\", n);", picks: ["0", "1", "-1"], answer: 2, why: "5, 3, 1, -1로 바뀝니다. 0보다 크지 않게 된 다음에야 멈춥니다", hint: "1일 때 조건은 참인가요, 거짓인가요?" },
+  { say: "무엇이 찍힐까요?", code: "for (int i = 1; i <= 10; i++) {\n    if (i % 2 == 0) {\n        continue;\n    }\n    if (i > 5) {\n        break;\n    }\n    printf(\"%d \", i);\n}\nprintf(\"\\n\");", picks: ["1 3 5", "1 3 5 7 9", "2 4"], answer: 0, why: "짝수는 건너뛰고, 7에서 그만둡니다", hint: "7이 되면 어느 줄로 가나요?" },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 이것만은: 계산과 루프
+
+| 헷갈리는 것 | 떠올릴 것 |
+| --- | --- |
+| `7 / 2` | 정수끼리는 **몫만** 남습니다. 하나를 `double`로 바꿉니다 |
+| `=`와 `==` | 하나는 **넣기**, 둘은 **묻기** |
+| `if … else if …` | 위에서부터, **처음 참인 곳 하나만** |
+| 루프가 끝난 뒤의 값 | 조건이 **거짓이 된** 그 값입니다 |
+| 몇 번 도는지 | 0부터 `< n`이면 n번 |
+
+<br/>
+
+막히면 **표를 그립니다.**  
+한 번 돌 때마다 변수의 값을 한 줄씩 적습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 타입과 배열
+
+<PickQuiz slide title="무엇이 나올지 고릅니다" items={[
+  { say: "글자에서 글자를 빼면?", code: "printf(\"%d\\n\", 'D' - 'A');", picks: ["D", "3", "오류"], answer: 1, why: "글자는 번호로 담깁니다. D는 A에서 세 칸 떨어져 있습니다", hint: "아스키 코드에서 A 다음은 무엇인가요?" },
+  { say: "같은지 물었습니다. 같으면 1입니다", code: "double sum = 0.1 + 0.2;\nprintf(\"%d\\n\", sum == 0.3);", picks: ["1", "0", "0.3"], answer: 1, why: "0.1과 0.2는 딱 떨어지게 담기지 않습니다. 실수는 ==로 비교하지 않습니다", hint: "컴퓨터는 0.1을 정확히 담을 수 있나요?" },
+  { say: "세 값만 적었습니다", code: "int a[5] = {3, 1, 4};\nprintf(\"%d\\n\", a[1] + a[4]);", picks: ["5", "1", "알 수 없는 값"], answer: 1, why: "첫 칸이 a[0]이므로 a[1]은 1입니다. 적지 않은 칸에는 0이 들어갑니다", hint: "첫 칸의 번호는 몇인가요? 적지 않은 칸은요?" },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 함수
+
+<PickQuiz slide title="무엇이 나올지 고릅니다" items={[
+  { say: "addTen에 5를 넘겼습니다", code: "void addTen(int n) {\n    n = n + 10;\n}\n\nint x = 5;\naddTen(x);\nprintf(\"%d\\n\", x);", picks: ["15", "5", "10"], answer: 1, why: "값을 베낀 종이를 건넸습니다. 함수가 고친 것은 베낀 종이입니다", hint: "함수의 n과 main의 x는 같은 칸인가요?" },
+  { say: "함수를 두 번 부릅니다", code: "int twice(int n) {\n    return n * 2;\n}\n\nprintf(\"%d\\n\", twice(twice(3)));", picks: ["6", "9", "12"], answer: 2, why: "안쪽부터입니다. twice(3)이 6으로 바뀌고, twice(6)이 12가 됩니다", hint: "안쪽의 twice(3)은 얼마로 바뀌나요?" },
+  { say: "return이 두 번 나옵니다", code: "int sign(int n) {\n    if (n < 0) {\n        return -1;\n    }\n    return 1;\n}\n\nprintf(\"%d\\n\", sign(-3));", picks: ["-1", "1", "-1과 1"], answer: 0, why: "return을 만나면 그 자리에서 돌아갑니다. 아래 줄은 하지 않습니다", hint: "return을 만난 다음에도 아래 줄로 가나요?" },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 이것만은: 배열과 함수
+
+| 헷갈리는 것 | 떠올릴 것 |
+| --- | --- |
+| `int a[5]`의 끝 칸 | `a[4]`입니다. `a[5]`는 **남의 칸**입니다 |
+| `'7'`과 `7` | 글자와 숫자. `'7' - '0'`이 7입니다 |
+| 함수에 `int`를 넘기면 | **베낀 값**이 갑니다. 원래 것은 그대로입니다 |
+| 함수에 배열을 넘기면 | **첫 칸의 주소**가 갑니다. 고치면 원래 것이 바뀝니다 |
+| 출력과 `return` | 화면에 보여 주기와 **부른 곳에 돌려주기** |
+
+</Slide>
+
+<Slide class="compact">
+
+### 포인터
+
+<PickQuiz slide title="무엇이 나올지 고릅니다" items={[
+  { say: "쪽지에 적힌 번호로 갑니다", code: "int a = 5;\nint* p = &a;\n*p = 9;\nprintf(\"%d\\n\", a);", picks: ["5", "9", "주소"], answer: 1, why: "p에는 a의 주소가 적혀 있습니다. 따라가서 고쳤으니 a가 바뀝니다", hint: "*p는 어느 칸인가요?" },
+  { say: "쪽지를 고쳐 적었습니다", code: "int a = 1;\nint b = 2;\nint* p = &a;\np = &b;\n*p = 7;\nprintf(\"%d %d\\n\", a, b);", picks: ["7 2", "7 7", "1 7"], answer: 2, why: "p = &b는 쪽지의 번호를 바꾼 것이고, *p = 7은 그 번호의 칸을 고친 것입니다", hint: "*p = 7을 할 때 쪽지에는 누구의 번호가 있나요?" },
+  { say: "이번에는 주소를 넘겼습니다", code: "void addTenTo(int* p) {\n    *p = *p + 10;\n}\n\nint x = 5;\naddTenTo(&x);\nprintf(\"%d\\n\", x);", picks: ["5", "10", "15"], answer: 2, why: "번호를 알려 주었으므로 함수가 x의 칸까지 찾아가 고칩니다", hint: "함수가 받은 것은 값인가요, 주소인가요?" },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 사물함으로 다시 보기
+::sub[막혔다면 직접 열어 봅니다. `p = &age;` 다음에 `*p = 21;`을 해 보세요]
+
+<LockerDemo slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 별표와 앰퍼샌드
+
+| 쓴 것 | 읽는 법 | 사물함 |
+| --- | --- | --- |
+| `int* p` | p는 int의 주소를 담는 변수 | 번호를 적을 쪽지 |
+| `&age` | age의 주소 | age의 번호 |
+| `p` | p에 든 주소 | 쪽지에 적힌 번호 |
+| `*p` | 그 주소에 있는 값 | 그 번호의 사물함 속 |
+| `p = &b` | **쪽지를** 고쳐 적기 | 사물함은 그대로 |
+| `*p = 7` | **사물함 속을** 고치기 | 쪽지는 그대로 |
+
+<br/>
+
+`int*`의 별은 **타입의 일부**이고, `*p`의 별은 **따라가라**는 뜻입니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 배열과 문자열
+
+<PickQuiz slide title="무엇이 나올지 고릅니다" items={[
+  { say: "배열을 걷습니다", code: "int a[4] = {10, 20, 30, 40};\nint* p = a + 1;\nprintf(\"%d\\n\", *(p + 1));", picks: ["20", "30", "12"], answer: 1, why: "p는 둘째 칸이고, p + 1은 그다음 칸입니다", hint: "p는 몇 번째 칸을 가리키나요?" },
+  { say: "가운데에 끝 카드를 놓았습니다", code: "char s[] = \"hello\";\ns[2] = '\\0';\nprintf(\"%s\\n\", s);", picks: ["he", "heo", "hello"], answer: 0, why: "끝 카드를 만나면 거기서 멈춥니다. 뒤의 글자는 남아 있어도 보지 않습니다", hint: "%s는 어디까지 출력하나요?" },
+  { say: "글자 수와 바이트 수", code: "char s[] = \"cat\";\nprintf(\"%zu %zu\\n\", strlen(s), sizeof(s));", picks: ["3 3", "4 4", "3 4"], answer: 2, why: "strlen은 끝 카드를 세지 않고, sizeof는 끝 카드의 자리까지 셉니다", hint: "끝 카드는 몇 바이트를 차지하나요?" },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 구조체
+
+<PickQuiz slide title="무엇이 나올지 고릅니다" items={[
+  { say: "카드를 통째로 베꼈습니다", code: "typedef struct {\n    int x;\n    int y;\n} Point;\n\nPoint a = {1, 2};\nPoint b = a;\nb.x = 9;\nprintf(\"%d %d\\n\", a.x, b.x);", picks: ["1 9", "9 9", "1 2"], answer: 0, why: "b는 베낀 카드입니다. b를 고쳐도 a는 그대로입니다", hint: "a와 b는 같은 카드인가요?" },
+  { say: "주소로 고쳤습니다", code: "typedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nvoid hit(Monster* m) {\n    m->hp = m->hp - 30;\n}\n\nMonster slime = {\"slime\", 100, 5};\nhit(&slime);\nprintf(\"%d\\n\", slime.hp);", picks: ["100", "30", "70"], answer: 2, why: "화살표는 주소를 따라가 멤버를 고칩니다", hint: "hit이 받은 것은 베낀 카드인가요, 번호인가요?" },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 연결 리스트
+
+<PickQuiz slide title="무엇이 나올지 고릅니다" items={[
+  { say: "맨 앞에 넣었습니다", code: "typedef struct Node {\n    int value;\n    struct Node* next;\n} Node;\n\nNode a = {1, NULL};\nNode b = {2, &a};\nNode c = {3, &b};\nfor (Node* p = &c; p != NULL; p = p->next) {\n    printf(\"%d \", p->value);\n}\nprintf(\"\\n\");", picks: ["1 2 3", "3 2 1", "3"], answer: 1, why: "c에서 시작해 쪽지를 따라 b, a로 갑니다. a의 쪽지는 비어 있어 거기서 끝납니다", hint: "c의 next에는 누구의 번호가 있나요?" },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 이것만은: 문자열과 메모리
+
+| 헷갈리는 것 | 떠올릴 것 |
+| --- | --- |
+| `char s[4]`에 담을 글자 | 세 글자. **끝 카드** 자리가 필요합니다 |
+| 문자열이 같은지 | `==`가 아니라 `strcmp(a, b) == 0` |
+| `slime.hp`와 `p->hp` | 카드에는 **점**, 주소에는 **화살표** |
+| `malloc` 다음에 | `NULL`인지 묻습니다 |
+| `free` 다음에 | 읽지도 쓰지도 않습니다 |
+| 노드를 뺄 때 | **다음 번호를 옮겨 적고 나서** 돌려줍니다 |
+
+</Slide>
+
+<Slide class="center">
+
+## 2. 틀린 곳 찾기
+
+</Slide>
+
+<Slide class="compact">
+
+### 어느 줄이 틀렸나요
+::sub[모두 빌드는 됩니다. 경고조차 없는 것도 있습니다]
+
+<PickQuiz slide title="틀린 줄을 누릅니다" items={[
+  { say: "네 칸을 모두 더하려고 합니다", diff: [" int a[4] = {3, 1, 4, 2};", " int sum = 0;", " for (int i = 0; i <= 4; i++) {", "     sum = sum + a[i];", " }"], answer: 2, why: "a[4]는 다섯 번째 칸이라 없는 칸입니다. i < 4여야 합니다", hint: "i는 마지막에 몇이 되나요?" },
+  { say: "비밀번호가 같은지 봅니다", diff: [" char answer[] = \"yes\";", " char input[10];", " scanf(\"%9s\", input);", " if (input == answer) {", "     printf(\"맞습니다\\n\");", " }"], answer: 3, why: "두 배열의 주소를 견줍니다. 언제나 다릅니다. strcmp(input, answer) == 0으로 묻습니다", hint: "배열의 이름은 무엇으로 바뀌나요?" },
+  { say: "노드를 모두 돌려줍니다", diff: [" while (list != NULL) {", "     free(list);", "     list = list->next;", " }"], answer: 2, why: "돌려준 노드에서 다음 번호를 읽었습니다. free보다 먼저 옮겨 적어야 합니다", hint: "이 줄을 할 때 list가 가리키는 노드는 아직 내 것인가요?" },
+  { say: "평균을 소수점까지 구합니다", diff: [" int sum = 7;", " int count = 2;", " double average = sum / count;", " printf(\"%.1f\\n\", average);"], answer: 2, why: "정수끼리 먼저 나누어 3이 된 다음 double에 들어갑니다. (double)sum / count로 씁니다", hint: "나누는 순간 두 값은 무슨 타입인가요?" },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 컴파일러는 무엇을 말하고 있나요
+::sub[실제로 나온 메시지입니다]
+
+<PickQuiz slide title="무엇을 고쳐야 하는지 고릅니다" items={[
+  { say: "5번째 줄이라고 하는데 printf는 멀쩡합니다", code: "5:5: error: expected ‘,’ or ‘;’ before ‘printf’\n    5 |     printf(\"%d\\n\", age);", picks: ["printf를 잘못 썼다", "4번째 줄 끝에 세미콜론이 없다", "age를 만들지 않았다"], answer: 1, why: "printf 앞에 와야 할 세미콜론이 없다는 뜻입니다. 앞줄의 끝을 봅니다", hint: "before printf는 무슨 뜻일까요?" },
+  { say: "빌드는 되었습니다", code: "5:14: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘double’", picks: ["%f를 써야 한다", "변수를 만들지 않았다", "괄호가 모자란다"], answer: 0, why: "%d 자리에 double을 넣었습니다. 그대로 실행하면 엉뚱한 수가 나옵니다", hint: "%d는 무엇을 기다리고, 무엇을 받았나요?" },
+  { say: "더하는 줄입니다", code: "5:11: warning: ‘total’ is used uninitialized\n    5 |     total = total + 5;", picks: ["total을 두 번 만들었다", "total에 처음 값을 넣지 않았다", "5가 너무 크다"], answer: 1, why: "아무것도 넣지 않은 칸을 읽었습니다. int total = 0;으로 만듭니다", hint: "맨 처음 오른쪽의 total에는 무엇이 들어 있나요?" },
+  { say: "함수를 불렀습니다", code: "8:20: error: too few arguments to function ‘addTwo’\n    8 |     printf(\"%d\\n\", addTwo(3));", picks: ["값을 덜 넘겼다", "addTwo가 없다", "return이 없다"], answer: 0, why: "addTwo는 값을 둘 받는데 하나만 주었습니다", hint: "few는 많다는 뜻일까요, 적다는 뜻일까요?" },
+  { say: "if 문입니다", code: "5:9: warning: suggest parentheses around assignment used as truth value\n    5 |     if (age = 19) {", picks: ["괄호를 하나 더 써야 한다", "==를 쓰려다 =를 썼다", "19는 참이 아니다"], answer: 1, why: "괄호를 권하는 말이지만 진짜 까닭은 =입니다. age에 19를 넣고, 언제나 참이 됩니다", hint: "assignment는 값을 넣는다는 뜻입니다" },
+  { say: "포인터에 넣는 줄입니다", code: "6:7: error: assignment to ‘int *’ from ‘int’ makes pointer from integer without a cast\n    6 |     p = n;", picks: ["p = &n;이라고 써야 한다", "n을 만들지 않았다", "p를 지워야 한다"], answer: 0, why: "쪽지에 번호가 아니라 값을 적으려고 했습니다. n의 번호는 &n입니다", hint: "p에는 무엇이 들어가야 하나요?" },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 메시지를 읽는 순서
+
+```console
+hello.c:5:5: error: expected ‘,’ or ‘;’ before ‘printf’
+```
+
+1. **맨 위의 것**부터 봅니다.  
+   하나를 고치면 아래 것이 함께 사라지기도 합니다.
+2. **몇 번째 줄**인지 봅니다.  
+   그 줄이 멀쩡하면 **바로 윗줄**을 봅니다.
+3. `error`는 빌드가 안 된 것이고, `warning`은 **되었지만 의심스러운** 것입니다.
+4. 모르는 말은 [컴파일러 메시지 사전](/article/compiler-messages/)에 붙여 넣거나, 그대로 AI에게 줍니다.
+
+> 이 메시지가 무슨 뜻인지, 내 코드의 어느 줄을 봐야 하는지만 알려 줘. 고친 코드는 주지 마.
+
+</Slide>
+
+<Slide class="center">
+
+## 3. 한 프로그램에 모두
+
+</Slide>
+
+<Slide class="compact">
+
+### 냉장고 지킴이, C로
+::sub[`3 milk 1 kimchi 76 tofu 3`을 쳤습니다. 사흘 안으로 남은 것만 나옵니다]
+
+<CodeTrace trace={fridgeTrace} slide why={{ 18: '음식 카드 세 장을 놓을 자리를 빌립니다', 23: 'name은 배열이라 &가 없고, days는 int라 &를 붙입니다', 26: 'i번 카드의 주소를 넘깁니다', 10: '카드를 베끼지 않고 번호로 찾아가 읽습니다', 30: '빌린 것을 한 번에 돌려줍니다' }} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 어디에서 배웠나요
+
+| 줄 | 하는 일 | 주제 |
+| --- | --- | --- |
+| 4\~7 | 이름과 날짜를 묶은 구조체 | 08 |
+| 9\~11 | 예, 아니오로 답하는 함수. 주소로 받아 `->`로 읽기 | 05, 06, 08 |
+| 16 | 개수 입력받기 | 02 |
+| 18\~21 | 필요한 만큼 빌리고, 빌렸는지 묻기 | 09 |
+| 22\~24 | 구조체 배열을 루프로 돌기 | 03, 07, 08 |
+| 27 | 이름과 남은 날 출력하기 | 02, 07 |
+| 30 | 돌려주기 | 09 |
+
+<br/>
+
+서른두 줄 안에 한 학기가 들어 있습니다.  
+**모르는 줄**이 있으면 그 주제로 돌아갑니다.
+
+</Slide>
+
+<Slide>
+
+### 직접 해 보기
+
+[`fridge.c`](https://github.com/lec-programming/programming-code/blob/main/src/review-c/09_all/fridge.c)를 고쳐 봅니다.
+
+1. 급한 것이 **몇 개인지** 마지막에 출력하세요.
+2. 며칠 안을 급하다고 볼지 **입력받으세요.**
+3. `isUrgent`가 카드를 **베껴서** 받게 바꾸세요.  
+   무엇이 달라지고 무엇이 그대로인가요?
+4. 개수로 `0`을 치면 어떻게 되나요?
+5. 배열 대신 **연결 리스트**로 담아 보세요.
+
+</Slide>
+
+<Slide class="compact">
+
+### AI와 복습하기
+::sub[답을 달라고 하지 말고, 문제를 달라고 합니다]
+
+> 나는 C를 한 학기 배웠어. 포인터와 배열에서 자주 틀려.  
+> 출력을 맞히는 짧은 문제를 **하나씩** 내 줘. 내가 답하면 맞았는지 알려 주고,  
+> 틀리면 답 대신 힌트를 먼저 줘.
+
+<br/>
+
+- AI가 말한 답도 **돌려 봅니다.**  
+  출력을 맞히는 일은 AI도 틀립니다.
+- 틀린 문제는 **까닭을 한 줄로** 적어 둡니다.
+- 다음 날 **아무것도 보지 않고** 다시 풀어 봅니다.
+
+</Slide>
+
+<Slide>
+
+## 정리
+
+- 헷갈리면 **사물함**을 그립니다.  
+  이름표, 번호, 안에 든 종이
+- 루프는 **표**로, 포인터는 **화살표**로 따라갑니다.
+- 메시지는 **맨 위의 것**부터, 그 줄과 윗줄을 봅니다.
+- 맞는지 모르겠으면 **돌려 봅니다.**
+
+여기까지 온 사람은 이미 **프로그램을 읽을 줄 아는 사람**입니다.
+
+</Slide>

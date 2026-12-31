@@ -1,0 +1,1159 @@
+{
+ "file": "src/lab-01-ai-agent/02_explain/mystery.c",
+ "code": "#include <stdio.h>\n\nint mystery(int n) {\n    int result = 0;\n\n    while (n > 0) {\n        result = result * 10 + n % 10;\n        n = n / 10;\n    }\n    return result;\n}\n\nint main(void) {\n    printf(\"%d\\n\", mystery(1234));\n    printf(\"%d\\n\", mystery(505));\n    printf(\"%d\\n\", mystery(1200));\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1234"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1234"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1234"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1234"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "123"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "123"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "123"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "43"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "12"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "43"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "12"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "43"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "12"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "432"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "432"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "432"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "4321"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "4321"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "4321"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "4321"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "4321\n",
+   "returned": "4321"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "505"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "505"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "505"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "505"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "50"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "50"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "50"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "50"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "50"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "50"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "5"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "505"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "505"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "505"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "505"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "4321\n505\n",
+   "returned": "505"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1200"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1200"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1200"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1200"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "120"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "120"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "120"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "12"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "12"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "12"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "1"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "21"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "21"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "21"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "mystery",
+     "vars": [
+      {
+       "name": "n",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "result",
+       "type": "int",
+       "value": "21"
+      }
+     ]
+    }
+   ],
+   "out": "4321\n505\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "4321\n505\n21\n",
+   "returned": "21"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "4321\n505\n21\n"
+  }
+ ]
+}

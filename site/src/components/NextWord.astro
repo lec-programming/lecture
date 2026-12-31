@@ -1,0 +1,118 @@
+---
+// 읽은 문장에서 다음 낱말을 세어 하나씩 이어 붙이는 데모(실습 3). 언어 모델이 글을 만드는 방식을
+// 가장 작게 줄인 것이다. 세는 것은 모두 화면에 보이는 문장이고, 지어낸 확률은 없다.
+//
+//   <NextWord slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const foods = [
+  ['우유는', '냉장고에', '짧다'],
+  ['두부는', '냉장고에', '짧다'],
+  ['라면은', '찬장에', '길다'],
+  ['통조림은', '찬장에', '길다'],
+];
+const lines = foods.flatMap(([food, place, life]) => [
+  [food, place, '넣는다'],
+  [food, '유통기한이', life],
+]);
+---
+
+<div class:list={['aas-locker is-lab is-next', slide && 'is-slide']} data-next-word>
+  <div class="lk-bar">
+    <div class="lk-ways">
+      <button type="button" class="lk-btn" data-lb-look="1">바로 앞 낱말만 봅니다</button>
+      <button type="button" class="lk-btn" data-lb-look="all">앞을 모두 봅니다</button>
+    </div>
+    <button type="button" class="lk-btn" data-lk-reset>새 문장</button>
+  </div>
+  <div class="lb-two">
+    <section>
+      <h4>읽은 문장<small>이것이 아는 전부입니다</small></h4>
+      <ul class="lb-corpus">
+        {lines.map((words) => <li data-lb-line>{words.map((word) => <span>{word}</span>)}</li>)}
+      </ul>
+    </section>
+    <section>
+      <h4>쓰는 문장<small>다음 낱말을 누릅니다</small></h4>
+      <p class="lb-sentence" data-lb-sentence></p>
+      <div class="lb-nexts" data-lb-nexts></div>
+      <p class="lb-why" aria-live="polite"><b data-lb-result></b><span data-lb-mean></span></p>
+    </section>
+  </div>
+</div>
+
+<script>
+  function setup(root: HTMLElement) {
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-lb-line]')].map((line) => {
+      const cells = [...line.children] as HTMLElement[];
+      return { cells, words: cells.map((cell) => cell.textContent!) };
+    });
+    const looks = [...root.querySelectorAll<HTMLButtonElement>('[data-lb-look]')];
+    const get = (name: string) => root.querySelector<HTMLElement>(`[data-lb-${name}]`)!;
+    let seesAll = false;
+    let words: string[] = [];
+
+    function draw() {
+      const at = words.length;
+      const isDone = at === 3;
+      for (const look of looks) look.setAttribute('aria-pressed', String((look.dataset.lbLook === 'all') === seesAll));
+
+      /* 지금까지 쓴 말 뒤에 무엇이 왔는지 읽은 문장에서 센다. */
+      const counts = new Map<string, number>();
+      for (const { cells, words: line } of rows) {
+        const isMatch = !isDone && (at === 0 || (seesAll ? words.every((word, i) => word === line[i]) : line[at - 1] === words[at - 1]));
+        cells.forEach((cell, i) => {
+          cell.classList.toggle('is-seen', isMatch && i < at && (seesAll || i === at - 1));
+          cell.classList.toggle('is-next-word', isMatch && i === at);
+        });
+        if (isMatch) counts.set(line[at], (counts.get(line[at]) ?? 0) + 1);
+      }
+
+      get('sentence').textContent = words.length ? words.join(' ') + (isDone ? '.' : ' …') : '…';
+      const most = Math.max(...counts.values(), 1);
+      get('nexts').replaceChildren(
+        ...[...counts].map(([word, count]) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'lk-btn';
+          button.dataset.lbNext = word;
+          button.append(word);
+          const bar = document.createElement('i');
+          bar.style.width = `${(count / most) * 3.4}em`;
+          const times = document.createElement('small');
+          times.textContent = `${count}번`;
+          button.append(bar, times);
+          button.addEventListener('click', () => {
+            words.push(word);
+            draw();
+          });
+          return button;
+        }),
+      );
+
+      const isKnown = rows.some(({ words: line }) => line.join() === words.join());
+      get('result').textContent = !isDone ? '' : isKnown ? '읽은 문장입니다' : '읽은 적 없는 문장입니다';
+      get('result').classList.toggle('is-wrong', isDone && !isKnown);
+      get('mean').textContent = !isDone ? '' : isKnown ? '아는 것이 맞아떨어졌습니다' : '말은 매끄럽지만 틀렸습니다';
+    }
+
+    for (const look of looks) {
+      look.addEventListener('click', () => {
+        seesAll = look.dataset.lbLook === 'all';
+        words = [];
+        draw();
+      });
+    }
+    root.querySelector('[data-lk-reset]')!.addEventListener('click', () => {
+      words = [];
+      draw();
+    });
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>('[data-next-word]').forEach(setup);
+</script>

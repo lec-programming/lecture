@@ -1,0 +1,80 @@
+---
+// 두 조건을 묶는 법을 바꾸며 어떤 나이가 통과하는지 보는 데모(주제 03).
+//
+//   <RangeLab slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+import '../styles/play.css';
+import DialRow from './DialRow.astro';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const ways = [
+  { id: 'and', label: 'A && B' },
+  { id: 'or', label: 'A || B' },
+  { id: 'not', label: '!(A && B)' },
+  { id: 'chain', label: '이어서 쓰기' },
+];
+---
+
+<div class:list={['aas-locker is-lab is-range', slide && 'is-slide']} data-range-lab>
+  <div class="lk-bar">
+    <div class="lk-ways">
+      {ways.map(({ id, label }, i) => <button type="button" class="lk-btn" data-pl-way={id} aria-pressed={i === 0 ? 'true' : 'false'}>{id === 'chain' ? label : <code>{label}</code>}</button>)}
+    </div>
+    <DialRow dials={[{ id: 'low', label: '몇 살부터', min: 0, max: 20, value: 13 }, { id: 'high', label: '몇 살까지', min: 1, max: 20, value: 18 }]} />
+  </div>
+  <div class="pl-body">
+    <pre class="pl-code" data-pl-code></pre>
+    <div class="pl-cells is-ages" aria-hidden="true">{Array.from({ length: 21 }, (_, age) => <span data-pl-cell>{age}</span>)}</div>
+    <p class="pl-say" data-pl-say aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+  import { setupDials } from './dials';
+
+  function setup(root: HTMLElement) {
+    const cells = [...root.querySelectorAll<HTMLElement>('[data-pl-cell]')];
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-pl-way]')];
+    let way = 'and';
+    const dials = setupDials(root, draw);
+    function draw() {
+      const low = dials.low.value;
+      const high = dials.high.value;
+      const tests: Record<string, [string, (age: number) => boolean]> = {
+        and: [`age >= ${low} && age <= ${high}`, (age) => age >= low && age <= high],
+        or: [`age >= ${low} || age <= ${high}`, (age) => age >= low || age <= high],
+        not: [`!(age >= ${low} && age <= ${high})`, (age) => !(age >= low && age <= high)],
+        chain: [`${low} <= age <= ${high}`, (age) => Number(low <= age) <= high],
+      };
+      const [code, test] = tests[way];
+      cells.forEach((cell, age) => cell.classList.toggle('is-on', test(age)));
+      const count = cells.filter((_, age) => test(age)).length;
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.plWay === way));
+      root.querySelector('[data-pl-code]')!.textContent = `if (${code})`;
+      root.querySelector('[data-pl-say]')!.textContent =
+        way === 'chain'
+          ? `${low} <= age가 먼저 1이나 0이 됩니다. 1도 0도 ${high}보다 작거나 같으니 누구나 통과합니다`
+          : count === 0
+            ? '통과하는 나이가 없습니다'
+            : count === cells.length
+              ? { and: '이 줄에 있는 나이는 모두 두 조건에 맞습니다', or: '누구나 통과합니다. 하나만 참이어도 되기 때문입니다', not: 'A && B를 통과하는 나이가 없으니, 뒤집으면 누구나 통과합니다' }[way]!
+              : way === 'and'
+                ? '두 조건이 모두 참인 나이만 통과합니다'
+                : way === 'or'
+                  ? '하나라도 참이면 통과합니다. 떨어진 두 곳을 고를 때 씁니다'
+                  : '통과하던 나이와 막히던 나이가 뒤집힙니다';
+    }
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        way = button.dataset.plWay!;
+        draw();
+      });
+    }
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>('[data-range-lab]').forEach(setup);
+</script>

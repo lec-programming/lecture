@@ -1,0 +1,107 @@
+---
+// AI 서비스에 매이는 것과 갈아 끼우는 것을 드라이버에 비긴 데모(오리엔테이션).
+// 손잡이는 도구 틀, 날은 AI다. 왼쪽은 날이 붙박이라 일이 생기면 손잡이까지 함께 묶인다.
+//
+//   <SwapLab slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const events = [
+  { id: 'down', label: '갑자기 장애가 남' },
+  { id: 'better', label: '더 나은 AI가 나옴' },
+  { id: 'price', label: '값이 두 배로 오름' },
+];
+const kept = ['규칙', '설계 문서', '해 온 일'];
+const drivers = [
+  { id: 'fixed', title: '날이 붙박이인 드라이버', note: '한 서비스 안에 모두 두기' },
+  { id: 'swap', title: '날을 갈아 끼우는 드라이버', note: '바꿔 쓸 수 있는 틀에 두기' },
+];
+---
+
+<div class:list={['aas-locker is-lab is-swap-ai', slide && 'is-slide']} data-swap-lab>
+  <div class="lk-bar">
+    <div class="lk-ways">
+      {events.map(({ id, label }) => <button type="button" class="lk-btn" data-sw-event={id} aria-pressed="false">{label}</button>)}
+    </div>
+    <button type="button" class="lk-btn" data-lk-reset>처음으로</button>
+  </div>
+  <div class="lb-two">
+    {drivers.map(({ id, title, note }) => (
+      <section>
+        <h4>{title}<small>{note}</small></h4>
+        <div class={`sw-driver is-${id}`} data-sw-driver={id}>
+          <div class="sw-handle">{kept.map((text) => <i>{text}</i>)}</div>
+          <span class="sw-shaft"></span>
+          <b class="sw-bit" data-sw-bit></b>
+        </div>
+        <p class="sw-say" data-sw-say={id} aria-live="polite"></p>
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  /* 왼쪽 드라이버의 모습과, 양쪽에 보일 말 */
+  const results: Record<string, { look: string; fixed: string; swap: string }> = {
+    down: {
+      look: 'is-down',
+      fixed: '고쳐질 때까지 기다립니다\n오늘이 마감이라도 할 수 있는 것이 없습니다',
+      swap: '다른 AI로 갈아 끼웁니다\n하던 일을 바로 이어 갑니다',
+    },
+    better: {
+      look: 'is-stuck',
+      fixed: '이 서비스에는 없는 AI입니다\n옮기려면 규칙부터 다시 적어야 합니다',
+      swap: '바로 끼워 보고, 더 나은지 직접 확인합니다\n손잡이에 둔 것은 그대로입니다',
+    },
+    price: {
+      look: 'is-stuck',
+      fixed: '옮기자니 다시 적을 것이 많습니다\n오른 값을 그냥 냅니다',
+      swap: '값이 맞는 AI로 바꿉니다\n손잡이에 둔 것은 그대로입니다',
+    },
+  };
+  const count = 4;
+
+  function setup(root: HTMLElement) {
+    const driver = (id: string) => root.querySelector<HTMLElement>(`[data-sw-driver="${id}"]`)!;
+    const say = (id: string, text: string) => (root.querySelector(`[data-sw-say="${id}"]`)!.textContent = text);
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-sw-event]')];
+    let ai = 1;
+
+    /* 날을 새로 만들어 끼우면 끼우는 움직임이 다시 나온다. */
+    function putBit(id: string, number: number) {
+      const old = driver(id).querySelector<HTMLElement>('[data-sw-bit]')!;
+      const bit = old.cloneNode() as HTMLElement;
+      bit.textContent = `AI ${number}`;
+      bit.dataset.number = String(number);
+      old.replaceWith(bit);
+    }
+    function show(id: string | null) {
+      const result = id ? results[id] : null;
+      driver('fixed').classList.remove('is-down', 'is-stuck');
+      if (result) driver('fixed').classList.add(result.look);
+      say('fixed', result?.fixed ?? 'AI 1만 쓸 수 있습니다');
+      say('swap', result?.swap ?? '지금은 AI 1을 끼워 쓰고 있습니다');
+      putBit('swap', ai);
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.swEvent === id));
+    }
+    function reset() {
+      ai = 1;
+      putBit('fixed', 1);
+      show(null);
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        ai = (ai % count) + 1;
+        show(button.dataset.swEvent!);
+      });
+    }
+    root.querySelector('[data-lk-reset]')!.addEventListener('click', reset);
+    reset();
+  }
+  document.querySelectorAll<HTMLElement>('[data-swap-lab]').forEach(setup);
+</script>

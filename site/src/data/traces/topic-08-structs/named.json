@@ -1,0 +1,106 @@
+{
+ "file": "src/topic-08-structs/02_define/named.c",
+ "code": "#include <stdio.h>\n\ntypedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nint main(void) {\n    Monster bat = {.name = \"bat\", .attack = 3};\n\n    printf(\"%s %d %d\\n\", bat.name, bat.hp, bat.attack);\n    bat.hp = 12;\n    printf(\"%s %d %d\\n\", bat.name, bat.hp, bat.attack);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "bat",
+       "type": "Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "0",
+        "attack": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "bat",
+       "type": "Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "0",
+        "attack": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "bat 0 3\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "bat",
+       "type": "Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "bat 0 3\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "bat",
+       "type": "Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "bat 0 3\nbat 12 3\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "bat",
+       "type": "Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "bat 0 3\nbat 12 3\n"
+  }
+ ]
+}

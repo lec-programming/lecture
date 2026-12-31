@@ -43,7 +43,12 @@ printf '%s\n' "$input" | env -u DOCKER_DEFAULT_PLATFORM docker run --rm -i \
     "$image" bash -c '
         cat > /tmp/stdin
         cp -r "/src/$(dirname "$1")" /tmp/build && cd /tmp/build
-        gcc -std=c17 -g -O0 -o program.out "$(basename "$1")" -lm
+        # malloc을 쓰는 예제면 빌리고 돌려준 기록을 남기는 코드를 붙인다.
+        if grep -q "alloc(" "$(basename "$1")"; then
+            gcc -std=c17 -O1 -c -o heap.o /scripts/trace_heap.c
+            heap="heap.o -Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc,--wrap=free"
+        fi
+        gcc -std=c17 -g -O0 -o program.out "$(basename "$1")" ${heap:-} -lm
         gdb -q -batch -x /scripts/trace_gdb.py ./program.out
     ' _ "$example" >/dev/null
 

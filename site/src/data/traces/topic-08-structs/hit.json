@@ -1,0 +1,174 @@
+{
+ "file": "src/topic-08-structs/08_change/hit.c",
+ "code": "#include <stdio.h>\n\ntypedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nvoid hit(Monster* target, int damage) {\n    target->hp = target->hp - damage;\n}\n\nint main(void) {\n    Monster slime = {\"slime\", 30, 5};\n\n    hit(&slime, 8);\n    printf(\"%s %d\\n\", slime.name, slime.hp);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       },
+       "at": "0xfffffffffb10"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       },
+       "at": "0xfffffffffb10"
+      }
+     ]
+    },
+    {
+     "name": "hit",
+     "vars": [
+      {
+       "name": "target",
+       "type": "Monster *",
+       "value": "0xfffffffffb10",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "8",
+       "at": "0xfffffffffaf4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "22",
+        "attack": "5"
+       },
+       "at": "0xfffffffffb10"
+      }
+     ]
+    },
+    {
+     "name": "hit",
+     "vars": [
+      {
+       "name": "target",
+       "type": "Monster *",
+       "value": "0xfffffffffb10",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "8",
+       "at": "0xfffffffffaf4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "22",
+        "attack": "5"
+       },
+       "at": "0xfffffffffb10"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "22",
+        "attack": "5"
+       },
+       "at": "0xfffffffffb10"
+      }
+     ]
+    }
+   ],
+   "out": "slime 22\n"
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "22",
+        "attack": "5"
+       },
+       "at": "0xfffffffffb10"
+      }
+     ]
+    }
+   ],
+   "out": "slime 22\n"
+  }
+ ]
+}

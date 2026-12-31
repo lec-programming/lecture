@@ -1,0 +1,559 @@
+{
+ "file": "src/topic-07-arrays-strings/10_length/getLength.c",
+ "code": "#include <stdio.h>\n\nint getLength(char* text) {\n    int count = 0;\n    while (text[count] != '\\0') {\n        count++;\n    }\n    return count;\n}\n\nint main(void) {\n    char word[8] = \"cat\";\n\n    printf(\"%d\\n\", getLength(word));\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "getLength",
+     "vars": [
+      {
+       "name": "text",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "getLength",
+     "vars": [
+      {
+       "name": "text",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffadc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "getLength",
+     "vars": [
+      {
+       "name": "text",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffadc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "getLength",
+     "vars": [
+      {
+       "name": "text",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffadc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "getLength",
+     "vars": [
+      {
+       "name": "text",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffadc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "getLength",
+     "vars": [
+      {
+       "name": "text",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffadc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "getLength",
+     "vars": [
+      {
+       "name": "text",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffadc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "getLength",
+     "vars": [
+      {
+       "name": "text",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffadc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "getLength",
+     "vars": [
+      {
+       "name": "text",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffadc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    },
+    {
+     "name": "getLength",
+     "vars": [
+      {
+       "name": "text",
+       "type": "char *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "word",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffadc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    }
+   ],
+   "out": "3\n",
+   "returned": "3"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    }
+   ],
+   "out": "3\n"
+  }
+ ]
+}

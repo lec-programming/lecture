@@ -12,8 +12,12 @@ import Slide from 'stack-site-builder/components/Slide.astro';
 import BranchFlow from '@components/BranchFlow.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
+import LoopCount from '@components/LoopCount.astro';
 import LoopFlow from '@components/LoopFlow.astro';
 import LoopTable from '@components/LoopTable.astro';
+import PickQuiz from '@components/PickQuiz.astro';
+import RangeLab from '@components/RangeLab.astro';
+import StarLab from '@components/StarLab.astro';
 import breakNestedTrace from '@aas-data/traces/topic-03-control-flow/breakNested.json';
 import compareTrace from '@aas-data/traces/topic-03-control-flow/compare.json';
 import countTrace from '@aas-data/traces/topic-03-control-flow/count.json';
@@ -28,6 +32,7 @@ import doublingTrace from '@aas-data/traces/topic-03-control-flow/doubling.json'
 import entranceTrace from '@aas-data/traces/topic-03-control-flow/entrance.json';
 import evenOddTrace from '@aas-data/traces/topic-03-control-flow/evenOdd.json';
 import firstMultipleTrace from '@aas-data/traces/topic-03-control-flow/firstMultiple.json';
+import flowMistakesTrace from '@aas-data/traces/topic-03-control-flow/flowMistakes.json';
 import gradeTrace from '@aas-data/traces/topic-03-control-flow/grade.json';
 import gradeWrongTrace from '@aas-data/traces/topic-03-control-flow/gradeWrong.json';
 import guessTrace from '@aas-data/traces/topic-03-control-flow/guess.json';
@@ -121,7 +126,9 @@ C에서는 0이 거짓이고, **0이 아니면 모두 참**입니다.
 
 <br/>
 
-`|`는 엔터 키 위쪽의 `₩`나 `\`를 **Shift와 함께** 누르면 나옵니다.
+- `|`는 엔터 키 위쪽의 `₩`나 `\`를 **Shift와 함께** 누르면 나옵니다.
+- `!`, 산술, 비교, `&&`, `||`, `=`의 순서로 계산합니다.
+- `!`는 맨 먼저라서, 뒤집을 때는 `!(age >= 13)`처럼 **괄호**를 씁니다.
 
 </Slide>
 
@@ -134,6 +141,15 @@ C에서는 0이 거짓이고, **0이 아니면 모두 참**입니다.
   { title: '이어서 쓰면', tone: 'guard', name: 'age가 25인데 참', note: '1과 18을 비교했습니다', steps: ['[13 <= 25] <= 18', '[1 <= 18]', '1'] },
   { title: '둘로 나누면', tone: 'eval', name: 'age가 25면 거짓', note: '두 조건을 모두 확인합니다', steps: ['[13 <= 25] && 25 <= 18', '1 && [25 <= 18]', '[1 && 0]', '0'] },
 ]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 누가 통과할까요
+::sub[단추를 누르기 전에 어디가 켜질지 짚어 봅니다]
+
+<RangeLab slide />
 
 </Slide>
 
@@ -438,7 +454,7 @@ while (n > 0) {
 <Slide class="compact">
 
 ### 몇 번 할지 모를 때
-::sub[종이를 몇 번 접어야 20겹이 넘을까요?]
+::sub[종이를 몇 번 접어야 20겹 이상이 될까요?]
 
 <CodeTrace trace={doublingTrace} slide table={{ line: 7, at: ['layers', 'folds'] }} />
 
@@ -467,7 +483,7 @@ while (n > 0) {
 <Slide class="compact">
 
 ### 몇 자리 수일까
-::sub[끝자리를 버리면서 셉니다]
+::sub[0 이상의 정수에서 끝자리를 버리면서 셉니다]
 
 <CodeTrace trace={countDigitsTrace} slide />
 
@@ -534,7 +550,7 @@ while (n > 0) {
 ### 직접 해 보기 ②
 
 1. [`countdown.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-03-control-flow/09_while/countdown.c)가 시작할 수를 입력받게 고칩니다.
-2. [`doubling.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-03-control-flow/10_doubling/doubling.c)를 고쳐, 1000겹을 넘으려면 몇 번 접어야 하는지 구합니다.  
+2. [`doubling.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-03-control-flow/10_doubling/doubling.c)를 고쳐, 1000겹 이상이 되려면 몇 번 접어야 하는지 구합니다.  
    10번이면 맞습니다.
 3. [`sumUntilZero.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-03-control-flow/11_sentinel/sumUntilZero.c)가 평균도 출력하게 고칩니다.
    - 3, 5, 2, 0을 치면 3.3
@@ -714,6 +730,15 @@ for (int i = 0; i < 10; i += 2)
 
 </Slide>
 
+<Slide class="compact">
+
+### 머리를 바꿔 봅시다
+::sub[누르기 전에 몇 번 돌지 먼저 말해 봅니다]
+
+<LoopCount slide />
+
+</Slide>
+
 <Slide class="center">
 
 ## 5. 멈추고, 건너뛰고, 겹치기
@@ -797,12 +822,21 @@ for (int i = 0; i < 10; i += 2)
 
 <Slide class="compact">
 
+### 조건을 바꾸면 그림이 바뀝니다
+::sub[누르기 전에 어떤 그림일지 그려 봅니다]
+
+<StarLab slide />
+
+</Slide>
+
+<Slide class="compact">
+
 ### break는 어디까지 나갈까요
 ::sub[루프가 둘인데 break는 하나입니다]
 
 <CodeTrace trace={breakNestedTrace} slide table={{ line: 5, at: ['i', 'j'] }}>
 
-`break`는 **자기를 감싼 가장 안쪽 루프 하나만** 끝냅니다.  
+`break`는 **가장 가까운 루프나 `switch` 하나만** 끝냅니다.  
 바깥쪽 루프는 `i++`로 가서 계속 돕니다.
 
 </CodeTrace>
@@ -833,6 +867,15 @@ for (int i = 0; i < 10; i += 2)
 <Slide class="compact">
 
 ### 자주 하는 실수
+::sub[바라는 값은 10과 4입니다]
+
+<CodeTrace trace={flowMistakesTrace} slide why={{ 9: '돌 때마다 0으로 되돌립니다', 13: 'i < 4라서 4를 더하지 않았습니다', 14: 'count = 0;은 루프 밖에 있어야 합니다' }} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 이런 실수도 있습니다
 
 | 실수 | 이렇게 됩니다 |
 | --- | --- |
@@ -840,8 +883,6 @@ for (int i = 0; i < 10; i += 2)
 | `if (…);` `for (…);`처럼 세미콜론을 붙임 | 중괄호 안이 조건과 상관없이 한 번 실행됩니다 |
 | `case`에 `break`를 안 씀 | 다음 `case`까지 실행됩니다 |
 | 조건을 바꾸는 줄이 없음 | 끝나지 않습니다. `Ctrl + C`로 멈춥니다 |
-| `sum = 0;`을 루프 안에 둠 | 마지막 것만 남습니다 |
-| `<`와 `<=`를 헷갈림 | 한 번 더 돌거나 덜 돕니다 |
 
 </Slide>
 
@@ -855,6 +896,21 @@ for (int i = 0; i < 10; i += 2)
 
 </Slide>
 
+<Slide class="compact">
+
+### 확인 문제
+::sub[다섯 문제입니다. 고르기 전에 짝에게 까닭을 말해 봅니다]
+
+<PickQuiz slide title="무엇이 나올지 고릅니다" items={[
+  { say: "둘 다 참이어야 합니다", code: "printf(\"%d\\n\", 3 > 2 && 5 < 4);", picks: ["1", "아무것도 안 나옴", "0"], answer: 2, why: "3 > 2는 참이지만 5 < 4가 거짓입니다. 거짓은 0으로 나옵니다", hint: "5 < 4는 참인가요?" },
+  { say: "15로 물었습니다", code: "int n = 15;\nif (n % 3 == 0) {\n    printf(\"3 \");\n}\nif (n % 5 == 0) {\n    printf(\"5 \");\n}\nprintf(\"끝\\n\");", picks: ["3 5 끝", "5 끝", "3 끝"], answer: 0, why: "else가 없으므로 두 번 다 묻습니다. 15는 둘 다 참입니다", hint: "두 번째 if는 첫 번째 결과와 상관이 있나요?" },
+  { say: "다섯 번 돌까요?", code: "int sum = 0;\nfor (int i = 1; i < 5; i++) {\n    sum = sum + i;\n}\nprintf(\"%d\\n\", sum);", picks: ["10", "15", "4"], answer: 0, why: "i는 1, 2, 3, 4입니다. 5가 되면 조건이 거짓이라 더하지 않습니다", hint: "마지막으로 더한 i는 얼마인가요?" },
+  { say: "안쪽은 모두 몇 번 할까요?", code: "int count = 0;\nfor (int i = 0; i < 3; i++) {\n    for (int j = 0; j < 4; j++) {\n        count++;\n    }\n}\nprintf(\"%d\\n\", count);", picks: ["7", "12", "4"], answer: 1, why: "바깥쪽이 한 번 돌 때마다 안쪽이 네 번 돕니다. 3 * 4입니다", hint: "i가 0일 때 안쪽은 몇 번 도나요?" },
+  { say: "조건은 처음부터 거짓입니다", code: "int n = 0;\ndo {\n    n = n + 1;\n} while (n > 5);\nprintf(\"%d\\n\", n);", picks: ["0", "6", "1"], answer: 2, why: "do while은 먼저 한 번 하고 나서 묻습니다", hint: "조건을 묻는 줄은 위에 있나요, 아래에 있나요?" },
+]} />
+
+</Slide>
+
 <Slide>
 
 ## 정리
@@ -863,6 +919,6 @@ for (int i = 0; i < 10; i += 2)
 - 같은지는 `==`로 묻습니다.
 - `else if`는 위에서부터 묻고, **처음 맞는 하나만** 실행합니다.
 - 횟수를 알면 `for`, 모르면 `while`을 씁니다.
-- `break`는 루프를 끝내고, `continue`는 이번만 건너뜁니다.
+- `break`는 **가장 가까운** 루프나 `switch`를 끝내고, `continue`는 이번만 건너뜁니다.
 
 </Slide>

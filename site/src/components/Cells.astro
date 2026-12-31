@@ -6,7 +6,7 @@
 //   <Cells values={['', '', '', '']} labels={false} />       번호 없이 (바이트)
 //   <Cells values={[['1', '0'], ['0', '1']]} mark={[1, 0]} />  행과 열
 //
-// mark: 테두리를 두를 칸. 1차원이면 [번호], 2차원이면 [행, 열]
+// mark: 테두리를 두를 칸. 1차원이면 [번호, 번호, …], 2차원이면 [행, 열]
 interface Props {
   values: string[] | string[][];
   labels?: string[] | false;
@@ -20,7 +20,7 @@ const isGrid = Array.isArray(values[0]);
 const rows = (isGrid ? values : [values]) as string[][];
 const name = (col: number) => (labels ? labels[col] : String(col));
 const isMarked = (row: number, col: number) =>
-  !!mark && (isGrid ? mark[0] === row && mark[1] === col : mark[0] === col);
+  !!mark && (isGrid ? mark[0] === row && mark[1] === col : mark.includes(col));
 ---
 
 <div class:list={['cells', isGrid && 'is-grid', small && 'is-small', wide && 'is-wide']}>

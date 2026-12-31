@@ -1,0 +1,1450 @@
+{
+ "file": "src/topic-08-structs/14_battle/battle.c",
+ "code": "#include <stdio.h>\n\ntypedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nvoid attack(Monster* from, Monster* to) {\n    to->hp = to->hp - from->attack;\n    if (to->hp < 0) {\n        to->hp = 0;\n    }\n}\n\nint main(void) {\n    Monster hero = {\"Mina\", 30, 10};\n    Monster slime = {\"slime\", 25, 8};\n\n    while (hero.hp > 0 && slime.hp > 0) {\n        attack(&hero, &slime);\n        if (slime.hp > 0) {\n            attack(&slime, &hero);\n        }\n        printf(\"%d %d\\n\", hero.hp, slime.hp);\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "30",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "30",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "25",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 20,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "30",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "25",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "30",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "25",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "30",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "15",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "30",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "15",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "30",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "15",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "30",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "15",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 23,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "30",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "15",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "22",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "15",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "22",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "15",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "22",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "15",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 25,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "22",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "15",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n"
+  },
+  {
+   "line": 20,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "22",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "15",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n"
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "22",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "15",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "22",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "5",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "22",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "5",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "22",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "5",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n"
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "22",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "5",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n"
+  },
+  {
+   "line": 23,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "22",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "5",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "14",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "5",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "14",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "5",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "14",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "5",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n"
+  },
+  {
+   "line": 25,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "14",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "5",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n14 5\n"
+  },
+  {
+   "line": 20,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "14",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "5",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n14 5\n"
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "14",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "5",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n14 5\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "14",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "-5",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n14 5\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "14",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "-5",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n14 5\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "14",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "0",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    },
+    {
+     "name": "attack",
+     "vars": [
+      {
+       "name": "from",
+       "type": "Monster *",
+       "value": "0xfffffffffb00",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "hero"
+       }
+      },
+      {
+       "name": "to",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffad0",
+       "to": {
+        "depth": 0,
+        "name": "slime"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n14 5\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "14",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "0",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n14 5\n"
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "14",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "0",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n14 5\n"
+  },
+  {
+   "line": 25,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "14",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "0",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n14 5\n14 0\n"
+  },
+  {
+   "line": 20,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "14",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "0",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n14 5\n14 0\n"
+  },
+  {
+   "line": 27,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "hero",
+       "type": "Monster",
+       "value": {
+        "name": "\"Mina\"",
+        "hp": "14",
+        "attack": "10"
+       },
+       "at": "0xfffffffffb00"
+      },
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "0",
+        "attack": "8"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "22 15\n14 5\n14 0\n"
+  }
+ ]
+}

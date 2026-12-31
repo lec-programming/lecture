@@ -1,0 +1,314 @@
+{
+ "file": "src/topic-08-structs/06_function/printMonster.c",
+ "code": "#include <stdio.h>\n\ntypedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nvoid printMonster(Monster target) {\n    printf(\"%s %d\\n\", target.name, target.hp);\n}\n\nint main(void) {\n    Monster slime = {\"slime\", 30, 5};\n    Monster bat = {\"bat\", 12, 3};\n\n    printMonster(slime);\n    printMonster(bat);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      },
+      {
+       "name": "bat",
+       "type": "Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      },
+      {
+       "name": "bat",
+       "type": "Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printMonster",
+     "vars": [
+      {
+       "name": "target",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      },
+      {
+       "name": "bat",
+       "type": "Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printMonster",
+     "vars": [
+      {
+       "name": "target",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      },
+      {
+       "name": "bat",
+       "type": "Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\n"
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      },
+      {
+       "name": "bat",
+       "type": "Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printMonster",
+     "vars": [
+      {
+       "name": "target",
+       "type": "Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      },
+      {
+       "name": "bat",
+       "type": "Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       }
+      }
+     ]
+    },
+    {
+     "name": "printMonster",
+     "vars": [
+      {
+       "name": "target",
+       "type": "Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\nbat 12\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      },
+      {
+       "name": "bat",
+       "type": "Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\nbat 12\n"
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "slime",
+       "type": "Monster",
+       "value": {
+        "name": "\"slime\"",
+        "hp": "30",
+        "attack": "5"
+       }
+      },
+      {
+       "name": "bat",
+       "type": "Monster",
+       "value": {
+        "name": "\"bat\"",
+        "hp": "12",
+        "attack": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "slime 30\nbat 12\n"
+  }
+ ]
+}

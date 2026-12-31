@@ -1,0 +1,310 @@
+{
+ "file": "src/topic-07-arrays-strings/12_read/fullName.c",
+ "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    int age = 0;\n    char name[10] = \"\";\n\n    printf(\"나이: \");\n    scanf(\"%d\", &age);\n    getchar();\n    printf(\"이름: \");\n    fgets(name, 10, stdin);\n    name[strcspn(name, \"\\n\")] = '\\0';\n    printf(\"%d살 [%s]\\n\", age, name);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "name",
+       "type": "char [10]",
+       "value": [
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "0"
+      },
+      {
+       "name": "name",
+       "type": "char [10]",
+       "value": [
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "나이: "
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      },
+      {
+       "name": "name",
+       "type": "char [10]",
+       "value": [
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "나이: 20\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      },
+      {
+       "name": "name",
+       "type": "char [10]",
+       "value": [
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "나이: 20\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      },
+      {
+       "name": "name",
+       "type": "char [10]",
+       "value": [
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "나이: 20\n이름: "
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      },
+      {
+       "name": "name",
+       "type": "char [10]",
+       "value": [
+        "'M'",
+        "'i'",
+        "'n'",
+        "'a'",
+        "' '",
+        "'K'",
+        "'i'",
+        "'m'",
+        "'\\n'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "나이: 20\n이름: Mina Kim\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      },
+      {
+       "name": "name",
+       "type": "char [10]",
+       "value": [
+        "'M'",
+        "'i'",
+        "'n'",
+        "'a'",
+        "' '",
+        "'K'",
+        "'i'",
+        "'m'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "나이: 20\n이름: Mina Kim\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      },
+      {
+       "name": "name",
+       "type": "char [10]",
+       "value": [
+        "'M'",
+        "'i'",
+        "'n'",
+        "'a'",
+        "' '",
+        "'K'",
+        "'i'",
+        "'m'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "나이: 20\n이름: Mina Kim\n20살 [Mina Kim]\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "age",
+       "type": "int",
+       "value": "20"
+      },
+      {
+       "name": "name",
+       "type": "char [10]",
+       "value": [
+        "'M'",
+        "'i'",
+        "'n'",
+        "'a'",
+        "' '",
+        "'K'",
+        "'i'",
+        "'m'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "나이: 20\n이름: Mina Kim\n20살 [Mina Kim]\n"
+  }
+ ]
+}

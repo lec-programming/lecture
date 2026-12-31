@@ -1,0 +1,94 @@
+---
+// 겹친 루프 안의 조건을 바꾸며 별 그림을 그리는 데모(주제 03). 칸을 누르면 그 칸의 판단이 나온다.
+//
+//   <StarLab slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+import '../styles/play.css';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const size = 6;
+const line = Array.from({ length: size }, (_, i) => i);
+const conditions = ['col <= row', 'col >= row', 'col == row', 'col < 3', 'row + col >= 5', '(row + col) % 2 == 0'];
+---
+
+<div class:list={['aas-locker is-lab is-star', slide && 'is-slide']} data-star-lab>
+  <div class="lk-bar">
+    <div class="lk-ways">
+      {conditions.map((code, i) => <button type="button" class="lk-btn" data-pl-if={code} aria-pressed={i === 0 ? 'true' : 'false'}><code>{code}</code></button>)}
+    </div>
+  </div>
+  <div class="lb-two">
+    <section>
+      <div class="pl-stars">
+        <small></small>{line.map((col) => <small>{col}</small>)}
+        {line.map((row) => (
+          <>
+            <small>{row}</small>
+            <div class="pl-cells">{line.map((col) => <button type="button" data-pl-cell aria-label={`${row}행 ${col}열`}></button>)}</div>
+          </>
+        ))}
+      </div>
+    </section>
+    <section>
+      <pre class="pl-code">{'for (int row = 0; row < 6; row++) {\n    for (int col = 0; col < 6; col++) {\n        if ('}<b data-pl-shown></b>{') {\n            printf("*");\n        } else {\n            printf(" ");\n        }\n    }\n    printf("\\n");\n}'}</pre>
+    </section>
+  </div>
+  <div class="pl-body">
+    <p class="pl-say" data-pl-say aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+  const size = 6;
+  const tests: Record<string, (row: number, col: number) => boolean> = {
+    'col <= row': (row, col) => col <= row,
+    'col >= row': (row, col) => col >= row,
+    'col == row': (row, col) => col === row,
+    'col < 3': (_, col) => col < 3,
+    'row + col >= 5': (row, col) => row + col >= 5,
+    '(row + col) % 2 == 0': (row, col) => (row + col) % 2 === 0,
+  };
+
+  function setup(root: HTMLElement) {
+    const cells = [...root.querySelectorAll<HTMLElement>('[data-pl-cell]')];
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-pl-if]')];
+    let code = 'col <= row';
+    let here = -1;
+    function draw() {
+      const test = tests[code];
+      const at = (i: number) => [Math.floor(i / size), i % size] as const;
+      cells.forEach((cell, i) => {
+        const isOn = test(...at(i));
+        cell.textContent = isOn ? '*' : '';
+        cell.classList.toggle('is-on', isOn);
+        cell.classList.toggle('is-here', i === here);
+      });
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.plIf === code));
+      root.querySelector('[data-pl-shown]')!.textContent = code;
+      let text = '칸을 눌러 보세요. 그 칸에서 조건이 참인지 알려 줍니다';
+      if (here >= 0) {
+        const [row, col] = at(here);
+        text = `row가 ${row}, col이 ${col}이면 ${code.replace('row', String(row)).replace('col', String(col))}, ${test(row, col) ? '참이라 별을 찍습니다' : '거짓이라 빈칸을 찍습니다'}`;
+      }
+      root.querySelector('[data-pl-say]')!.textContent = text;
+    }
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        code = button.dataset.plIf!;
+        draw();
+      });
+    }
+    cells.forEach((cell, i) =>
+      cell.addEventListener('click', () => {
+        here = i;
+        draw();
+      }),
+    );
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>('[data-star-lab]').forEach(setup);
+</script>

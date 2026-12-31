@@ -1,0 +1,160 @@
+{
+ "file": "src/topic-08-structs/11_struct_tag/point.c",
+ "code": "#include <stdio.h>\n\nstruct Point {\n    int x;\n    int y;\n};\n\nint main(void) {\n    struct Point start = {2, 3};\n    struct Point end = start;\n\n    end.x = end.x + 4;\n    printf(\"(%d, %d)\\n\", start.x, start.y);\n    printf(\"(%d, %d)\\n\", end.x, end.y);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "start",
+       "type": "struct Point",
+       "value": {
+        "x": "2",
+        "y": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "start",
+       "type": "struct Point",
+       "value": {
+        "x": "2",
+        "y": "3"
+       }
+      },
+      {
+       "name": "end",
+       "type": "struct Point",
+       "value": {
+        "x": "2",
+        "y": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "start",
+       "type": "struct Point",
+       "value": {
+        "x": "2",
+        "y": "3"
+       }
+      },
+      {
+       "name": "end",
+       "type": "struct Point",
+       "value": {
+        "x": "6",
+        "y": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "start",
+       "type": "struct Point",
+       "value": {
+        "x": "2",
+        "y": "3"
+       }
+      },
+      {
+       "name": "end",
+       "type": "struct Point",
+       "value": {
+        "x": "6",
+        "y": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "(2, 3)\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "start",
+       "type": "struct Point",
+       "value": {
+        "x": "2",
+        "y": "3"
+       }
+      },
+      {
+       "name": "end",
+       "type": "struct Point",
+       "value": {
+        "x": "6",
+        "y": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "(2, 3)\n(6, 3)\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "start",
+       "type": "struct Point",
+       "value": {
+        "x": "2",
+        "y": "3"
+       }
+      },
+      {
+       "name": "end",
+       "type": "struct Point",
+       "value": {
+        "x": "6",
+        "y": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "(2, 3)\n(6, 3)\n"
+  }
+ ]
+}

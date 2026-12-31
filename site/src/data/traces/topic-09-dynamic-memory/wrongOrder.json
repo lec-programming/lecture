@@ -1,0 +1,1372 @@
+{
+ "file": "src/topic-09-dynamic-memory/16_mistakes/wrongOrder.c",
+ "code": "#include <stdio.h>\n\ntypedef struct Node {\n    int value;\n    struct Node* next;\n} Node;\n\nint main(void) {\n    Node last = {30, NULL};\n    Node first = {10, &last};\n    Node node = {20, NULL};\n    int count = 0;\n\n    first.next = &node;\n    node.next = first.next;\n\n    for (Node* p = &first; p != NULL && count < 5; p = p->next) {\n        printf(\"%d\\n\", p->value);\n        count = count + 1;\n    }\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffae0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "last"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffae0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "last"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffac0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffae0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "last"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffac0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffac0"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "first"
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "first"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n"
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0xfffffffffad0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "first"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0xfffffffffac0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "node"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n"
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0xfffffffffac0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "node"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n"
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0xfffffffffac0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "node"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0xfffffffffac0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "node"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n"
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0xfffffffffac0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "node"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n20\n"
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0xfffffffffac0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "node"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n20\n"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0xfffffffffac0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "node"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n20\n"
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0xfffffffffac0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "node"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n20\n20\n"
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0xfffffffffac0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "node"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n20\n20\n"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0xfffffffffac0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "node"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n20\n20\n"
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0xfffffffffac0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "node"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n20\n20\n20\n"
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffafc"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0xfffffffffac0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": 0,
+        "name": "node"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n20\n20\n20\n"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n20\n20\n20\n",
+   "gone": {
+    "p": "0xfffffffffac0"
+   },
+   "goneTo": {
+    "p": {
+     "depth": 0,
+     "name": "node"
+    }
+   }
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "last",
+       "type": "Node",
+       "value": {
+        "value": "30",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffae0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffad0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "node",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "0xfffffffffac0"
+       },
+       "at": "0xfffffffffac0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "node"
+        }
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n20\n20\n20\n"
+  }
+ ]
+}

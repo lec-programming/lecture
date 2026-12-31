@@ -9,14 +9,20 @@ hours: "3:00"
 slides: ["topic-02-io-expressions"]
 ---
 
+import AssignLab from '@components/AssignLab.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
+import FormatLab from '@components/FormatLab.astro';
 import LeftoverEnter from '@components/LeftoverEnter.astro';
+import PickQuiz from '@components/PickQuiz.astro';
 import PrintfFill from '@components/PrintfFill.astro';
+import ScanLab from '@components/ScanLab.astro';
+import ShareLab from '@components/ShareLab.astro';
 import arithmeticTrace from '@aas-data/traces/topic-02-io-expressions/arithmetic.json';
 import averageTrace from '@aas-data/traces/topic-02-io-expressions/average.json';
 import compoundTrace from '@aas-data/traces/topic-02-io-expressions/compound.json';
 import digitsTrace from '@aas-data/traces/topic-02-io-expressions/digits.json';
+import divisionMistakesTrace from '@aas-data/traces/topic-02-io-expressions/divisionMistakes.json';
 import divisionTrace from '@aas-data/traces/topic-02-io-expressions/division.json';
 import escapesTrace from '@aas-data/traces/topic-02-io-expressions/escapes.json';
 import formatTrace from '@aas-data/traces/topic-02-io-expressions/format.json';
@@ -90,6 +96,10 @@ hello.c:5:17: warning: format ‘%d’ expects a matching ‘int’ argument [-W
 - `%.2f`는 소수점 아래를 **두 자리까지** 보여 줍니다.
 - `%6d`는 여섯 칸을 잡고 **오른쪽에 맞춥니다.** 여러 줄의 숫자를 표처럼 맞출 때 씁니다.
 - 보이는 모양만 바뀝니다. 변수에 담긴 값은 그대로입니다.
+
+너비와 소수 자리를 바꿔 보세요. 칸이 모자라면 잘라 내지 않고 필요한 만큼 더 씁니다.
+
+<FormatLab />
 
 ### 그대로 칠 수 없는 글자 \{#escapes}
 
@@ -176,6 +186,10 @@ Segmentation fault
 `%d`와 `%lf`는 숫자가 나올 때까지 빈칸과 엔터를 저절로 건너뜁니다. 그래서 `%c`만
 조심하면 됩니다.
 
+친 글자는 줄을 서고, `scanf`는 맨 앞부터 가져갑니다. 가져가지 않은 글자는 다음 `scanf`를 기다립니다.
+
+<ScanLab />
+
 ### 숫자 자리에 글자를 치면 \{#bad-input}
 
 나이를 묻는 프로그램에 `abc`를 쳐 봅니다.
@@ -259,7 +273,12 @@ scanf("%c", &blood);
 
 <CodeTrace trace={minutesTrace} />
 
-135분에는 60분이 두 번 들어 있고 15분이 남습니다. `%`는 이럴 때도 씁니다.
+135분에는 60분이 두 번 들어 있고 15분이 남습니다. 사탕을 나눠 주는 것과 같습니다. 한 사람에게 돌아가는
+개수가 몫이고, 더 나눌 수 없어 남은 것이 나머지입니다.
+
+<ShareLab />
+
+`%`는 이럴 때도 씁니다.
 
 | 알고 싶은 것 | 식 | 예 |
 | --- | --- | --- |
@@ -306,13 +325,13 @@ hello.c:5:22: error: invalid operands to binary % (have ‘double’ and ‘int�
 
 다른 식 안에서 쓰면 `++`의 위치에 따라 결과가 달라집니다.
 
-| 쓰는 법 | `b`에 들어가는 값 (`a`가 5일 때) |
-| --- | --- |
-| `b = a++;` | 5. 값을 쓰고 나서 늘립니다 |
-| `b = ++a;` | 6. 늘리고 나서 값을 씁니다 |
+| 한 줄로 쓰면 | `b`에 들어가는 값 (`a`가 5일 때) | 나눠 쓰면 |
+| --- | --- | --- |
+| `b = a++;` | 5. 값을 쓰고 나서 늘립니다 | `b = a;` 다음에 `a++;` |
+| `b = ++a;` | 6. 늘리고 나서 값을 씁니다 | `a++;` 다음에 `b = a;` |
 
-읽을 줄은 알아야 하지만, 쓸 때는 **`a++;`를 따로 한 줄로** 두는 편이 낫습니다. 한 줄로 두면
-`a++`와 `++a`는 같습니다.
+읽을 줄은 알아야 하지만, 쓸 때는 **`a++;`를 따로 한 줄로** 두는 편이 낫습니다.
+`a++;`처럼 그것만 따로 쓰면 `++a;`와 결과가 같습니다.
 
 ### 두 변수의 값 바꾸기 \{#swap}
 
@@ -328,6 +347,10 @@ hello.c:5:22: error: invalid operands to binary % (have ‘double’ and ‘int�
 <CodeTrace trace={swapTrace} />
 
 `temp`는 임시(temporary)를 줄인 이름입니다. 값을 잠시 둘 때 자주 씁니다.
+
+단추를 눌러 직접 바꿔 보세요. 가장 적게 누르면 몇 줄일까요?
+
+<AssignLab swap />
 
 ## 계산 순서 \{#precedence}
 
@@ -372,8 +395,9 @@ hello.c:5:22: error: invalid operands to binary % (have ‘double’ and ‘int�
 
 <CodeTrace trace={temperatureTrace} />
 
-`9.0`과 `5.0`처럼 실수로 쓴 까닭이 있습니다. 같은 식을 `9 / 5 * celsius + 32`로 쓰면
-57.0이 나옵니다. `9 / 5`가 정수끼리의 나눗셈이라 1이 되기 때문입니다.
+`9.0`과 `5.0`처럼 실수로 쓴 까닭이 있습니다. 정수로 바꾸고 순서도 바꿔 `9 / 5 * celsius + 32`로
+쓰면 57.0이 나옵니다. `9 / 5`를 먼저 계산하는데, 정수끼리라 1이 되기 때문입니다. 실수로 써 두면 순서를
+바꿔도 틀리지 않습니다.
 
 <EvalSteps cards={[
   { title: '정수 9와 5', tone: 'guard', name: '9 / 5가 1', note: '정수끼리 나눠 0.8을 잃었습니다', steps: ['[9 / 5] * 25.0 + 32', '[1 * 25.0] + 32', '[25.0 + 32]', '57.0'] },
@@ -402,6 +426,16 @@ hello.c:5:22: error: invalid operands to binary % (have ‘double’ and ‘int�
 
 ## 자주 하는 실수 \{#mistakes}
 
+바라는 값은 차례로 75.0, 27, 90입니다. 경고 없이 빌드되지만 세 줄 모두 다른 값이 나옵니다.
+
+<CodeTrace trace={divisionMistakesTrace} why={{ 7: '3 / 4가 이미 0입니다', 8: '/는 앞자리, 끝자리는 %입니다', 9: '100만 3으로 나누었습니다' }} work={{
+  7: [['3 / 4', '0 * 100.0', '정수끼리 나누어 0.75를 버립니다'], ['3 / 4 * 100.0', '0.0', '0에는 무엇을 곱해도 0입니다']],
+  8: [['year', '2027 / 100', 'year의 값을 가져옵니다'], ['year / 100', '20', '100으로 나눈 몫은 앞 두 자리입니다']],
+  9: [['100 / 3', '80 + 90 + 33', '나눗셈이 덧셈보다 먼저입니다'], ['80 + 90 + 100 / 3', '203', '더한 것을 나누지 않았습니다']],
+}} />
+
+지금까지의 실수를 모으면 이렇습니다.
+
 | 실수 | 이렇게 됩니다 |
 | --- | --- |
 | `scanf`에서 `&`를 빼먹음 | 경고가 나오고, 실행하면 `Segmentation fault`로 죽습니다 |
@@ -410,7 +444,20 @@ hello.c:5:22: error: invalid operands to binary % (have ‘double’ and ‘int�
 | `1 / 2`가 0.5라고 생각함 | 0이 됩니다. 오류도 경고도 없습니다 |
 | 평균에서 괄호를 빼먹음 | 마지막 값만 나눕니다 |
 | 실수에 `%`를 씀 | `invalid operands to binary %` |
-| 0으로 나눔 | 프로그램이 `Floating point exception`으로 죽습니다 |
+| 정수를 0으로 나눔 | 프로그램이 `Floating point exception`으로 죽습니다. 실수는 죽지 않고 `inf`나 `nan`이 나옵니다 |
+
+## 확인 문제 \{#quiz}
+
+읽은 것이 남았는지 다섯 문제로 확인해 봅니다. 고르면 까닭이 나옵니다. 코드는
+[`19_quiz`](https://github.com/lec-programming/programming-code/tree/main/src/topic-02-io-expressions/19_quiz)에 있으니 고쳐 가며 돌려 보세요.
+
+<PickQuiz title="무엇이 나올지 고릅니다" items={[
+  { say: "소수점 아래 한 자리까지 보여 줍니다", code: "printf(\"%.1f\\n\", 2.76);", picks: ["2.7", "2.76", "2.8"], answer: 2, why: "보여 줄 때는 마지막 자리에서 반올림합니다. 나눗셈에서 버리는 것과 다릅니다", hint: ".1은 소수점 아래 몇 자리인가요?" },
+  { say: "사탕 17개를 5명에게 나눕니다", code: "printf(\"%d\\n\", 17 % 5);", picks: ["3", "3.4", "2"], answer: 2, why: "한 사람에 3개씩 주면 15개이고, 2개가 남습니다", hint: "%는 몫인가요, 나머지인가요?" },
+  { say: "어디부터 계산할까요?", code: "printf(\"%d\\n\", 2 + 10 / 4 * 3);", picks: ["9", "8", "36"], answer: 1, why: "10 / 4는 2, 2 * 3은 6, 거기에 2를 더합니다. 9.5도 9도 아닙니다", hint: "10 / 4는 정수끼리의 나눗셈입니다. 얼마인가요?" },
+  { say: "세 줄을 차례로 합니다", code: "int n = 10;\nn += 5;\nn++;\nprintf(\"%d\\n\", n);", picks: ["16", "15", "6"], answer: 0, why: "n += 5는 n = n + 5이고, n++는 1을 더합니다", hint: "n += 5를 하고 나면 얼마인가요?" },
+  { say: "어느 자리가 나올까요?", code: "int n = 2027;\nprintf(\"%d\\n\", n / 10 % 10);", picks: ["7", "2", "202"], answer: 1, why: "n / 10으로 끝자리를 버려 202가 되고, 그 끝자리 2를 꺼냅니다", hint: "n / 10은 얼마인가요?" },
+]} />
 
 ## 직접 해 볼 것 \{#exercises}
 

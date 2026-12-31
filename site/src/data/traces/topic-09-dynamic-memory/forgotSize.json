@@ -1,0 +1,565 @@
+{
+ "file": "src/topic-09-dynamic-memory/03_array/forgotSize.c",
+ "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int count = 0;\n\n    printf(\"몇 칸? \");\n    scanf(\"%d\", &count);\n    int* numbers = malloc(count);\n\n    for (int i = 0; i < count; i++) {\n        numbers[i] = i * 10;\n    }\n    printf(\"마지막 칸 %d\\n\", numbers[count - 1]);\n    free(numbers);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffaec"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffaec"
+      }
+     ]
+    }
+   ],
+   "out": "몇 칸? "
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      }
+     ]
+    }
+   ],
+   "out": "몇 칸? 4\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 칸? 4\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "?",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "몇 칸? 4\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "?",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "몇 칸? 4\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "0",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "몇 칸? 4\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "0",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "몇 칸? 4\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "0",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "몇 칸? 4\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "0",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "몇 칸? 4\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "0",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "몇 칸? 4\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "0",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "at": "0xfffffffffafc"
+      }
+     ]
+    }
+   ],
+   "out": "몇 칸? 4\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "0",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 칸? 4\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "0",
+     "at": "0xaaaaaaac12a0"
+    }
+   ],
+   "gone": {
+    "i": "4"
+   }
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 칸? 4\n마지막 칸 30\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "0",
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 칸? 4\n마지막 칸 30\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "count",
+       "type": "int",
+       "value": "4",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf0",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "몇 칸? 4\n마지막 칸 30\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "int",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    }
+   ]
+  }
+ ]
+}

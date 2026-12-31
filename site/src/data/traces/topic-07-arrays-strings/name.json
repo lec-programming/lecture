@@ -1,0 +1,156 @@
+{
+ "file": "src/topic-07-arrays-strings/08_string/name.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    char name[8] = \"Mina\";\n\n    printf(\"%s\\n\", name);\n    printf(\"%c\\n\", name[0]);\n    name[0] = 'N';\n    printf(\"%s\\n\", name);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char [8]",
+       "value": [
+        "'M'",
+        "'i'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char [8]",
+       "value": [
+        "'M'",
+        "'i'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "Mina\n"
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char [8]",
+       "value": [
+        "'M'",
+        "'i'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "Mina\nM\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char [8]",
+       "value": [
+        "'N'",
+        "'i'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "Mina\nM\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char [8]",
+       "value": [
+        "'N'",
+        "'i'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "Mina\nM\nNina\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char [8]",
+       "value": [
+        "'N'",
+        "'i'",
+        "'n'",
+        "'a'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "Mina\nM\nNina\n"
+  }
+ ]
+}

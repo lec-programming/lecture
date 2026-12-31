@@ -1,0 +1,53 @@
+---
+// 하나씩 눌러 지우는 점검표(실습 4). 표시한 것은 이 브라우저에만 남는다.
+//
+//   <CheckList id="release" items={['README에 실행 방법이 있다', …]} slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+
+interface Props {
+  id: string;
+  items: (string | { text: string; how: string })[];
+  slide?: boolean;
+}
+const { id, items, slide = false } = Astro.props;
+const rows = items.map((item) => (typeof item === 'string' ? { text: item, how: '' } : item));
+---
+
+<div class:list={['aas-locker is-lab is-check', slide && 'is-slide']} data-check-list={id}>
+  <div class="lk-bar">
+    <span data-lk-count aria-live="polite"></span>
+    <button type="button" class="lk-btn" data-lk-act="reset">모두 지우기</button>
+  </div>
+  <ul class="lb-checks">
+    {rows.map(({ text, how }) => (
+      <li><label><input type="checkbox" /><span><b>{text}</b>{how && <small>{how}</small>}</span></label></li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  function setup(root: HTMLElement) {
+    const key = `check:${root.dataset.checkList}`;
+    const boxes = [...root.querySelectorAll<HTMLInputElement>('input')];
+    /* 저장을 막아 둔 브라우저에서는 표시만 남지 않고 나머지는 그대로 쓸 수 있다. */
+    try {
+      const saved: number[] = JSON.parse(localStorage.getItem(key) ?? '[]');
+      boxes.forEach((box, i) => (box.checked = saved.includes(i)));
+    } catch {}
+    function draw() {
+      const done = boxes.flatMap((box, i) => (box.checked ? [i] : []));
+      root.querySelector('[data-lk-count]')!.textContent = done.length === boxes.length ? '모두 확인했습니다' : `남은 것 ${boxes.length - done.length}개`;
+      try {
+        localStorage.setItem(key, JSON.stringify(done));
+      } catch {}
+    }
+    boxes.forEach((box) => box.addEventListener('change', draw));
+    root.querySelector('[data-lk-act]')!.addEventListener('click', () => {
+      boxes.forEach((box) => (box.checked = false));
+      draw();
+    });
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>('[data-check-list]').forEach(setup);
+</script>

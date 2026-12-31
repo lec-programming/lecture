@@ -1,0 +1,248 @@
+{
+ "file": "src/topic-08-structs/09_walk/hitOne.c",
+ "code": "#include <stdio.h>\n\ntypedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nvoid hit(Monster* target, int damage) {\n    target->hp = target->hp - damage;\n}\n\nint main(void) {\n    Monster party[3] = {\n        {\"slime\", 30, 5},\n        {\"bat\", 12, 3},\n        {\"wolf\", 45, 9}\n    };\n\n    hit(&party[1], 8);\n    printf(\"%d %d\\n\", party[0].hp, party[1].hp);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 20,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "12",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    },
+    {
+     "name": "hit",
+     "vars": [
+      {
+       "name": "target",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 1
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "8",
+       "at": "0xfffffffffac4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "4",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    },
+    {
+     "name": "hit",
+     "vars": [
+      {
+       "name": "target",
+       "type": "Monster *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "party",
+        "index": 1
+       }
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": "8",
+       "at": "0xfffffffffac4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "4",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "4",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "30 4\n"
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "party",
+       "type": "Monster [3]",
+       "value": [
+        {
+         "name": "\"slime\"",
+         "hp": "30",
+         "attack": "5"
+        },
+        {
+         "name": "\"bat\"",
+         "hp": "4",
+         "attack": "3"
+        },
+        {
+         "name": "\"wolf\"",
+         "hp": "45",
+         "attack": "9"
+        }
+       ],
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "30 4\n"
+  }
+ ]
+}

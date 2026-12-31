@@ -1,0 +1,616 @@
+{
+ "file": "src/topic-07-arrays-strings/07_array_mistakes/arrayPointerMistakes.c",
+ "code": "#include <stdio.h>\n\nvoid clear(int* cells, int count) {\n    for (int i = 0; i < count; i++) {\n        cells[i] = 0;\n    }\n}\n\nint main(void) {\n    int scores[4] = {80, 95, 70, 60};\n    int* p = scores;\n\n    printf(\"%d\\n\", *p + 1);\n    *p = *p + 1;\n    printf(\"%d\\n\", *p);\n    clear(scores, 2);\n    printf(\"%d %d\\n\", scores[0], scores[3]);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffac8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "81\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "81",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "81\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "81",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "81\n81\n"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "81",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    },
+    {
+     "name": "clear",
+     "vars": [
+      {
+       "name": "cells",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffa98",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffa94"
+      }
+     ]
+    }
+   ],
+   "out": "81\n81\n"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "81",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    },
+    {
+     "name": "clear",
+     "vars": [
+      {
+       "name": "cells",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffa98",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffa94"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffaac"
+      }
+     ]
+    }
+   ],
+   "out": "81\n81\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "0",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    },
+    {
+     "name": "clear",
+     "vars": [
+      {
+       "name": "cells",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffa98",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffa94"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffaac"
+      }
+     ]
+    }
+   ],
+   "out": "81\n81\n"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "0",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    },
+    {
+     "name": "clear",
+     "vars": [
+      {
+       "name": "cells",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffa98",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffa94"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffaac"
+      }
+     ]
+    }
+   ],
+   "out": "81\n81\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "0",
+        "0",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    },
+    {
+     "name": "clear",
+     "vars": [
+      {
+       "name": "cells",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffa98",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffa94"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffaac"
+      }
+     ]
+    }
+   ],
+   "out": "81\n81\n"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "0",
+        "0",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    },
+    {
+     "name": "clear",
+     "vars": [
+      {
+       "name": "cells",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffa98",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffa94"
+      }
+     ]
+    }
+   ],
+   "out": "81\n81\n",
+   "gone": {
+    "i": "2"
+   }
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "0",
+        "0",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "81\n81\n"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "0",
+        "0",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "81\n81\n0 60\n"
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "0",
+        "0",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffac8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffac8",
+       "at": "0xfffffffffad8",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "81\n81\n0 60\n"
+  }
+ ]
+}

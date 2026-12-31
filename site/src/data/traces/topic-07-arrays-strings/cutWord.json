@@ -1,0 +1,156 @@
+{
+ "file": "src/topic-07-arrays-strings/09_end/cutWord.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    char word[8] = \"apple\";\n\n    word[3] = '\\0';\n    printf(\"%s\\n\", word);\n    word[3] = 'l';\n    printf(\"%s\\n\", word);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'a'",
+        "'p'",
+        "'p'",
+        "'l'",
+        "'e'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'a'",
+        "'p'",
+        "'p'",
+        "'\\0'",
+        "'e'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'a'",
+        "'p'",
+        "'p'",
+        "'\\0'",
+        "'e'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "app\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'a'",
+        "'p'",
+        "'p'",
+        "'l'",
+        "'e'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "app\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'a'",
+        "'p'",
+        "'p'",
+        "'l'",
+        "'e'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "app\napple\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'a'",
+        "'p'",
+        "'p'",
+        "'l'",
+        "'e'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ]
+      }
+     ]
+    }
+   ],
+   "out": "app\napple\n"
+  }
+ ]
+}

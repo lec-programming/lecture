@@ -1,0 +1,139 @@
+---
+// 컴파일러 메시지를 붙여 넣으면 뜻과 고치는 법을 찾아 주는 사전(안내 글 '컴파일러 메시지 사전').
+// 항목은 data/compiler-messages.ts에 있다.
+//
+//   <MessageFinder />
+import '../styles/lockers.css';
+import '../styles/messages.css';
+import { compilerMessages } from '../data/compiler-messages';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const groups = [...new Set(compilerMessages.map(({ group }) => group))];
+/* 다른 쪽에 없는 줄에 표시한다. */
+const mark = (code: string, other: string) => {
+  const lines = other.split('\n');
+  return code.split('\n').map((line) => ({ line, isChanged: line !== '' && !lines.includes(line) }));
+};
+---
+
+<div class="aas-locker ms-finder" data-message-finder>
+  <div class="ms-ask">
+    <label for="ms-input">컴파일러가 보여 준 글을 그대로 붙여 넣으세요. 한 줄만 넣어도 되고, "세미콜론" 같은 낱말로 찾아도 됩니다</label>
+    <textarea id="ms-input" rows="4" spellcheck="false" autocapitalize="off" data-ms-input></textarea>
+    <div class="ms-doing">
+      <button type="button" class="lk-btn" data-ms-sample>예 넣어 보기</button>
+      <button type="button" class="lk-btn" data-ms-clear>지우기</button>
+      <p data-ms-say aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="ms-list" data-ms-found hidden></div>
+  <div data-ms-all>
+    {groups.map((group) => (
+      <section>
+        <p class="ms-group">{group}</p>
+        <div class="ms-list">
+          {compilerMessages.filter((one) => one.group === group).map(({ id, find, message, mean, why, bad, good, link }) => (
+            <details data-ms-id={id} data-ms-find={find.source}>
+              <summary>
+                <b>{mean}</b>
+                <code>{message}</code>
+              </summary>
+              <div class="ms-body">
+                <p>{why}</p>
+                <div class="ms-codes">
+                  {[{ label: '틀린 코드', lines: mark(bad, good) }, { label: '고친 코드', lines: mark(good, bad) }].map(({ label, lines }) => (
+                    <div>
+                      <span>{label}</span>
+                      <pre>{lines.map(({ line, isChanged }) => <code class:list={[isChanged && 'is-changed']}>{line || ' '}</code>)}</pre>
+                    </div>
+                  ))}
+                </div>
+                <a href={`${base}/course/${link}`}>교안에서 보기</a>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  /* 실습 환경에서 printf("Hi\n;을 컴파일해 받은 글 */
+  const sample = `hello.c: In function ‘main’:
+hello.c:4:12: warning: missing terminating " character
+    4 |     printf("Hi\\n);
+      |            ^
+hello.c:4:12: error: missing terminating " character
+    4 |     printf("Hi\\n);
+      |            ^~~~~~~
+hello.c:5:5: error: expected expression before ‘return’
+    5 |     return 0;
+      |     ^~~~~~
+hello.c:5:14: error: expected ‘;’ before ‘}’ token
+    5 |     return 0;
+      |              ^
+      |              ;
+    6 | }
+      | ~             `;
+  const plain = (text: string) => text.replace(/[‘’`´]/g, "'");
+
+  function setup(root: HTMLElement) {
+    const input = root.querySelector<HTMLTextAreaElement>('[data-ms-input]')!;
+    const found = root.querySelector<HTMLElement>('[data-ms-found]')!;
+    const all = root.querySelector<HTMLElement>('[data-ms-all]')!;
+    const say = root.querySelector<HTMLElement>('[data-ms-say]')!;
+    const entries = [...all.querySelectorAll<HTMLDetailsElement>('[data-ms-find]')].map((item) => ({
+      item,
+      find: new RegExp(item.dataset.msFind!, 'i'),
+      text: plain(item.textContent!).toLowerCase(),
+    }));
+
+    function search() {
+      const asked = plain(input.value).trim();
+      all.hidden = asked !== '';
+      found.hidden = asked === '';
+      found.replaceChildren();
+      if (!asked) {
+        say.textContent = `메시지 ${entries.length}가지가 있습니다`;
+        return;
+      }
+      /* 컴파일러가 말한 차례대로 모은다. 맨 위의 것이 진짜 까닭일 때가 많다. */
+      const hits = new Set<HTMLDetailsElement>();
+      for (const line of asked.split('\n')) {
+        for (const { item, find } of entries) if (find.test(line)) hits.add(item);
+      }
+      /* #include를 빠뜨린 것이면 '그런 함수를 모른다'는 설명은 필요 없다. */
+      const byId = (id: string) => entries.find(({ item }) => item.dataset.msId === id)!.item;
+      if (hits.has(byId('implicit-lib'))) hits.delete(byId('implicit'));
+      const isMessage = hits.size > 0;
+      if (!isMessage) {
+        for (const { item, text } of entries) if (text.includes(asked.toLowerCase())) hits.add(item);
+      }
+      for (const hit of hits) {
+        const copy = hit.cloneNode(true) as HTMLDetailsElement;
+        copy.open = found.childElementCount === 0;
+        found.append(copy);
+      }
+      say.textContent = !hits.size
+        ? '이 사전에는 없습니다. error가 있는 첫 줄만 남기거나, 낱말 하나로 찾아 보세요'
+        : !isMessage
+          ? `${hits.size}가지를 찾았습니다`
+          : hits.size === 1
+            ? '하나를 찾았습니다'
+            : `${hits.size}가지를 찾았습니다. 맨 위의 것부터 고치고 다시 컴파일합니다`;
+    }
+    input.addEventListener('input', search);
+    root.querySelector('[data-ms-sample]')!.addEventListener('click', () => {
+      input.value = sample;
+      search();
+    });
+    root.querySelector('[data-ms-clear]')!.addEventListener('click', () => {
+      input.value = '';
+      search();
+      input.focus();
+    });
+    search();
+  }
+  document.querySelectorAll<HTMLElement>('[data-message-finder]').forEach(setup);
+</script>

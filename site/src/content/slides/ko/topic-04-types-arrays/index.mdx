@@ -10,15 +10,20 @@ toc_open: false
 
 import Slide from 'stack-site-builder/components/Slide.astro';
 import AsciiTable from '@components/AsciiTable.astro';
+import BulbLab from '@components/BulbLab.astro';
 import Cells from '@components/Cells.astro';
+import CharTape from '@components/CharTape.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
 import Flow from '@components/Flow.astro';
 import FlowArrow from '@components/FlowArrow.astro';
 import FlowCard from '@components/FlowCard.astro';
 import LoopTable from '@components/LoopTable.astro';
+import PickQuiz from '@components/PickQuiz.astro';
+import SeatLab from '@components/SeatLab.astro';
 import alphabetTrace from '@aas-data/traces/topic-04-types-arrays/alphabet.json';
 import arrayLengthTrace from '@aas-data/traces/topic-04-types-arrays/arrayLength.json';
+import arrayMistakesTrace from '@aas-data/traces/topic-04-types-arrays/arrayMistakes.json';
 import averageTempTrace from '@aas-data/traces/topic-04-types-arrays/averageTemp.json';
 import castAverageTrace from '@aas-data/traces/topic-04-types-arrays/castAverage.json';
 import centsTrace from '@aas-data/traces/topic-04-types-arrays/cents.json';
@@ -148,6 +153,15 @@ import voteTrace from '@aas-data/traces/topic-04-types-arrays/vote.json';
 
 <Slide class="compact">
 
+### 전등으로 수를 적어 봅시다
+::sub[전등 네 개로 가장 큰 수는 얼마일까요?]
+
+<BulbLab slide />
+
+</Slide>
+
+<Slide class="compact">
+
 ### int에 담을 수 있는 수
 ::sub[가장 큰 수는 얼마일까요?]
 
@@ -239,7 +253,9 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2
 
 <br/>
 
-`int`로 시작하고, **얼마까지 커질지** 한 번 생각합니다.
+- `int`로 시작하고, **얼마까지 커질지** 한 번 생각합니다.
+- `char`에는 영문자, 숫자, 기호만 담깁니다.  
+  한글은 한 글자가 3바이트라 담기지 않습니다.
 
 </Slide>
 
@@ -505,6 +521,15 @@ warning: format ‘%d’ expects argument of type ‘int’, but argument 2
 
 <Slide class="compact">
 
+### 번호 줄을 걸어 봅시다
+::sub[Z에 1을 더하면 무엇이 나올까요?]
+
+<CharTape slide />
+
+</Slide>
+
+<Slide class="compact">
+
 ### 글자로 도는 루프
 ::sub[번호가 이어져 있어서 셀 수 있습니다]
 
@@ -588,6 +613,8 @@ error: initialization of ‘char’ from ‘char *’ makes integer from pointer
 
 - 작은따옴표는 **글자 하나**입니다.
 - 큰따옴표는 글자가 여럿 이어진 **문자열**입니다.
+- `pointer`는 주제 06에서 배웁니다.  
+  지금은 글자 자리에 문자열을 넣었다는 뜻으로 읽습니다.
 
 </Slide>
 
@@ -639,8 +666,8 @@ error: initialization of ‘char’ from ‘char *’ makes integer from pointer
 
 <br/>
 
-- **계산할 때**는 둘 중 오른쪽에 있는 타입으로 맞춥니다.
-- **대입할 때**는 왼쪽 변수의 타입으로 바뀝니다.
+- **계산할 때**는 둘 중 더 넓은 타입, 곧 위 그림에서 더 오른쪽인 타입으로 맞춥니다.
+- **대입할 때**는 값을 받는 변수의 타입으로 바뀝니다.
 
 </Slide>
 
@@ -888,7 +915,8 @@ warning: ‘a’ is used uninitialized [-Wuninitialized]
 
 <CodeTrace trace={constantSizeTrace} slide table={{ line: 8, at: ['i'], after: ['sum'] }}>
 
-인원이 바뀌면 **맨 위 한 줄**만 고칩니다.
+인원이 바뀌면 **맨 위의 수**와 점수 목록만 고칩니다.  
+루프와 출력은 그대로입니다.
 
 </CodeTrace>
 
@@ -1232,6 +1260,15 @@ error: assignment to expression with array type
 
 <Slide class="compact">
 
+### 자리에 앉아 봅시다
+::sub[2행 1열은 메모리에서 몇 번 칸일까요?]
+
+<SeatLab slide />
+
+</Slide>
+
+<Slide class="compact">
+
 ### 0과 1로 그림 그리기
 ::sub[무엇이 그려질까요?]
 
@@ -1268,12 +1305,20 @@ error: assignment to expression with array type
 <Slide class="compact">
 
 ### 자주 하는 실수: 배열
+::sub[바라는 값은 차례로 -8, -17, -1입니다]
+
+<CodeTrace trace={arrayMistakesTrace} slide why={{ 15: '번호는 0부터라 2번 칸은 셋째 날입니다', 16: 'i가 1부터라 0번 칸의 -3을 빠뜨렸습니다', 17: '0보다 높은 날이 없어 첫 값 0이 남았습니다' }} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 이런 실수도 있습니다
 
 | 실수 | 이렇게 됩니다 |
 | --- | --- |
 | `i <= 5`로 다섯 칸을 돎 | 없는 칸을 봅니다. 경고가 없습니다 |
 | 첫 값을 넣지 않음 | 무엇이 들어 있는지 모릅니다 |
-| `max = 0;`으로 시작 | 모두 음수일 때 틀립니다 |
 | `b = a;`로 복사 | 컴파일되지 않습니다 |
 | `grid[1, 2]`라고 씀 | `grid[1][2]`가 아닙니다. 경고가 나옵니다 |
 
@@ -1287,6 +1332,21 @@ error: assignment to expression with array type
    - 150, 175, 194가 나오면 맞습니다.
 2. [`picture.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-04-types-arrays/31_picture/picture.c)의 0과 1을 바꿔 내 이름의 첫 글자를 그립니다.
 3. [`vote.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-04-types-arrays/32_vote/vote.c)가 표를 가장 많이 받은 번호도 출력하게 고칩니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 확인 문제
+::sub[다섯 문제입니다. 고르기 전에 짝에게 까닭을 말해 봅니다]
+
+<PickQuiz slide title="무엇이 나올지 고릅니다" items={[
+  { say: "글자에 2를 더했습니다", code: "char c = 'A';\nc = c + 2;\nprintf(\"%c\\n\", c);", picks: ["C", "A2", "67"], answer: 0, why: "A의 번호 65에 2를 더해 67, 글자로는 C입니다", hint: "%c는 번호를 보여 주나요, 글자를 보여 주나요?" },
+  { say: "나누기 전에 바꾸었습니다", code: "printf(\"%.1f\\n\", (double) 7 / 2);", picks: ["3.0", "3", "3.5"], answer: 2, why: "7을 먼저 실수로 바꾼 다음 나누므로 소수점 아래가 남습니다", hint: "(double)은 7에 붙나요, 7 / 2에 붙나요?" },
+  { say: "대괄호 안에 또 대괄호가 있습니다", code: "int a[3] = {2, 8, 5};\nprintf(\"%d\\n\", a[a[0]]);", picks: ["2", "5", "8"], answer: 1, why: "안쪽부터입니다. a[0]이 2이고, a[2]는 5입니다", hint: "a[0]은 얼마인가요?" },
+  { say: "전체 크기를 한 칸 크기로 나눕니다", code: "int a[6] = {0};\nprintf(\"%zu\\n\", sizeof(a) / sizeof(a[0]));", picks: ["24", "6", "4"], answer: 1, why: "24바이트를 4바이트로 나누면 칸 수 6입니다", hint: "sizeof(a)는 칸 수인가요, 바이트 수인가요?" },
+  { say: "행을 먼저, 열을 나중에 씁니다", code: "int grid[2][3] = {{1, 2, 3}, {4, 5, 6}};\nprintf(\"%d\\n\", grid[1][0]);", picks: ["4", "2", "1"], answer: 0, why: "1번 행은 아래 줄이고, 그 줄의 0번 칸은 4입니다", hint: "1번 행은 어느 줄인가요?" },
+]} />
 
 </Slide>
 

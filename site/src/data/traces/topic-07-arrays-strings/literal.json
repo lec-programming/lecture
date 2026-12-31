@@ -1,0 +1,198 @@
+{
+ "file": "src/topic-07-arrays-strings/16_literal/literal.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    char word[8] = \"cat\";\n    char* p = \"cat\";\n\n    word[0] = 'h';\n    printf(\"%s\\n\", word);\n    printf(\"%s\\n\", p);\n    p[0] = 'h';\n    printf(\"%s\\n\", p);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'c'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xaaaaaaaa0820",
+       "at": "0xfffffffffaf8",
+       "text": "cat"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'h'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xaaaaaaaa0820",
+       "at": "0xfffffffffaf8",
+       "text": "cat"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'h'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xaaaaaaaa0820",
+       "at": "0xfffffffffaf8",
+       "text": "cat"
+      }
+     ]
+    }
+   ],
+   "out": "hat\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'h'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xaaaaaaaa0820",
+       "at": "0xfffffffffaf8",
+       "text": "cat"
+      }
+     ]
+    }
+   ],
+   "out": "hat\ncat\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "word",
+       "type": "char [8]",
+       "value": [
+        "'h'",
+        "'a'",
+        "'t'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'",
+        "'\\0'"
+       ],
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "p",
+       "type": "char *",
+       "value": "0xaaaaaaaa0820",
+       "at": "0xfffffffffaf8",
+       "text": "cat"
+      }
+     ]
+    }
+   ],
+   "out": "hat\ncat\nSegmentation fault\n",
+   "crash": true
+  }
+ ]
+}

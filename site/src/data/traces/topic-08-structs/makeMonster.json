@@ -1,0 +1,292 @@
+{
+ "file": "src/topic-08-structs/10_return/makeMonster.c",
+ "code": "#include <stdio.h>\n#include <string.h>\n\ntypedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nMonster makeMonster(char* name, int level) {\n    Monster made = {\"\", 0, 0};\n    strcpy(made.name, name);\n    made.hp = level * 10;\n    made.attack = level;\n    return made;\n}\n\nint main(void) {\n    Monster boss = makeMonster(\"dragon\", 9);\n\n    printf(\"%s %d\\n\", boss.name, boss.hp);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "makeMonster",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa08a0",
+       "at": "0xfffffffffac8",
+       "text": "dragon"
+      },
+      {
+       "name": "level",
+       "type": "int",
+       "value": "9",
+       "at": "0xfffffffffac4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "makeMonster",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa08a0",
+       "at": "0xfffffffffac8",
+       "text": "dragon"
+      },
+      {
+       "name": "level",
+       "type": "int",
+       "value": "9",
+       "at": "0xfffffffffac4"
+      },
+      {
+       "name": "made",
+       "type": "Monster",
+       "value": {
+        "name": "\"\"",
+        "hp": "0",
+        "attack": "0"
+       },
+       "at": "0xfffffffffad0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "makeMonster",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa08a0",
+       "at": "0xfffffffffac8",
+       "text": "dragon"
+      },
+      {
+       "name": "level",
+       "type": "int",
+       "value": "9",
+       "at": "0xfffffffffac4"
+      },
+      {
+       "name": "made",
+       "type": "Monster",
+       "value": {
+        "name": "\"dragon\"",
+        "hp": "0",
+        "attack": "0"
+       },
+       "at": "0xfffffffffad0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "makeMonster",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa08a0",
+       "at": "0xfffffffffac8",
+       "text": "dragon"
+      },
+      {
+       "name": "level",
+       "type": "int",
+       "value": "9",
+       "at": "0xfffffffffac4"
+      },
+      {
+       "name": "made",
+       "type": "Monster",
+       "value": {
+        "name": "\"dragon\"",
+        "hp": "90",
+        "attack": "0"
+       },
+       "at": "0xfffffffffad0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "makeMonster",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa08a0",
+       "at": "0xfffffffffac8",
+       "text": "dragon"
+      },
+      {
+       "name": "level",
+       "type": "int",
+       "value": "9",
+       "at": "0xfffffffffac4"
+      },
+      {
+       "name": "made",
+       "type": "Monster",
+       "value": {
+        "name": "\"dragon\"",
+        "hp": "90",
+        "attack": "9"
+       },
+       "at": "0xfffffffffad0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "makeMonster",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa08a0",
+       "at": "0xfffffffffac8",
+       "text": "dragon"
+      },
+      {
+       "name": "level",
+       "type": "int",
+       "value": "9",
+       "at": "0xfffffffffac4"
+      },
+      {
+       "name": "made",
+       "type": "Monster",
+       "value": {
+        "name": "\"dragon\"",
+        "hp": "90",
+        "attack": "9"
+       },
+       "at": "0xfffffffffad0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "boss",
+       "type": "Monster",
+       "value": {
+        "name": "\"dragon\"",
+        "hp": "90",
+        "attack": "9"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "returned": {
+    "name": "\"dragon\"",
+    "hp": "90",
+    "attack": "9"
+   }
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "boss",
+       "type": "Monster",
+       "value": {
+        "name": "\"dragon\"",
+        "hp": "90",
+        "attack": "9"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "dragon 90\n"
+  },
+  {
+   "line": 22,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "boss",
+       "type": "Monster",
+       "value": {
+        "name": "\"dragon\"",
+        "hp": "90",
+        "attack": "9"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": "dragon 90\n"
+  }
+ ]
+}

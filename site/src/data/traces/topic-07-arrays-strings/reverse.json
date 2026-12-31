@@ -1,0 +1,1191 @@
+{
+ "file": "src/topic-07-arrays-strings/06_reverse/reverse.c",
+ "code": "#include <stdio.h>\n\nvoid reverse(int* numbers, int count) {\n    int* left = numbers;\n    int* right = numbers + count - 1;\n\n    while (left < right) {\n        int temp = *left;\n        *left = *right;\n        *right = temp;\n        left++;\n        right--;\n    }\n}\n\nint main(void) {\n    int cards[5] = {1, 2, 3, 4, 5};\n\n    reverse(cards, 5);\n    printf(\"%d %d %d\\n\", cards[0], cards[2], cards[4]);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "left",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "left",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "right",
+       "type": "int *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac0",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 4
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "left",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "right",
+       "type": "int *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac0",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 4
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "left",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "right",
+       "type": "int *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac0",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 4
+       }
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffabc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "5",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "left",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "right",
+       "type": "int *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac0",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 4
+       }
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffabc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "5",
+        "2",
+        "3",
+        "4",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "left",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "right",
+       "type": "int *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac0",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 4
+       }
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffabc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "5",
+        "2",
+        "3",
+        "4",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "left",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 1
+       }
+      },
+      {
+       "name": "right",
+       "type": "int *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffac0",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 4
+       }
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffabc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "5",
+        "2",
+        "3",
+        "4",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "left",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 1
+       }
+      },
+      {
+       "name": "right",
+       "type": "int *",
+       "value": "0xfffffffffaf4",
+       "at": "0xfffffffffac0",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 3
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "temp": "1"
+   }
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "5",
+        "2",
+        "3",
+        "4",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "left",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 1
+       }
+      },
+      {
+       "name": "right",
+       "type": "int *",
+       "value": "0xfffffffffaf4",
+       "at": "0xfffffffffac0",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 3
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "5",
+        "2",
+        "3",
+        "4",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "left",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 1
+       }
+      },
+      {
+       "name": "right",
+       "type": "int *",
+       "value": "0xfffffffffaf4",
+       "at": "0xfffffffffac0",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 3
+       }
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffabc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "5",
+        "4",
+        "3",
+        "4",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "left",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 1
+       }
+      },
+      {
+       "name": "right",
+       "type": "int *",
+       "value": "0xfffffffffaf4",
+       "at": "0xfffffffffac0",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 3
+       }
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffabc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "left",
+       "type": "int *",
+       "value": "0xfffffffffaec",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 1
+       }
+      },
+      {
+       "name": "right",
+       "type": "int *",
+       "value": "0xfffffffffaf4",
+       "at": "0xfffffffffac0",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 3
+       }
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffabc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "left",
+       "type": "int *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 2
+       }
+      },
+      {
+       "name": "right",
+       "type": "int *",
+       "value": "0xfffffffffaf4",
+       "at": "0xfffffffffac0",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 3
+       }
+      },
+      {
+       "name": "temp",
+       "type": "int",
+       "value": "2",
+       "at": "0xfffffffffabc"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "left",
+       "type": "int *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 2
+       }
+      },
+      {
+       "name": "right",
+       "type": "int *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffac0",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 2
+       }
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "gone": {
+    "temp": "2"
+   }
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    },
+    {
+     "name": "reverse",
+     "vars": [
+      {
+       "name": "numbers",
+       "type": "int *",
+       "value": "0xfffffffffae8",
+       "at": "0xfffffffffaa8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 0
+       }
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffaa4"
+      },
+      {
+       "name": "left",
+       "type": "int *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffac8",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 2
+       }
+      },
+      {
+       "name": "right",
+       "type": "int *",
+       "value": "0xfffffffffaf0",
+       "at": "0xfffffffffac0",
+       "to": {
+        "depth": 0,
+        "name": "cards",
+        "index": 2
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 20,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    }
+   ],
+   "out": "5 3 1\n"
+  },
+  {
+   "line": 21,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "cards",
+       "type": "int [5]",
+       "value": [
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+       ],
+       "at": "0xfffffffffae8"
+      }
+     ]
+    }
+   ],
+   "out": "5 3 1\n"
+  }
+ ]
+}

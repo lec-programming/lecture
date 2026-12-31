@@ -12,6 +12,9 @@ import Slide from 'stack-site-builder/components/Slide.astro';
 import breakpointShot from '@assets/debugger/breakpoint.png';
 import stepIntoShot from '@assets/debugger/step-into.png';
 import DebugIcon from '@components/DebugIcon.astro';
+import FuncMachine from '@components/FuncMachine.astro';
+import PaperCopy from '@components/PaperCopy.astro';
+import PickQuiz from '@components/PickQuiz.astro';
 import Shot from '@components/Shot.astro';
 import Cells from '@components/Cells.astro';
 import CodeTrace from '@components/CodeTrace.astro';
@@ -471,6 +474,15 @@ note: declared here
 
 <Slide class="compact">
 
+### 함수는 자판기입니다
+::sub[값을 넣고 부르면 무엇이 어디로 나올까요?]
+
+<FuncMachine slide />
+
+</Slide>
+
+<Slide class="compact">
+
 ### 없는 값을 담으려 하면
 ::sub[`printSum`은 `void`입니다]
 
@@ -630,6 +642,15 @@ int main(void) {
 
 <Slide class="compact">
 
+### 종이를 베껴 줍니다
+::sub[이번 addOne은 더한 값을 돌려줍니다. 받아 적지 않으면 어떻게 될까요?]
+
+<PaperCopy slide />
+
+</Slide>
+
+<Slide class="compact">
+
 ### 바꾸고 싶으면 돌려받습니다
 ::sub[돌려받은 값을 다시 넣습니다]
 
@@ -764,19 +785,19 @@ error: ‘i’ undeclared (first use in this function)
 
 <Slide class="compact">
 
-### scores[4]를 넘기면
+### scores[2]를 넘기면
 ::sub[`int scores[]` 자리에 넣었습니다]
 
 ```console
 error: passing argument 1 of ‘show’ makes pointer from integer
        without a cast [-Wint-conversion]
-    9 |     show(scores[4], 4);
+    9 |     show(scores[2], 4);
       |          ~~~~~~^~~
       |                |
       |                int
 ```
 
-- `scores[4]`는 배열이 아니라 **칸 하나**입니다.
+- `scores[2]`는 배열이 아니라 **칸 하나**입니다.
 - `pointer`는 주제 06에서 배웁니다.  
   지금은 배열을 받을 자리에 `int`를 주었다는 뜻으로 읽습니다.
 
@@ -1065,6 +1086,23 @@ warning: ‘sizeof’ on array function parameter ‘scores’ will return
    6, 1500, 2.5가 나오면 맞습니다.
 3. [`guessGame.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/17_split/guessGame.c)가 1보다 작거나 100보다 큰 수는 다시 묻게 고칩니다.  
    `main`도 고쳐야 할까요?
+   - 숫자만 친다고 여깁니다.
+   - 글자를 쳐서 끝나지 않으면 `Ctrl + C`로 멈춥니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 확인 문제
+::sub[다섯 문제입니다. 고르기 전에 짝에게 까닭을 말해 봅니다]
+
+<PickQuiz slide title="무엇이 나올지 고릅니다" items={[
+  { say: "함수 안에 함수를 넣었습니다", code: "int bigger(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}\n\nprintf(\"%d\\n\", bigger(3, bigger(9, 4)));", picks: ["3", "4", "9"], answer: 2, why: "안쪽이 9로 바뀌고, bigger(3, 9)도 9입니다", hint: "안쪽의 bigger(9, 4)는 얼마로 바뀌나요?" },
+  { say: "돌려받은 값은 어디로 갔을까요?", code: "int half(int n) {\n    return n / 2;\n}\n\nint x = 10;\nhalf(x);\nprintf(\"%d\\n\", x);", picks: ["5", "0", "10"], answer: 2, why: "돌려준 5를 아무 데도 넣지 않아 버려졌습니다. x = half(x);라고 써야 바뀝니다", hint: "5를 x에 넣는 줄이 있나요?" },
+  { say: "이번에는 배열을 넘겼습니다", code: "void clearFirst(int a[]) {\n    a[0] = 0;\n}\n\nint scores[2] = {7, 8};\nclearFirst(scores);\nprintf(\"%d %d\\n\", scores[0], scores[1]);", picks: ["7 8", "0 8", "0 0"], answer: 1, why: "배열은 복사하지 않습니다. 함수가 고치면 원래 배열이 바뀝니다", hint: "배열을 넘기면 복사본이 생기나요?" },
+  { say: "세 번 불렀습니다", code: "void visit(void) {\n    int n = 0;\n    n = n + 1;\n    printf(\"%d \", n);\n}\n\nvisit();\nvisit();\nvisit();\nprintf(\"\\n\");", picks: ["1 1 1", "1 2 3", "0 0 0"], answer: 0, why: "n은 부를 때마다 새로 만들고 0에서 시작합니다. 끝나면 사라집니다", hint: "두 번째로 부를 때 n은 얼마에서 시작하나요?" },
+  { say: "return이 루프 안에 있습니다", code: "int find(int n) {\n    for (int i = 1; i <= n; i++) {\n        if (i * i >= n) {\n            return i;\n        }\n    }\n    return 0;\n}\n\nprintf(\"%d\\n\", find(10));", picks: ["3", "4", "10"], answer: 1, why: "4 * 4가 처음으로 10보다 크거나 같습니다. 거기서 루프도 함수도 끝납니다", hint: "3 * 3은 10보다 크거나 같나요?" },
+]} />
 
 </Slide>
 

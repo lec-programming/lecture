@@ -1,0 +1,18 @@
+---
+// 데모에서 수를 −와 +로 바꾸는 줄. 움직이는 일은 dials.ts가 한다.
+interface Props {
+  dials: { id: string; label: string; min: number; max: number; value: number; by?: number }[];
+}
+const { dials } = Astro.props;
+---
+
+<div class="pl-dials">
+  {dials.map(({ id, label, min, max, value, by = 1 }) => (
+    <div class="pl-dial" data-pl-dial={id} data-min={min} data-max={max} data-value={value} data-by={by}>
+      <span>{label}</span>
+      <button type="button" class="lk-btn" aria-label={`${label} 줄이기`}>−</button>
+      <b aria-live="polite">{value}</b>
+      <button type="button" class="lk-btn" aria-label={`${label} 늘리기`}>+</button>
+    </div>
+  ))}
+</div>

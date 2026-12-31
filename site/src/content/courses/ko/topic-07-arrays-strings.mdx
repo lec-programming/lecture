@@ -1,0 +1,414 @@
+---
+title: "주제 07. 포인터와 배열, 문자열"
+description: "포인터로 배열 걷기, 배열을 받는 함수, 널 문자, 길이 재기, strcmp와 strcpy, 회문과 비밀 편지"
+date: 2026-12-31
+category: pointers
+order: "9093"
+level: 1
+hours: "3:00"
+slides: ["topic-07-arrays-strings"]
+---
+
+import CodeTrace from '@components/CodeTrace.astro';
+import LockerWalk from '@components/LockerWalk.astro';
+import PickQuiz from '@components/PickQuiz.astro';
+import StringLab from '@components/StringLab.astro';
+import arrayPointerMistakesTrace from '@aas-data/traces/topic-07-arrays-strings/arrayPointerMistakes.json';
+import bonusTrace from '@aas-data/traces/topic-07-arrays-strings/bonus.json';
+import clearTrace from '@aas-data/traces/topic-07-arrays-strings/clear.json';
+import clearPartTrace from '@aas-data/traces/topic-07-arrays-strings/clearPart.json';
+import compareTrace from '@aas-data/traces/topic-07-arrays-strings/compare.json';
+import copyTrace from '@aas-data/traces/topic-07-arrays-strings/copy.json';
+import countLetterTrace from '@aas-data/traces/topic-07-arrays-strings/countLetter.json';
+import cutWordTrace from '@aas-data/traces/topic-07-arrays-strings/cutWord.json';
+import emptyNameTrace from '@aas-data/traces/topic-07-arrays-strings/emptyName.json';
+import findNameTrace from '@aas-data/traces/topic-07-arrays-strings/findName.json';
+import firstCellTrace from '@aas-data/traces/topic-07-arrays-strings/firstCell.json';
+import fullNameTrace from '@aas-data/traces/topic-07-arrays-strings/fullName.json';
+import getLengthTrace from '@aas-data/traces/topic-07-arrays-strings/getLength.json';
+import lengthAndSizeTrace from '@aas-data/traces/topic-07-arrays-strings/lengthAndSize.json';
+import literalTrace from '@aas-data/traces/topic-07-arrays-strings/literal.json';
+import namesTrace from '@aas-data/traces/topic-07-arrays-strings/names.json';
+import nameTrace from '@aas-data/traces/topic-07-arrays-strings/name.json';
+import nextCellTrace from '@aas-data/traces/topic-07-arrays-strings/nextCell.json';
+import offsetTrace from '@aas-data/traces/topic-07-arrays-strings/offset.json';
+import palindromeTrace from '@aas-data/traces/topic-07-arrays-strings/palindrome.json';
+import parenthesisTrace from '@aas-data/traces/topic-07-arrays-strings/parenthesis.json';
+import readLineTrace from '@aas-data/traces/topic-07-arrays-strings/readLine.json';
+import readNameTrace from '@aas-data/traces/topic-07-arrays-strings/readName.json';
+import reverseTrace from '@aas-data/traces/topic-07-arrays-strings/reverse.json';
+import secretTrace from '@aas-data/traces/topic-07-arrays-strings/secret.json';
+import stepSizeTrace from '@aas-data/traces/topic-07-arrays-strings/stepSize.json';
+import stringMistakesTrace from '@aas-data/traces/topic-07-arrays-strings/stringMistakes.json';
+import upperTrace from '@aas-data/traces/topic-07-arrays-strings/upper.json';
+
+> 배열의 이름은 첫 칸의 주소처럼 쓰였습니다. 이번에는 포인터로 배열의 칸을 옮겨 다니고, 글자를 늘어놓은 배열인
+> **문자열**을 다룹니다.
+
+## 포인터로 배열 걷기 \{#walk}
+
+배열은 나란히 붙은 사물함입니다. 0번 칸 옆은 1번, 그 옆은 2번 칸이라 **0번 칸의 주소**만 알면 나머지는 세어서 찾아갈 수 있습니다.
+배열의 이름이 첫 칸의 주소처럼 쓰이므로, 포인터에 담을 때 `&`를 붙이지 않습니다.
+
+<CodeTrace trace={firstCellTrace} why={{ 5: 'scores는 0번 칸의 주소입니다', 7: 'p가 가리키는 칸은 scores[0]입니다', 8: '그 칸에 85를 넣습니다', 9: 'scores[0]이 85입니다' }} />
+
+실행 화면에서 배열의 칸을 가리키는 포인터는 화살표 대신 **칸 아래의 이름**으로 보입니다. 칸 위의 작은 글자는 그 칸의 주소입니다.
+코드에서 보라색으로 칠한 이름은 포인터이고, 테두리만 있는 이름은 변수와 배열입니다.
+
+포인터에 1을 더하면 옆 칸을 가리킵니다. `p++`와 `p--`도 됩니다.
+
+<CodeTrace trace={nextCellTrace} why={{ 7: '한 칸 뒤를 가리킵니다', 9: 'p = p + 1과 같습니다', 11: '한 칸 앞으로 돌아옵니다', 12: '다시 1번 칸입니다' }} />
+
+1을 더하면 주소는 얼마나 늘어날까요?
+
+<CodeTrace trace={stepSizeTrace} />
+
+`int*`는 4, `double*`는 8이 늘었습니다. `+ 1`은 1바이트가 아니라 **한 칸**이라는 뜻입니다. 칸의
+번호는 1씩 커지지만 주소는 한 칸의 크기만큼 늘어납니다. 사물함이 큰 칸인지 작은
+칸인지 알아야 바로 옆으로 갈 수 있으므로, 포인터를 만들 때 무엇을 가리키는지 타입으로 적습니다.
+
+직접 옮겨 봅시다. `*p`와 `*(p + 2)`를 눌러 보고, 쪽지가 배열 끝을 지나면 어떻게 되는지도 봅니다.
+
+<LockerWalk />
+
+### p[i]와 *(p + i) \{#offset}
+
+포인터를 옮기지 않고 몇 칸 뒤를 볼 수도 있습니다.
+
+<CodeTrace trace={offsetTrace} why={{ 7: '늘 쓰던 방법입니다', 8: 'p는 그대로 두고 두 칸 뒤를 봅니다', 9: '포인터에도 대괄호를 쓸 수 있습니다', 10: 'p가 1번 칸으로 옮겨 갑니다', 11: 'p에서 두 칸 뒤라 3번 칸입니다' }} />
+
+`p[2]`는 `*(p + 2)`를 짧게 쓴 것입니다. 대괄호는 "거기서 몇 칸 뒤"라는 뜻이고, 배열에 쓰던 `scores[2]`도 마찬가지입니다.
+코드를 쓸 때는 읽기 쉬운 대괄호를 씁니다.
+
+괄호를 빼면 뜻이 달라집니다.
+
+<CodeTrace trace={parenthesisTrace} work={{ 8: [['*p', '80 + 1', '*가 먼저라 p가 가리키는 값을 읽습니다'], ['*p + 1', '81', '읽은 값에 1을 더합니다']] }} />
+
+### 포인터로 도는 루프 \{#loop}
+
+포인터를 첫 칸에서 시작해 한 칸씩 옮기면 배열을 끝까지 볼 수 있습니다.
+
+<CodeTrace trace={bonusTrace} why={{ 7: 'p가 가리키는 칸에 5를 더합니다', 9: '네 칸이 모두 바뀌었습니다' }} />
+
+루프가 끝났을 때 `p`는 3번 칸 다음, 배열에 없는 4번 자리를 가리킵니다. 배열의 **바로 다음 자리**까지는 가리켜서 견주어도
+되지만, 거기서 `*p`로 읽거나 쓰면 안 됩니다.
+
+번호로 도는 루프와 하는 일은 같습니다. 처음에는 번호로 도는 쪽이 읽기 쉽습니다.
+
+| | 번호로 | 포인터로 |
+| --- | --- | --- |
+| 시작 | `int i = 0` | `int* p = scores` |
+| 조건 | `i < 4` | `p < scores + 4` |
+| 다음으로 | `i++` | `p++` |
+| 지금 칸 | `scores[i]` | `*p` |
+
+## 배열을 받는 함수 \{#function}
+
+배열을 넘기면 함수는 배열이 아니라 **첫 칸의 주소**를 받습니다.
+
+<CodeTrace trace={clearTrace} />
+
+부를 때 `seats`를 넘기는 것과 `&seats[0]`을 넘기는 것은 같습니다. 둘 다 0번 칸의 주소입니다. `seats[0]`은 0번 칸에 든
+값이라서 `clear(seats[0], 4)`라고 쓰면 컴파일되지 않습니다. `printf`에는 값을 출력하려고 `seats[0]`을 넘겼습니다.
+
+```console
+error: passing argument 1 of ‘clear’ makes pointer from integer without a cast [-Wint-conversion]
+   12 |     clear(seats[0], 4);
+      |           ~~~~~^~~
+      |                |
+      |                int
+```
+
+매개변수에서 `int cells[]`와 `int* cells`는 같은 뜻입니다. 주제 05에서 쓴 `int scores[]`도 사실은 포인터였습니다.
+
+받은 것이 주소 하나뿐이라 함수는 배열이 몇 칸인지 모릅니다. 함수 안에서 `sizeof`로 재면 배열이 아니라 포인터의 크기가
+나오고, 컴파일러가 알려 줍니다. 그래서 칸 수를 따로 넘깁니다.
+
+```console
+warning: ‘sizeof’ on array function parameter ‘cells’ will return size of ‘int *’ [-Wsizeof-array-argument]
+    4 |     printf("%zu\n", sizeof(cells) / sizeof(cells[0]));
+      |                           ^
+```
+
+첫 칸이 아닌 다른 칸의 주소를 넘기면 배열의 일부만 맡길 수 있습니다.
+
+<CodeTrace trace={clearPartTrace} why={{ 12: '2번 칸의 주소와 칸 수 2를 넘깁니다', 5: 'cells[0]이 main의 seats[2]입니다', 13: '1번과 4번 칸은 그대로입니다' }} />
+
+함수는 받은 주소부터 셉니다. "2번 칸부터 두 칸을 비워 주세요"라고 부탁한 셈입니다.
+
+### 배열과 포인터의 차이 \{#difference}
+
+배열의 이름이 주소처럼 쓰이지만 배열이 포인터인 것은 아닙니다. 사물함의 자리는 옮길 수 없고, 쪽지의 주소는 고쳐 적을 수
+있습니다.
+
+| | `int scores[4]` | `int* p` |
+| --- | --- | --- |
+| 무엇인가 | 붙어 있는 네 칸 | 주소를 적은 쪽지 |
+| 다른 곳을 가리키기 | 안 됩니다 | `p = scores + 2;` |
+| `sizeof` | 16 (네 칸 모두) | 8 (주소 하나) |
+
+- `scores++;`라고 쓰면
+
+```console
+error: lvalue required as increment operand
+    5 |     scores++;
+      |           ^~
+```
+
+- `second = first;`처럼 배열을 통째로 넣으면
+
+```console
+error: assignment to expression with array type
+    6 |     second = first;
+      |            ^
+```
+
+배열을 복사하려면 루프로 한 칸씩 옮깁니다.
+
+### 양 끝에서 뒤집기 \{#reverse}
+
+포인터 둘을 양 끝에 놓고 가운데로 걸어오게 하면서 맞바꿉니다.
+
+<CodeTrace trace={reverseTrace} />
+
+칸이 여섯이면 두 포인터가 만나지 않고 엇갈립니다. 그래서 조건을 `left != right`가 아니라 `left < right`로 씁니다.
+
+### 자주 하는 실수 \{#array-mistakes}
+
+바라는 값은 차례로 95, 95, 0 0입니다.
+
+<CodeTrace trace={arrayPointerMistakesTrace} why={{ 13: '옆 칸은 *(p + 1)입니다', 14: 'p를 옮기려면 p = p + 1입니다', 16: '네 칸인데 2를 넘겨 두 칸만 비웠습니다' }} />
+
+## 문자열 \{#string}
+
+`char`에는 글자가 하나만 들어갑니다. 이름처럼 글자가 여럿이면 `char` 배열에 한 글자씩 늘어놓습니다. 낱말 카드를 사물함
+한 칸에 한 장씩 꽂고 마지막에 '끝' 카드를 꽂는 것과 같습니다. C에서 '끝' 카드는 [[null-character|널 문자]] `\0`이고,
+이렇게 `\0`으로 끝나는 `char` 배열을 [[string|문자열]]이라고 합니다.
+
+<CodeTrace trace={nameTrace} why={{ 4: '여덟 칸을 만들고, 남은 칸은 모두 \\0입니다', 6: '%s는 \\0을 만날 때까지 출력합니다', 7: '%c는 글자 하나를 출력합니다', 8: '배열이라 한 칸만 바꿀 수 있습니다' }} />
+
+`"Mina"`라고 쓰면 끝의 `\0`은 저절로 붙습니다. 그래서 네 글자에 다섯 칸이 필요합니다. `\0`은 아스키 코드 0이고, 글자
+`'0'`은 48이라 서로 다릅니다.
+
+`%s`는 처음 만난 `\0`에서 멈춥니다. 가운데에 `\0`을 넣으면 어떻게 될까요?
+
+<CodeTrace trace={cutWordTrace} />
+
+뒤의 글자는 지워지지 않고 남아 있습니다. 직접 글자를 치고 칸을 눌러 봅시다. 마지막 `\0`까지 없애면 무엇이 달라지나요?
+
+<StringLab />
+
+`char word[3] = "cat";`처럼 `\0`이 들어갈 자리가 없으면 `%s`가 배열 밖까지 읽습니다. 이때는 경고도 나오지 않으므로
+글자 수보다 한 칸 이상 넉넉하게 만듭니다.
+
+작은따옴표와 큰따옴표는 다릅니다. `'A'`는 글자 하나이고, `"A"`는 `A`와 `\0` 두 칸짜리 문자열입니다.
+
+```console
+error: initialization of ‘char’ from ‘char *’ makes integer from pointer without a cast [-Wint-conversion]
+    4 |     char grade = "A";
+      |                  ^~~
+```
+
+### 길이 재기 \{#length}
+
+문자열에는 끝 표시가 있으므로 칸 수를 넘기지 않아도 길이를 잴 수 있습니다.
+
+<CodeTrace trace={getLengthTrace} />
+
+같은 일을 하는 함수가 이미 있습니다. `string.h`의 `strlen`입니다. `sizeof`와는 다릅니다. 무엇이 다른지 봅시다.
+
+<CodeTrace trace={lengthAndSizeTrace} />
+
+`strlen`은 `\0` 앞의 글자 수, `sizeof`는 배열의 바이트 수입니다. `char`는 한 칸이 1바이트라 여덟 칸이면
+8입니다.
+
+| 하는 일 | 함수 | 돌려주는 것 |
+| --- | --- | --- |
+| 길이 재기 | `strlen(word)` | 글자 수. `%zu`로 출력 |
+| 견주기 | `strcmp(a, b)` | 같으면 0 |
+| 복사하기 | `strcpy(to, from)` | 복사한 곳의 주소 |
+
+### 글자마다 보기 \{#letters}
+
+`\0`을 만날 때까지 도는 루프는 문자열에서 자주 나옵니다.
+
+<CodeTrace trace={countLetterTrace} />
+
+글자도 숫자이므로 계산할 수 있습니다. `'h' - 'a'`는 `h`가 `a`에서 몇 칸 떨어졌는지이고, 여기에 `'A'`를 더하면
+대문자가 됩니다.
+
+<CodeTrace trace={upperTrace} />
+
+소문자가 아닌 글자에 쓰면 엉뚱한 글자가 됩니다. 섞여 있으면 `'a'` 이상 `'z'` 이하인지 먼저 확인합니다.
+
+## 읽고, 견주고, 복사하기 \{#handle}
+
+`scanf`의 `%s`로 낱말을 읽습니다. 배열의 이름이 이미 주소라 `&`를 붙이지 않습니다.
+
+<CodeTrace trace={readNameTrace} why={{ 7: '배열의 이름이 이미 주소라 &를 붙이지 않습니다', 8: 'name에는 Mina만 들어 있습니다' }}>
+
+`scanf`의 `%s`는 **빈칸 앞에서 멈춥니다.**  
+남은 Kim은 버려지지 않고, 다음 `scanf`가 읽습니다.
+
+</CodeTrace>
+
+`%7s`의 7은 **일곱 글자까지만** 받으라는 뜻입니다. 여덟 칸에서 `\0`의 자리를 뺀 수입니다. 수를 적지 않으면 긴 낱말을 쳤을 때
+배열 밖까지 씁니다. 실제로 `%s`로 바꾸고 아홉 글자를 치니 멀쩡히 돌아갔지만, 스물여섯 글자를 치자 `Segmentation fault`로 끝났습니다.
+이런 틈은 오래전부터 보안 사고의 원인이었습니다. 1988년에 퍼진 모리스 웜도 길이를 확인하지 않는 함수 `gets`를 이용했고,
+`gets`는 이제 C 표준에서 빠졌습니다.
+
+빈칸까지 한 줄을 읽으려면 `fgets`를 씁니다. 엔터까지 함께 담는다는 것에 주의합니다.
+
+<CodeTrace trace={readLineTrace} />
+
+나이를 `scanf`로 읽고 나서 이름을 `fgets`로 읽으면 이름이 비어 버립니다. `scanf`가 숫자만 읽고 남겨 둔 엔터를 `fgets`가 읽고
+한 줄이 끝났다고 여기기 때문입니다.
+
+<CodeTrace trace={emptyNameTrace} why={{ 8: '20만 읽고 엔터는 남겨 둡니다', 10: '남아 있던 엔터를 읽고 바로 끝났습니다', 11: '이름을 칠 틈도 없었습니다' }} />
+
+`getchar()`로 남은 엔터를 한 글자 읽어 치우고 나서 읽습니다. `strcspn(name, "\n")`은 엔터가 몇 번 칸에 있는지 알려 주므로, 그 칸에
+`\0`을 꽂으면 이름 끝의 엔터도 없어집니다.
+
+<CodeTrace trace={fullNameTrace} why={{ 10: '남아 있던 엔터를 한 글자 읽어 치웁니다', 13: '엔터가 든 칸을 찾아 \\0을 꽂습니다', 14: '이름 뒤에서 줄이 바뀌지 않습니다' }} />
+
+### 견주기 \{#compare}
+
+두 문자열이 같은지는 `strcmp`로 봅니다. 같으면 1이 아니라 **0**이 나옵니다.
+
+<CodeTrace trace={compareTrace} />
+
+`==`로 견주면 내용이 아니라 **자리**를 견줍니다. 같은 책 두 권이 다른 책장에 꽂혀 있을 때 "같은 책장인가요?"라고 묻는
+것과 같습니다. 컴파일러도 말립니다.
+
+```console
+warning: comparison with string literal results in unspecified behavior [-Waddress]
+    5 |     if (answer == "yes") {
+      |                ^~
+```
+
+### 복사하기 \{#copy}
+
+배열은 통째로 넣을 수 없으므로 `strcpy`로 한 글자씩 옮깁니다. 받는 쪽이 앞입니다.
+
+<CodeTrace trace={copyTrace} />
+
+`strcpy`는 받는 쪽의 칸이 모자란지 보지 않습니다. `\0`까지 들어갈 만큼 크게 만들어 둡니다.
+
+### 이름 여러 개 담기 \{#names}
+
+이름이 여럿이면 `char names[3][8]`처럼 적습니다. 여덟 칸짜리 사물함이 세 층 있는 셈입니다. 앞의 3은 이름의 수이고, 뒤의 8은
+이름 하나에 쓸 칸 수입니다.
+
+<CodeTrace trace={namesTrace} why={{ 7: '0번 이름을 통째로 출력합니다', 8: '2번 이름의 0번 글자입니다', 9: '1번 이름을 Bora로 바꿉니다', 11: 'i번 이름을 출력합니다' }} />
+
+`names[1]`은 1번 이름이라 `%s`로, `names[1][0]`은 그 이름의 첫 글자라 `%c`로 출력합니다. `names[1]`도 배열이므로 이름을 바꿀
+때는 `strcpy`를 씁니다. 뒤의 8을 빼고 `char names[3]`이라고 쓰면 이름 셋이 아니라 글자 셋입니다.
+
+이름으로 몇 번 칸인지 찾을 때는 한 층씩 `strcmp`로 견줍니다.
+
+<CodeTrace trace={findNameTrace} />
+
+못 찾으면 `found`에 처음 넣은 -1이 그대로 남습니다. -1번 칸은 없으므로 "없다"는 표시로 씁니다.
+
+### 고칠 수 없는 문자열 \{#literal}
+
+`char* p = "cat";`이라고도 쓸 수 있습니다. 배열과 무엇이 다를까요?
+
+<CodeTrace trace={literalTrace} />
+
+`word`는 베껴 쓴 공책이고, `p`는 인쇄된 책을 가리킵니다. 책에는 쓸 수 없어서 프로그램이 강제로 끝났습니다. 입력받거나
+고칠 문자열은 배열로 만듭니다.
+
+## 모두 모으기 \{#together}
+
+level처럼 거꾸로 읽어도 같은 낱말인지 봅니다. 배열을 뒤집을 때와 같은 걸음입니다. 바꾸는 대신 견주고, 하나라도 다르면
+바로 0을 돌려줍니다.
+
+<CodeTrace trace={palindromeTrace} />
+
+글자를 세 칸씩 밀어 비밀 편지를 씁니다. `z` 다음은 다시 `a`입니다. 로마의 카이사르가 썼다고 전해지는 방법입니다.
+
+<CodeTrace trace={secretTrace} why={{ 5: 'a에서 몇 칸인지 구해 step만큼 밀고, 26을 넘으면 a로 돌아갑니다' }} />
+
+3칸을 민 뒤에 23칸을 더 밀면 26칸, 곧 한 바퀴라서 원래 글자로 돌아옵니다.
+
+### 자주 하는 실수 \{#string-mistakes}
+
+바라는 결과는 "cat과 cat은 같다"와 "3글자"입니다.
+
+<CodeTrace trace={stringMistakesTrace} why={{ 9: '다르면 0이 아닌 값이라 참이 됩니다', 12: '내용이 아니라 자리를 견주었습니다', 15: '글자 수가 아니라 배열의 바이트 수입니다' }} />
+
+컴파일러가 알려 주는 실수도 있습니다.
+
+| 실수 | 메시지에 나오는 말 |
+| --- | --- |
+| `scores++;` | `lvalue required as increment operand` |
+| `word = "dog";` | `assignment to expression with array type` |
+| `char grade = "A";` | `makes integer from pointer` |
+| `char word[4] = "apple";` | `initializer-string … is too long` |
+| `printf("%s", word[0]);` | `expects argument of type ‘char *’` |
+| `scanf("%7s", &name);` | `has type ‘char (*)[8]’` |
+| `char word[8] = 'cat';` | `multi-character character constant` |
+
+### AI에게 물을 때 \{#ai}
+
+문자열 코드는 짧은 입력에서는 멀쩡하다가 긴 입력에서 망가집니다. 가장 긴 입력을 넣으면 `\0`까지 몇 칸이 필요한지, 배열의
+칸 수를 넘는 경우가 있는지 물어봅니다. AI가 만든 코드에서는 `scanf`의 `%s`에 글자 수가 적혀 있는지, 문자열을 `==`로
+견주지 않았는지 봅니다.
+
+## 확인 문제 \{#quiz}
+
+읽은 것이 남았는지 다섯 문제로 확인해 봅니다. 고르면 까닭이 나옵니다. 코드는
+[`20_quiz`](https://github.com/lec-programming/programming-code/tree/main/src/topic-07-arrays-strings/20_quiz)에 있으니 고쳐 가며 돌려 보세요.
+
+<PickQuiz title="무엇이 나올지 고릅니다" items={[
+  { say: "괄호 하나 차이입니다", code: "int a[3] = {10, 50, 90};\nprintf(\"%d %d\\n\", *a + 1, *(a + 1));", picks: ["11 50", "50 50", "11 11"], answer: 0, why: "*a + 1은 꺼낸 값 10에 1을 더하고, *(a + 1)은 다음 칸에서 꺼냅니다", hint: "괄호가 없으면 *와 + 가운데 무엇이 먼저인가요?" },
+  { say: "길이에서 1을 뺐습니다", code: "char word[] = \"abc\";\nprintf(\"%c\\n\", word[strlen(word) - 1]);", picks: ["a", "b", "c"], answer: 2, why: "길이가 3이고 번호는 0부터이니 마지막 글자는 2번 칸입니다", hint: "strlen(word)는 얼마인가요?" },
+  { say: "같은 낱말을 견주었습니다", code: "printf(\"%d\\n\", strcmp(\"cat\", \"cat\"));", picks: ["1", "0", "3"], answer: 1, why: "strcmp는 같으면 0을 돌려줍니다. 참이라는 뜻의 1이 아닙니다", hint: "strcmp가 0을 돌려주면 무슨 뜻인가요?" },
+  { say: "끝 카드가 나올 때까지 걷습니다", code: "char word[] = \"banana\";\nint count = 0;\nfor (int i = 0; word[i] != '\\0'; i++) {\n    if (word[i] == 'a') {\n        count++;\n    }\n}\nprintf(\"%d\\n\", count);", picks: ["2", "3", "6"], answer: 1, why: "글자 여섯 개를 모두 보고, a일 때만 셉니다", hint: "count가 늘어나는 것은 언제인가요?" },
+  { say: "열 칸을 만들고 두 글자를 넣었습니다", code: "char word[10] = \"hi\";\nprintf(\"%zu\\n\", strlen(word));", picks: ["2", "3", "10"], answer: 0, why: "strlen은 칸 수가 아니라 끝 카드 앞의 글자 수를 셉니다", hint: "끝 카드는 몇 번 칸에 있나요?" },
+]} />
+
+## 직접 해 볼 것 \{#exercises}
+
+[programming-code](https://github.com/lec-programming/programming-code)의
+[`src/topic-07-arrays-strings/`](https://github.com/lec-programming/programming-code/tree/main/src/topic-07-arrays-strings)를
+열어 고쳐 봅니다.
+
+- 포인터와 배열
+
+1. [`nextCell.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/02_next/nextCell.c)에서 60이 나오게 `p`를 옮기세요.
+2. [`offset.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/03_offset/offset.c)의 마지막에 `p[-1]`을 출력하세요. 어느 칸일까요?
+3. [`bonus.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/04_walk/bonus.c)가 마지막 칸부터 거꾸로 돌게 고치세요. 0번 칸보다 앞은 가리키면 안 되므로, `p`를 `scores + 4`에서 시작해 `p > scores`인 동안 돌고 `*(p - 1)`을 고칩니다.
+4. [`clear.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/05_parameter/clear.c)의 `clear`를 모든 칸에 같은 값을 넣는 `fill`로 바꾸세요. `fill(seats, 4, 7)`처럼 부릅니다.
+5. [`reverse.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/06_reverse/reverse.c)로 앞의 세 칸만 뒤집으세요. 함수는 고치지 않습니다.
+6. [`arrayPointerMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/07_array_mistakes/arrayPointerMistakes.c)의 세 실수를 고치세요.
+
+- 문자열
+
+7. [`name.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/08_string/name.c)로 자기 이름의 글자 사이에 빈칸을 넣어 `M i n a`처럼 출력하세요.
+8. [`countLetter.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/11_walk/countLetter.c)를 모음(a, e, i, o, u)을 세게 고치세요.
+9. [`upper.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/11_walk/upper.c)의 배열을 열한 칸으로 늘려 `"Hello 2027"`을 넣어 보고, 소문자일 때만 바꾸게 고치세요.
+10. [`compare.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/13_compare/compare.c)를 고쳐 암호를 입력받고, 맞으면 "문이 열렸습니다."를 출력하세요.
+11. [`copy.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/14_copy/copy.c)의 `first`와 `second`를 서로 맞바꾸세요.
+12. [`findName.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/15_names/findName.c)에 이름을 하나 더 넣고, 없는 이름을 치면 "없습니다"를 출력하게 고치세요.
+
+- 모두 모으기
+
+13. [`palindrome.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/17_palindrome/palindrome.c)가 `"Level"`도 거꾸로 읽어 같은 낱말로 보게 고치세요.
+14. [`secret.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/18_secret/secret.c)로 짝에게 비밀 낱말을 보내고, 받은 낱말은 한 칸씩 스물다섯 번 밀며 그때마다 출력해 풀어 보세요.
+15. [`stringMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/19_string_mistakes/stringMistakes.c)의 세 실수를 고치세요.
+
+## 정리 \{#summary}
+
+- 포인터에 1을 더하면 한 칸 뒤를 가리킵니다.
+- `p[i]`는 `*(p + i)`와 같습니다.
+- 함수는 배열이 아니라 첫 칸의 주소를 받으므로 칸 수를 함께 넘깁니다.
+- 문자열은 `\0`으로 끝나는 `char` 배열입니다.
+- 견줄 때는 `strcmp`, 복사할 때는 `strcpy`를 씁니다.
+
+## 자료 이력 \{#changelog}
+
+| 버전 | 날짜 | 내용 |
+| --- | --- | --- |
+| v1 | 2026-12-31 | 처음 만듦 |

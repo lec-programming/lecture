@@ -12,6 +12,9 @@ slides: ["topic-05-functions"]
 import breakpointShot from '@assets/debugger/breakpoint.png';
 import stepIntoShot from '@assets/debugger/step-into.png';
 import DebugIcon from '@components/DebugIcon.astro';
+import FuncMachine from '@components/FuncMachine.astro';
+import PaperCopy from '@components/PaperCopy.astro';
+import PickQuiz from '@components/PickQuiz.astro';
 import Shot from '@components/Shot.astro';
 import Cells from '@components/Cells.astro';
 import CodeTrace from '@components/CodeTrace.astro';
@@ -203,6 +206,10 @@ error: void value not ignored as it ought to be
 
 계산하는 함수는 되도록 값을 돌려주고, 출력은 부른 쪽에 맡깁니다.
 
+함수는 자판기와 같습니다. `return`은 아래로 물건을 내주고, `printf`는 전광판에 글자를 보여 줄 뿐입니다.
+
+<FuncMachine />
+
 값을 돌려주겠다고 하고 `return`을 빠뜨리면 경고가 나옵니다. 이때 돌아오는 값은 정해져 있지 않습니다. 우연히 맞는
 값이 나오기도 하므로 경고를 넘기지 않습니다.
 
@@ -253,6 +260,10 @@ collect2: error: ld returned 1 exit status
 바꾸고 싶으면 돌려받은 값을 다시 넣습니다.
 
 <CodeTrace trace={returnNewTrace} />
+
+종이에 적힌 값을 베껴 건넨다고 생각하면 쉽습니다. 함수가 자기 종이를 고쳐도 내 종이는 바뀌지 않습니다.
+
+<PaperCopy />
 
 함수가 다른 함수의 변수를 직접 바꾸는 방법은 주제 06에서 다룹니다.
 
@@ -406,11 +417,24 @@ warning: ‘sizeof’ on array function parameter ‘scores’ will return size 
 | --- | --- |
 | `square(int 7)`이라고 부름 | `expected expression before ‘int’` |
 | 정의에 세미콜론을 붙임 | `expected identifier or ‘(’ before ‘{’` |
-| 배열을 받을 자리에 `scores[4]`를 넘김 | `makes pointer from integer` |
+| 배열을 받을 자리에 `scores[2]`를 넘김 | `makes pointer from integer` |
 | 인수를 빠뜨림 | `too few arguments` |
 | `main` 아래에 정의하고 선언하지 않음 | `implicit declaration` |
 | 정의가 없음 | `undefined reference` |
 | `return`을 빠뜨림 | `control reaches end` |
+
+## 확인 문제 \{#quiz}
+
+읽은 것이 남았는지 다섯 문제로 확인해 봅니다. 고르면 까닭이 나옵니다. 코드는
+[`20_quiz`](https://github.com/lec-programming/programming-code/tree/main/src/topic-05-functions/20_quiz)에 있으니 고쳐 가며 돌려 보세요.
+
+<PickQuiz title="무엇이 나올지 고릅니다" items={[
+  { say: "함수 안에 함수를 넣었습니다", code: "int bigger(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}\n\nprintf(\"%d\\n\", bigger(3, bigger(9, 4)));", picks: ["3", "4", "9"], answer: 2, why: "안쪽이 9로 바뀌고, bigger(3, 9)도 9입니다", hint: "안쪽의 bigger(9, 4)는 얼마로 바뀌나요?" },
+  { say: "돌려받은 값은 어디로 갔을까요?", code: "int half(int n) {\n    return n / 2;\n}\n\nint x = 10;\nhalf(x);\nprintf(\"%d\\n\", x);", picks: ["5", "0", "10"], answer: 2, why: "돌려준 5를 아무 데도 넣지 않아 버려졌습니다. x = half(x);라고 써야 바뀝니다", hint: "5를 x에 넣는 줄이 있나요?" },
+  { say: "이번에는 배열을 넘겼습니다", code: "void clearFirst(int a[]) {\n    a[0] = 0;\n}\n\nint scores[2] = {7, 8};\nclearFirst(scores);\nprintf(\"%d %d\\n\", scores[0], scores[1]);", picks: ["7 8", "0 8", "0 0"], answer: 1, why: "배열은 복사하지 않습니다. 함수가 고치면 원래 배열이 바뀝니다", hint: "배열을 넘기면 복사본이 생기나요?" },
+  { say: "세 번 불렀습니다", code: "void visit(void) {\n    int n = 0;\n    n = n + 1;\n    printf(\"%d \", n);\n}\n\nvisit();\nvisit();\nvisit();\nprintf(\"\\n\");", picks: ["1 1 1", "1 2 3", "0 0 0"], answer: 0, why: "n은 부를 때마다 새로 만들고 0에서 시작합니다. 끝나면 사라집니다", hint: "두 번째로 부를 때 n은 얼마에서 시작하나요?" },
+  { say: "return이 루프 안에 있습니다", code: "int find(int n) {\n    for (int i = 1; i <= n; i++) {\n        if (i * i >= n) {\n            return i;\n        }\n    }\n    return 0;\n}\n\nprintf(\"%d\\n\", find(10));", picks: ["3", "4", "10"], answer: 1, why: "4 * 4가 처음으로 10보다 크거나 같습니다. 거기서 루프도 함수도 끝납니다", hint: "3 * 3은 10보다 크거나 같나요?" },
+]} />
 
 ## 직접 해 볼 것 \{#exercises}
 
@@ -430,7 +454,8 @@ warning: ‘sizeof’ on array function parameter ‘scores’ will return size 
 
 6. [`copyValue.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/10_copy/copyValue.c)의 매개변수 이름을 `value`로 바꾸면 결과가 달라질지 짐작한 뒤 실행하세요.
 7. [`returnNew.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/11_return_new/returnNew.c)에서 `addOne`을 세 번 불러 8을 만드세요.
-8. [`visit.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/12_local/visit.c)가 `count`를 매개변수로 받게 고치세요.
+8. [`visit.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/12_local/visit.c)가 `count`를 매개변수로 받게 고치세요. `visit(1)`, `visit(2)`로 부르면
+   1번째, 2번째가 나와야 합니다.
 
 - 배열
 
@@ -442,6 +467,7 @@ warning: ‘sizeof’ on array function parameter ‘scores’ will return size 
 
 12. [`leapYearFixed.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/18_check/leapYearFixed.c)에 2000년을 확인하는 줄을 넣으세요.
 13. [`guessGame.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/17_split/guessGame.c)가 1보다 작거나 100보다 큰 수는 다시 묻게 고치세요. `main`도 고쳐야 할까요?
+    숫자만 친다고 여깁니다. 글자를 쳐서 끝나지 않으면 `Ctrl + C`로 멈춥니다.
 14. [`callMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-05-functions/19_mistakes/callMistakes.c)의 세 실수를 고치세요. 어디서 틀리는지 찾기 어려우면 디버거로 따라가 볼 수도 있습니다.
 
 ## 정리 \{#summary}

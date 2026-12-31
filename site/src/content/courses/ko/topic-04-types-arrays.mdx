@@ -10,13 +10,18 @@ slides: ["topic-04-types-arrays"]
 ---
 
 import AsciiTable from '@components/AsciiTable.astro';
+import BulbLab from '@components/BulbLab.astro';
 import Cells from '@components/Cells.astro';
+import CharTape from '@components/CharTape.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import EvalSteps from '@components/EvalSteps.astro';
 import Flow from '@components/Flow.astro';
 import FlowCard from '@components/FlowCard.astro';
+import PickQuiz from '@components/PickQuiz.astro';
+import SeatLab from '@components/SeatLab.astro';
 import alphabetTrace from '@aas-data/traces/topic-04-types-arrays/alphabet.json';
 import arrayLengthTrace from '@aas-data/traces/topic-04-types-arrays/arrayLength.json';
+import arrayMistakesTrace from '@aas-data/traces/topic-04-types-arrays/arrayMistakes.json';
 import averageTempTrace from '@aas-data/traces/topic-04-types-arrays/averageTemp.json';
 import castAverageTrace from '@aas-data/traces/topic-04-types-arrays/castAverage.json';
 import centsTrace from '@aas-data/traces/topic-04-types-arrays/cents.json';
@@ -67,6 +72,10 @@ import voteTrace from '@aas-data/traces/topic-04-types-arrays/vote.json';
 `sizeof`는 타입이 몇 바이트인지 알려 줍니다. 출력할 때는 `%zu`를 씁니다.
 
 <CodeTrace trace={sizesTrace} />
+
+비트는 켜고 끄는 전등과 같습니다. 오른쪽부터 1, 2, 4, 8짜리이고, 켜진 것만 더하면 그 수가 됩니다.
+
+<BulbLab />
 
 비트가 하나 늘 때마다 담을 수 있는 가짓수는 두 배가 됩니다. `int`는 32비트라 약 43억 가지이고,
 절반을 음수에 써서 **약 -21억부터 21억까지**입니다. 정확한 값은 `limits.h`에 있습니다.
@@ -193,7 +202,14 @@ C만의 문제가 아닙니다. CPU 칩이 실수를 이렇게 처리합니다. 
 
 화면에 보이는 글자는 32번부터 126번까지입니다. 0번부터 31번까지는 줄바꿈처럼 보이지 않는 글자입니다.
 
+이 표에는 한글이 없습니다. 한글은 한 글자가 3바이트라 `char` 하나에 담기지 않습니다. `scanf("%c", …)`에 한글을
+치면 깨진 글자가 나옵니다. `char`에는 영문자, 숫자, 기호만 넣습니다.
+
 <AsciiTable />
+
+번호 줄 위를 한 칸씩 걸어 보세요. `Z` 다음에는 무엇이 있을까요?
+
+<CharTape />
 
 번호를 외울 필요는 없습니다. 코드에는 65 대신 `'A'`라고 씁니다. 번호가 이어져 있어서 루프로 셀 수도
 있습니다.
@@ -221,6 +237,7 @@ C만의 문제가 아닙니다. CPU 칩이 실수를 이렇게 처리합니다. 
 `'z'`(122번) 사이에 없습니다.
 
 작은따옴표 자리에 큰따옴표를 쓰면 컴파일되지 않습니다. 큰따옴표는 글자가 여럿 이어진 문자열입니다.
+메시지의 `pointer`는 주제 06에서 배우니, 지금은 글자 자리에 문자열을 넣었다는 뜻으로 읽으면 됩니다.
 
 ```console
 error: initialization of ‘char’ from ‘char *’ makes integer from pointer without a cast [-Wint-conversion]
@@ -323,7 +340,8 @@ error: initialization of ‘char’ from ‘char *’ makes integer from pointer
 
 ### 칸 수에 이름 붙이기 \{#define}
 
-칸 수가 바뀔 때마다 5를 모두 찾아 고치면 하나쯤 빠뜨립니다. `#define`으로 이름을 붙이면 한 줄만 고칩니다.
+칸 수가 바뀔 때마다 5를 모두 찾아 고치면 하나쯤 빠뜨립니다. `#define`으로 이름을 붙이면
+맨 위의 수와 점수 목록만 고치고, 루프와 출력은 그대로 둡니다.
 
 <CodeTrace trace={constantSizeTrace} table={{ line: 8, at: ['i'], after: ['sum'] }} />
 
@@ -427,6 +445,10 @@ error: assignment to expression with array type
 
 행과 열은 사람이 보기 좋게 그린 것입니다. 메모리에는 0번 행 다음에 1번 행이 한 줄로 이어집니다.
 
+극장 자리에 앉아 보세요. 누른 자리가 메모리에서는 몇 번 칸인지 함께 나옵니다.
+
+<SeatLab />
+
 ### 그림 그리기 \{#picture}
 
 0과 1만으로 그림을 담을 수 있습니다. 무엇이 그려질까요?
@@ -453,7 +475,12 @@ error: assignment to expression with array type
   12: [["'7'", '55 + 1', '글자 7의 번호입니다'], ["'7' + 1", '56', '8이 아니라 번호에 1을 더한 값입니다']],
 }} />
 
-배열에서 하는 실수까지 모으면 이렇습니다.
+나흘의 기온으로 둘째 날 기온, 합계, 가장 높은 기온을 구했습니다. 바라는 값은 차례로 -8, -17, -1인데 셋 다
+다릅니다.
+
+<CodeTrace trace={arrayMistakesTrace} why={{ 15: '번호는 0부터라 2번 칸은 셋째 날입니다', 16: 'i가 1부터라 0번 칸의 -3을 빠뜨렸습니다', 17: '0보다 높은 날이 없어 첫 값 0이 남았습니다' }} />
+
+지금까지의 실수를 모으면 이렇습니다.
 
 | 실수 | 이렇게 됩니다 |
 | --- | --- |
@@ -468,6 +495,19 @@ error: assignment to expression with array type
 | `max = 0;`으로 시작 | 모두 음수일 때 틀립니다. 경고가 없습니다 |
 | `b = a;`로 배열을 복사 | 컴파일되지 않습니다 |
 | `grid[1, 2]`라고 씀 | `grid[1][2]`가 아닙니다. 경고가 나옵니다 |
+
+## 확인 문제 \{#quiz}
+
+읽은 것이 남았는지 다섯 문제로 확인해 봅니다. 고르면 까닭이 나옵니다. 코드는
+[`34_quiz`](https://github.com/lec-programming/programming-code/tree/main/src/topic-04-types-arrays/34_quiz)에 있으니 고쳐 가며 돌려 보세요.
+
+<PickQuiz title="무엇이 나올지 고릅니다" items={[
+  { say: "글자에 2를 더했습니다", code: "char c = 'A';\nc = c + 2;\nprintf(\"%c\\n\", c);", picks: ["C", "A2", "67"], answer: 0, why: "A의 번호 65에 2를 더해 67, 글자로는 C입니다", hint: "%c는 번호를 보여 주나요, 글자를 보여 주나요?" },
+  { say: "나누기 전에 바꾸었습니다", code: "printf(\"%.1f\\n\", (double) 7 / 2);", picks: ["3.0", "3", "3.5"], answer: 2, why: "7을 먼저 실수로 바꾼 다음 나누므로 소수점 아래가 남습니다", hint: "(double)은 7에 붙나요, 7 / 2에 붙나요?" },
+  { say: "대괄호 안에 또 대괄호가 있습니다", code: "int a[3] = {2, 8, 5};\nprintf(\"%d\\n\", a[a[0]]);", picks: ["2", "5", "8"], answer: 1, why: "안쪽부터입니다. a[0]이 2이고, a[2]는 5입니다", hint: "a[0]은 얼마인가요?" },
+  { say: "전체 크기를 한 칸 크기로 나눕니다", code: "int a[6] = {0};\nprintf(\"%zu\\n\", sizeof(a) / sizeof(a[0]));", picks: ["24", "6", "4"], answer: 1, why: "24바이트를 4바이트로 나누면 칸 수 6입니다", hint: "sizeof(a)는 칸 수인가요, 바이트 수인가요?" },
+  { say: "행을 먼저, 열을 나중에 씁니다", code: "int grid[2][3] = {{1, 2, 3}, {4, 5, 6}};\nprintf(\"%d\\n\", grid[1][0]);", picks: ["4", "2", "1"], answer: 0, why: "1번 행은 아래 줄이고, 그 줄의 0번 칸은 4입니다", hint: "1번 행은 어느 줄인가요?" },
+]} />
 
 ## 직접 해 볼 것 \{#exercises}
 

@@ -1,0 +1,317 @@
+---
+title: "주제 08. 구조체"
+description: "값을 묶는 구조체, 멤버, 복사, 구조체 배열, 함수에 넘기기, 구조체 포인터와 화살표"
+date: 2026-12-31
+category: pointers
+order: "9092"
+level: 1
+hours: "2:00"
+slides: ["topic-08-structs"]
+---
+
+import CardPass from '@components/CardPass.astro';
+import CodeTrace from '@components/CodeTrace.astro';
+import PickQuiz from '@components/PickQuiz.astro';
+import StructQuiz from '@components/StructQuiz.astro';
+import arrowTrace from '@aas-data/traces/topic-08-structs/arrow.json';
+import battleTrace from '@aas-data/traces/topic-08-structs/battle.json';
+import copyMonsterTrace from '@aas-data/traces/topic-08-structs/copyMonster.json';
+import countAliveTrace from '@aas-data/traces/topic-08-structs/countAlive.json';
+import dotArrowTrace from '@aas-data/traces/topic-08-structs/dotArrow.json';
+import healAllTrace from '@aas-data/traces/topic-08-structs/healAll.json';
+import hitOneTrace from '@aas-data/traces/topic-08-structs/hitOne.json';
+import hitTrace from '@aas-data/traces/topic-08-structs/hit.json';
+import hitCopyTrace from '@aas-data/traces/topic-08-structs/hitCopy.json';
+import makeMonsterTrace from '@aas-data/traces/topic-08-structs/makeMonster.json';
+import monsterTrace from '@aas-data/traces/topic-08-structs/monster.json';
+import namedTrace from '@aas-data/traces/topic-08-structs/named.json';
+import partyTrace from '@aas-data/traces/topic-08-structs/party.json';
+import pointTrace from '@aas-data/traces/topic-08-structs/point.json';
+import printMonsterTrace from '@aas-data/traces/topic-08-structs/printMonster.json';
+import readHeroTrace from '@aas-data/traces/topic-08-structs/readHero.json';
+import readTeamTrace from '@aas-data/traces/topic-08-structs/readTeam.json';
+import separateTrace from '@aas-data/traces/topic-08-structs/separate.json';
+import showAllTrace from '@aas-data/traces/topic-08-structs/showAll.json';
+import sizeTrace from '@aas-data/traces/topic-08-structs/size.json';
+import structMistakesTrace from '@aas-data/traces/topic-08-structs/structMistakes.json';
+import studentTrace from '@aas-data/traces/topic-08-structs/student.json';
+
+> 지금까지는 값마다 변수를 따로 만들었습니다. 이번에는 함께 다니는 값을 하나로 묶습니다. 묶은 것을 배열에 담고,
+> 함수에 넘기고, 포인터로 고칩니다.
+
+## 값을 묶기 \{#define}
+
+몬스터 두 마리의 이름과 체력을 담으려면 변수가 넷 필요합니다.
+
+<CodeTrace trace={separateTrace} />
+
+`firstName`과 `firstHp`가 한 몬스터의 것이라는 사실은 이름을 보고 짐작할 뿐입니다. 몬스터가 백 마리이거나 공격력까지
+담아야 하면 감당하기 어렵습니다.
+
+학생증에는 이름, 학번, 학과가 카드 한 장에 함께 적혀 있습니다. 메모지 여러 장으로 흩어 놓는 것보다 건네기도, 베끼기도
+쉽습니다. C에서는 이런 카드를 [[struct|구조체]]로 만듭니다.
+
+- 구조체의 양식
+
+```c
+typedef struct {
+    char name[8];
+    int hp;
+    int attack;
+} Monster;
+```
+
+이것은 **빈 양식**입니다. 어떤 칸이 있는지만 정했을 뿐 아직 카드는 없습니다. 칸 하나를 [[member|멤버]]라고 하고, 타입이
+서로 달라도 됩니다. 끝에 적은 `Monster`가 새 타입의 이름이므로, `int age`처럼 `Monster slime`으로 변수를 만듭니다. 타입의
+이름은 변수와 구별되게 대문자로 시작합니다.
+
+<CodeTrace trace={monsterTrace} why={{ 10: '양식에 적은 차례대로 들어갑니다', 12: 'slime 카드의 name 칸, hp 칸입니다', 13: 'hp 칸만 고칩니다', 14: '나머지 칸은 그대로입니다' }} />
+
+점은 "의"로 읽습니다. `slime.hp`는 slime**의** 체력이고, `int` 변수가 쓰이는 곳이면 어디든 쓸 수 있습니다.
+
+멤버의 이름을 적어 채울 수도 있습니다. 차례를 외우지 않아도 되고, 빠뜨린 멤버는 0이 됩니다.
+
+<CodeTrace trace={namedTrace} />
+
+입력받을 때는 멤버의 타입을 봅니다. `name`은 배열이라 `&`가 없고, `hp`는 `int`라 `&`를 붙입니다.
+
+<CodeTrace trace={readHeroTrace} />
+
+### 컴파일러가 알려 주는 실수 \{#define-errors}
+
+- 양식 끝의 세미콜론을 빠뜨리면
+
+```console
+error: expected ‘;’ before ‘int’
+    6 | } Monster
+      |          ^
+      |          ;
+```
+
+- 끝에 이름을 적지 않으면 `Monster`를 모르는 이름이라고 합니다.
+
+```console
+warning: unnamed struct/union that defines no instances
+    6 | };
+      | ^
+error: unknown type name ‘Monster’; did you mean ‘const’?
+    9 |     Monster slime = {"slime", 30};
+      |     ^~~~~~~
+```
+
+메시지가 여러 개 나오면 맨 위의 것부터 고칩니다.
+
+## 카드 베끼기 \{#copy}
+
+구조체는 `=`로 통째로 넣을 수 있습니다. `second`를 고치면 `first`도 바뀔까요?
+
+<CodeTrace trace={copyMonsterTrace} />
+
+카드를 한 장 베낀 것이라 서로 다른 카드입니다. 안에 든 배열까지 모두 베낍니다. 배열은 통째로 넣을 수 없었는데 구조체는
+됩니다. 대신 `==`로 견줄 수는 없으므로 멤버마다 견줍니다.
+
+```console
+error: invalid operands to binary == (have ‘Monster’ and ‘Monster’)
+   11 |     if (slime == bat) {
+      |               ^~
+```
+
+중괄호로 한꺼번에 채우는 것은 처음 만들 때만 됩니다. 나중에는 `strcpy(slime.name, "bat");`, `slime.hp = 12;`처럼
+멤버를 하나씩 바꿉니다.
+
+### struct를 붙여 쓴 코드 \{#typedef}
+
+`typedef`는 타입에 짧은 이름을 붙이는 말입니다. 이것이 없으면 `struct Point`까지 적어야 타입 이름이 됩니다. 남의 코드와 AI가 만든
+코드에서 자주 봅니다. 하는 일은 같고, 이 수업에서는 늘 `typedef`로 짧은 이름을 붙입니다.
+
+<CodeTrace trace={pointTrace} />
+
+### 구조체 속의 구조체 \{#nested}
+
+구조체를 다른 구조체의 멤버로 쓸 수 있습니다. 점을 두 번 찍습니다.
+
+<CodeTrace trace={studentTrace} />
+
+### 구조체의 크기 \{#size}
+
+1바이트와 4바이트를 묶으면 5바이트일까요?
+
+<CodeTrace trace={sizeTrace} />
+
+멤버 사이에 빈 자리가 생길 수 있어 8바이트입니다. 크기가 필요하면 더하지 말고 `sizeof`로 구합니다.
+
+## 구조체 배열 \{#array}
+
+카드를 늘어놓으면 구조체 배열입니다.
+
+<CodeTrace trace={partyTrace} why={{ 14: '2번 카드의 name입니다', 15: '1번 카드의 hp만 고칩니다', 16: '다른 카드는 그대로입니다' }} />
+
+표처럼 읽습니다. 행은 번호, 열은 멤버입니다. **번호를 먼저, 멤버를 나중에** 적으므로 `party[1].hp`는 1번 카드의
+체력입니다. 칸을 눌러 식을 확인하고, 문제도 풀어 봅시다. 포인터로 쓴 식은 아래의 구조체 포인터를 읽고 다시 봅니다.
+
+<StructQuiz />
+
+루프로 도는 것은 숫자 배열과 같습니다. `scores[i]` 자리에 `party[i].hp`가 왔을 뿐입니다.
+
+<CodeTrace trace={countAliveTrace} table={{ line: 15, at: ['i', 'party[i].hp', 'alive'] }} />
+
+입력받아 채울 때는 칸마다 `&`를 붙이고, 배열인 `name`에만 붙이지 않습니다. `&team[i].hp`는 i번 카드의 hp 칸의 주소입니다.
+
+<CodeTrace trace={readTeamTrace} why={{ 13: 'name은 배열이라 &가 없고, hp는 int라 &를 붙입니다', 16: '카드 두 장이 모두 채워졌습니다' }} />
+
+배열을 멤버마다 따로 만들면 두 마리의 차례를 맞바꿀 때 배열마다 맞바꿔야 하고, 하나를 빠뜨리면 체력이 남의 것이 됩니다.
+카드를 옮기면 적힌 것도 함께 갑니다.
+
+## 함수에 넘기기 \{#function}
+
+값 여럿이 매개변수 하나로 갑니다.
+
+<CodeTrace trace={printMonsterTrace} />
+
+그런데 함수가 받는 것은 **베낀 카드**입니다. 고쳐도 부른 쪽은 그대로입니다.
+
+<CodeTrace trace={hitCopyTrace} />
+
+주제 06의 `swap`과 같은 일이 일어났습니다. 카드를 베껴 줄 때와 사물함 번호를 알려 줄 때를 견주어 봅시다.
+
+<CardPass byValue={hitCopyTrace} byAddress={hitTrace} />
+
+구조체를 `return`으로 돌려줄 수도 있습니다. 하나만 돌려주지만 그 하나가 카드 한 장입니다.
+
+<CodeTrace trace={makeMonsterTrace} />
+
+## 구조체 포인터 \{#pointer}
+
+포인터로 멤버를 고를 때는 화살표를 씁니다. `p->hp`는 `(*p).hp`를 짧게 쓴 것입니다.
+
+<CodeTrace trace={arrowTrace} why={{ 11: 'p에 slime의 주소를 담습니다', 13: '따라간 카드의 hp입니다', 15: '위와 같은 뜻을 짧게 쓴 것입니다' }} />
+
+왼쪽에 있는 것이 카드면 점, 번호를 적은 쪽지면 화살표입니다. 이제 `hit`를 제대로 만들 수 있습니다.
+
+<CodeTrace trace={hitTrace} why={{ 16: 'slime의 주소를 넘깁니다', 10: 'target이 가리키는 카드의 hp를 고칩니다', 17: 'main의 slime이 바뀌었습니다' }} />
+
+| 하려는 일 | 매개변수 | 부르는 모습 |
+| --- | --- | --- |
+| 보기만 함 | `Monster target` | `printMonster(slime)` |
+| 고침 | `Monster* target` | `hit(&slime, 8)` |
+| 여러 장을 봄 | `Monster* party, int count` | `showAll(party, 3)` |
+
+고치지 않아도 구조체가 크면 베끼는 데 시간이 들어 주소만 넘깁니다. 이때 `const Monster* target`이라고 쓰면
+고치지 않겠다는 약속이 되고, 실수로 고치면 컴파일러가 막아 줍니다.
+
+```console
+error: assignment of member ‘hp’ in read-only object
+   11 |     target->hp = 0;
+      |                ^
+```
+
+구조체 배열을 포인터로 돌 수도 있습니다. `p++`는 카드 한 장만큼 옮겨 갑니다.
+
+<CodeTrace trace={healAllTrace} />
+
+배열의 카드 한 장은 `party[1].hp`로도, `(p - 1)->hp`로도 쓸 수 있습니다. 점과 화살표 가운데 무엇을 쓸지는 **바로 왼쪽**이
+카드인지 주소인지로 정합니다.
+
+| 식 | 왼쪽 부분 | 왼쪽의 타입 | 쓰는 것 |
+| --- | --- | --- | --- |
+| `party[1].hp` | `party[1]` | `Monster`, 카드 | 점 |
+| `p[-1].hp` | `p[-1]` | `Monster`, 카드 | 점 |
+| `(p - 1)->hp` | `p - 1` | `Monster*`, 주소 | 화살표 |
+
+점은 손에 든 카드에서 칸을 고르고, 화살표는 쪽지에 적힌 사물함까지 가서 그 안의 카드에서 칸을 고릅니다. 대괄호는 이미 사물함을 연
+것이라 `p[-1]` 뒤에는 점이 옵니다.
+
+<CodeTrace trace={dotArrowTrace} why={{ 15: 'party[1]은 카드라서 점을 씁니다', 16: 'p - 1을 따라가면 카드라서 점을 씁니다', 17: 'p - 1은 주소라서 화살표를 씁니다', 18: 'p[-1]은 이미 따라간 카드라서 점을 씁니다' }} />
+
+구조체 배열을 함수에 넘기는 방법은 숫자 배열과 같습니다. 0번 카드의 주소와 장수를 넘깁니다. 배열의 이름이 이미 주소라 `&`가
+없습니다.
+
+<CodeTrace trace={showAllTrace} why={{ 11: 'party[i]는 카드라서 점을 씁니다', 22: '배열의 이름이 이미 0번 카드의 주소입니다' }} />
+
+한 장만 골라 고치게 할 때는 `&party[1]`을 넘깁니다. `party[1]`은 주소가 아니라 카드이므로 `&`를 붙입니다.
+
+<CodeTrace trace={hitOneTrace} why={{ 10: 'target이 가리키는 1번 카드의 hp를 고칩니다', 20: '1번 카드의 주소를 넘깁니다', 21: '0번 카드는 그대로이고 1번 카드만 바뀌었습니다' }} />
+
+점과 화살표를 바꿔 쓰면 컴파일러가 고칠 방법까지 알려 줍니다.
+
+```console
+error: ‘p’ is a pointer; did you mean to use ‘->’?
+   11 |     printf("%d\n", p.hp);
+      |                     ^
+      |                     ->
+```
+
+## 모두 모으기: 몬스터와 싸우기, 다시 \{#battle}
+
+<CodeTrace trace={battleTrace} table={{ line: 20, at: ['hero.hp', 'slime.hp'] }} />
+
+주제 06에서는 `attack(&monster, 10)`처럼 공격력을 부를 때마다 적었습니다. 이제 공격력이 카드에 적혀 있어서 부르는 줄이
+"영웅이 슬라임을 공격한다"로 읽힙니다. 방어력을 더할 때는 양식과 카드를 만드는 줄, `attack`을 고치고, 부르는 줄은
+그대로 둡니다.
+
+### 자주 하는 실수 \{#mistakes}
+
+바라는 값은 차례로 30, bat 50, bat slime입니다. 경고 없이 빌드되지만 세 줄 모두 다른 값이 나옵니다.
+
+<CodeTrace trace={structMistakesTrace} why={{ 10: 'slime의 체력과 공격력을 바꿔 적었습니다', 15: 'party[1]이 아니라 베낀 카드를 고쳤습니다', 17: 'p = &party[1]을 *p = party[1]로 썼습니다' }} />
+
+### AI에게 맡길 때 \{#ai}
+
+구조체는 프로그램의 설계도입니다. 코드를 시키기 전에 "어떤 구조체에 어떤 멤버가 필요한지 표로 보여 줘"라고 물어 먼저
+정하면 AI가 만드는 코드가 덜 흔들립니다. 멤버의 이름과 타입이 내가 생각한 것과 같은지, 이름을 담는 배열이 충분히 큰지
+봅니다.
+
+## 확인 문제 \{#quiz}
+
+읽은 것이 남았는지 다섯 문제로 확인해 봅니다. 고르면 까닭이 나옵니다. 코드는
+[`16_quiz`](https://github.com/lec-programming/programming-code/tree/main/src/topic-08-structs/16_quiz)에 있으니 고쳐 가며 돌려 보세요.
+
+<PickQuiz title="무엇이 나올지 고릅니다" items={[
+  { say: "카드 묶음에서 한 장을 고릅니다", code: "typedef struct {\n    int price;\n    int count;\n} Item;\n\nItem cart[2] = {{100, 3}, {500, 1}};\nprintf(\"%d\\n\", cart[0].price * cart[0].count);", picks: ["103", "500", "300"], answer: 2, why: "0번 카드의 값 100에 개수 3을 곱합니다", hint: "cart[0]은 어느 카드인가요?" },
+  { say: "카드를 넘기고 카드를 돌려받았습니다", code: "typedef struct {\n    int x;\n    int y;\n} Point;\n\nPoint moveRight(Point p) {\n    p.x = p.x + 5;\n    return p;\n}\n\nPoint a = {1, 2};\nPoint b = moveRight(a);\nprintf(\"%d %d\\n\", a.x, b.x);", picks: ["6 6", "1 1", "1 6"], answer: 2, why: "함수는 베낀 카드를 고쳐 돌려주었습니다. a는 그대로이고 b가 고친 카드입니다", hint: "함수가 고친 것은 a인가요, 베낀 카드인가요?" },
+  { say: "카드 한 장의 번호를 적었습니다", code: "typedef struct {\n    int price;\n    int count;\n} Item;\n\nItem cart[2] = {{100, 3}, {500, 1}};\nItem* p = &cart[1];\np->price = 0;\nprintf(\"%d %d\\n\", cart[0].price, cart[1].price);", picks: ["0 500", "100 0", "100 500"], answer: 1, why: "p에는 1번 카드의 번호가 있습니다. 따라가서 그 카드의 값을 고쳤습니다", hint: "p는 몇 번 카드를 가리키나요?" },
+  { say: "무엇을 더하고 있을까요?", code: "typedef struct {\n    int price;\n    int count;\n} Item;\n\nItem cart[3] = {{100, 2}, {300, 1}, {50, 4}};\nint total = 0;\nfor (int i = 0; i < 3; i++) {\n    total = total + cart[i].count;\n}\nprintf(\"%d\\n\", total);", picks: ["7", "3", "450"], answer: 0, why: "카드마다 count만 더합니다. 2 + 1 + 4입니다", hint: "점 뒤에 적힌 이름은 무엇인가요?" },
+  { say: "점 두 개를 늘어놓았습니다", code: "typedef struct {\n    int x;\n    int y;\n} Point;\n\nPoint line[2] = {{0, 0}, {3, 4}};\nprintf(\"%d\\n\", line[1].x + line[1].y);", picks: ["0", "7", "4"], answer: 1, why: "1번 카드의 x는 3, y는 4입니다", hint: "line[1]은 앞의 카드인가요, 뒤의 카드인가요?" },
+]} />
+
+## 직접 해 볼 것 \{#exercises}
+
+[programming-code](https://github.com/lec-programming/programming-code)의
+[`src/topic-08-structs/`](https://github.com/lec-programming/programming-code/tree/main/src/topic-08-structs)를
+열어 고쳐 봅니다.
+
+- 구조체와 배열
+
+1. [`monster.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/02_define/monster.c)에 방어력 `defense`를 더하세요. 몇 군데를 고쳤나요?
+2. 제목, 쪽수, 가격을 담는 구조체 `Book`을 만드세요.
+3. [`party.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/05_array/party.c)에 몬스터를 하나 더 넣고 모두 출력하세요.
+4. [`countAlive.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/05_array/countAlive.c)를 체력의 합을 구하게 고치세요.
+5. 세 마리 가운데 공격력이 5보다 큰 몬스터의 이름을 출력하세요.
+6. [`readTeam.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/05_array/readTeam.c)를 세 사람을 입력받게 고치세요. 몇 군데를 고쳤나요?
+
+- 함수와 포인터
+
+7. [`hit.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/08_change/hit.c)에 체력을 채우는 `heal`을 더하세요.
+8. 두 몬스터를 통째로 맞바꾸는 `swapMonster`를 만드세요.
+9. [`healAll.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/09_walk/healAll.c)의 루프를 `healAll(party, 3, 5)`처럼 부르는 함수로 옮기세요.
+
+- 모두 모으기
+
+10. [`battle.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/14_battle/battle.c)에 방어력을 더하고, 방어력만큼 덜 깎이게 하세요.
+11. [`battle.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/14_battle/battle.c)를 몬스터 배열로 세 마리와 차례로 싸우게 고치세요.
+12. [`structMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/15_mistakes/structMistakes.c)의 세 실수를 고치세요.
+13. 내 프로젝트에 쓸 구조체를 하나 적어 보세요.
+
+## 정리 \{#summary}
+
+- 구조체는 함께 다니는 값을 카드 한 장으로 묶은 타입입니다.
+- 멤버는 점으로 고르고, 포인터에서는 `->`로 고릅니다.
+- `=`로 넣거나 함수에 넘기면 베낀 카드가 갑니다.
+- 부른 쪽의 카드를 고치려면 주소를 넘깁니다.
+- 구조체 배열은 `party[i].hp`처럼 번호를 먼저, 멤버를 나중에 적습니다.
+
+## 자료 이력 \{#changelog}
+
+| 버전 | 날짜 | 내용 |
+| --- | --- | --- |
+| v1 | 2026-12-31 | 처음 만듦 |

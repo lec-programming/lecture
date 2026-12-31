@@ -1,0 +1,124 @@
+---
+// 함수를 자판기처럼 써 보는 데모(주제 05). 돌려주는 값은 아래로 나오고, printf는 전광판에만 보인다.
+//
+//   <FuncMachine slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+import '../styles/play.css';
+import DialRow from './DialRow.astro';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const machines = [
+  { name: 'square', code: 'int square(int number) {\n    return number * number;\n}' },
+  { name: 'sum', code: 'int sum(int a, int b) {\n    return a + b;\n}' },
+  { name: 'printSum', code: 'void printSum(int a, int b) {\n    printf("%d\\n", a + b);\n}' },
+];
+---
+
+<div class:list={['aas-locker is-lab is-machine', slide && 'is-slide']} data-func-machine={JSON.stringify(machines)}>
+  <div class="lk-bar">
+    <div class="lk-ways">
+      {machines.map(({ name }, i) => <button type="button" class="lk-btn" data-pl-pick={name} aria-pressed={i === 0 ? 'true' : 'false'}><code>{name}</code></button>)}
+    </div>
+    <DialRow dials={[{ id: 'a', label: '첫째 값', min: 0, max: 99, value: 3 }, { id: 'b', label: '둘째 값', min: 0, max: 99, value: 4 }]} />
+  </div>
+  <div class="pl-body">
+    <div class="pl-machine">
+      <div><small>넣는 값</small><div class="pl-tray" data-pl-in></div></div>
+      <div class="pl-inside">
+        <small>기계 안</small>
+        <pre class="pl-code" data-pl-code></pre>
+        <p><small>전광판(화면)</small><output data-pl-screen></output></p>
+      </div>
+      <div><small>나오는 값</small><div class="pl-tray" data-pl-out></div></div>
+    </div>
+    <div class="lk-ways">
+      <button type="button" class="lk-btn" data-pl-do="call">부르기</button>
+      <button type="button" class="lk-btn" data-pl-do="again">나온 값을 다시 넣어 부르기</button>
+    </div>
+    <p class="pl-say" data-pl-say aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+  import { setupDials } from './dials';
+  import { josaRo } from './josa';
+
+  function setup(root: HTMLElement) {
+    const machines: { name: string; code: string }[] = JSON.parse(root.dataset.funcMachine!);
+    const get = (name: string) => root.querySelector<HTMLElement>(`[data-pl-${name}]`)!;
+    const picks = [...root.querySelectorAll<HTMLButtonElement>('[data-pl-pick]')];
+    const again = root.querySelector<HTMLButtonElement>('[data-pl-do=again]')!;
+    let name = 'square';
+    let first = 3;
+    let call = '';
+    let out: number | null = null;
+    let screen = '';
+    let say = '';
+    const papers = (values: (number | string)[]) =>
+      values.map((value) => {
+        const paper = document.createElement('b');
+        paper.textContent = String(value);
+        return paper;
+      });
+    const isOne = () => name === 'square';
+    const clear = () => {
+      out = null;
+      screen = '';
+      first = dials.a.value;
+      call = isOne() ? `${name}(${first})` : `${name}(${first}, ${dials.b.value})`;
+      say = isOne() ? '값 하나를 넣는 기계입니다. 부르기를 누르세요' : '값 두 개를 넣는 기계입니다. 부르기를 누르세요';
+    };
+    const dials = setupDials(root, () => {
+      clear();
+      draw();
+    });
+    function run() {
+      const second = dials.b.value;
+      const value = isOne() ? first * first : first + second;
+      if (name === 'printSum') {
+        out = null;
+        screen = String(value);
+        say = `전광판에 ${value}만 보이고 나오는 값은 없습니다. int x = ${call};라고 받을 수 없습니다`;
+      } else {
+        out = value;
+        screen = '';
+        say = `${call} 자리가 ${value}${josaRo(value)} 바뀝니다. 전광판에는 아무것도 나오지 않습니다`;
+      }
+    }
+    function draw() {
+      for (const pick of picks) pick.setAttribute('aria-pressed', String(pick.dataset.plPick === name));
+      root.querySelector<HTMLElement>('[data-pl-dial=b]')!.style.visibility = isOne() ? 'hidden' : '';
+      get('in').replaceChildren(...papers(isOne() ? [first] : [first, dials.b.value]));
+      get('code').textContent = machines.find((one) => one.name === name)!.code;
+      get('screen').textContent = screen;
+      get('out').replaceChildren(...papers(out === null ? [] : [out]));
+      get('say').textContent = say;
+      again.disabled = out === null || out > 9999;
+    }
+    for (const pick of picks) {
+      pick.addEventListener('click', () => {
+        name = pick.dataset.plPick!;
+        clear();
+        draw();
+      });
+    }
+    root.querySelector('[data-pl-do=call]')!.addEventListener('click', () => {
+      clear();
+      run();
+      draw();
+    });
+    again.addEventListener('click', () => {
+      first = out!;
+      call = isOne() ? `${name}(${call})` : `${name}(${call}, ${dials.b.value})`;
+      run();
+      draw();
+    });
+    clear();
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>('[data-func-machine]').forEach(setup);
+</script>

@@ -1,0 +1,149 @@
+---
+// 문자열을 글자 카드로 만져 보는 데모(주제 07). 낱말을 치면 여덟 칸에 한 장씩 꽂히고, 남은 칸은
+// 모두 `\0`이다. 칸을 누르면 글자와 `\0`이 바뀌어, `%s`가 어디에서 멈추는지 볼 수 있다.
+// 한 글자씩 읽어 보는 단추도 있다.
+//
+//   <StringLab slide />
+import '../styles/lockers.css';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const size = 8;
+---
+
+<div class:list={['aas-locker', 'is-string', slide && 'is-slide']} data-string-lab>
+  <div class="lk-bar">
+    <label>낱말 <input type="text" value="apple" maxlength={size - 1} autocomplete="off" autocapitalize="off" spellcheck="false" data-lk-word /></label>
+    <div class="lk-controls">
+      <button type="button" class="lk-btn is-main" data-lk-step>한 글자씩 읽기</button>
+      <button type="button" class="lk-btn" data-lk-reset>처음으로</button>
+    </div>
+  </div>
+  <div class="lk-letters">
+    <div class="lk-side"><code>word</code><small>아스키 코드</small></div>
+    {Array.from({ length: size }, (_, i) => (
+      <div class="lk-letter" data-lk-cell>
+        <button type="button" data-lk-card aria-label={`${i}번 칸`}></button>
+        <small data-lk-code></small>
+        <span>{i}</span>
+      </div>
+    ))}
+    <div class="lk-letter is-none" data-lk-out><b>?</b><small>&nbsp;</small><span>밖</span></div>
+  </div>
+  <div class="lk-results">
+    <div><code>printf("%s\n", word);</code><output data-lk-print></output></div>
+    <div><code>strlen(word)</code><output data-lk-length></output></div>
+    <div><code>sizeof(word)</code><output>{size}</output></div>
+  </div>
+  <div class="lk-say" aria-live="polite"><b data-lk-say></b><span data-lk-mean></span></div>
+</div>
+
+<script>
+  function setup(root: HTMLElement) {
+    const get = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>(`[data-lk-${name}]`)!;
+    const cells = [...root.querySelectorAll<HTMLElement>('[data-lk-cell]')];
+    const word = get<HTMLInputElement>('word');
+    const step = get('step');
+    const END = '\0';
+
+    let letters: string[] = [];
+    /** 한 글자씩 읽는 중이면 다음에 읽을 칸, 아니면 -1 */
+    let next = -1;
+    let changed = -1;
+
+    const say = (text: string, mean: string) => {
+      get('say').textContent = text;
+      get('mean').textContent = mean;
+    };
+    const show = (letter: string) => (letter === END ? '\\0' : letter === ' ' ? '␣' : letter);
+
+    function draw() {
+      const stop = letters.indexOf(END);
+      const length = stop < 0 ? cells.length : stop;
+      const read = next < 0 ? length : Math.min(next, length);
+      cells.forEach((cell, i) => {
+        const card = cell.querySelector<HTMLElement>('[data-lk-card]')!;
+        card.textContent = show(letters[i]);
+        cell.querySelector('[data-lk-code]')!.textContent = String(letters[i].charCodeAt(0));
+        cell.classList.toggle('is-end', letters[i] === END);
+        /* 첫 \0 뒤의 칸은 %s가 보지 않는다. */
+        cell.classList.toggle('is-unread', stop >= 0 && i > stop);
+        cell.classList.toggle('is-now', next > 0 && i === next - 1);
+        cell.classList.toggle('is-changed', i === changed);
+      });
+      get('out').classList.toggle('is-now', stop < 0);
+      get('print').textContent = letters.slice(0, read).join('') + (stop < 0 && next < 0 ? '…?' : '');
+      get('length').textContent = stop < 0 ? '?' : String(stop);
+      step.textContent = next < 0 ? '한 글자씩 읽기' : '다음 글자';
+    }
+
+    function fill(text: string) {
+      letters = cells.map((_, i) => text[i] ?? END);
+      next = changed = -1;
+    }
+
+    function tell() {
+      const stop = letters.indexOf(END);
+      if (stop < 0) say('여덟 칸에 \\0이 하나도 없습니다', '%s가 배열 밖까지 읽습니다. 무엇이 나올지 아무도 모릅니다');
+      else if (stop === 0) say('첫 칸이 \\0이라 아무것도 나오지 않습니다', '길이가 0인 문자열입니다. 빈 문자열이라고 합니다');
+      else say(`${stop}번 칸의 \\0에서 멈춥니다`, `글자는 ${stop}개이고, \\0까지 ${stop + 1}칸을 씁니다`);
+    }
+
+    function typed() {
+      const kept = word.value.replace(/[^\x20-\x7e]/g, '');
+      const korean = kept !== word.value;
+      if (korean) word.value = kept;
+      fill(kept);
+      tell();
+      if (korean) say('여기서는 영어와 숫자만 씁니다', '한글은 한 글자가 세 칸을 차지합니다');
+      draw();
+    }
+
+    cells.forEach((cell, i) =>
+      cell.querySelector('[data-lk-card]')!.addEventListener('click', () => {
+        /* 원래 글자가 없던 칸에는 느낌표를 꽂는다. */
+        letters[i] = letters[i] === END ? (word.value[i] ?? '!') : END;
+        next = -1;
+        changed = i;
+        tell();
+        draw();
+      }),
+    );
+    step.addEventListener('click', () => {
+      changed = -1;
+      if (next < 0) {
+        next = 0;
+        say('0번 칸부터 읽기 시작합니다', '아직 아무것도 출력하지 않았습니다');
+      } else if (next >= cells.length) {
+        next = -1;
+        tell();
+      } else {
+        const letter = letters[next];
+        if (letter === END) {
+          say(`${next}번 칸은 \\0이라 여기서 끝냅니다`, '\\0은 화면에 나오지 않습니다');
+          next = next + 1;
+          draw();
+          next = -1;
+          step.textContent = '한 글자씩 읽기';
+          return;
+        }
+        say(`${next}번 칸을 열어 '${show(letter)}' 글자를 출력합니다`, '\\0이 아니니 다음 칸으로 갑니다');
+        next++;
+      }
+      draw();
+    });
+    word.addEventListener('input', (event) => {
+      if (!(event as InputEvent).isComposing) typed();
+    });
+    word.addEventListener('compositionend', typed);
+    get('reset').addEventListener('click', () => {
+      word.value = 'apple';
+      typed();
+    });
+    typed();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-string-lab]').forEach(setup);
+</script>

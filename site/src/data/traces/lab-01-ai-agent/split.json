@@ -1,0 +1,147 @@
+{
+ "file": "src/lab-01-ai-agent/01_fix/split.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int total = 10000;\n    int people = 3;\n    int each = total / people;\n\n    printf(\"한 사람이 %d원\\n\", each);\n    printf(\"모은 돈 %d원\\n\", each * people);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "10000"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "10000"
+      },
+      {
+       "name": "people",
+       "type": "int",
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 6,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "10000"
+      },
+      {
+       "name": "people",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "each",
+       "type": "int",
+       "value": "3333"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "10000"
+      },
+      {
+       "name": "people",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "each",
+       "type": "int",
+       "value": "3333"
+      }
+     ]
+    }
+   ],
+   "out": "한 사람이 3333원\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "10000"
+      },
+      {
+       "name": "people",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "each",
+       "type": "int",
+       "value": "3333"
+      }
+     ]
+    }
+   ],
+   "out": "한 사람이 3333원\n모은 돈 9999원\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "total",
+       "type": "int",
+       "value": "10000"
+      },
+      {
+       "name": "people",
+       "type": "int",
+       "value": "3"
+      },
+      {
+       "name": "each",
+       "type": "int",
+       "value": "3333"
+      }
+     ]
+    }
+   ],
+   "out": "한 사람이 3333원\n모은 돈 9999원\n"
+  }
+ ]
+}

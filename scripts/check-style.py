@@ -176,7 +176,8 @@ def check_file(path: str) -> list[str]:
         shown = re.sub(r"\{/\*.*?\*/\}", lambda m: "\n" * m.group(0).count("\n"), text, flags=re.S)
         for i, line in enumerate(shown.split("\n"), 1):
             s = line.strip()
-            if s.startswith(("|", "::")):
+            # 컴포넌트와 그 설정(`{ say: '…' }`)은 화면에서 칸이 나뉜다.
+            if s.startswith(("|", "::", "<", "{")):
                 continue
             # printf("몇일까요? ")처럼 문자열이 스페이스로 끝나는 코드는 두 문장이 아니다.
             if re.search(r"(다|요|까)[.?!]\)?(\*\*)?\s+(?!\"\))\S", s):

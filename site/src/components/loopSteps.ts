@@ -5,7 +5,19 @@
 // 실행되는 순서대로 둘로 펼친다. 값은 새로 만들지 않고 모두 기록에서 가져온다.
 //   처음 온 줄      시작 → 조건
 //   되돌아온 줄     다음으로 → 조건
-export type Value = string | Value[];
+/** 구조체의 값은 멤버의 이름마다 적는다 */
+export interface Fields {
+  [member: string]: Value;
+}
+export type Value = string | Value[] | Fields;
+/** 포인터가 가리키는 곳. 깊이가 -1이면 빌린 메모리(malloc)다 */
+export interface Target {
+  depth: number;
+  name: string;
+  index?: number;
+}
+/** 배열의 칸 번호나 구조체의 멤버를 차례로 적은 것. `party[1].hp`면 [1, 'hp'] */
+export type Path = (number | string)[];
 export interface Variable {
   name: string;
   type: string;
@@ -15,19 +27,29 @@ export interface Variable {
   /** 포인터를 쓰는 프로그램에서, 변수가 놓인 주소 */
   at?: string;
   /** 포인터가 가리키는 변수 */
-  to?: { depth: number; name: string; index?: number };
+  to?: Target;
+  /** 구조체나 배열 속의 포인터가 가리키는 변수. { next: …, '1.next': … } */
+  links?: Record<string, Target>;
+  /** 돌려준(free) 메모리 */
+  freed?: boolean;
   /** 기다리는 함수의 변수라 한 줄에 모아 적는다. traceLayout.ts가 붙인다 */
   rest?: boolean;
+  /** 문자열 상수를 가리키는 포인터면 그 글자들 */
+  text?: string;
 }
 export interface Step {
   /** 함수가 돌려준 값. 그 함수의 `}` 단계에만 있다 */
-  returned?: string;
+  returned?: Value;
   /** 함수를 부른 단계인가, 돌아온 단계인가. callSteps.ts가 붙인다 */
   call?: 'enter' | 'leave';
   line: number;
   frames: { name: string; vars: Variable[] }[];
+  /** 빌린 메모리 */
+  heap?: Variable[];
   /** 방금 사라진 변수의 마지막 값 */
   gone?: Record<string, Value>;
+  /** 방금 사라진 포인터가 마지막으로 가리킨 곳 */
+  goneTo?: Record<string, Target>;
   out: string;
   /** 줄 전체가 아니라 이 부분만 실행했다. 줄 안의 글자 위치 [처음, 끝) */
   part?: Part;
@@ -41,7 +63,7 @@ export interface Step {
   /** `*p`로 따라간 포인터의 이름. cExpr.ts의 followed가 찾는다 */
   follows?: string[];
   /** 방금 쓴 배열의 칸. cExpr.ts의 usedCells가 찾는다 */
-  cells?: Record<string, number[][]>;
+  cells?: Record<string, Path[]>;
 }
 export interface Trace {
   file: string;
@@ -104,7 +126,7 @@ function findHeads(lines: string[]): Map<number, Head> {
       counter: {
         start: range(a, m[2]),
         next: range(c, m[4]),
-        made: m[2].match(/^\s*\w+\s+(\w+)\s*=/)?.[1],
+        made: m[2].match(/^\s*(?:struct\s+)?\w+(?:\s+|\s*\*\s*)(\w+)\s*=/)?.[1],
       },
     });
   });
@@ -137,11 +159,11 @@ export function splitLoops(trace: Trace): Trace {
     if (last !== undefined) {
       const lost = prev.frames.at(-1)!.vars.find((v) => v.name === made)!;
       const inner = step.frames.at(-1)!;
-      frames = [...step.frames.slice(0, -1), { ...inner, vars: [...inner.vars, { ...lost, value: last }] }];
+      frames = [...step.frames.slice(0, -1), { ...inner, vars: [...inner.vars, { ...lost, value: last, to: step.goneTo?.[made!] }] }];
     } else if (made && !frames.at(-1)?.vars.some((v) => v.name === made)) {
       throw new Error(`splitLoops: ${trace.file} ${step.line}번째 줄에서 ${made}의 값을 알 수 없습니다`);
     }
-    const base = { line: step.line, frames, out: step.out };
+    const base = { line: step.line, frames, heap: step.heap, out: step.out };
     return [
       inBody(prev)
         ? { ...base, part: next, kind: 'next', note: '다음으로' }

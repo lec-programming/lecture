@@ -1,0 +1,259 @@
+{
+ "file": "src/topic-07-arrays-strings/03_offset/offset.c",
+ "code": "#include <stdio.h>\n\nint main(void) {\n    int scores[4] = {80, 95, 70, 60};\n    int* p = scores;\n\n    printf(\"%d\\n\", scores[2]);\n    printf(\"%d\\n\", *(p + 2));\n    printf(\"%d\\n\", p[2]);\n    p++;\n    printf(\"%d\\n\", p[2]);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffaf8"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffaf8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 7,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffaf8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "70\n"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffaf8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "70\n70\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffaf8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffaf8",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 0
+       }
+      }
+     ]
+    }
+   ],
+   "out": "70\n70\n70\n"
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffaf8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffafc",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 1
+       }
+      }
+     ]
+    }
+   ],
+   "out": "70\n70\n70\n"
+  },
+  {
+   "line": 11,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffaf8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffafc",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 1
+       }
+      }
+     ]
+    }
+   ],
+   "out": "70\n70\n70\n60\n"
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "scores",
+       "type": "int [4]",
+       "value": [
+        "80",
+        "95",
+        "70",
+        "60"
+       ],
+       "at": "0xfffffffffaf8"
+      },
+      {
+       "name": "p",
+       "type": "int *",
+       "value": "0xfffffffffafc",
+       "at": "0xfffffffffb08",
+       "to": {
+        "depth": 0,
+        "name": "scores",
+        "index": 1
+       }
+      }
+     ]
+    }
+   ],
+   "out": "70\n70\n70\n60\n"
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "file": "src/topic-09-dynamic-memory/09_node/twoNodes.c",
+ "code": "#include <stdio.h>\n\ntypedef struct Node {\n    int value;\n    struct Node* next;\n} Node;\n\nint main(void) {\n    Node second = {20, NULL};\n    Node first = {10, &second};\n\n    printf(\"%d\\n\", first.value);\n    printf(\"%d\\n\", first.next->value);\n    first.next->value = 25;\n    printf(\"%d\\n\", second.value);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "second",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffaf0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 10,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "second",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffaf0"
+       },
+       "at": "0xfffffffffae0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "second"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 12,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "second",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffaf0"
+       },
+       "at": "0xfffffffffae0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "second"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "second",
+       "type": "Node",
+       "value": {
+        "value": "20",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffaf0"
+       },
+       "at": "0xfffffffffae0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "second"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n"
+  },
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "second",
+       "type": "Node",
+       "value": {
+        "value": "25",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffaf0"
+       },
+       "at": "0xfffffffffae0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "second"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n"
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "second",
+       "type": "Node",
+       "value": {
+        "value": "25",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffaf0"
+       },
+       "at": "0xfffffffffae0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "second"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n25\n"
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "second",
+       "type": "Node",
+       "value": {
+        "value": "25",
+        "next": "NULL"
+       },
+       "at": "0xfffffffffaf0"
+      },
+      {
+       "name": "first",
+       "type": "Node",
+       "value": {
+        "value": "10",
+        "next": "0xfffffffffaf0"
+       },
+       "at": "0xfffffffffae0",
+       "links": {
+        "next": {
+         "depth": 0,
+         "name": "second"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": "10\n20\n25\n"
+  }
+ ]
+}

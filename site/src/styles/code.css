@@ -5,3 +5,38 @@ pre,
 code {
   font-variant-ligatures: no-contextual;
 }
+
+/* 슬라이드의 인용문은 AI에게 하는 부탁이다. 채팅 입력창처럼 테두리를 두르고 이름표를 붙인다. */
+.aas-slide:not(.quote) blockquote {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 1.1em 0 0.6em;
+  padding: 0.75em 1.1em 0.65em;
+  border: 1px solid color-mix(in srgb, var(--aas-role-tool) 45%, transparent);
+  border-radius: 0.7em;
+  background: var(--aas-panel);
+}
+.aas-slide:not(.quote) blockquote::before {
+  content: 'AI에게';
+  position: absolute;
+  top: -0.85em;
+  left: 1em;
+  padding: 0 0.6em;
+  border: 1px solid color-mix(in srgb, var(--aas-role-tool) 45%, transparent);
+  border-radius: 1em;
+  background: var(--aas-bg);
+  color: var(--aas-role-tool);
+  font-size: 0.72em;
+  font-weight: 700;
+  line-height: 1.7;
+}
+.aas-slide:not(.quote) blockquote p {
+  margin: 0;
+}
+
+/* 코드 블록이나 창 바로 아래의 글이 붙어 보이지 않게 한다. */
+.aas-slide.compact :is(pre:only-of-type, .aas-screen) + p {
+  margin-top: 0.6em;
+}

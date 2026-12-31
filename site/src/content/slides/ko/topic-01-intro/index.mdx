@@ -9,8 +9,10 @@ toc_open: false
 ---
 
 import Slide from 'stack-site-builder/components/Slide.astro';
+import AssignLab from '@components/AssignLab.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import CompileFlow from '@components/CompileFlow.astro';
+import PickQuiz from '@components/PickQuiz.astro';
 import helloTrace from '@aas-data/traces/topic-01-intro/hello.json';
 import commentsTrace from '@aas-data/traces/topic-01-intro/comments.json';
 import variablesTrace from '@aas-data/traces/topic-01-intro/variables.json';
@@ -100,7 +102,7 @@ e8 e4 fe ff ff
 | --- | --- | --- |
 | 가까운 쪽 | 사람 | 기계 |
 | 예 | C, Python, Java | 기계어, 어셈블리어 |
-| 다른 종류의 컴퓨터에서 | 다시 컴파일하면 된다 | 새로 써야 한다 |
+| 다른 종류의 컴퓨터에서 | 그대로 쓰거나 다시 컴파일하면 된다 | 새로 써야 한다 |
 
 <br/>
 
@@ -190,7 +192,7 @@ int main(void) {
 - 컴파일
 
 ```sh
-gcc -o hello.out hello.c
+gcc -Wall -Wextra -o hello.out hello.c
 ```
 
 - 실행
@@ -201,7 +203,8 @@ gcc -o hello.out hello.c
 
 <br/>
 
-소스 코드를 고치면 **다시 컴파일해야** 합니다.
+- `-Wall -Wextra`는 경고를 더 많이 보여 달라는 뜻입니다.
+- 소스 코드를 고치면 **다시 컴파일해야** 합니다.
 
 </Slide>
 
@@ -266,6 +269,8 @@ hello.c:4:30: error: expected ‘;’ before ‘return’
 - **하나 고치고 다시 컴파일합니다.**
 - **`warning`도 없앱니다.**
   - 실행은 되지만 대개 정말로 문제가 있습니다.
+- **처음 보는 메시지는 [컴파일러 메시지 사전](/article/compiler-messages/)에 붙여 넣습니다.**
+  - 뜻과 고치는 법을 찾아 줍니다.
 
 </Slide>
 
@@ -323,7 +328,7 @@ int age = 20;
 <Slide class="compact">
 
 ### 변수는 언제 바뀔까요
-::sub[줄마다 먼저 짐작하고 눌러 봅니다]
+::sub[%d 자리에는 뒤에 적은 변수의 값이 들어갑니다]
 
 <CodeTrace trace={variablesTrace} slide />
 
@@ -346,6 +351,15 @@ age = age + 1;
 
 이것을 **대입**이라고 합니다.  
 같은지 묻는 기호는 `==`이고, 주제 03에서 배웁니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 값은 복사되어 덮입니다
+::sub[a = b;를 누르면 b는 비게 될까요?]
+
+<AssignLab slide />
 
 </Slide>
 
@@ -412,6 +426,21 @@ age = age + 1;
 2. 가로 7, 세로 3인 직사각형의 넓이를 구해 출력합니다.
    - 변수는 `width`, `height`, `area`
    - 곱셈은 `*`
+
+</Slide>
+
+<Slide class="compact">
+
+### 확인 문제
+::sub[다섯 문제입니다. 고르기 전에 짝에게 까닭을 말해 봅니다]
+
+<PickQuiz slide title="무엇이 나올지 고릅니다" items={[
+  { say: "줄은 어디에서 바뀔까요?", code: "printf(\"A\");\nprintf(\"B\\n\");\nprintf(\"C\\n\");", picks: ["AB가 한 줄, C가 다음 줄에", "A, B, C가 세 줄에", "ABC가 한 줄에"], answer: 0, why: "\\n이 있는 곳에서만 줄이 바뀝니다. A 뒤에는 없습니다", hint: "A를 찍는 줄에 \\n이 있나요?" },
+  { say: "값을 두 번 넣었습니다", code: "int age = 20;\nage = 21;\nprintf(\"%d\\n\", age);", picks: ["20", "41", "21"], answer: 2, why: "새 값을 넣으면 있던 값은 사라집니다. 더해지지 않습니다", hint: "한 자리에 값을 몇 개 담을 수 있나요?" },
+  { say: "b에 넣은 다음 a를 바꾸었습니다", code: "int a = 3;\nint b = a;\na = 10;\nprintf(\"%d\\n\", b);", picks: ["10", "3", "13"], answer: 1, why: "b에는 그때의 값 3이 복사되었습니다. 나중에 a를 바꾸어도 b는 그대로입니다", hint: "b = a는 값을 복사하나요, 두 변수를 묶나요?" },
+  { say: "int에 172.9를 넣었습니다", code: "int height = 172.9;\nprintf(\"%d\\n\", height);", picks: ["172.9", "172", "173"], answer: 1, why: "정수 변수에는 소수점 아래가 들어가지 못합니다. 반올림하지 않고 버립니다", hint: "int에는 어떤 수를 담나요?" },
+  { say: "오른쪽을 먼저 계산합니다", code: "int n = 5;\nn = n + 1;\nn = n + n;\nprintf(\"%d\\n\", n);", picks: ["12", "11", "10"], answer: 0, why: "n이 6이 된 다음 6 + 6을 넣습니다", hint: "세 번째 줄을 할 때 n은 얼마인가요?" },
+]} />
 
 </Slide>
 

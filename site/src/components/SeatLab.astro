@@ -1,0 +1,113 @@
+---
+// 극장 좌석을 누르며 행과 열, 메모리의 한 줄을 견주는 데모(주제 04).
+//
+//   <SeatLab slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+import '../styles/play.css';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const rows = [0, 1, 2];
+const cols = [0, 1, 2, 3];
+---
+
+<div class:list={['aas-locker is-lab is-seat', slide && 'is-slide']} data-seat-lab>
+  <div class="lk-bar">
+    <span>자리를 누르면 앉고, 다시 누르면 일어납니다</span>
+    <button type="button" class="lk-btn" data-lk-reset>모두 비우기</button>
+  </div>
+  <div class="lb-two">
+    <section>
+      <h4>우리가 보는 모습<small>int seats[3][4]</small></h4>
+      <div class="pl-seats">
+        <small></small>{cols.map((col) => <small>{col}열</small>)}
+        {rows.map((row) => (
+          <>
+            <small>{row}행</small>
+            <div class="pl-cells">{cols.map((col) => <button type="button" data-pl-seat aria-label={`${row}행 ${col}열`}>0</button>)}</div>
+          </>
+        ))}
+      </div>
+    </section>
+    <section>
+      <h4>메모리에 놓인 모습<small>한 줄로 이어집니다</small></h4>
+      <div class="pl-line pl-cells">{rows.map((row) => cols.map((col) => <span data-pl-cell data-row={col === 0 ? `${row}행` : undefined}>0</span>))}</div>
+    </section>
+  </div>
+  <div class="pl-body">
+    <pre class="pl-code" data-pl-code></pre>
+    <p class="pl-say" data-pl-say aria-live="polite"></p>
+  </div>
+</div>
+
+<style is:global>
+  .aas-locker .pl-line {
+    flex-wrap: nowrap;
+    gap: 0;
+    margin: 2.2em 0 0.4em;
+  }
+  .aas-locker .pl-line > span {
+    flex: 0 1 2.3em;
+    width: auto;
+    border-radius: 0;
+  }
+  .aas-locker .pl-line > span + span {
+    border-left-width: 0;
+  }
+  .aas-locker .pl-line > [data-row] {
+    border-left: 0.18em solid var(--aas-role-model);
+  }
+  .aas-locker .pl-line > [data-row]::before {
+    content: attr(data-row);
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    padding-bottom: 0.2em;
+    color: var(--aas-muted);
+    font-weight: 400;
+    font-size: 0.85em;
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  const cols = 4;
+  function setup(root: HTMLElement) {
+    const seats = [...root.querySelectorAll<HTMLButtonElement>('[data-pl-seat]')];
+    const cells = [...root.querySelectorAll<HTMLElement>('[data-pl-cell]')];
+    const taken = seats.map(() => 0);
+    let here = -1;
+    function draw() {
+      seats.forEach((seat, i) => {
+        for (const box of [seat, cells[i]]) {
+          box.textContent = String(taken[i]);
+          box.classList.toggle('is-on', taken[i] === 1);
+          box.classList.toggle('is-here', i === here);
+        }
+      });
+      const row = Math.floor(here / cols);
+      const col = here % cols;
+      const total = taken.reduce((sum, one) => sum + one, 0);
+      root.querySelector('[data-pl-code]')!.textContent = here < 0 ? 'int seats[3][4] = {0};' : `seats[${row}][${col}] = ${taken[here]};`;
+      root.querySelector('[data-pl-say]')!.textContent =
+        here < 0 ? '행을 먼저, 열을 나중에 씁니다. 메모리의 칸도 0번부터 셉니다' : `${row === 0 ? '앞에 지나온 행이 없고' : `앞의 행 ${row}개를 지나고`} ${col}칸 더 갑니다. ${row} * ${cols} + ${col}, 그래서 ${here}번 칸입니다. 앉은 사람은 ${total}명입니다`;
+    }
+    seats.forEach((seat, i) =>
+      seat.addEventListener('click', () => {
+        taken[i] = 1 - taken[i];
+        here = i;
+        draw();
+      }),
+    );
+    root.querySelector('[data-lk-reset]')!.addEventListener('click', () => {
+      taken.fill(0);
+      here = -1;
+      draw();
+    });
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>('[data-seat-lab]').forEach(setup);
+</script>

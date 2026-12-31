@@ -1,0 +1,78 @@
+---
+// 너비와 소수 자리를 바꾸며 printf의 모양을 보는 데모(주제 02). 빈칸도 한 칸으로 그린다.
+//
+//   <FormatLab slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+import '../styles/play.css';
+import DialRow from './DialRow.astro';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+---
+
+<div class:list={['aas-locker is-lab is-format', slide && 'is-slide']} data-format-lab>
+  <div class="lk-bar">
+    <div class="lk-ways">
+      <button type="button" class="lk-btn" data-pl-kind="f" aria-pressed="true">double pi = 3.14159;</button>
+      <button type="button" class="lk-btn" data-pl-kind="d" aria-pressed="false">int age = 20;</button>
+    </div>
+    <DialRow dials={[{ id: 'width', label: '너비', min: 0, max: 10, value: 6 }, { id: 'digits', label: '소수 자리', min: 0, max: 5, value: 2 }]} />
+  </div>
+  <div class="pl-body">
+    <pre class="pl-code" data-pl-code></pre>
+    <div class="pl-cells" data-pl-cells aria-hidden="true"></div>
+    <p class="pl-say" data-pl-say aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+  import { setupDials } from './dials';
+
+  function setup(root: HTMLElement) {
+    const kinds = [...root.querySelectorAll<HTMLButtonElement>('[data-pl-kind]')];
+    const digitsDial = root.querySelector<HTMLElement>('[data-pl-dial=digits]')!;
+    let kind = 'f';
+    const dials = setupDials(root, draw);
+    function draw() {
+      for (const button of kinds) button.setAttribute('aria-pressed', String(button.dataset.plKind === kind));
+      digitsDial.style.visibility = kind === 'f' ? '' : 'hidden';
+      const width = dials.width.value;
+      const digits = dials.digits.value;
+      const text = kind === 'f' ? (3.14159).toFixed(digits) : '20';
+      const out = text.padStart(width);
+      const format = `%${width || ''}${kind === 'f' ? `.${digits}f` : 'd'}`;
+      const strong = document.createElement('b');
+      strong.textContent = format;
+      root.querySelector('[data-pl-code]')!.replaceChildren('printf("', strong, `", ${kind === 'f' ? 'pi' : 'age'});`);
+      root.querySelector('[data-pl-cells]')!.replaceChildren(
+        ...[...out].map((char) => {
+          const cell = document.createElement('span');
+          cell.textContent = char === ' ' ? '' : char;
+          cell.classList.toggle('is-on', char !== ' ');
+          return cell;
+        }),
+      );
+      const blank = out.length - text.length;
+      const dot = kind === 'f' && digits > 0 ? '. 점도 한 칸입니다' : '';
+      root.querySelector('[data-pl-say]')!.textContent =
+        width === 0
+          ? `너비를 정하지 않으면 필요한 만큼만 씁니다${dot}`
+          : blank > 0
+            ? `${width}칸을 잡고 오른쪽에 붙입니다. 앞에 빈칸 ${blank}개가 생깁니다${dot}`
+            : text.length > width
+              ? `${width}칸이 모자라면 잘라 내지 않고 ${text.length}칸을 씁니다`
+              : `${width}칸에 딱 맞습니다${dot}`;
+    }
+    for (const button of kinds) {
+      button.addEventListener('click', () => {
+        kind = button.dataset.plKind!;
+        draw();
+      });
+    }
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>('[data-format-lab]').forEach(setup);
+</script>

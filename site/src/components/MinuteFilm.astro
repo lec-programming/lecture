@@ -1,0 +1,111 @@
+---
+// 1분 영상의 장면을 60초에 맞추고, 실제 시간으로 흘려 가며 말해 보는 데모(실습 4).
+//
+//   <MinuteFilm slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+const scenes = [
+  { name: '문제', sec: 15, see: '버려진 우유 사진', say: '자취를 하면서 우유를 자꾸 버렸습니다' },
+  { name: '보여 주기', sec: 30, see: '음식을 넣는 화면', say: '넣으면 급한 것이 맨 위로 올라옵니다' },
+  { name: '자랑 하나', sec: 20, see: '이름을 비우고 넣는 화면', say: '잘못 넣으면 까닭을 알려 줍니다' },
+  { name: '끝', sec: 10, see: '저장소 주소', say: 'GitHub에서 받아 쓸 수 있습니다' },
+];
+---
+
+<div class:list={['aas-locker is-lab is-film', slide && 'is-slide']} data-minute-film>
+  <div class="lk-bar">
+    <span data-lb-total aria-live="polite"></span>
+    <div class="lk-controls">
+      <button type="button" class="lk-btn" data-lk-act="reset">처음으로</button>
+      <button type="button" class="lk-btn is-main" data-lk-act="play">연습 시작</button>
+    </div>
+  </div>
+  <div class="lb-film" data-lb-film>
+    {scenes.map(({ name, sec }) => <div data-lb-scene={sec}><b>{name}</b><span data-lb-sec></span></div>)}
+    <i data-lb-needle></i>
+  </div>
+  <div class="lb-scenes">
+    {scenes.map(({ name, see, say }) => (
+      <section data-lb-card>
+        <h4>{name}</h4>
+        <p>{see}</p>
+        <p class="lb-say">“{say}”</p>
+        <div><button type="button" class="lk-btn" data-lb-step="-5" aria-label={`${name} 5초 줄이기`}>−5초</button><button type="button" class="lk-btn" data-lb-step="5" aria-label={`${name} 5초 늘리기`}>+5초</button></div>
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  function setup(root: HTMLElement) {
+    const get = (name: string) => root.querySelector<HTMLElement>(`[data-lb-${name}]`)!;
+    const bars = [...root.querySelectorAll<HTMLElement>('[data-lb-scene]')];
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-lb-card]')];
+    const play = root.querySelector<HTMLButtonElement>('[data-lk-act=play]')!;
+    const first = bars.map((bar) => Number(bar.dataset.lbScene));
+    let secs = [...first];
+    let timer = 0;
+    let startedAt = 0;
+
+    const total = () => secs.reduce((sum, sec) => sum + sec, 0);
+
+    /** at은 시작한 뒤 흐른 초. 연습하지 않을 때는 null이다 */
+    function draw(at: number | null = null) {
+      const whole = Math.max(total(), 60);
+      let from = 0;
+      bars.forEach((bar, i) => {
+        bar.style.width = `${(secs[i] / whole) * 100}%`;
+        bar.querySelector('[data-lb-sec]')!.textContent = `${secs[i]}초`;
+        const isNow = at !== null && at >= from && at < from + secs[i];
+        bar.classList.toggle('is-now', isNow);
+        cards[i].classList.toggle('is-now', isNow);
+        from += secs[i];
+      });
+      const needle = get('needle');
+      needle.hidden = at === null;
+      if (at !== null) needle.style.left = `${(at / whole) * 100}%`;
+      const over = total() - 60;
+      const text = at !== null ? `${Math.floor(at)}초 / ${total()}초` : over === 0 ? '딱 60초입니다' : over > 0 ? `${over}초 넘칩니다. 어디를 줄일까요?` : `${-over}초 남습니다`;
+      if (get('total').textContent !== text) get('total').textContent = text;
+      play.textContent = at === null ? '연습 시작' : '멈추기';
+      play.disabled = at === null && over > 0;
+      for (const step of root.querySelectorAll<HTMLButtonElement>('[data-lb-step]')) step.disabled = at !== null;
+    }
+
+    function stop() {
+      window.clearInterval(timer);
+      timer = 0;
+      draw();
+    }
+
+    cards.forEach((card, i) => {
+      for (const step of card.querySelectorAll<HTMLElement>('[data-lb-step]')) {
+        step.addEventListener('click', () => {
+          secs[i] = Math.max(5, Math.min(60, secs[i] + Number(step.dataset.lbStep)));
+          draw();
+        });
+      }
+    });
+    play.addEventListener('click', () => {
+      if (timer) return stop();
+      startedAt = performance.now();
+      timer = window.setInterval(() => {
+        const at = (performance.now() - startedAt) / 1000;
+        if (at >= total()) stop();
+        else draw(at);
+      }, 200);
+      draw(0);
+    });
+    root.querySelector('[data-lk-act=reset]')!.addEventListener('click', () => {
+      secs = [...first];
+      stop();
+    });
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>('[data-minute-film]').forEach(setup);
+</script>

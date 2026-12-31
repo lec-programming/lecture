@@ -1,0 +1,89 @@
+---
+// 전등을 켜고 끄며 비트로 수를 적는 데모(주제 04).
+//
+//   <BulbLab slide />
+import '../styles/lockers.css';
+import '../styles/labs.css';
+import '../styles/play.css';
+import DialRow from './DialRow.astro';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+---
+
+<div class:list={['aas-locker is-lab is-bulb', slide && 'is-slide']} data-bulb-lab>
+  <div class="lk-bar">
+    <DialRow dials={[{ id: 'bits', label: '전등', min: 1, max: 8, value: 4 }]} />
+    <div class="lk-ways">
+      <button type="button" class="lk-btn" data-pl-do="more">1 더하기</button>
+      <button type="button" class="lk-btn" data-pl-do="all">모두 켜기</button>
+      <button type="button" class="lk-btn" data-pl-do="none">모두 끄기</button>
+    </div>
+  </div>
+  <div class="pl-body">
+    <div class="pl-bulbs">
+      {[7, 6, 5, 4, 3, 2, 1, 0].map((bit) => (
+        <button type="button" data-pl-bit={bit} aria-pressed="false" aria-label={`${2 ** bit}짜리 전등`}><i></i><b>0</b><small>{2 ** bit}</small></button>
+      ))}
+    </div>
+    <pre class="pl-code" data-pl-code></pre>
+    <p class="pl-say" data-pl-say aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+  import { setupDials } from './dials';
+
+  function setup(root: HTMLElement) {
+    const bulbs = [...root.querySelectorAll<HTMLButtonElement>('[data-pl-bit]')];
+    const more = root.querySelector<HTMLButtonElement>('[data-pl-do=more]')!;
+    let value = 5;
+    const dials = setupDials(root, () => {
+      value %= 2 ** dials.bits.value;
+      draw();
+    });
+    function draw() {
+      const bits = dials.bits.value;
+      const ways = 2 ** bits;
+      const parts: number[] = [];
+      for (const bulb of bulbs) {
+        const worth = 2 ** Number(bulb.dataset.plBit);
+        const isOn = Math.floor(value / worth) % 2 === 1;
+        bulb.classList.toggle('is-off', worth >= ways);
+        bulb.disabled = worth >= ways;
+        bulb.setAttribute('aria-pressed', String(isOn));
+        bulb.querySelector('b')!.textContent = isOn ? '1' : '0';
+        if (isOn) parts.push(worth);
+      }
+      more.disabled = value === ways - 1;
+      const total = document.createElement('b');
+      total.textContent = String(value);
+      root.querySelector('[data-pl-code]')!.replaceChildren(parts.length > 1 ? `${parts.join(' + ')} = ` : '', total);
+      root.querySelector('[data-pl-say]')!.textContent = more.disabled
+        ? `모두 켜져서 더 셀 수 없습니다. ${ways}까지 적으려면 전등이 하나 더 있어야 합니다`
+        : `전등 ${bits}개로 0부터 ${ways - 1}까지, 모두 ${ways}가지를 적습니다`;
+    }
+    for (const bulb of bulbs) {
+      bulb.addEventListener('click', () => {
+        const worth = 2 ** Number(bulb.dataset.plBit);
+        value += Math.floor(value / worth) % 2 === 1 ? -worth : worth;
+        draw();
+      });
+    }
+    const doing: Record<string, () => void> = {
+      more: () => (value += 1),
+      all: () => (value = 2 ** dials.bits.value - 1),
+      none: () => (value = 0),
+    };
+    for (const button of root.querySelectorAll<HTMLElement>('[data-pl-do]')) {
+      button.addEventListener('click', () => {
+        doing[button.dataset.plDo!]();
+        draw();
+      });
+    }
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>('[data-bulb-lab]').forEach(setup);
+</script>

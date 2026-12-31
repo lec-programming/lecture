@@ -44,7 +44,7 @@ export const site = {
         href: '/course/',
         name: { ko: '강의' },
         description: { ko: '주제별 강의 문서<br>첫 프로그램부터 포인터, 연결 리스트까지' },
-        tags: ['C', 'AI 에이전트'],
+        tags: ['C'],
       },
       {
         href: '/slides/',
@@ -57,6 +57,18 @@ export const site = {
         name: { ko: '실습 환경 준비' },
         description: { ko: 'GitHub 계정 만들기부터<br>Codespaces에서 첫 프로그램 실행까지' },
         tags: ['Codespaces', 'GitHub'],
+      },
+      {
+        href: '/article/demos/',
+        name: { ko: '눌러 보는 데모' },
+        description: { ko: '물음을 고르고 단추를 눌러 보는 그림<br>사물함, 자판기, 전등으로 다시 봅니다' },
+        tags: ['복습'],
+      },
+      {
+        href: '/article/compiler-messages/',
+        name: { ko: '컴파일러 메시지 사전' },
+        description: { ko: '영어로 나온 오류를 붙여 넣으면<br>뜻과 고치는 법을 찾아 줍니다' },
+        tags: ['오류', '디버깅'],
       },
     ],
     cta: {

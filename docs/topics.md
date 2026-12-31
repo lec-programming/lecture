@@ -24,3 +24,4 @@ C 주제와 실습은 번호를 따로 매긴다. 둘의 순서를 바꿔도 번
 | 실습 2 | `lab-02-design-release` | 설계 문서, GitHub Flow와 릴리스 | 11 |
 | 실습 3 | `lab-03-agent-workflow` | AI 에이전트 제대로 쓰기 | 13 |
 | 실습 4 | `lab-04-finish` | 보고서와 영상, 마무리 | 15 |
+| 총정리 | `review-c` | C 총정리 | 15 |

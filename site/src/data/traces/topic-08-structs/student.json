@@ -1,0 +1,116 @@
+{
+ "file": "src/topic-08-structs/12_nested/student.c",
+ "code": "#include <stdio.h>\n\ntypedef struct {\n    int month;\n    int day;\n} Date;\n\ntypedef struct {\n    char name[8];\n    Date birthday;\n} Student;\n\nint main(void) {\n    Student mina = {\"Mina\", {3, 14}};\n\n    mina.birthday.day = 15;\n    printf(\"%s\\n\", mina.name);\n    printf(\"%d월 %d일\\n\", mina.birthday.month, mina.birthday.day);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 14,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "mina",
+       "type": "Student",
+       "value": {
+        "name": "\"Mina\"",
+        "birthday": {
+         "month": "3",
+         "day": "14"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "mina",
+       "type": "Student",
+       "value": {
+        "name": "\"Mina\"",
+        "birthday": {
+         "month": "3",
+         "day": "15"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "mina",
+       "type": "Student",
+       "value": {
+        "name": "\"Mina\"",
+        "birthday": {
+         "month": "3",
+         "day": "15"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Mina\n"
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "mina",
+       "type": "Student",
+       "value": {
+        "name": "\"Mina\"",
+        "birthday": {
+         "month": "3",
+         "day": "15"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Mina\n3월 15일\n"
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "mina",
+       "type": "Student",
+       "value": {
+        "name": "\"Mina\"",
+        "birthday": {
+         "month": "3",
+         "day": "15"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "out": "Mina\n3월 15일\n"
+  }
+ ]
+}

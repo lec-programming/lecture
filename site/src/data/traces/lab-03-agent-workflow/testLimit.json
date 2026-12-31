@@ -1,0 +1,780 @@
+{
+ "file": "src/lab-03-agent-workflow/02_test/testLimit.c",
+ "code": "#include <stdio.h>\n\nint isWin(int guess, int answer, int count, int limit) {\n    return guess == answer && count <= limit;\n}\n\nvoid check(char* name, int got, int want) {\n    if (got == want) {\n        printf(\"통과  %s\\n\", name);\n    } else {\n        printf(\"실패  %s: %d이 아니라 %d\\n\", name, want, got);\n    }\n}\n\nint main(void) {\n    check(\"한 번에 맞힘\", isWin(37, 37, 1, 5), 1);\n    check(\"다섯 번째에 맞힘\", isWin(37, 37, 5, 5), 1);\n    check(\"다섯 번째에 틀림\", isWin(50, 37, 5, 5), 0);\n    check(\"여섯 번째에 맞힘\", isWin(37, 37, 6, 5), 0);\n    return 0;\n}\n",
+ "steps": [
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "isWin",
+     "vars": [
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "37",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "limit",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "isWin",
+     "vars": [
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "37",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "limit",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "check",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa0950",
+       "at": "0xfffffffffae8",
+       "text": "한 번에 맞힘"
+      },
+      {
+       "name": "got",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "want",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "",
+   "returned": "1"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "check",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa0950",
+       "at": "0xfffffffffae8",
+       "text": "한 번에 맞힘"
+      },
+      {
+       "name": "got",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "want",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "check",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa0950",
+       "at": "0xfffffffffae8",
+       "text": "한 번에 맞힘"
+      },
+      {
+       "name": "got",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "want",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n"
+  },
+  {
+   "line": 17,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "isWin",
+     "vars": [
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "37",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "limit",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "isWin",
+     "vars": [
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "37",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "limit",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "check",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa0968",
+       "at": "0xfffffffffae8",
+       "text": "다섯 번째에 맞힘"
+      },
+      {
+       "name": "got",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "want",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n",
+   "returned": "1"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "check",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa0968",
+       "at": "0xfffffffffae8",
+       "text": "다섯 번째에 맞힘"
+      },
+      {
+       "name": "got",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "want",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "check",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa0968",
+       "at": "0xfffffffffae8",
+       "text": "다섯 번째에 맞힘"
+      },
+      {
+       "name": "got",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "want",
+       "type": "int",
+       "value": "1",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n통과  다섯 번째에 맞힘\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n통과  다섯 번째에 맞힘\n"
+  },
+  {
+   "line": 18,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "isWin",
+     "vars": [
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "50",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "limit",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n통과  다섯 번째에 맞힘\n"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "isWin",
+     "vars": [
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "50",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "limit",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n통과  다섯 번째에 맞힘\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "check",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa0980",
+       "at": "0xfffffffffae8",
+       "text": "다섯 번째에 틀림"
+      },
+      {
+       "name": "got",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "want",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n통과  다섯 번째에 맞힘\n",
+   "returned": "0"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "check",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa0980",
+       "at": "0xfffffffffae8",
+       "text": "다섯 번째에 틀림"
+      },
+      {
+       "name": "got",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "want",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n통과  다섯 번째에 맞힘\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "check",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa0980",
+       "at": "0xfffffffffae8",
+       "text": "다섯 번째에 틀림"
+      },
+      {
+       "name": "got",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "want",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n통과  다섯 번째에 맞힘\n통과  다섯 번째에 틀림\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n통과  다섯 번째에 맞힘\n통과  다섯 번째에 틀림\n"
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "isWin",
+     "vars": [
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "37",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "6",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "limit",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n통과  다섯 번째에 맞힘\n통과  다섯 번째에 틀림\n"
+  },
+  {
+   "line": 4,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "isWin",
+     "vars": [
+      {
+       "name": "guess",
+       "type": "int",
+       "value": "37",
+       "at": "0xfffffffffaec"
+      },
+      {
+       "name": "answer",
+       "type": "int",
+       "value": "37",
+       "at": "0xfffffffffae8"
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": "6",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "limit",
+       "type": "int",
+       "value": "5",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n통과  다섯 번째에 맞힘\n통과  다섯 번째에 틀림\n"
+  },
+  {
+   "line": 5,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "check",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa0998",
+       "at": "0xfffffffffae8",
+       "text": "여섯 번째에 맞힘"
+      },
+      {
+       "name": "got",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "want",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n통과  다섯 번째에 맞힘\n통과  다섯 번째에 틀림\n",
+   "returned": "0"
+  },
+  {
+   "line": 8,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "check",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa0998",
+       "at": "0xfffffffffae8",
+       "text": "여섯 번째에 맞힘"
+      },
+      {
+       "name": "got",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "want",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n통과  다섯 번째에 맞힘\n통과  다섯 번째에 틀림\n"
+  },
+  {
+   "line": 9,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "check",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa0998",
+       "at": "0xfffffffffae8",
+       "text": "여섯 번째에 맞힘"
+      },
+      {
+       "name": "got",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffae4"
+      },
+      {
+       "name": "want",
+       "type": "int",
+       "value": "0",
+       "at": "0xfffffffffae0"
+      }
+     ]
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n통과  다섯 번째에 맞힘\n통과  다섯 번째에 틀림\n통과  여섯 번째에 맞힘\n"
+  },
+  {
+   "line": 13,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n통과  다섯 번째에 맞힘\n통과  다섯 번째에 틀림\n통과  여섯 번째에 맞힘\n"
+  },
+  {
+   "line": 20,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    }
+   ],
+   "out": "통과  한 번에 맞힘\n통과  다섯 번째에 맞힘\n통과  다섯 번째에 틀림\n통과  여섯 번째에 맞힘\n"
+  }
+ ]
+}

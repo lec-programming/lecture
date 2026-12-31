@@ -25,10 +25,14 @@ import compareTrace from '@aas-data/traces/topic-07-arrays-strings/compare.json'
 import copyTrace from '@aas-data/traces/topic-07-arrays-strings/copy.json';
 import countLetterTrace from '@aas-data/traces/topic-07-arrays-strings/countLetter.json';
 import cutWordTrace from '@aas-data/traces/topic-07-arrays-strings/cutWord.json';
+import emptyNameTrace from '@aas-data/traces/topic-07-arrays-strings/emptyName.json';
+import findNameTrace from '@aas-data/traces/topic-07-arrays-strings/findName.json';
 import firstCellTrace from '@aas-data/traces/topic-07-arrays-strings/firstCell.json';
+import fullNameTrace from '@aas-data/traces/topic-07-arrays-strings/fullName.json';
 import getLengthTrace from '@aas-data/traces/topic-07-arrays-strings/getLength.json';
 import lengthAndSizeTrace from '@aas-data/traces/topic-07-arrays-strings/lengthAndSize.json';
 import literalTrace from '@aas-data/traces/topic-07-arrays-strings/literal.json';
+import namesTrace from '@aas-data/traces/topic-07-arrays-strings/names.json';
 import nameTrace from '@aas-data/traces/topic-07-arrays-strings/name.json';
 import nextCellTrace from '@aas-data/traces/topic-07-arrays-strings/nextCell.json';
 import offsetTrace from '@aas-data/traces/topic-07-arrays-strings/offset.json';
@@ -827,6 +831,32 @@ AI가 만든 코드에 `scanf("%s", …)`가 있으면 **몇 글자까지 받는
 
 <Slide class="compact">
 
+### 참고: 나이 다음에 이름을 읽으면
+::sub[`20`을 치고 엔터를 눌렀더니 이름을 묻지도 않고 끝났습니다]
+
+<CodeTrace trace={emptyNameTrace} slide why={{ 8: '20만 읽고 엔터는 남겨 둡니다', 10: '주제 02에서 본, 남아 있던 엔터만 읽었습니다' }}>
+
+`fgets`는 엔터를 만나면 **한 줄이 끝났다고** 여깁니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
+### 참고: 엔터를 치우고 읽기
+::sub[나이 다음에도 이름을 한 줄로 읽습니다]
+
+<CodeTrace trace={fullNameTrace} slide why={{ 10: '남아 있던 엔터를 한 글자 읽어 치웁니다', 13: '엔터가 든 칸을 찾아 \\0을 꽂습니다' }}>
+
+`strcspn(name, "\n")`은 엔터가 **몇 번 칸에** 있는지 알려 줍니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
 ### 두 문자열이 같은지
 ::sub[`==`가 아니라 `strcmp`를 씁니다]
 
@@ -938,6 +968,51 @@ error: assignment to expression with array type
 
 <Slide class="compact">
 
+### 이름이 여러 개면
+::sub[세 사람의 이름을 배열 하나에 담습니다]
+
+<CodeTrace trace={namesTrace} slide why={{ 7: '0번 이름을 통째로 출력합니다', 8: '2번 이름의 0번 글자입니다', 9: '1번 이름을 Bora로 바꿉니다', 11: 'i번 이름을 출력합니다' }} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 줄을 고르고, 글자를 고르기
+::sub[`char names[3][8]`은 여덟 칸짜리 사물함이 세 층입니다]
+
+| 쓴 것 | 무엇인가 | 출력 |
+| --- | --- | --- |
+| `names[1]` | 1번 이름, 곧 **문자열** | `%s` |
+| `names[1][0]` | 1번 이름의 0번 **글자** | `%c` |
+
+- 앞의 3은 **이름의 수**, 뒤의 8은 이름 하나를 `\0`까지 담을 **칸 수**입니다.
+- `names[1]`도 배열이라 `=`가 아니라 `strcpy`로 바꿉니다.
+- `char names[3]`은 이름 셋이 아니라 **글자 셋**입니다.
+
+```console
+error: excess elements in ‘char[3]’ initializer
+    5 |     char names[3] = {"Mina", "Jun", "Sora"};
+      |                              ^~~~~
+```
+
+</Slide>
+
+<Slide class="compact">
+
+### 이름으로 찾기
+::sub[`Sora`를 쳤습니다. 몇 번 칸에 있을까요?]
+
+<CodeTrace trace={findNameTrace} slide>
+
+못 찾으면 `found`에 **-1이 그대로** 남습니다.  
+-1번 칸은 없으므로 "없다"는 표시로 씁니다.
+
+</CodeTrace>
+
+</Slide>
+
+<Slide class="compact">
+
 ### 참고: 고칠 수 없는 문자열
 ::sub[`word`와 `p`는 무엇이 다를까요?]
 
@@ -977,6 +1052,8 @@ error: assignment to expression with array type
    맞으면 "문이 열렸습니다."를 출력합니다.
 3. [`copy.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/14_copy/copy.c)의 `first`와 `second`를 서로 맞바꿉니다.  
    배열이 하나 더 필요합니다.
+4. [`findName.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/15_names/findName.c)에 이름을 하나 더 넣습니다.  
+   없는 이름을 치면 "없습니다"를 출력하게 고칩니다.
 
 </Slide>
 
@@ -1105,13 +1182,13 @@ AI가 만든 코드에서는 이것을 봅니다.
 
 ### 직접 해 보기 ⑥
 
-1. [`palindrome.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/16_palindrome/palindrome.c)에 `"Level"`을 넣으면 1이 나올까요?  
+1. [`palindrome.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/17_palindrome/palindrome.c)에 `"Level"`을 넣으면 1이 나올까요?  
    대문자와 소문자를 같게 보도록 고칩니다.
-2. [`secret.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/17_secret/secret.c)로 짝에게 비밀 낱말을 보냅니다.  
+2. [`secret.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/18_secret/secret.c)로 짝에게 비밀 낱말을 보냅니다.  
    몇 칸을 밀었는지는 알려 주지 않습니다.
 3. 받은 낱말을 **한 칸씩 스물다섯 번** 밀며 그때마다 출력합니다.  
    뜻이 통하는 낱말이 보이나요?
-4. [`stringMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/18_string_mistakes/stringMistakes.c)의 세 실수를 고칩니다.
+4. [`stringMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-07-arrays-strings/19_string_mistakes/stringMistakes.c)의 세 실수를 고칩니다.
 
 </Slide>
 

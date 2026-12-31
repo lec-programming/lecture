@@ -1,5 +1,5 @@
 {
- "file": "src/topic-07-arrays-strings/15_literal/literal.c",
+ "file": "src/topic-07-arrays-strings/16_literal/literal.c",
  "code": "#include <stdio.h>\n\nint main(void) {\n    char word[8] = \"cat\";\n    char* p = \"cat\";\n\n    word[0] = 'h';\n    printf(\"%s\\n\", word);\n    printf(\"%s\\n\", p);\n    p[0] = 'h';\n    printf(\"%s\\n\", p);\n    return 0;\n}\n",
  "steps": [
   {

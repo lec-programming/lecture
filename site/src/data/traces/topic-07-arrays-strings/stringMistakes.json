@@ -1,5 +1,5 @@
 {
- "file": "src/topic-07-arrays-strings/18_string_mistakes/stringMistakes.c",
+ "file": "src/topic-07-arrays-strings/19_string_mistakes/stringMistakes.c",
  "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char word[8] = \"cat\";\n    char copy[8] = \"cat\";\n    char* p = word;\n\n    if (strcmp(word, \"dog\")) {\n        printf(\"cat과 dog은 같다\\n\");\n    }\n    if (p == copy) {\n        printf(\"cat과 cat은 같다\\n\");\n    }\n    printf(\"%zu글자\\n\", sizeof(word));\n    return 0;\n}\n",
  "steps": [
   {

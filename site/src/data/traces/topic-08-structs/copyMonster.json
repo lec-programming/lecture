@@ -1,6 +1,6 @@
 {
  "file": "src/topic-08-structs/03_copy/copyMonster.c",
- "code": "#include <stdio.h>\n\nstruct Monster {\n    char name[8];\n    int hp;\n    int attack;\n};\n\nint main(void) {\n    struct Monster first = {\"slime\", 30, 5};\n    struct Monster second = first;\n\n    second.hp = 50;\n    second.name[0] = 'S';\n    printf(\"%s %d\\n\", first.name, first.hp);\n    printf(\"%s %d\\n\", second.name, second.hp);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\ntypedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nint main(void) {\n    Monster first = {\"slime\", 30, 5};\n    Monster second = first;\n\n    second.hp = 50;\n    second.name[0] = 'S';\n    printf(\"%s %d\\n\", first.name, first.hp);\n    printf(\"%s %d\\n\", second.name, second.hp);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 10,
@@ -10,7 +10,7 @@
      "vars": [
       {
        "name": "first",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "30",
@@ -30,7 +30,7 @@
      "vars": [
       {
        "name": "first",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "30",
@@ -39,7 +39,7 @@
       },
       {
        "name": "second",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "30",
@@ -59,7 +59,7 @@
      "vars": [
       {
        "name": "first",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "30",
@@ -68,7 +68,7 @@
       },
       {
        "name": "second",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "50",
@@ -88,7 +88,7 @@
      "vars": [
       {
        "name": "first",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "30",
@@ -97,7 +97,7 @@
       },
       {
        "name": "second",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Slime\"",
         "hp": "50",
@@ -117,7 +117,7 @@
      "vars": [
       {
        "name": "first",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "30",
@@ -126,7 +126,7 @@
       },
       {
        "name": "second",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Slime\"",
         "hp": "50",
@@ -146,7 +146,7 @@
      "vars": [
       {
        "name": "first",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "30",
@@ -155,7 +155,7 @@
       },
       {
        "name": "second",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Slime\"",
         "hp": "50",
@@ -175,7 +175,7 @@
      "vars": [
       {
        "name": "first",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "30",
@@ -184,7 +184,7 @@
       },
       {
        "name": "second",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Slime\"",
         "hp": "50",

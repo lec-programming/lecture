@@ -1,6 +1,6 @@
 {
  "file": "src/topic-08-structs/04_read/readHero.c",
- "code": "#include <stdio.h>\n\nstruct Hero {\n    char name[8];\n    int hp;\n};\n\nint main(void) {\n    struct Hero hero = {\"\", 0};\n\n    printf(\"이름과 체력: \");\n    scanf(\"%7s %d\", hero.name, &hero.hp);\n    printf(\"%s의 체력은 %d입니다.\\n\", hero.name, hero.hp);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\ntypedef struct {\n    char name[8];\n    int hp;\n} Hero;\n\nint main(void) {\n    Hero hero = {\"\", 0};\n\n    printf(\"이름과 체력: \");\n    scanf(\"%7s %d\", hero.name, &hero.hp);\n    printf(\"%s의 체력은 %d입니다.\\n\", hero.name, hero.hp);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 9,
@@ -10,7 +10,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Hero",
+       "type": "Hero",
        "value": {
         "name": "\"\"",
         "hp": "0"
@@ -29,7 +29,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Hero",
+       "type": "Hero",
        "value": {
         "name": "\"\"",
         "hp": "0"
@@ -48,7 +48,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Hero",
+       "type": "Hero",
        "value": {
         "name": "\"Mina\"",
         "hp": "100"
@@ -67,7 +67,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Hero",
+       "type": "Hero",
        "value": {
         "name": "\"Mina\"",
         "hp": "100"
@@ -86,7 +86,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Hero",
+       "type": "Hero",
        "value": {
         "name": "\"Mina\"",
         "hp": "100"

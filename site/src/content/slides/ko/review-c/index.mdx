@@ -200,8 +200,8 @@ import fridgeTrace from '@aas-data/traces/review-c/fridge.json';
 ### 구조체
 
 <PickQuiz slide title="무엇이 나올지 고릅니다" items={[
-  { say: "카드를 통째로 베꼈습니다", code: "struct Point {\n    int x;\n    int y;\n};\n\nstruct Point a = {1, 2};\nstruct Point b = a;\nb.x = 9;\nprintf(\"%d %d\\n\", a.x, b.x);", picks: ["1 9", "9 9", "1 2"], answer: 0, why: "b는 베낀 카드입니다. b를 고쳐도 a는 그대로입니다", hint: "a와 b는 같은 카드인가요?" },
-  { say: "주소로 고쳤습니다", code: "struct Monster {\n    int hp;\n};\n\nvoid hit(struct Monster* m) {\n    m->hp = m->hp - 30;\n}\n\nstruct Monster slime = {100};\nhit(&slime);\nprintf(\"%d\\n\", slime.hp);", picks: ["100", "30", "70"], answer: 2, why: "화살표는 주소를 따라가 멤버를 고칩니다", hint: "hit이 받은 것은 베낀 카드인가요, 번호인가요?" },
+  { say: "카드를 통째로 베꼈습니다", code: "typedef struct {\n    int x;\n    int y;\n} Point;\n\nPoint a = {1, 2};\nPoint b = a;\nb.x = 9;\nprintf(\"%d %d\\n\", a.x, b.x);", picks: ["1 9", "9 9", "1 2"], answer: 0, why: "b는 베낀 카드입니다. b를 고쳐도 a는 그대로입니다", hint: "a와 b는 같은 카드인가요?" },
+  { say: "주소로 고쳤습니다", code: "typedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nvoid hit(Monster* m) {\n    m->hp = m->hp - 30;\n}\n\nMonster slime = {\"slime\", 100, 5};\nhit(&slime);\nprintf(\"%d\\n\", slime.hp);", picks: ["100", "30", "70"], answer: 2, why: "화살표는 주소를 따라가 멤버를 고칩니다", hint: "hit이 받은 것은 베낀 카드인가요, 번호인가요?" },
 ]} />
 
 </Slide>
@@ -211,7 +211,7 @@ import fridgeTrace from '@aas-data/traces/review-c/fridge.json';
 ### 연결 리스트
 
 <PickQuiz slide title="무엇이 나올지 고릅니다" items={[
-  { say: "맨 앞에 넣었습니다", code: "struct Node {\n    int value;\n    struct Node* next;\n};\n\nstruct Node a = {1, NULL};\nstruct Node b = {2, &a};\nstruct Node c = {3, &b};\nfor (struct Node* p = &c; p != NULL; p = p->next) {\n    printf(\"%d \", p->value);\n}\nprintf(\"\\n\");", picks: ["1 2 3", "3 2 1", "3"], answer: 1, why: "c에서 시작해 쪽지를 따라 b, a로 갑니다. a의 쪽지는 비어 있어 거기서 끝납니다", hint: "c의 next에는 누구의 번호가 있나요?" },
+  { say: "맨 앞에 넣었습니다", code: "typedef struct Node {\n    int value;\n    struct Node* next;\n} Node;\n\nNode a = {1, NULL};\nNode b = {2, &a};\nNode c = {3, &b};\nfor (Node* p = &c; p != NULL; p = p->next) {\n    printf(\"%d \", p->value);\n}\nprintf(\"\\n\");", picks: ["1 2 3", "3 2 1", "3"], answer: 1, why: "c에서 시작해 쪽지를 따라 b, a로 갑니다. a의 쪽지는 비어 있어 거기서 끝납니다", hint: "c의 next에는 누구의 번호가 있나요?" },
 ]} />
 
 </Slide>

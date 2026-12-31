@@ -1,6 +1,6 @@
 {
  "file": "src/topic-08-structs/02_define/named.c",
- "code": "#include <stdio.h>\n\nstruct Monster {\n    char name[8];\n    int hp;\n    int attack;\n};\n\nint main(void) {\n    struct Monster bat = {.name = \"bat\", .attack = 3};\n\n    printf(\"%s %d %d\\n\", bat.name, bat.hp, bat.attack);\n    bat.hp = 12;\n    printf(\"%s %d %d\\n\", bat.name, bat.hp, bat.attack);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\ntypedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nint main(void) {\n    Monster bat = {.name = \"bat\", .attack = 3};\n\n    printf(\"%s %d %d\\n\", bat.name, bat.hp, bat.attack);\n    bat.hp = 12;\n    printf(\"%s %d %d\\n\", bat.name, bat.hp, bat.attack);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 10,
@@ -10,7 +10,7 @@
      "vars": [
       {
        "name": "bat",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"bat\"",
         "hp": "0",
@@ -30,7 +30,7 @@
      "vars": [
       {
        "name": "bat",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"bat\"",
         "hp": "0",
@@ -50,7 +50,7 @@
      "vars": [
       {
        "name": "bat",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"bat\"",
         "hp": "12",
@@ -70,7 +70,7 @@
      "vars": [
       {
        "name": "bat",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"bat\"",
         "hp": "12",
@@ -90,7 +90,7 @@
      "vars": [
       {
        "name": "bat",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"bat\"",
         "hp": "12",

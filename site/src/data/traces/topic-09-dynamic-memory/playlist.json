@@ -1,6 +1,6 @@
 {
  "file": "src/topic-09-dynamic-memory/15_playlist/playlist.c",
- "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nstruct Song {\n    char title[8];\n    struct Song* next;\n};\n\nstruct Song* addFront(struct Song* head, char* title) {\n    struct Song* song = malloc(sizeof(struct Song));\n    strcpy(song->title, title);\n    song->next = head;\n    return song;\n}\n\nvoid printAll(struct Song* head) {\n    for (struct Song* p = head; p != NULL; p = p->next) {\n        printf(\"%s \", p->title);\n    }\n    printf(\"\\n\");\n}\n\nvoid freeAll(struct Song* head) {\n    while (head != NULL) {\n        struct Song* next = head->next;\n        free(head);\n        head = next;\n    }\n}\n\nint main(void) {\n    struct Song* list = NULL;\n\n    list = addFront(list, \"Dawn\");\n    list = addFront(list, \"Blue\");\n    list = addFront(list, \"Apple\");\n    printAll(list);\n\n    list->next = addFront(list->next, \"Rain\");\n    printAll(list);\n    freeAll(list);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct Song {\n    char title[8];\n    struct Song* next;\n} Song;\n\nSong* addFront(Song* head, char* title) {\n    Song* song = malloc(sizeof(Song));\n    strcpy(song->title, title);\n    song->next = head;\n    return song;\n}\n\nvoid printAll(Song* head) {\n    for (Song* p = head; p != NULL; p = p->next) {\n        printf(\"%s \", p->title);\n    }\n    printf(\"\\n\");\n}\n\nvoid freeAll(Song* head) {\n    while (head != NULL) {\n        Song* next = head->next;\n        free(head);\n        head = next;\n    }\n}\n\nint main(void) {\n    Song* list = NULL;\n\n    list = addFront(list, \"Dawn\");\n    list = addFront(list, \"Blue\");\n    list = addFront(list, \"Apple\");\n    printAll(list);\n\n    list->next = addFront(list->next, \"Rain\");\n    printAll(list);\n    freeAll(list);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 33,
@@ -10,7 +10,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "NULL",
        "at": "0xfffffffffaf8"
       }
@@ -27,7 +27,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "NULL",
        "at": "0xfffffffffaf8"
       }
@@ -38,7 +38,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "NULL",
        "at": "0xfffffffffac8"
       },
@@ -62,7 +62,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "NULL",
        "at": "0xfffffffffaf8"
       }
@@ -73,7 +73,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "NULL",
        "at": "0xfffffffffac8"
       },
@@ -86,7 +86,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffad8",
        "to": {
@@ -101,7 +101,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "?",
       "next": "?"
@@ -118,7 +118,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "NULL",
        "at": "0xfffffffffaf8"
       }
@@ -129,7 +129,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "NULL",
        "at": "0xfffffffffac8"
       },
@@ -142,7 +142,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffad8",
        "to": {
@@ -157,7 +157,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "?"
@@ -174,7 +174,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "NULL",
        "at": "0xfffffffffaf8"
       }
@@ -185,7 +185,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "NULL",
        "at": "0xfffffffffac8"
       },
@@ -198,7 +198,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffad8",
        "to": {
@@ -213,7 +213,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -230,7 +230,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "NULL",
        "at": "0xfffffffffaf8"
       }
@@ -241,7 +241,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "NULL",
        "at": "0xfffffffffac8"
       },
@@ -254,7 +254,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffad8",
        "to": {
@@ -269,7 +269,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -286,7 +286,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -301,7 +301,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -319,7 +319,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -334,7 +334,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffac8",
        "to": {
@@ -356,7 +356,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -373,7 +373,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -388,7 +388,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffac8",
        "to": {
@@ -405,7 +405,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -420,7 +420,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -429,7 +429,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "?",
       "next": "?"
@@ -446,7 +446,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -461,7 +461,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffac8",
        "to": {
@@ -478,7 +478,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -493,7 +493,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -502,7 +502,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "?"
@@ -519,7 +519,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -534,7 +534,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffac8",
        "to": {
@@ -551,7 +551,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -566,7 +566,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -575,7 +575,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -598,7 +598,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -613,7 +613,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffac8",
        "to": {
@@ -630,7 +630,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -645,7 +645,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -654,7 +654,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -677,7 +677,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -692,7 +692,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -701,7 +701,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -725,7 +725,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -740,7 +740,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -762,7 +762,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -771,7 +771,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -794,7 +794,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -809,7 +809,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -826,7 +826,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffad8",
        "to": {
@@ -841,7 +841,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -850,7 +850,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -865,7 +865,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "?",
       "next": "?"
@@ -882,7 +882,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -897,7 +897,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -914,7 +914,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffad8",
        "to": {
@@ -929,7 +929,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -938,7 +938,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -953,7 +953,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "?"
@@ -970,7 +970,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -985,7 +985,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1002,7 +1002,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffad8",
        "to": {
@@ -1017,7 +1017,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -1026,7 +1026,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -1041,7 +1041,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -1064,7 +1064,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1079,7 +1079,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1096,7 +1096,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffad8",
        "to": {
@@ -1111,7 +1111,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -1120,7 +1120,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -1135,7 +1135,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -1158,7 +1158,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1173,7 +1173,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -1182,7 +1182,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -1197,7 +1197,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -1221,7 +1221,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1236,7 +1236,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1251,7 +1251,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -1260,7 +1260,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -1275,7 +1275,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -1298,7 +1298,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1313,7 +1313,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1323,7 +1323,7 @@
       },
       {
        "name": "p",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffad8",
        "to": {
@@ -1338,7 +1338,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -1347,7 +1347,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -1362,7 +1362,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -1385,7 +1385,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1400,7 +1400,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1410,7 +1410,7 @@
       },
       {
        "name": "p",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffad8",
        "to": {
@@ -1425,7 +1425,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -1434,7 +1434,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -1449,7 +1449,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -1472,7 +1472,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1487,7 +1487,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1497,7 +1497,7 @@
       },
       {
        "name": "p",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -1512,7 +1512,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -1521,7 +1521,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -1536,7 +1536,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -1559,7 +1559,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1574,7 +1574,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1584,7 +1584,7 @@
       },
       {
        "name": "p",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -1599,7 +1599,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -1608,7 +1608,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -1623,7 +1623,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -1646,7 +1646,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1661,7 +1661,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1671,7 +1671,7 @@
       },
       {
        "name": "p",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffad8",
        "to": {
@@ -1686,7 +1686,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -1695,7 +1695,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -1710,7 +1710,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -1733,7 +1733,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1748,7 +1748,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1758,7 +1758,7 @@
       },
       {
        "name": "p",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffad8",
        "to": {
@@ -1773,7 +1773,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -1782,7 +1782,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -1797,7 +1797,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -1820,7 +1820,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1835,7 +1835,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1850,7 +1850,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -1859,7 +1859,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -1874,7 +1874,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -1900,7 +1900,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1915,7 +1915,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1930,7 +1930,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -1939,7 +1939,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -1954,7 +1954,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -1977,7 +1977,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1992,7 +1992,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -2001,7 +2001,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -2016,7 +2016,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -2039,7 +2039,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -2054,7 +2054,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -2076,7 +2076,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -2085,7 +2085,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -2100,7 +2100,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -2123,7 +2123,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -2138,7 +2138,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -2155,7 +2155,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac1300",
        "at": "0xfffffffffad8",
        "to": {
@@ -2170,7 +2170,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -2179,7 +2179,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -2194,7 +2194,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -2209,7 +2209,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "?",
       "next": "?"
@@ -2226,7 +2226,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -2241,7 +2241,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -2258,7 +2258,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac1300",
        "at": "0xfffffffffad8",
        "to": {
@@ -2273,7 +2273,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -2282,7 +2282,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -2297,7 +2297,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -2312,7 +2312,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "?"
@@ -2329,7 +2329,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -2344,7 +2344,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -2361,7 +2361,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac1300",
        "at": "0xfffffffffad8",
        "to": {
@@ -2376,7 +2376,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -2385,7 +2385,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -2400,7 +2400,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -2415,7 +2415,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -2438,7 +2438,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -2453,7 +2453,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -2470,7 +2470,7 @@
       },
       {
        "name": "song",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac1300",
        "at": "0xfffffffffad8",
        "to": {
@@ -2485,7 +2485,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -2494,7 +2494,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -2509,7 +2509,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac12c0"
@@ -2524,7 +2524,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -2547,7 +2547,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -2562,7 +2562,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -2571,7 +2571,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -2586,7 +2586,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -2601,7 +2601,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -2625,7 +2625,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -2640,7 +2640,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -2655,7 +2655,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -2664,7 +2664,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -2679,7 +2679,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -2694,7 +2694,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -2717,7 +2717,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -2732,7 +2732,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -2742,7 +2742,7 @@
       },
       {
        "name": "p",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffad8",
        "to": {
@@ -2757,7 +2757,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -2766,7 +2766,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -2781,7 +2781,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -2796,7 +2796,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -2819,7 +2819,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -2834,7 +2834,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -2844,7 +2844,7 @@
       },
       {
        "name": "p",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffad8",
        "to": {
@@ -2859,7 +2859,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -2868,7 +2868,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -2883,7 +2883,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -2898,7 +2898,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -2921,7 +2921,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -2936,7 +2936,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -2946,7 +2946,7 @@
       },
       {
        "name": "p",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac1300",
        "at": "0xfffffffffad8",
        "to": {
@@ -2961,7 +2961,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -2970,7 +2970,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -2985,7 +2985,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -3000,7 +3000,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -3023,7 +3023,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -3038,7 +3038,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -3048,7 +3048,7 @@
       },
       {
        "name": "p",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac1300",
        "at": "0xfffffffffad8",
        "to": {
@@ -3063,7 +3063,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -3072,7 +3072,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -3087,7 +3087,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -3102,7 +3102,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -3125,7 +3125,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -3140,7 +3140,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -3150,7 +3150,7 @@
       },
       {
        "name": "p",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -3165,7 +3165,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -3174,7 +3174,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -3189,7 +3189,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -3204,7 +3204,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -3227,7 +3227,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -3242,7 +3242,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -3252,7 +3252,7 @@
       },
       {
        "name": "p",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -3267,7 +3267,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -3276,7 +3276,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -3291,7 +3291,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -3306,7 +3306,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -3329,7 +3329,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -3344,7 +3344,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -3354,7 +3354,7 @@
       },
       {
        "name": "p",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffad8",
        "to": {
@@ -3369,7 +3369,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -3378,7 +3378,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -3393,7 +3393,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -3408,7 +3408,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -3431,7 +3431,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -3446,7 +3446,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -3456,7 +3456,7 @@
       },
       {
        "name": "p",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffad8",
        "to": {
@@ -3471,7 +3471,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -3480,7 +3480,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -3495,7 +3495,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -3510,7 +3510,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -3533,7 +3533,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -3548,7 +3548,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -3563,7 +3563,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -3572,7 +3572,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -3587,7 +3587,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -3602,7 +3602,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -3628,7 +3628,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -3643,7 +3643,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -3658,7 +3658,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -3667,7 +3667,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -3682,7 +3682,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -3697,7 +3697,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -3720,7 +3720,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -3735,7 +3735,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -3744,7 +3744,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -3759,7 +3759,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -3774,7 +3774,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -3797,7 +3797,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -3812,7 +3812,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -3827,7 +3827,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -3836,7 +3836,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -3851,7 +3851,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -3866,7 +3866,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -3889,7 +3889,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -3904,7 +3904,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -3919,7 +3919,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -3928,7 +3928,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -3943,7 +3943,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -3958,7 +3958,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -3981,7 +3981,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -3996,7 +3996,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -4006,7 +4006,7 @@
       },
       {
        "name": "next",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac1300",
        "at": "0xfffffffffad8",
        "to": {
@@ -4021,7 +4021,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -4030,7 +4030,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -4045,7 +4045,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Apple\"",
       "next": "0xaaaaaaac1300"
@@ -4060,7 +4060,7 @@
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -4083,7 +4083,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -4098,7 +4098,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -4108,7 +4108,7 @@
       },
       {
        "name": "next",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac1300",
        "at": "0xfffffffffad8",
        "to": {
@@ -4123,7 +4123,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -4132,7 +4132,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -4147,14 +4147,14 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -4177,7 +4177,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -4192,7 +4192,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac1300",
        "at": "0xfffffffffac8",
        "to": {
@@ -4207,7 +4207,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -4216,7 +4216,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -4231,14 +4231,14 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -4270,7 +4270,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -4285,7 +4285,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac1300",
        "at": "0xfffffffffac8",
        "to": {
@@ -4300,7 +4300,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -4309,7 +4309,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -4324,14 +4324,14 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -4354,7 +4354,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -4369,7 +4369,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac1300",
        "at": "0xfffffffffac8",
        "to": {
@@ -4379,7 +4379,7 @@
       },
       {
        "name": "next",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -4394,7 +4394,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -4403,7 +4403,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -4418,14 +4418,14 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Rain\"",
       "next": "0xaaaaaaac12c0"
@@ -4448,7 +4448,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -4463,7 +4463,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac1300",
        "at": "0xfffffffffac8",
        "to": {
@@ -4473,7 +4473,7 @@
       },
       {
        "name": "next",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -4488,7 +4488,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -4497,7 +4497,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -4512,14 +4512,14 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac1300",
      "freed": true
@@ -4534,7 +4534,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -4549,7 +4549,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -4564,7 +4564,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -4573,7 +4573,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -4588,14 +4588,14 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac1300",
      "freed": true
@@ -4619,7 +4619,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -4634,7 +4634,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -4649,7 +4649,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -4658,7 +4658,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -4673,14 +4673,14 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac1300",
      "freed": true
@@ -4695,7 +4695,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -4710,7 +4710,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -4720,7 +4720,7 @@
       },
       {
        "name": "next",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffad8",
        "to": {
@@ -4735,7 +4735,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -4744,7 +4744,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Blue\"",
       "next": "0xaaaaaaac12a0"
@@ -4759,14 +4759,14 @@
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac1300",
      "freed": true
@@ -4781,7 +4781,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -4796,7 +4796,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -4806,7 +4806,7 @@
       },
       {
        "name": "next",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffad8",
        "to": {
@@ -4821,7 +4821,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -4830,21 +4830,21 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac1300",
      "freed": true
@@ -4859,7 +4859,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -4874,7 +4874,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffac8",
        "to": {
@@ -4889,7 +4889,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -4898,21 +4898,21 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac1300",
      "freed": true
@@ -4936,7 +4936,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -4951,7 +4951,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffac8",
        "to": {
@@ -4966,7 +4966,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -4975,21 +4975,21 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac1300",
      "freed": true
@@ -5004,7 +5004,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -5019,7 +5019,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffac8",
        "to": {
@@ -5029,7 +5029,7 @@
       },
       {
        "name": "next",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "NULL",
        "at": "0xfffffffffad8"
       }
@@ -5040,7 +5040,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": {
       "title": "\"Dawn\"",
       "next": "NULL"
@@ -5049,21 +5049,21 @@
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac1300",
      "freed": true
@@ -5078,7 +5078,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -5093,7 +5093,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffac8",
        "to": {
@@ -5103,7 +5103,7 @@
       },
       {
        "name": "next",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "NULL",
        "at": "0xfffffffffad8"
       }
@@ -5114,28 +5114,28 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12a0",
      "freed": true
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac1300",
      "freed": true
@@ -5150,7 +5150,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -5165,7 +5165,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "NULL",
        "at": "0xfffffffffac8"
       }
@@ -5176,28 +5176,28 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12a0",
      "freed": true
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac1300",
      "freed": true
@@ -5215,7 +5215,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -5230,7 +5230,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "NULL",
        "at": "0xfffffffffac8"
       }
@@ -5241,28 +5241,28 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12a0",
      "freed": true
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac1300",
      "freed": true
@@ -5277,7 +5277,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -5292,28 +5292,28 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12a0",
      "freed": true
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac1300",
      "freed": true
@@ -5328,7 +5328,7 @@
      "vars": [
       {
        "name": "list",
-       "type": "struct Song *",
+       "type": "Song *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -5343,28 +5343,28 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12a0",
      "freed": true
     },
     {
      "name": "#2",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
     },
     {
      "name": "#4",
-     "type": "struct Song",
+     "type": "Song",
      "value": "?",
      "at": "0xaaaaaaac1300",
      "freed": true

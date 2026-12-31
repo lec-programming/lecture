@@ -1,16 +1,16 @@
 {
  "file": "src/topic-09-dynamic-memory/08_struct/newMonster.c",
- "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nstruct Monster {\n    char name[8];\n    int hp;\n};\n\nint main(void) {\n    struct Monster* p = malloc(sizeof(struct Monster));\n\n    strcpy(p->name, \"slime\");\n    p->hp = 30;\n    p->hp = p->hp - 8;\n    printf(\"%s %d\\n\", p->name, p->hp);\n    free(p);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nint main(void) {\n    Monster* p = malloc(sizeof(Monster));\n\n    strcpy(p->name, \"slime\");\n    p->hp = 30;\n    p->attack = 5;\n    p->hp = p->hp - 8;\n    printf(\"%s %d\\n\", p->name, p->hp);\n    free(p);\n    return 0;\n}\n",
  "steps": [
   {
-   "line": 11,
+   "line": 12,
    "frames": [
     {
      "name": "main",
      "vars": [
       {
        "name": "p",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -25,42 +25,11 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Monster",
+     "type": "Monster",
      "value": {
       "name": "?",
-      "hp": "?"
-     },
-     "at": "0xaaaaaaac12a0"
-    }
-   ]
-  },
-  {
-   "line": 13,
-   "frames": [
-    {
-     "name": "main",
-     "vars": [
-      {
-       "name": "p",
-       "type": "struct Monster *",
-       "value": "0xaaaaaaac12a0",
-       "at": "0xfffffffffaf8",
-       "to": {
-        "depth": -1,
-        "name": "#1"
-       }
-      }
-     ]
-    }
-   ],
-   "out": "",
-   "heap": [
-    {
-     "name": "#1",
-     "type": "struct Monster",
-     "value": {
-      "name": "\"slime\"",
-      "hp": "?"
+      "hp": "?",
+      "attack": "?"
      },
      "at": "0xaaaaaaac12a0"
     }
@@ -74,7 +43,7 @@
      "vars": [
       {
        "name": "p",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -89,10 +58,11 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Monster",
+     "type": "Monster",
      "value": {
       "name": "\"slime\"",
-      "hp": "30"
+      "hp": "?",
+      "attack": "?"
      },
      "at": "0xaaaaaaac12a0"
     }
@@ -106,7 +76,7 @@
      "vars": [
       {
        "name": "p",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -121,10 +91,11 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Monster",
+     "type": "Monster",
      "value": {
       "name": "\"slime\"",
-      "hp": "22"
+      "hp": "30",
+      "attack": "?"
      },
      "at": "0xaaaaaaac12a0"
     }
@@ -138,7 +109,7 @@
      "vars": [
       {
        "name": "p",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -149,14 +120,15 @@
      ]
     }
    ],
-   "out": "slime 22\n",
+   "out": "",
    "heap": [
     {
      "name": "#1",
-     "type": "struct Monster",
+     "type": "Monster",
      "value": {
       "name": "\"slime\"",
-      "hp": "22"
+      "hp": "30",
+      "attack": "5"
      },
      "at": "0xaaaaaaac12a0"
     }
@@ -170,7 +142,7 @@
      "vars": [
       {
        "name": "p",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -181,14 +153,17 @@
      ]
     }
    ],
-   "out": "slime 22\n",
+   "out": "",
    "heap": [
     {
      "name": "#1",
-     "type": "struct Monster",
-     "value": "?",
-     "at": "0xaaaaaaac12a0",
-     "freed": true
+     "type": "Monster",
+     "value": {
+      "name": "\"slime\"",
+      "hp": "22",
+      "attack": "5"
+     },
+     "at": "0xaaaaaaac12a0"
     }
    ]
   },
@@ -200,7 +175,7 @@
      "vars": [
       {
        "name": "p",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -215,7 +190,70 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Monster",
+     "type": "Monster",
+     "value": {
+      "name": "\"slime\"",
+      "hp": "22",
+      "attack": "5"
+     },
+     "at": "0xaaaaaaac12a0"
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "Monster *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "slime 22\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Monster",
+     "value": "?",
+     "at": "0xaaaaaaac12a0",
+     "freed": true
+    }
+   ]
+  },
+  {
+   "line": 20,
+   "frames": [
+    {
+     "name": "main",
+     "vars": [
+      {
+       "name": "p",
+       "type": "Monster *",
+       "value": "0xaaaaaaac12a0",
+       "at": "0xfffffffffaf8",
+       "to": {
+        "depth": -1,
+        "name": "#1"
+       }
+      }
+     ]
+    }
+   ],
+   "out": "slime 22\n",
+   "heap": [
+    {
+     "name": "#1",
+     "type": "Monster",
      "value": "?",
      "at": "0xaaaaaaac12a0",
      "freed": true

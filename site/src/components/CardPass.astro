@@ -18,7 +18,7 @@ const { byValue, byAddress, slide = false } = Astro.props;
 /* 구조체의 양식과 #include, return 0;을 빼고 hit와 main만 보인다. */
 const cut = ({ code }: Trace) =>
   code
-    .replace(/struct Monster {[^}]*};\n/, '')
+    .replace(/typedef struct {[^}]*} Monster;\n/, '')
     .split('\n')
     .filter((line) => !line.startsWith('#') && line.trim() !== 'return 0;')
     .join('\n')
@@ -94,7 +94,7 @@ const members = [
     mean: string;
   }
 
-  const start: Step = { line: 'struct Monster slime', hp: 30, say: 'slime의 카드에 체력 30이 적혀 있습니다', mean: '8만큼 맞으면 22가 되어야 합니다' };
+  const start: Step = { line: 'Monster slime', hp: 30, say: 'slime의 카드에 체력 30이 적혀 있습니다', mean: '8만큼 맞으면 22가 되어야 합니다' };
   const ways: Record<string, Step[]> = {
     value: [
       start,

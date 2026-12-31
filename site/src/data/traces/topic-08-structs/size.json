@@ -1,6 +1,6 @@
 {
  "file": "src/topic-08-structs/13_size/size.c",
- "code": "#include <stdio.h>\n\nstruct Item {\n    char grade;\n    int price;\n};\n\nint main(void) {\n    struct Item sword = {'A', 300};\n\n    printf(\"%zu\\n\", sizeof(sword.grade));\n    printf(\"%zu\\n\", sizeof(sword.price));\n    printf(\"%zu\\n\", sizeof(sword));\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\ntypedef struct {\n    char grade;\n    int price;\n} Weapon;\n\nint main(void) {\n    Weapon sword = {'A', 300};\n\n    printf(\"%zu\\n\", sizeof(sword.grade));\n    printf(\"%zu\\n\", sizeof(sword.price));\n    printf(\"%zu\\n\", sizeof(sword));\n    return 0;\n}\n",
  "steps": [
   {
    "line": 9,
@@ -10,7 +10,7 @@
      "vars": [
       {
        "name": "sword",
-       "type": "struct Item",
+       "type": "Weapon",
        "value": {
         "grade": "'A'",
         "price": "300"
@@ -29,7 +29,7 @@
      "vars": [
       {
        "name": "sword",
-       "type": "struct Item",
+       "type": "Weapon",
        "value": {
         "grade": "'A'",
         "price": "300"
@@ -48,7 +48,7 @@
      "vars": [
       {
        "name": "sword",
-       "type": "struct Item",
+       "type": "Weapon",
        "value": {
         "grade": "'A'",
         "price": "300"
@@ -67,7 +67,7 @@
      "vars": [
       {
        "name": "sword",
-       "type": "struct Item",
+       "type": "Weapon",
        "value": {
         "grade": "'A'",
         "price": "300"
@@ -86,7 +86,7 @@
      "vars": [
       {
        "name": "sword",
-       "type": "struct Item",
+       "type": "Weapon",
        "value": {
         "grade": "'A'",
         "price": "300"

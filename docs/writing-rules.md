@@ -177,6 +177,9 @@ algorithm-lecture의 같은 문서에서 가져와 이 과정에 맞게 고쳤�
 - 코드는 `int main(void)`, 들여쓰기 스페이스 네 칸, `-Wall -Wextra` 경고 없음
 - 포인터는 `int* p`처럼 별표를 타입에 붙이고 한 줄에 하나씩 만든다. 통상 쓰는 `int *p`는 주제 06에서
   한 번 설명한다. 컴파일러 메시지의 `‘int *’`는 나온 그대로 옮긴다.
+- 구조체는 `typedef struct { … } Monster;`로 정의하고 `Monster slime`, `Monster* p`처럼 쓴다. 자기를 가리키는
+  구조체만 `typedef struct Node { … struct Node* next; } Node;`처럼 앞에도 이름을 둔다. `struct Point`라고 쓰는
+  모양은 주제 08의 참고 장에서 한 번만 보인다. `Monster`의 멤버는 어디서나 `name`, `hp`, `attack`이다.
 
 ## 컴포넌트
 

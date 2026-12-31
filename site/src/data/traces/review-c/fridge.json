@@ -1,6 +1,6 @@
 {
  "file": "src/review-c/09_all/fridge.c",
- "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Food {\n    char name[20];\n    int days;\n};\n\nint isUrgent(struct Food* food) {\n    return food->days <= 3;\n}\n\nint main(void) {\n    int count;\n    printf(\"몇 개? \");\n    scanf(\"%d\", &count);\n\n    struct Food* foods = malloc(count * sizeof(struct Food));\n    if (foods == NULL) {\n        return 1;\n    }\n    for (int i = 0; i < count; i++) {\n        scanf(\"%19s %d\", foods[i].name, &foods[i].days);\n    }\n    for (int i = 0; i < count; i++) {\n        if (isUrgent(&foods[i])) {\n            printf(\"%s %d일 남음\\n\", foods[i].name, foods[i].days);\n        }\n    }\n    free(foods);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n    char name[20];\n    int days;\n} Food;\n\nint isUrgent(Food* food) {\n    return food->days <= 3;\n}\n\nint main(void) {\n    int count;\n    printf(\"몇 개? \");\n    scanf(\"%d\", &count);\n\n    Food* foods = malloc(count * sizeof(Food));\n    if (foods == NULL) {\n        return 1;\n    }\n    for (int i = 0; i < count; i++) {\n        scanf(\"%19s %d\", foods[i].name, &foods[i].days);\n    }\n    for (int i = 0; i < count; i++) {\n        if (isUrgent(&foods[i])) {\n            printf(\"%s %d일 남음\\n\", foods[i].name, foods[i].days);\n        }\n    }\n    free(foods);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 15,
@@ -11,7 +11,7 @@
       {
        "name": "count",
        "type": "int",
-       "value": "6356991",
+       "value": "4063231",
        "at": "0xfffffffffb0c"
       }
      ]
@@ -50,7 +50,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -66,7 +66,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "?",
@@ -99,7 +99,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -115,7 +115,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "?",
@@ -148,7 +148,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -170,7 +170,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "?",
@@ -203,7 +203,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -225,7 +225,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -258,7 +258,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -280,7 +280,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -313,7 +313,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -335,7 +335,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -368,7 +368,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -390,7 +390,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -423,7 +423,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -445,7 +445,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -478,7 +478,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -494,7 +494,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -530,7 +530,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -552,7 +552,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -585,7 +585,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -607,7 +607,7 @@
      "vars": [
       {
        "name": "food",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffae8",
        "to": {
@@ -623,7 +623,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -656,7 +656,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -678,7 +678,7 @@
      "vars": [
       {
        "name": "food",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffae8",
        "to": {
@@ -694,7 +694,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -727,7 +727,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -749,7 +749,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -783,7 +783,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -805,7 +805,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -838,7 +838,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -860,7 +860,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -893,7 +893,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -915,7 +915,7 @@
      "vars": [
       {
        "name": "food",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12b8",
        "at": "0xfffffffffae8",
        "to": {
@@ -931,7 +931,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -964,7 +964,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -986,7 +986,7 @@
      "vars": [
       {
        "name": "food",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12b8",
        "at": "0xfffffffffae8",
        "to": {
@@ -1002,7 +1002,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -1035,7 +1035,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -1057,7 +1057,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -1091,7 +1091,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -1113,7 +1113,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -1146,7 +1146,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -1168,7 +1168,7 @@
      "vars": [
       {
        "name": "food",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12d0",
        "at": "0xfffffffffae8",
        "to": {
@@ -1184,7 +1184,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -1217,7 +1217,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -1239,7 +1239,7 @@
      "vars": [
       {
        "name": "food",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12d0",
        "at": "0xfffffffffae8",
        "to": {
@@ -1255,7 +1255,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -1288,7 +1288,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -1310,7 +1310,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -1344,7 +1344,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -1366,7 +1366,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -1399,7 +1399,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -1415,7 +1415,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": [
       {
        "name": "\"milk\"",
@@ -1451,7 +1451,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -1467,7 +1467,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": "?",
      "at": "0xaaaaaaac12a0",
      "freed": true
@@ -1488,7 +1488,7 @@
       },
       {
        "name": "foods",
-       "type": "struct Food *",
+       "type": "Food *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffb10",
        "to": {
@@ -1504,7 +1504,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Food [3]",
+     "type": "Food [3]",
      "value": "?",
      "at": "0xaaaaaaac12a0",
      "freed": true

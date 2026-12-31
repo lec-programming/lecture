@@ -1,6 +1,6 @@
 {
  "file": "src/topic-08-structs/05_array/countAlive.c",
- "code": "#include <stdio.h>\n\nstruct Monster {\n    char name[8];\n    int hp;\n    int attack;\n};\n\nint main(void) {\n    struct Monster party[3] = {\n        {\"slime\", 30, 5}, {\"bat\", 0, 3}, {\"wolf\", 45, 9}\n    };\n    int alive = 0;\n\n    for (int i = 0; i < 3; i++) {\n        if (party[i].hp > 0) {\n            alive++;\n        }\n    }\n    printf(\"%d\\n\", alive);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\ntypedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nint main(void) {\n    Monster party[3] = {\n        {\"slime\", 30, 5}, {\"bat\", 0, 3}, {\"wolf\", 45, 9}\n    };\n    int alive = 0;\n\n    for (int i = 0; i < 3; i++) {\n        if (party[i].hp > 0) {\n            alive++;\n        }\n    }\n    printf(\"%d\\n\", alive);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 10,
@@ -10,7 +10,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -42,7 +42,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -79,7 +79,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -121,7 +121,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -163,7 +163,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -205,7 +205,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -247,7 +247,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -289,7 +289,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -331,7 +331,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -373,7 +373,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -415,7 +415,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -455,7 +455,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -492,7 +492,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",

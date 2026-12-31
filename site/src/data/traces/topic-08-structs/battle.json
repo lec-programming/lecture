@@ -1,6 +1,6 @@
 {
  "file": "src/topic-08-structs/14_battle/battle.c",
- "code": "#include <stdio.h>\n\nstruct Monster {\n    char name[8];\n    int hp;\n    int attack;\n};\n\nvoid attack(struct Monster* from, struct Monster* to) {\n    to->hp = to->hp - from->attack;\n    if (to->hp < 0) {\n        to->hp = 0;\n    }\n}\n\nint main(void) {\n    struct Monster hero = {\"Mina\", 30, 10};\n    struct Monster slime = {\"slime\", 25, 8};\n\n    while (hero.hp > 0 && slime.hp > 0) {\n        attack(&hero, &slime);\n        if (slime.hp > 0) {\n            attack(&slime, &hero);\n        }\n        printf(\"%d %d\\n\", hero.hp, slime.hp);\n    }\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\ntypedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nvoid attack(Monster* from, Monster* to) {\n    to->hp = to->hp - from->attack;\n    if (to->hp < 0) {\n        to->hp = 0;\n    }\n}\n\nint main(void) {\n    Monster hero = {\"Mina\", 30, 10};\n    Monster slime = {\"slime\", 25, 8};\n\n    while (hero.hp > 0 && slime.hp > 0) {\n        attack(&hero, &slime);\n        if (slime.hp > 0) {\n            attack(&slime, &hero);\n        }\n        printf(\"%d %d\\n\", hero.hp, slime.hp);\n    }\n    return 0;\n}\n",
  "steps": [
   {
    "line": 17,
@@ -10,7 +10,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "30",
@@ -31,7 +31,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "30",
@@ -41,7 +41,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "25",
@@ -62,7 +62,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "30",
@@ -72,7 +72,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "25",
@@ -93,7 +93,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "30",
@@ -103,7 +103,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "25",
@@ -118,7 +118,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad8",
        "to": {
@@ -128,7 +128,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad0",
        "to": {
@@ -149,7 +149,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "30",
@@ -159,7 +159,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "15",
@@ -174,7 +174,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad8",
        "to": {
@@ -184,7 +184,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad0",
        "to": {
@@ -205,7 +205,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "30",
@@ -215,7 +215,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "15",
@@ -230,7 +230,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad8",
        "to": {
@@ -240,7 +240,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad0",
        "to": {
@@ -261,7 +261,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "30",
@@ -271,7 +271,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "15",
@@ -292,7 +292,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "30",
@@ -302,7 +302,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "15",
@@ -323,7 +323,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "30",
@@ -333,7 +333,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "15",
@@ -348,7 +348,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad8",
        "to": {
@@ -358,7 +358,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad0",
        "to": {
@@ -379,7 +379,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "22",
@@ -389,7 +389,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "15",
@@ -404,7 +404,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad8",
        "to": {
@@ -414,7 +414,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad0",
        "to": {
@@ -435,7 +435,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "22",
@@ -445,7 +445,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "15",
@@ -460,7 +460,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad8",
        "to": {
@@ -470,7 +470,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad0",
        "to": {
@@ -491,7 +491,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "22",
@@ -501,7 +501,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "15",
@@ -522,7 +522,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "22",
@@ -532,7 +532,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "15",
@@ -553,7 +553,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "22",
@@ -563,7 +563,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "15",
@@ -584,7 +584,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "22",
@@ -594,7 +594,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "15",
@@ -609,7 +609,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad8",
        "to": {
@@ -619,7 +619,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad0",
        "to": {
@@ -640,7 +640,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "22",
@@ -650,7 +650,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "5",
@@ -665,7 +665,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad8",
        "to": {
@@ -675,7 +675,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad0",
        "to": {
@@ -696,7 +696,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "22",
@@ -706,7 +706,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "5",
@@ -721,7 +721,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad8",
        "to": {
@@ -731,7 +731,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad0",
        "to": {
@@ -752,7 +752,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "22",
@@ -762,7 +762,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "5",
@@ -783,7 +783,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "22",
@@ -793,7 +793,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "5",
@@ -814,7 +814,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "22",
@@ -824,7 +824,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "5",
@@ -839,7 +839,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad8",
        "to": {
@@ -849,7 +849,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad0",
        "to": {
@@ -870,7 +870,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "14",
@@ -880,7 +880,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "5",
@@ -895,7 +895,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad8",
        "to": {
@@ -905,7 +905,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad0",
        "to": {
@@ -926,7 +926,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "14",
@@ -936,7 +936,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "5",
@@ -951,7 +951,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad8",
        "to": {
@@ -961,7 +961,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad0",
        "to": {
@@ -982,7 +982,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "14",
@@ -992,7 +992,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "5",
@@ -1013,7 +1013,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "14",
@@ -1023,7 +1023,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "5",
@@ -1044,7 +1044,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "14",
@@ -1054,7 +1054,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "5",
@@ -1075,7 +1075,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "14",
@@ -1085,7 +1085,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "5",
@@ -1100,7 +1100,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad8",
        "to": {
@@ -1110,7 +1110,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad0",
        "to": {
@@ -1131,7 +1131,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "14",
@@ -1141,7 +1141,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "-5",
@@ -1156,7 +1156,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad8",
        "to": {
@@ -1166,7 +1166,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad0",
        "to": {
@@ -1187,7 +1187,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "14",
@@ -1197,7 +1197,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "-5",
@@ -1212,7 +1212,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad8",
        "to": {
@@ -1222,7 +1222,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad0",
        "to": {
@@ -1243,7 +1243,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "14",
@@ -1253,7 +1253,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "0",
@@ -1268,7 +1268,7 @@
      "vars": [
       {
        "name": "from",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffb00",
        "at": "0xfffffffffad8",
        "to": {
@@ -1278,7 +1278,7 @@
       },
       {
        "name": "to",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf0",
        "at": "0xfffffffffad0",
        "to": {
@@ -1299,7 +1299,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "14",
@@ -1309,7 +1309,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "0",
@@ -1330,7 +1330,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "14",
@@ -1340,7 +1340,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "0",
@@ -1361,7 +1361,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "14",
@@ -1371,7 +1371,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "0",
@@ -1392,7 +1392,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "14",
@@ -1402,7 +1402,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "0",
@@ -1423,7 +1423,7 @@
      "vars": [
       {
        "name": "hero",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"Mina\"",
         "hp": "14",
@@ -1433,7 +1433,7 @@
       },
       {
        "name": "slime",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"slime\"",
         "hp": "0",

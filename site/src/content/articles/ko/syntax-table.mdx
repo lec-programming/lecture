@@ -104,8 +104,8 @@ tags: ["문법", "복습"]
 
 | 하고 싶은 일 | 쓰는 법 | 설명 |
 | --- | --- | --- |
-| 구조체 만들기 | `struct Point { int x; int y; };` | [주제 08](/course/topic-08-structs/#define) |
-| 구조체 변수 만들기 | `struct Point p = {3, 4};` | [주제 08](/course/topic-08-structs/#define) |
+| 구조체 만들기 | `typedef struct { int x; int y; } Point;` | [주제 08](/course/topic-08-structs/#define) |
+| 구조체 변수 만들기 | `Point p = {3, 4};` | [주제 08](/course/topic-08-structs/#define) |
 | 칸 하나 읽기 | `p.x` | [주제 08](/course/topic-08-structs/#define) |
 | 포인터로 칸 하나 읽기 | `p->x` | [주제 08](/course/topic-08-structs/#pointer) |
 | int n칸 빌리기 | `int* a = malloc(n * sizeof(int));` | [주제 09](/course/topic-09-dynamic-memory/#array) |

@@ -154,7 +154,7 @@ const party = [
       list.classList.remove('is-asking');
       const [array, pointer] = forms(picked);
       const [i, member] = picked.split('.');
-      const type = !member ? 'struct Monster' : member === 'name' ? 'char [8]' : 'int';
+      const type = !member ? 'Monster' : member === 'name' ? 'char [8]' : 'int';
       list.replaceChildren(...row('배열로', array), ...row('쪽지 p로', pointer), ...row('타입', [type]));
       if (member) say(`${i}번 카드의 ${member} 칸이고, 값은 ${valueOf(picked)}입니다`, '점이나 화살표의 왼쪽을 봅니다. 카드면 점, 주소면 화살표입니다');
       else say(`${i}번 카드 한 장 전체입니다`, '다른 카드에 통째로 넣거나 함수에 넘길 수 있습니다');

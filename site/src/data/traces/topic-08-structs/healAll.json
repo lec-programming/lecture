@@ -1,6 +1,6 @@
 {
  "file": "src/topic-08-structs/09_walk/healAll.c",
- "code": "#include <stdio.h>\n\nstruct Monster {\n    char name[8];\n    int hp;\n    int attack;\n};\n\nint main(void) {\n    struct Monster party[3] = {\n        {\"slime\", 30, 5}, {\"bat\", 0, 3}, {\"wolf\", 45, 9}\n    };\n\n    for (struct Monster* p = party; p < party + 3; p++) {\n        p->hp = p->hp + 5;\n    }\n    printf(\"%d %d %d\\n\", party[0].hp, party[1].hp, party[2].hp);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\ntypedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nint main(void) {\n    Monster party[3] = {\n        {\"slime\", 30, 5}, {\"bat\", 0, 3}, {\"wolf\", 45, 9}\n    };\n\n    for (Monster* p = party; p < party + 3; p++) {\n        p->hp = p->hp + 5;\n    }\n    printf(\"%d %d %d\\n\", party[0].hp, party[1].hp, party[2].hp);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 10,
@@ -10,7 +10,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -43,7 +43,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -65,7 +65,7 @@
       },
       {
        "name": "p",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffad8",
        "at": "0xfffffffffb08",
        "to": {
@@ -87,7 +87,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -109,7 +109,7 @@
       },
       {
        "name": "p",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffad8",
        "at": "0xfffffffffb08",
        "to": {
@@ -131,7 +131,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -153,7 +153,7 @@
       },
       {
        "name": "p",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffae8",
        "at": "0xfffffffffb08",
        "to": {
@@ -175,7 +175,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -197,7 +197,7 @@
       },
       {
        "name": "p",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffae8",
        "at": "0xfffffffffb08",
        "to": {
@@ -219,7 +219,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -241,7 +241,7 @@
       },
       {
        "name": "p",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf8",
        "at": "0xfffffffffb08",
        "to": {
@@ -263,7 +263,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -285,7 +285,7 @@
       },
       {
        "name": "p",
-       "type": "struct Monster *",
+       "type": "Monster *",
        "value": "0xfffffffffaf8",
        "at": "0xfffffffffb08",
        "to": {
@@ -307,7 +307,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -350,7 +350,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",
@@ -383,7 +383,7 @@
      "vars": [
       {
        "name": "party",
-       "type": "struct Monster [3]",
+       "type": "Monster [3]",
        "value": [
         {
          "name": "\"slime\"",

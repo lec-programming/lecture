@@ -1,9 +1,9 @@
 {
  "file": "src/topic-08-structs/10_return/makeMonster.c",
- "code": "#include <stdio.h>\n#include <string.h>\n\nstruct Monster {\n    char name[8];\n    int hp;\n};\n\nstruct Monster makeMonster(char* name, int level) {\n    struct Monster made = {\"\", 0};\n    strcpy(made.name, name);\n    made.hp = level * 10;\n    return made;\n}\n\nint main(void) {\n    struct Monster boss = makeMonster(\"dragon\", 9);\n\n    printf(\"%s %d\\n\", boss.name, boss.hp);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n#include <string.h>\n\ntypedef struct {\n    char name[8];\n    int hp;\n    int attack;\n} Monster;\n\nMonster makeMonster(char* name, int level) {\n    Monster made = {\"\", 0, 0};\n    strcpy(made.name, name);\n    made.hp = level * 10;\n    made.attack = level;\n    return made;\n}\n\nint main(void) {\n    Monster boss = makeMonster(\"dragon\", 9);\n\n    printf(\"%s %d\\n\", boss.name, boss.hp);\n    return 0;\n}\n",
  "steps": [
   {
-   "line": 17,
+   "line": 19,
    "frames": [
     {
      "name": "main",
@@ -15,52 +15,15 @@
       {
        "name": "name",
        "type": "char *",
-       "value": "0xaaaaaaaa08e8",
-       "at": "0xfffffffffab8",
+       "value": "0xaaaaaaaa08a0",
+       "at": "0xfffffffffac8",
        "text": "dragon"
       },
       {
        "name": "level",
        "type": "int",
        "value": "9",
-       "at": "0xfffffffffab4"
-      }
-     ]
-    }
-   ],
-   "out": ""
-  },
-  {
-   "line": 10,
-   "frames": [
-    {
-     "name": "main",
-     "vars": []
-    },
-    {
-     "name": "makeMonster",
-     "vars": [
-      {
-       "name": "name",
-       "type": "char *",
-       "value": "0xaaaaaaaa08e8",
-       "at": "0xfffffffffab8",
-       "text": "dragon"
-      },
-      {
-       "name": "level",
-       "type": "int",
-       "value": "9",
-       "at": "0xfffffffffab4"
-      },
-      {
-       "name": "made",
-       "type": "struct Monster",
-       "value": {
-        "name": "\"\"",
-        "hp": "0"
-       },
-       "at": "0xfffffffffac0"
+       "at": "0xfffffffffac4"
       }
      ]
     }
@@ -80,24 +43,25 @@
       {
        "name": "name",
        "type": "char *",
-       "value": "0xaaaaaaaa08e8",
-       "at": "0xfffffffffab8",
+       "value": "0xaaaaaaaa08a0",
+       "at": "0xfffffffffac8",
        "text": "dragon"
       },
       {
        "name": "level",
        "type": "int",
        "value": "9",
-       "at": "0xfffffffffab4"
+       "at": "0xfffffffffac4"
       },
       {
        "name": "made",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
-        "name": "\"dragon\"",
-        "hp": "0"
+        "name": "\"\"",
+        "hp": "0",
+        "attack": "0"
        },
-       "at": "0xfffffffffac0"
+       "at": "0xfffffffffad0"
       }
      ]
     }
@@ -117,24 +81,25 @@
       {
        "name": "name",
        "type": "char *",
-       "value": "0xaaaaaaaa08e8",
-       "at": "0xfffffffffab8",
+       "value": "0xaaaaaaaa08a0",
+       "at": "0xfffffffffac8",
        "text": "dragon"
       },
       {
        "name": "level",
        "type": "int",
        "value": "9",
-       "at": "0xfffffffffab4"
+       "at": "0xfffffffffac4"
       },
       {
        "name": "made",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"dragon\"",
-        "hp": "90"
+        "hp": "0",
+        "attack": "0"
        },
-       "at": "0xfffffffffac0"
+       "at": "0xfffffffffad0"
       }
      ]
     }
@@ -154,24 +119,25 @@
       {
        "name": "name",
        "type": "char *",
-       "value": "0xaaaaaaaa08e8",
-       "at": "0xfffffffffab8",
+       "value": "0xaaaaaaaa08a0",
+       "at": "0xfffffffffac8",
        "text": "dragon"
       },
       {
        "name": "level",
        "type": "int",
        "value": "9",
-       "at": "0xfffffffffab4"
+       "at": "0xfffffffffac4"
       },
       {
        "name": "made",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"dragon\"",
-        "hp": "90"
+        "hp": "90",
+        "attack": "0"
        },
-       "at": "0xfffffffffac0"
+       "at": "0xfffffffffad0"
       }
      ]
     }
@@ -183,13 +149,90 @@
    "frames": [
     {
      "name": "main",
+     "vars": []
+    },
+    {
+     "name": "makeMonster",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa08a0",
+       "at": "0xfffffffffac8",
+       "text": "dragon"
+      },
+      {
+       "name": "level",
+       "type": "int",
+       "value": "9",
+       "at": "0xfffffffffac4"
+      },
+      {
+       "name": "made",
+       "type": "Monster",
+       "value": {
+        "name": "\"dragon\"",
+        "hp": "90",
+        "attack": "9"
+       },
+       "at": "0xfffffffffad0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 15,
+   "frames": [
+    {
+     "name": "main",
+     "vars": []
+    },
+    {
+     "name": "makeMonster",
+     "vars": [
+      {
+       "name": "name",
+       "type": "char *",
+       "value": "0xaaaaaaaa08a0",
+       "at": "0xfffffffffac8",
+       "text": "dragon"
+      },
+      {
+       "name": "level",
+       "type": "int",
+       "value": "9",
+       "at": "0xfffffffffac4"
+      },
+      {
+       "name": "made",
+       "type": "Monster",
+       "value": {
+        "name": "\"dragon\"",
+        "hp": "90",
+        "attack": "9"
+       },
+       "at": "0xfffffffffad0"
+      }
+     ]
+    }
+   ],
+   "out": ""
+  },
+  {
+   "line": 16,
+   "frames": [
+    {
+     "name": "main",
      "vars": [
       {
        "name": "boss",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"dragon\"",
-        "hp": "90"
+        "hp": "90",
+        "attack": "9"
        },
        "at": "0xfffffffffaf0"
       }
@@ -199,21 +242,23 @@
    "out": "",
    "returned": {
     "name": "\"dragon\"",
-    "hp": "90"
+    "hp": "90",
+    "attack": "9"
    }
   },
   {
-   "line": 19,
+   "line": 21,
    "frames": [
     {
      "name": "main",
      "vars": [
       {
        "name": "boss",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"dragon\"",
-        "hp": "90"
+        "hp": "90",
+        "attack": "9"
        },
        "at": "0xfffffffffaf0"
       }
@@ -223,17 +268,18 @@
    "out": "dragon 90\n"
   },
   {
-   "line": 20,
+   "line": 22,
    "frames": [
     {
      "name": "main",
      "vars": [
       {
        "name": "boss",
-       "type": "struct Monster",
+       "type": "Monster",
        "value": {
         "name": "\"dragon\"",
-        "hp": "90"
+        "hp": "90",
+        "attack": "9"
        },
        "at": "0xfffffffffaf0"
       }

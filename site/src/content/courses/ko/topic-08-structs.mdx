@@ -51,15 +51,16 @@ import studentTrace from '@aas-data/traces/topic-08-structs/student.json';
 - 구조체의 양식
 
 ```c
-struct Monster {
+typedef struct {
     char name[8];
     int hp;
     int attack;
-};
+} Monster;
 ```
 
 이것은 **빈 양식**입니다. 어떤 칸이 있는지만 정했을 뿐 아직 카드는 없습니다. 칸 하나를 [[member|멤버]]라고 하고, 타입이
-서로 달라도 됩니다. `struct Monster`라는 새 타입이 생겼으므로, `int age`처럼 `struct Monster slime`으로 변수를 만듭니다.
+서로 달라도 됩니다. 끝에 적은 `Monster`가 새 타입의 이름이므로, `int age`처럼 `Monster slime`으로 변수를 만듭니다. 타입의
+이름은 변수와 구별되게 대문자로 시작합니다.
 
 <CodeTrace trace={monsterTrace} why={{ 10: '양식에 적은 차례대로 들어갑니다', 12: 'slime 카드의 name 칸, hp 칸입니다', 13: 'hp 칸만 고칩니다', 14: '나머지 칸은 그대로입니다' }} />
 
@@ -75,22 +76,27 @@ struct Monster {
 
 ### 컴파일러가 알려 주는 실수 \{#define-errors}
 
-- 양식 끝의 세미콜론을 빠뜨리면 **다음 줄**에서 오류가 납니다.
+- 양식 끝의 세미콜론을 빠뜨리면
 
 ```console
-error: expected ‘;’, identifier or ‘(’ before ‘int’
-    8 | int main(void) {
-      | ^~~
+error: expected ‘;’ before ‘int’
+    6 | } Monster
+      |          ^
+      |          ;
 ```
 
-- `struct`를 빠뜨리면
+- 끝에 이름을 적지 않으면 `Monster`를 모르는 이름이라고 합니다.
 
 ```console
-error: unknown type name ‘Monster’; use ‘struct’ keyword to refer to the type
+warning: unnamed struct/union that defines no instances
+    6 | };
+      | ^
+error: unknown type name ‘Monster’; did you mean ‘const’?
     9 |     Monster slime = {"slime", 30};
       |     ^~~~~~~
-      |     struct
 ```
+
+메시지가 여러 개 나오면 맨 위의 것부터 고칩니다.
 
 ## 카드 베끼기 \{#copy}
 
@@ -102,7 +108,7 @@ error: unknown type name ‘Monster’; use ‘struct’ keyword to refer to the
 됩니다. 대신 `==`로 견줄 수는 없으므로 멤버마다 견줍니다.
 
 ```console
-error: invalid operands to binary == (have ‘struct Monster’ and ‘struct Monster’)
+error: invalid operands to binary == (have ‘Monster’ and ‘Monster’)
    11 |     if (slime == bat) {
       |               ^~
 ```
@@ -110,9 +116,10 @@ error: invalid operands to binary == (have ‘struct Monster’ and ‘struct Mo
 중괄호로 한꺼번에 채우는 것은 처음 만들 때만 됩니다. 나중에는 `strcpy(slime.name, "bat");`, `slime.hp = 12;`처럼
 멤버를 하나씩 바꿉니다.
 
-### 짧은 이름 붙이기 \{#typedef}
+### struct를 붙여 쓴 코드 \{#typedef}
 
-`typedef`로 타입에 새 이름을 붙이면 `struct`를 매번 적지 않아도 됩니다. 남의 코드와 AI가 만든 코드에서 자주 봅니다.
+`typedef`는 타입에 짧은 이름을 붙이는 말입니다. 이것이 없으면 `struct Point`까지 적어야 타입 이름이 됩니다. 남의 코드와 AI가 만든
+코드에서 자주 봅니다. 하는 일은 같고, 이 수업에서는 늘 `typedef`로 짧은 이름을 붙입니다.
 
 <CodeTrace trace={pointTrace} />
 
@@ -178,11 +185,11 @@ error: invalid operands to binary == (have ‘struct Monster’ and ‘struct Mo
 
 | 하려는 일 | 매개변수 | 부르는 모습 |
 | --- | --- | --- |
-| 보기만 함 | `struct Monster target` | `printMonster(slime)` |
-| 고침 | `struct Monster* target` | `hit(&slime, 8)` |
-| 여러 장을 봄 | `struct Monster* party, int count` | `showAll(party, 3)` |
+| 보기만 함 | `Monster target` | `printMonster(slime)` |
+| 고침 | `Monster* target` | `hit(&slime, 8)` |
+| 여러 장을 봄 | `Monster* party, int count` | `showAll(party, 3)` |
 
-고치지 않아도 구조체가 크면 베끼는 데 시간이 들어 주소만 넘깁니다. 이때 `const struct Monster* target`이라고 쓰면
+고치지 않아도 구조체가 크면 베끼는 데 시간이 들어 주소만 넘깁니다. 이때 `const Monster* target`이라고 쓰면
 고치지 않겠다는 약속이 되고, 실수로 고치면 컴파일러가 막아 줍니다.
 
 구조체 배열을 포인터로 돌 수도 있습니다. `p++`는 카드 한 장만큼 옮겨 갑니다.
@@ -194,9 +201,9 @@ error: invalid operands to binary == (have ‘struct Monster’ and ‘struct Mo
 
 | 식 | 왼쪽 부분 | 왼쪽의 타입 | 쓰는 것 |
 | --- | --- | --- | --- |
-| `party[1].hp` | `party[1]` | `struct Monster`, 카드 | 점 |
-| `p[-1].hp` | `p[-1]` | `struct Monster`, 카드 | 점 |
-| `(p - 1)->hp` | `p - 1` | `struct Monster*`, 주소 | 화살표 |
+| `party[1].hp` | `party[1]` | `Monster`, 카드 | 점 |
+| `p[-1].hp` | `p[-1]` | `Monster`, 카드 | 점 |
+| `(p - 1)->hp` | `p - 1` | `Monster*`, 주소 | 화살표 |
 
 점은 손에 든 카드에서 칸을 고르고, 화살표는 쪽지에 적힌 사물함까지 가서 그 안의 카드에서 칸을 고릅니다. 대괄호는 이미 사물함을 연
 것이라 `p[-1]` 뒤에는 점이 옵니다.
@@ -238,11 +245,11 @@ error: ‘p’ is a pointer; did you mean to use ‘->’?
 [`16_quiz`](https://github.com/lec-programming/programming-code/tree/main/src/topic-08-structs/16_quiz)에 있으니 고쳐 가며 돌려 보세요.
 
 <PickQuiz title="무엇이 나올지 고릅니다" items={[
-  { say: "카드 묶음에서 한 장을 고릅니다", code: "struct Item {\n    int price;\n    int count;\n};\n\nstruct Item cart[2] = {{100, 3}, {500, 1}};\nprintf(\"%d\\n\", cart[0].price * cart[0].count);", picks: ["103", "500", "300"], answer: 2, why: "0번 카드의 값 100에 개수 3을 곱합니다", hint: "cart[0]은 어느 카드인가요?" },
-  { say: "카드를 넘기고 카드를 돌려받았습니다", code: "struct Point {\n    int x;\n    int y;\n};\n\nstruct Point moveRight(struct Point p) {\n    p.x = p.x + 5;\n    return p;\n}\n\nstruct Point a = {1, 2};\nstruct Point b = moveRight(a);\nprintf(\"%d %d\\n\", a.x, b.x);", picks: ["6 6", "1 1", "1 6"], answer: 2, why: "함수는 베낀 카드를 고쳐 돌려주었습니다. a는 그대로이고 b가 고친 카드입니다", hint: "함수가 고친 것은 a인가요, 베낀 카드인가요?" },
-  { say: "카드 한 장의 번호를 적었습니다", code: "struct Item {\n    int price;\n    int count;\n};\n\nstruct Item cart[2] = {{100, 3}, {500, 1}};\nstruct Item* p = &cart[1];\np->price = 0;\nprintf(\"%d %d\\n\", cart[0].price, cart[1].price);", picks: ["0 500", "100 0", "100 500"], answer: 1, why: "p에는 1번 카드의 번호가 있습니다. 따라가서 그 카드의 값을 고쳤습니다", hint: "p는 몇 번 카드를 가리키나요?" },
-  { say: "무엇을 더하고 있을까요?", code: "struct Item {\n    int price;\n    int count;\n};\n\nstruct Item cart[3] = {{100, 2}, {300, 1}, {50, 4}};\nint total = 0;\nfor (int i = 0; i < 3; i++) {\n    total = total + cart[i].count;\n}\nprintf(\"%d\\n\", total);", picks: ["7", "3", "450"], answer: 0, why: "카드마다 count만 더합니다. 2 + 1 + 4입니다", hint: "점 뒤에 적힌 이름은 무엇인가요?" },
-  { say: "점 두 개를 늘어놓았습니다", code: "struct Point {\n    int x;\n    int y;\n};\n\nstruct Point line[2] = {{0, 0}, {3, 4}};\nprintf(\"%d\\n\", line[1].x + line[1].y);", picks: ["0", "7", "4"], answer: 1, why: "1번 카드의 x는 3, y는 4입니다", hint: "line[1]은 앞의 카드인가요, 뒤의 카드인가요?" },
+  { say: "카드 묶음에서 한 장을 고릅니다", code: "typedef struct {\n    int price;\n    int count;\n} Item;\n\nItem cart[2] = {{100, 3}, {500, 1}};\nprintf(\"%d\\n\", cart[0].price * cart[0].count);", picks: ["103", "500", "300"], answer: 2, why: "0번 카드의 값 100에 개수 3을 곱합니다", hint: "cart[0]은 어느 카드인가요?" },
+  { say: "카드를 넘기고 카드를 돌려받았습니다", code: "typedef struct {\n    int x;\n    int y;\n} Point;\n\nPoint moveRight(Point p) {\n    p.x = p.x + 5;\n    return p;\n}\n\nPoint a = {1, 2};\nPoint b = moveRight(a);\nprintf(\"%d %d\\n\", a.x, b.x);", picks: ["6 6", "1 1", "1 6"], answer: 2, why: "함수는 베낀 카드를 고쳐 돌려주었습니다. a는 그대로이고 b가 고친 카드입니다", hint: "함수가 고친 것은 a인가요, 베낀 카드인가요?" },
+  { say: "카드 한 장의 번호를 적었습니다", code: "typedef struct {\n    int price;\n    int count;\n} Item;\n\nItem cart[2] = {{100, 3}, {500, 1}};\nItem* p = &cart[1];\np->price = 0;\nprintf(\"%d %d\\n\", cart[0].price, cart[1].price);", picks: ["0 500", "100 0", "100 500"], answer: 1, why: "p에는 1번 카드의 번호가 있습니다. 따라가서 그 카드의 값을 고쳤습니다", hint: "p는 몇 번 카드를 가리키나요?" },
+  { say: "무엇을 더하고 있을까요?", code: "typedef struct {\n    int price;\n    int count;\n} Item;\n\nItem cart[3] = {{100, 2}, {300, 1}, {50, 4}};\nint total = 0;\nfor (int i = 0; i < 3; i++) {\n    total = total + cart[i].count;\n}\nprintf(\"%d\\n\", total);", picks: ["7", "3", "450"], answer: 0, why: "카드마다 count만 더합니다. 2 + 1 + 4입니다", hint: "점 뒤에 적힌 이름은 무엇인가요?" },
+  { say: "점 두 개를 늘어놓았습니다", code: "typedef struct {\n    int x;\n    int y;\n} Point;\n\nPoint line[2] = {{0, 0}, {3, 4}};\nprintf(\"%d\\n\", line[1].x + line[1].y);", picks: ["0", "7", "4"], answer: 1, why: "1번 카드의 x는 3, y는 4입니다", hint: "line[1]은 앞의 카드인가요, 뒤의 카드인가요?" },
 ]} />
 
 ## 직접 해 볼 것 \{#exercises}
@@ -254,7 +261,7 @@ error: ‘p’ is a pointer; did you mean to use ‘->’?
 - 구조체와 배열
 
 1. [`monster.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/02_define/monster.c)에 방어력 `defense`를 더하세요. 몇 군데를 고쳤나요?
-2. 제목, 쪽수, 가격을 담는 `struct Book`을 만드세요.
+2. 제목, 쪽수, 가격을 담는 구조체 `Book`을 만드세요.
 3. [`party.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/05_array/party.c)에 몬스터를 하나 더 넣고 모두 출력하세요.
 4. [`countAlive.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/05_array/countAlive.c)를 체력의 합을 구하게 고치세요.
 5. 세 마리 가운데 공격력이 5보다 큰 몬스터의 이름을 출력하세요.

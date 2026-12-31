@@ -225,7 +225,7 @@ export const glossary = {
   },
   struct: {
     label: { ko: '구조체', en: 'Structure' },
-    def: { ko: '함께 다니는 값을 하나로 묶은 타입. `struct Monster { … };`처럼 어떤 칸이 있는지 정하고, 변수를 만들어 쓴다.' },
+    def: { ko: '함께 다니는 값을 하나로 묶은 타입. `typedef struct { … } Monster;`처럼 어떤 칸이 있는지 정하고, 변수를 만들어 쓴다.' },
   },
   member: {
     label: { ko: '멤버', en: 'Member' },

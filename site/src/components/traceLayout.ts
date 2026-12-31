@@ -48,7 +48,7 @@ function varHeight({ type, value, of, at, text }: Variable, { article, dense, lo
   if (at && !of && text !== undefined) return one + 0.7;
   if (at && !of && typeof value === 'string' && !/^0x/.test(value) && value.length > 12) return one + 1.9;
   /* 구조체를 가리키는 포인터도 칸이 좁으면 종류를 이름 아래에 적는다. */
-  if (at && !of && !nodes && /^struct .*\*$/.test(type)) return one + 0.5;
+  if (at && !of && !nodes && /^(?:struct |[A-Z]).*\*$/.test(type)) return one + 0.5;
   if (of || typeof value !== 'object') return one;
   if (nodes && isFields(value)) return one;
   /* 이름 아래에 멤버를 한 줄로 놓는다. 구조체 속의 구조체는 이름이 한 줄 더 있다. */

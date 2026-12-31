@@ -1,6 +1,6 @@
 {
  "file": "src/topic-09-dynamic-memory/13_remove/removeNext.c",
- "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n    int value;\n    struct Node* next;\n};\n\nstruct Node* addFront(struct Node* head, int value) {\n    struct Node* node = malloc(sizeof(struct Node));\n    node->value = value;\n    node->next = head;\n    return node;\n}\n\nvoid removeNext(struct Node* prev) {\n    struct Node* old = prev->next;\n    prev->next = old->next;\n    free(old);\n}\n\nint main(void) {\n    struct Node* head = addFront(NULL, 30);\n    head = addFront(head, 20);\n    head = addFront(head, 10);\n\n    removeNext(head);\n    printf(\"%d\\n\", head->value);\n    printf(\"%d\\n\", head->next->value);\n    free(head->next);\n    free(head);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node {\n    int value;\n    struct Node* next;\n} Node;\n\nNode* addFront(Node* head, int value) {\n    Node* node = malloc(sizeof(Node));\n    node->value = value;\n    node->next = head;\n    return node;\n}\n\nvoid removeNext(Node* prev) {\n    Node* old = prev->next;\n    prev->next = old->next;\n    free(old);\n}\n\nint main(void) {\n    Node* head = addFront(NULL, 30);\n    head = addFront(head, 20);\n    head = addFront(head, 10);\n\n    removeNext(head);\n    printf(\"%d\\n\", head->value);\n    printf(\"%d\\n\", head->next->value);\n    free(head->next);\n    free(head);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 23,
@@ -14,7 +14,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "NULL",
        "at": "0xfffffffffac8"
       },
@@ -41,7 +41,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "NULL",
        "at": "0xfffffffffac8"
       },
@@ -53,7 +53,7 @@
       },
       {
        "name": "node",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffad8",
        "to": {
@@ -68,7 +68,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "?",
       "next": "?"
@@ -89,7 +89,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "NULL",
        "at": "0xfffffffffac8"
       },
@@ -101,7 +101,7 @@
       },
       {
        "name": "node",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffad8",
        "to": {
@@ -116,7 +116,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "?"
@@ -137,7 +137,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "NULL",
        "at": "0xfffffffffac8"
       },
@@ -149,7 +149,7 @@
       },
       {
        "name": "node",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffad8",
        "to": {
@@ -164,7 +164,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -185,7 +185,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "NULL",
        "at": "0xfffffffffac8"
       },
@@ -197,7 +197,7 @@
       },
       {
        "name": "node",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffad8",
        "to": {
@@ -212,7 +212,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -229,7 +229,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -244,7 +244,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -262,7 +262,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -277,7 +277,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffac8",
        "to": {
@@ -298,7 +298,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -315,7 +315,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -330,7 +330,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffac8",
        "to": {
@@ -346,7 +346,7 @@
       },
       {
        "name": "node",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -361,7 +361,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -370,7 +370,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "?",
       "next": "?"
@@ -387,7 +387,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -402,7 +402,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffac8",
        "to": {
@@ -418,7 +418,7 @@
       },
       {
        "name": "node",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -433,7 +433,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -442,7 +442,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "20",
       "next": "?"
@@ -459,7 +459,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -474,7 +474,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffac8",
        "to": {
@@ -490,7 +490,7 @@
       },
       {
        "name": "node",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -505,7 +505,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -514,7 +514,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "20",
       "next": "0xaaaaaaac12a0"
@@ -537,7 +537,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -552,7 +552,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12a0",
        "at": "0xfffffffffac8",
        "to": {
@@ -568,7 +568,7 @@
       },
       {
        "name": "node",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -583,7 +583,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -592,7 +592,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "20",
       "next": "0xaaaaaaac12a0"
@@ -615,7 +615,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -630,7 +630,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -639,7 +639,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "20",
       "next": "0xaaaaaaac12a0"
@@ -663,7 +663,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -678,7 +678,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -699,7 +699,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -708,7 +708,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "20",
       "next": "0xaaaaaaac12a0"
@@ -731,7 +731,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -746,7 +746,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -762,7 +762,7 @@
       },
       {
        "name": "node",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffad8",
        "to": {
@@ -777,7 +777,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -786,7 +786,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "20",
       "next": "0xaaaaaaac12a0"
@@ -801,7 +801,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "?",
       "next": "?"
@@ -818,7 +818,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -833,7 +833,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -849,7 +849,7 @@
       },
       {
        "name": "node",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffad8",
        "to": {
@@ -864,7 +864,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -873,7 +873,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "20",
       "next": "0xaaaaaaac12a0"
@@ -888,7 +888,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "10",
       "next": "?"
@@ -905,7 +905,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -920,7 +920,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -936,7 +936,7 @@
       },
       {
        "name": "node",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffad8",
        "to": {
@@ -951,7 +951,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -960,7 +960,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "20",
       "next": "0xaaaaaaac12a0"
@@ -975,7 +975,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "10",
       "next": "0xaaaaaaac12c0"
@@ -998,7 +998,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1013,7 +1013,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1029,7 +1029,7 @@
       },
       {
        "name": "node",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffad8",
        "to": {
@@ -1044,7 +1044,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -1053,7 +1053,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "20",
       "next": "0xaaaaaaac12a0"
@@ -1068,7 +1068,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "10",
       "next": "0xaaaaaaac12c0"
@@ -1091,7 +1091,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1106,7 +1106,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -1115,7 +1115,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "20",
       "next": "0xaaaaaaac12a0"
@@ -1130,7 +1130,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "10",
       "next": "0xaaaaaaac12c0"
@@ -1154,7 +1154,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1169,7 +1169,7 @@
      "vars": [
       {
        "name": "prev",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1184,7 +1184,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -1193,7 +1193,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "20",
       "next": "0xaaaaaaac12a0"
@@ -1208,7 +1208,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "10",
       "next": "0xaaaaaaac12c0"
@@ -1231,7 +1231,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1246,7 +1246,7 @@
      "vars": [
       {
        "name": "prev",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1256,7 +1256,7 @@
       },
       {
        "name": "old",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -1271,7 +1271,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -1280,7 +1280,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "20",
       "next": "0xaaaaaaac12a0"
@@ -1295,7 +1295,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "10",
       "next": "0xaaaaaaac12c0"
@@ -1318,7 +1318,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1333,7 +1333,7 @@
      "vars": [
       {
        "name": "prev",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1343,7 +1343,7 @@
       },
       {
        "name": "old",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -1358,7 +1358,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -1367,7 +1367,7 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "20",
       "next": "0xaaaaaaac12a0"
@@ -1382,7 +1382,7 @@
     },
     {
      "name": "#3",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "10",
       "next": "0xaaaaaaac12a0"
@@ -1405,7 +1405,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1420,7 +1420,7 @@
      "vars": [
       {
        "name": "prev",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffac8",
        "to": {
@@ -1430,7 +1430,7 @@
       },
       {
        "name": "old",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12c0",
        "at": "0xfffffffffad8",
        "to": {
@@ -1445,7 +1445,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -1454,14 +1454,14 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "10",
       "next": "0xaaaaaaac12a0"
@@ -1484,7 +1484,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1499,7 +1499,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -1508,14 +1508,14 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "10",
       "next": "0xaaaaaaac12a0"
@@ -1538,7 +1538,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1553,7 +1553,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -1562,14 +1562,14 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "10",
       "next": "0xaaaaaaac12a0"
@@ -1592,7 +1592,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1607,7 +1607,7 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "30",
       "next": "NULL"
@@ -1616,14 +1616,14 @@
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "10",
       "next": "0xaaaaaaac12a0"
@@ -1646,7 +1646,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1661,21 +1661,21 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": "?",
      "at": "0xaaaaaaac12a0",
      "freed": true
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Node",
+     "type": "Node",
      "value": {
       "value": "10",
       "next": "0xaaaaaaac12a0"
@@ -1698,7 +1698,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1713,21 +1713,21 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": "?",
      "at": "0xaaaaaaac12a0",
      "freed": true
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Node",
+     "type": "Node",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true
@@ -1742,7 +1742,7 @@
      "vars": [
       {
        "name": "head",
-       "type": "struct Node *",
+       "type": "Node *",
        "value": "0xaaaaaaac12e0",
        "at": "0xfffffffffaf8",
        "to": {
@@ -1757,21 +1757,21 @@
    "heap": [
     {
      "name": "#1",
-     "type": "struct Node",
+     "type": "Node",
      "value": "?",
      "at": "0xaaaaaaac12a0",
      "freed": true
     },
     {
      "name": "#2",
-     "type": "struct Node",
+     "type": "Node",
      "value": "?",
      "at": "0xaaaaaaac12c0",
      "freed": true
     },
     {
      "name": "#3",
-     "type": "struct Node",
+     "type": "Node",
      "value": "?",
      "at": "0xaaaaaaac12e0",
      "freed": true

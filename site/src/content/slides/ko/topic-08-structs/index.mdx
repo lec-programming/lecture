@@ -107,18 +107,18 @@ import studentTrace from '@aas-data/traces/topic-08-structs/student.json';
 ::sub[어떤 칸이 있는지 먼저 정합니다]
 
 ```c
-struct Monster {
+typedef struct {
     char name[8];
     int hp;
     int attack;
-};
+} Monster;
 ```
 
-- `struct Monster`라는 **새 타입**이 생겼습니다.
+- 끝에 적은 `Monster`가 **새 타입의 이름**입니다.
+- 변수와 구별되게 **대문자로** 시작합니다.
 - `name`, `hp`, `attack`을 **멤버**(member)라고 합니다.
 - 타입이 서로 달라도 됩니다.
-- 끝에 **세미콜론**이 있습니다.
-- `main` 위에 적습니다.
+- `main` 위에 적고, 끝에 **세미콜론**을 붙입니다.
 
 </Slide>
 
@@ -128,15 +128,15 @@ struct Monster {
 ::sub[양식만으로는 아무것도 적혀 있지 않습니다]
 
 <Flow slide height="10.4em">
-  <FlowCard tone="tool" title="struct Monster { … };" name="빈 양식" note="칸의 이름과 타입만 정했습니다" mono rows={[{ text: 'name', value: '______' }, { text: 'hp', value: '______' }, { text: 'attack', value: '______' }]} />
+  <FlowCard tone="tool" title="typedef struct { … } Monster;" name="빈 양식" note="칸의 이름과 타입만 정했습니다" mono rows={[{ text: 'name', value: '______' }, { text: 'hp', value: '______' }, { text: 'attack', value: '______' }]} />
   <FlowArrow label="한 장 뽑아 적기" />
-  <FlowCard tone="model" title="struct Monster slime" name="적은 카드" note="변수가 하나 생겼습니다" mono rows={[{ text: 'name', value: 'slime' }, { text: 'hp', value: '30' }, { text: 'attack', value: '5' }]} />
+  <FlowCard tone="model" title="Monster slime" name="적은 카드" note="변수가 하나 생겼습니다" mono rows={[{ text: 'name', value: 'slime' }, { text: 'hp', value: '30' }, { text: 'attack', value: '5' }]} />
 </Flow>
 
 <br/>
 
 - `int`가 타입이고 `age`가 변수이듯이,  
-  `struct Monster`가 타입이고 `slime`이 변수입니다.
+  `Monster`가 타입이고 `slime`이 변수입니다.
 - 양식 하나로 카드를 몇 장이든 만듭니다.
 
 </Slide>
@@ -157,7 +157,7 @@ struct Monster {
 
 | 쓴 것 | 읽는 방법 | 타입 |
 | --- | --- | --- |
-| `slime` | 카드 한 장 | `struct Monster` |
+| `slime` | 카드 한 장 | `Monster` |
 | `slime.hp` | slime**의** 체력 | `int` |
 | `slime.name` | slime**의** 이름 | `char` 배열 |
 | `slime.name[0]` | slime**의** 이름의 첫 글자 | `char` |
@@ -200,24 +200,26 @@ if (slime.hp > 0) { … }
 
 ### 컴파일러가 알려 주는 실수 ①
 
-- 끝의 세미콜론을 빠뜨리면 **다음 줄**에서 오류가 납니다.
+- 끝의 세미콜론을 빠뜨리면
 
 ```console
-error: expected ‘;’, identifier or ‘(’ before ‘int’
-    8 | int main(void) {
-      | ^~~
+error: expected ‘;’ before ‘int’
+    6 | } Monster
+      |          ^
+      |          ;
 ```
 
-- `struct`를 빠뜨리면
+- 끝에 이름을 적지 않으면 `Monster`를 모르는 이름이라고 합니다.
 
 ```console
-error: unknown type name ‘Monster’; use ‘struct’ keyword to refer to the type
+warning: unnamed struct/union that defines no instances
+    6 | };
+      | ^
+error: unknown type name ‘Monster’; did you mean ‘const’?
     9 |     Monster slime = {"slime", 30};
-      |     ^~~~~~~
-      |     struct
 ```
 
-메시지가 가리키는 줄이 멀쩡하면 **바로 윗줄**을 봅니다.
+메시지가 여러 개 나오면 **맨 위의 것부터** 고칩니다.
 
 </Slide>
 
@@ -227,7 +229,7 @@ error: unknown type name ‘Monster’; use ‘struct’ keyword to refer to the
 
 1. [`monster.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/02_define/monster.c)에 방어력 `defense`를 더합니다.  
    몇 군데를 고쳤나요?
-2. 책 한 권을 나타내는 `struct Book`을 만듭니다.  
+2. 책 한 권을 나타내는 구조체 `Book`을 만듭니다.  
    제목, 쪽수, 가격을 담습니다.
 3. [`readHero.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/04_read/readHero.c)에서 `&hero.hp`의 `&`를 빼고 빌드합니다.  
    어떤 경고가 나오나요?
@@ -266,7 +268,7 @@ error: unknown type name ‘Monster’; use ‘struct’ keyword to refer to the
 | 함수에 넘기면 | 첫 칸의 주소 | **베낀 카드** |
 
 ```console
-error: invalid operands to binary == (have ‘struct Monster’ and ‘struct Monster’)
+error: invalid operands to binary == (have ‘Monster’ and ‘Monster’)
    11 |     if (slime == bat) {
       |               ^~
 ```
@@ -301,13 +303,13 @@ slime.hp = 30;
 
 <Slide class="compact">
 
-### 참고: 이름을 짧게 붙이기
-::sub[`typedef`는 타입에 새 이름을 붙입니다]
+### 참고: struct를 붙여 쓴 코드
+::sub[`typedef`가 없으면 `struct`까지 적어야 타입 이름입니다]
 
 <CodeTrace trace={pointTrace} slide>
 
-`struct`를 매번 적지 않아도 됩니다.  
-남의 코드와 AI가 만든 코드에서 **자주 봅니다.**
+남의 코드와 AI가 만든 코드에서 자주 봅니다.  
+하는 일은 같고, 이 수업에서는 늘 `typedef`로 **짧은 이름을** 붙입니다.
 
 </CodeTrace>
 
@@ -542,15 +544,15 @@ mina의 생일의 일입니다.
 
 | 하려는 일 | 매개변수 | 부르는 모습 |
 | --- | --- | --- |
-| 보기만 함 | `struct Monster target` | `printMonster(slime)` |
-| 고침 | `struct Monster* target` | `hit(&slime, 8)` |
-| 여러 장을 봄 | `struct Monster* party, int count` | `showAll(party, 3)` |
+| 보기만 함 | `Monster target` | `printMonster(slime)` |
+| 고침 | `Monster* target` | `hit(&slime, 8)` |
+| 여러 장을 봄 | `Monster* party, int count` | `showAll(party, 3)` |
 
 <br/>
 
 - 고치지 않아도 카드가 크면 **주소만** 넘깁니다.  
   베끼는 데 시간이 듭니다.
-- 이때 `const struct Monster* target`이라고 쓰면  
+- 이때 `const Monster* target`이라고 쓰면  
   고치지 않겠다는 약속이 되고, 실수로 고치면 컴파일러가 막아 줍니다.
 
 </Slide>
@@ -585,9 +587,9 @@ mina의 생일의 일입니다.
 
 | 식 | 왼쪽 부분 | 왼쪽의 타입 | 쓰는 것 |
 | --- | --- | --- | --- |
-| `party[1].hp` | `party[1]` | `struct Monster`, 카드 | 점 |
-| `p[-1].hp` | `p[-1]` | `struct Monster`, 카드 | 점 |
-| `(p - 1)->hp` | `p - 1` | `struct Monster*`, 주소 | 화살표 |
+| `party[1].hp` | `party[1]` | `Monster`, 카드 | 점 |
+| `p[-1].hp` | `p[-1]` | `Monster`, 카드 | 점 |
+| `(p - 1)->hp` | `p - 1` | `Monster*`, 주소 | 화살표 |
 
 <br/>
 
@@ -614,7 +616,7 @@ error: ‘p’ is a pointer; did you mean to use ‘->’?
 - 카드에 화살표를 쓰면
 
 ```console
-error: invalid type argument of ‘->’ (have ‘struct Monster’)
+error: invalid type argument of ‘->’ (have ‘Monster’)
    10 |     printf("%d\n", slime->hp);
       |                         ^~
 ```
@@ -715,7 +717,7 @@ error: invalid type argument of ‘->’ (have ‘struct Monster’)
 
 1. [`battle.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/14_battle/battle.c)에 방어력을 더합니다.  
    방어력만큼 덜 깎이게 합니다.
-2. [`battle.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/14_battle/battle.c)의 싸움을 `struct Monster` 배열로 세 마리와 차례로 싸우게 고칩니다.
+2. [`battle.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/14_battle/battle.c)의 싸움을 `Monster` 배열로 세 마리와 차례로 싸우게 고칩니다.
 3. [`structMistakes.c`](https://github.com/lec-programming/programming-code/blob/main/src/topic-08-structs/15_mistakes/structMistakes.c)의 세 실수를 고칩니다.
 4. 내 프로젝트에 쓸 구조체를 하나 적어 봅니다.  
    멤버는 몇 개인가요?
@@ -728,11 +730,11 @@ error: invalid type argument of ‘->’ (have ‘struct Monster’)
 ::sub[다섯 문제입니다. 고르기 전에 짝에게 까닭을 말해 봅니다]
 
 <PickQuiz slide title="무엇이 나올지 고릅니다" items={[
-  { say: "카드 묶음에서 한 장을 고릅니다", code: "struct Item {\n    int price;\n    int count;\n};\n\nstruct Item cart[2] = {{100, 3}, {500, 1}};\nprintf(\"%d\\n\", cart[0].price * cart[0].count);", picks: ["103", "500", "300"], answer: 2, why: "0번 카드의 값 100에 개수 3을 곱합니다", hint: "cart[0]은 어느 카드인가요?" },
-  { say: "카드를 넘기고 카드를 돌려받았습니다", code: "struct Point {\n    int x;\n    int y;\n};\n\nstruct Point moveRight(struct Point p) {\n    p.x = p.x + 5;\n    return p;\n}\n\nstruct Point a = {1, 2};\nstruct Point b = moveRight(a);\nprintf(\"%d %d\\n\", a.x, b.x);", picks: ["6 6", "1 1", "1 6"], answer: 2, why: "함수는 베낀 카드를 고쳐 돌려주었습니다. a는 그대로이고 b가 고친 카드입니다", hint: "함수가 고친 것은 a인가요, 베낀 카드인가요?" },
-  { say: "카드 한 장의 번호를 적었습니다", code: "struct Item {\n    int price;\n    int count;\n};\n\nstruct Item cart[2] = {{100, 3}, {500, 1}};\nstruct Item* p = &cart[1];\np->price = 0;\nprintf(\"%d %d\\n\", cart[0].price, cart[1].price);", picks: ["0 500", "100 0", "100 500"], answer: 1, why: "p에는 1번 카드의 번호가 있습니다. 따라가서 그 카드의 값을 고쳤습니다", hint: "p는 몇 번 카드를 가리키나요?" },
-  { say: "무엇을 더하고 있을까요?", code: "struct Item {\n    int price;\n    int count;\n};\n\nstruct Item cart[3] = {{100, 2}, {300, 1}, {50, 4}};\nint total = 0;\nfor (int i = 0; i < 3; i++) {\n    total = total + cart[i].count;\n}\nprintf(\"%d\\n\", total);", picks: ["7", "3", "450"], answer: 0, why: "카드마다 count만 더합니다. 2 + 1 + 4입니다", hint: "점 뒤에 적힌 이름은 무엇인가요?" },
-  { say: "점 두 개를 늘어놓았습니다", code: "struct Point {\n    int x;\n    int y;\n};\n\nstruct Point line[2] = {{0, 0}, {3, 4}};\nprintf(\"%d\\n\", line[1].x + line[1].y);", picks: ["0", "7", "4"], answer: 1, why: "1번 카드의 x는 3, y는 4입니다", hint: "line[1]은 앞의 카드인가요, 뒤의 카드인가요?" },
+  { say: "카드 묶음에서 한 장을 고릅니다", code: "typedef struct {\n    int price;\n    int count;\n} Item;\n\nItem cart[2] = {{100, 3}, {500, 1}};\nprintf(\"%d\\n\", cart[0].price * cart[0].count);", picks: ["103", "500", "300"], answer: 2, why: "0번 카드의 값 100에 개수 3을 곱합니다", hint: "cart[0]은 어느 카드인가요?" },
+  { say: "카드를 넘기고 카드를 돌려받았습니다", code: "typedef struct {\n    int x;\n    int y;\n} Point;\n\nPoint moveRight(Point p) {\n    p.x = p.x + 5;\n    return p;\n}\n\nPoint a = {1, 2};\nPoint b = moveRight(a);\nprintf(\"%d %d\\n\", a.x, b.x);", picks: ["6 6", "1 1", "1 6"], answer: 2, why: "함수는 베낀 카드를 고쳐 돌려주었습니다. a는 그대로이고 b가 고친 카드입니다", hint: "함수가 고친 것은 a인가요, 베낀 카드인가요?" },
+  { say: "카드 한 장의 번호를 적었습니다", code: "typedef struct {\n    int price;\n    int count;\n} Item;\n\nItem cart[2] = {{100, 3}, {500, 1}};\nItem* p = &cart[1];\np->price = 0;\nprintf(\"%d %d\\n\", cart[0].price, cart[1].price);", picks: ["0 500", "100 0", "100 500"], answer: 1, why: "p에는 1번 카드의 번호가 있습니다. 따라가서 그 카드의 값을 고쳤습니다", hint: "p는 몇 번 카드를 가리키나요?" },
+  { say: "무엇을 더하고 있을까요?", code: "typedef struct {\n    int price;\n    int count;\n} Item;\n\nItem cart[3] = {{100, 2}, {300, 1}, {50, 4}};\nint total = 0;\nfor (int i = 0; i < 3; i++) {\n    total = total + cart[i].count;\n}\nprintf(\"%d\\n\", total);", picks: ["7", "3", "450"], answer: 0, why: "카드마다 count만 더합니다. 2 + 1 + 4입니다", hint: "점 뒤에 적힌 이름은 무엇인가요?" },
+  { say: "점 두 개를 늘어놓았습니다", code: "typedef struct {\n    int x;\n    int y;\n} Point;\n\nPoint line[2] = {{0, 0}, {3, 4}};\nprintf(\"%d\\n\", line[1].x + line[1].y);", picks: ["0", "7", "4"], answer: 1, why: "1번 카드의 x는 3, y는 4입니다", hint: "line[1]은 앞의 카드인가요, 뒤의 카드인가요?" },
 ]} />
 
 </Slide>

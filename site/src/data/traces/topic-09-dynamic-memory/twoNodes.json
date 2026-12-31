@@ -1,6 +1,6 @@
 {
  "file": "src/topic-09-dynamic-memory/09_node/twoNodes.c",
- "code": "#include <stdio.h>\n\nstruct Node {\n    int value;\n    struct Node* next;\n};\n\nint main(void) {\n    struct Node second = {20, NULL};\n    struct Node first = {10, &second};\n\n    printf(\"%d\\n\", first.value);\n    printf(\"%d\\n\", first.next->value);\n    first.next->value = 25;\n    printf(\"%d\\n\", second.value);\n    return 0;\n}\n",
+ "code": "#include <stdio.h>\n\ntypedef struct Node {\n    int value;\n    struct Node* next;\n} Node;\n\nint main(void) {\n    Node second = {20, NULL};\n    Node first = {10, &second};\n\n    printf(\"%d\\n\", first.value);\n    printf(\"%d\\n\", first.next->value);\n    first.next->value = 25;\n    printf(\"%d\\n\", second.value);\n    return 0;\n}\n",
  "steps": [
   {
    "line": 9,
@@ -10,7 +10,7 @@
      "vars": [
       {
        "name": "second",
-       "type": "struct Node",
+       "type": "Node",
        "value": {
         "value": "20",
         "next": "NULL"
@@ -30,7 +30,7 @@
      "vars": [
       {
        "name": "second",
-       "type": "struct Node",
+       "type": "Node",
        "value": {
         "value": "20",
         "next": "NULL"
@@ -39,7 +39,7 @@
       },
       {
        "name": "first",
-       "type": "struct Node",
+       "type": "Node",
        "value": {
         "value": "10",
         "next": "0xfffffffffaf0"
@@ -65,7 +65,7 @@
      "vars": [
       {
        "name": "second",
-       "type": "struct Node",
+       "type": "Node",
        "value": {
         "value": "20",
         "next": "NULL"
@@ -74,7 +74,7 @@
       },
       {
        "name": "first",
-       "type": "struct Node",
+       "type": "Node",
        "value": {
         "value": "10",
         "next": "0xfffffffffaf0"
@@ -100,7 +100,7 @@
      "vars": [
       {
        "name": "second",
-       "type": "struct Node",
+       "type": "Node",
        "value": {
         "value": "20",
         "next": "NULL"
@@ -109,7 +109,7 @@
       },
       {
        "name": "first",
-       "type": "struct Node",
+       "type": "Node",
        "value": {
         "value": "10",
         "next": "0xfffffffffaf0"
@@ -135,7 +135,7 @@
      "vars": [
       {
        "name": "second",
-       "type": "struct Node",
+       "type": "Node",
        "value": {
         "value": "25",
         "next": "NULL"
@@ -144,7 +144,7 @@
       },
       {
        "name": "first",
-       "type": "struct Node",
+       "type": "Node",
        "value": {
         "value": "10",
         "next": "0xfffffffffaf0"
@@ -170,7 +170,7 @@
      "vars": [
       {
        "name": "second",
-       "type": "struct Node",
+       "type": "Node",
        "value": {
         "value": "25",
         "next": "NULL"
@@ -179,7 +179,7 @@
       },
       {
        "name": "first",
-       "type": "struct Node",
+       "type": "Node",
        "value": {
         "value": "10",
         "next": "0xfffffffffaf0"
@@ -205,7 +205,7 @@
      "vars": [
       {
        "name": "second",
-       "type": "struct Node",
+       "type": "Node",
        "value": {
         "value": "25",
         "next": "NULL"
@@ -214,7 +214,7 @@
       },
       {
        "name": "first",
-       "type": "struct Node",
+       "type": "Node",
        "value": {
         "value": "10",
         "next": "0xfffffffffaf0"

@@ -596,7 +596,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
           if (root.classList.contains('has-kinds')) {
             const kind = make('span', 'ct-kind');
             /* 한 줄에 놓을 것이 많으면 타입은 빼고 종류만 적는다. 타입은 이름 앞에도 있다. */
-            if (!isLinked) kind.append(make('span', '', `${type.startsWith('struct ') ? '구조체' : type.replace(/\s*\*$/, '')} `));
+            if (!isLinked) kind.append(make('span', '', `${/^(?:struct |[A-Z])/.test(type) ? '구조체' : type.replace(/\s*\*$/, '')} `));
             kind.append(isPointer ? '포인터' : size ? '배열' : '변수');
             kind.classList.toggle('is-below', !!size || v.text !== undefined);
             /* 구조체는 멤버를 이름 아래에 놓으므로 이름 옆에 자리가 있다. */
@@ -1364,7 +1364,7 @@ const hasVars = trace.steps.some((step) => step.frames.some((frame) => frame.var
   .aas-code-trace.has-wide .ct-fields > .ct-cell {
     flex: 0 0 auto;
   }
-  /* struct Monster* target처럼 이름이 길면 칸이 모자라므로 좁을 때 타입의 글자를 줄인다. */
+  /* Monster* target처럼 이름이 길면 칸이 모자라므로 좁을 때 타입의 글자를 줄인다. */
   @container (max-width: 24em) {
     .aas-code-trace.has-struct.has-address .ct-type {
       margin-right: 0.3em;

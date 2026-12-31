@@ -938,22 +938,22 @@ printf("%d\\n", n);`,
     id: 'no-member',
     group: '포인터와 구조체',
     find: /has no member named/i,
-    message: `error: ‘struct Point’ has no member named ‘z’`,
+    message: `error: ‘Point’ has no member named ‘z’`,
     mean: '구조체에 그런 이름의 칸이 없습니다',
-    why: '칸 이름을 잘못 쳤습니다. struct를 만든 곳에서 이름을 확인합니다.',
-    bad: `struct Point {
+    why: '칸 이름을 잘못 쳤습니다. 구조체를 만든 곳에서 이름을 확인합니다.',
+    bad: `typedef struct {
     int x;
     int y;
-};
+} Point;
 
-struct Point p = {3, 4};
+Point p = {3, 4};
 printf("%d\\n", p.z);`,
-    good: `struct Point {
+    good: `typedef struct {
     int x;
     int y;
-};
+} Point;
 
-struct Point p = {3, 4};
+Point p = {3, 4};
 printf("%d\\n", p.y);`,
     link: 'topic-08-structs/#define-errors',
   },
@@ -977,11 +977,11 @@ printf("%d\\n", p.x);`,
     message: `error: ‘p’ is a pointer; did you mean to use ‘->’?`,
     mean: '포인터에는 점이 아니라 화살표입니다',
     why: 'p는 구조체가 아니라 구조체의 주소입니다. 주소를 따라가 칸을 고를 때는 ->를 씁니다.',
-    bad: `struct Point a = {3, 4};
-struct Point* p = &a;
+    bad: `Point a = {3, 4};
+Point* p = &a;
 printf("%d\\n", p.x);`,
-    good: `struct Point a = {3, 4};
-struct Point* p = &a;
+    good: `Point a = {3, 4};
+Point* p = &a;
 printf("%d\\n", p->x);`,
     link: 'topic-08-structs/#pointer',
   },

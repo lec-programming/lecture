@@ -304,7 +304,8 @@ algorithm-lecture의 같은 문서에서 가져와 이 과정에 맞게 고쳤�
 - 눌러 보는 화면 모형은 `site/public/labs/`에 HTML 한 장으로 두고 `Screen`으로 띄운다. 슬라이드에 `is-view`를 주면 창이
   화면을 채우고 제목과 글은 오른쪽 칸으로 간다. 설명을 나란히 둘 때는 `lab-side`로 감싼다.
 - 프로젝트 샘플은 [`reading-log`](https://github.com/lec-programming/reading-log) 저장소가 원본이다. 그쪽을 고친 뒤
-  `sh scripts/sync-sample.sh <저장소>`로 옮긴다. `site/public/samples/`는 직접 고치지 않는다.
+  `sh scripts/sync-sample.sh <저장소>`로 옮긴다. 앱의 뼈대 `electron-start`는
+  `sh scripts/sync-starter.sh <저장소>`로 옮긴다. `site/public/samples/`는 직접 고치지 않는다.
 - 학생 프로젝트의 문서는 글로 쓴 계획 `docs/text`(md), 구체화한 설계 `docs/html`, 화면 모형 `docs/design` 차례로 쓴다.
 
 ## 커밋 전 검증

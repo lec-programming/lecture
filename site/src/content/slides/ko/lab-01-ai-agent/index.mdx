@@ -15,7 +15,9 @@ import CodeTrace from '@components/CodeTrace.astro';
 import ContextFilm from '@components/ContextFilm.astro';
 import DeskSize from '@components/DeskSize.astro';
 import Flow from '@components/Flow.astro';
+import FlowArrow from '@components/FlowArrow.astro';
 import FlowCard from '@components/FlowCard.astro';
+import Pictures from '@components/Pictures.astro';
 import PickQuiz from '@components/PickQuiz.astro';
 import RealFilm from '@components/RealFilm.astro';
 import Screen from '@components/Screen.astro';
@@ -28,6 +30,8 @@ import inputShot from '@assets/agent/input.png';
 import permissionsShot from '@assets/agent/permissions.png';
 import sevenShot from '@assets/agent/seven.png';
 import undoShot from '@assets/agent/undo.png';
+import macApp from '@assets/electron/mac.png';
+import windowsApp from '@assets/electron/windows.png';
 import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 {/* 작성 규칙은 docs/writing-rules.md의 "슬라이드 규칙"을 따른다. 코드와 출력은
@@ -720,7 +724,7 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 <Slide class="compact">
 
 ### AI와 함께 내 프로그램 만들기
-::sub[주제와 언어는 자유입니다]
+::sub[주제는 자유이고, Electron 앱으로 만듭니다]
 
 | 언제 | 무엇을 |
 | --- | --- |
@@ -734,6 +738,100 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 <br/>
 
 크기보다 **끝까지 만드는 것**이 중요합니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### Electron 앱이란
+::sub[두 번 눌러 켜는, 창이 있는 컴퓨터 프로그램입니다]
+
+<Flow slide height="10.6em">
+  <FlowCard tone="trace" title="화면" name="그림" note="웹 페이지를 만드는 것과 같은 방법으로 그립니다" rows={[{ text: '짜임', value: 'HTML' }, { text: '모양', value: 'CSS' }, { text: '움직임', value: 'JavaScript' }]} />
+  <FlowArrow label="끼우기" />
+  <FlowCard tone="tool" title="Electron" name="액자" note="그림에 창을 달고, 브라우저를 함께 넣어 줍니다" rows={[{ text: '창', value: '열고 닫기' }, { text: '저장', value: '내 컴퓨터에' }]} />
+  <FlowArrow label="묶기" />
+  <FlowCard tone="model" title="내 앱" name="벽에 걸기" note="받은 사람은 아무것도 따로 깔지 않습니다" rows={[{ text: 'Windows', value: '.exe' }, { text: 'Mac', value: '.app' }]} />
+</Flow>
+
+<br/>
+
+컴퓨터에 까는 **VS Code, Slack, Discord**도 Electron으로 만들었습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 같은 앱, 두 컴퓨터
+::sub[작은 Electron 앱 하나를 Windows와 Mac에서 켠 것입니다]
+
+<Pictures slide ratio="1012 / 768" max="40vh" items={[
+  { src: windowsApp, alt: 'Windows에서 켠 독서 기록 앱. 왼쪽에 7권이 크게 보이고 오른쪽에 책 표지 일곱 장이 늘어서 있다', tone: 'trace', title: 'Windows', name: '.exe를 켠 모습', note: '닫기 단추가 오른쪽 위에 있습니다' },
+  { src: macApp, alt: 'Mac에서 켠 같은 앱. 왼쪽 위에 창 단추 셋이 있다', tone: 'model', title: 'Mac', name: '.app을 켠 모습', note: '닫기 단추가 왼쪽 위에 있습니다' },
+]} />
+
+코드는 **한 벌**이고, 고친 곳도 없습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 왜 Electron인가요
+
+| 까닭 | 풀어 말하면 |
+| --- | --- |
+| **Windows와 Mac**에서 모두 켭니다 | 코드는 하나이고, 묶을 때만 나뉩니다 |
+| **화면 모형**을 그대로 씁니다 | 실습 2에서 만들 모형도 HTML입니다 |
+| 노트북에 **설치할 것이 없습니다** | codespace에서 만들고, 묶는 일은 GitHub이 합니다 |
+| **서버**가 필요 없습니다 | 넣은 것은 쓰는 사람의 컴퓨터에 남습니다 |
+
+<br/>
+
+웹 사이트로는 만들지 않습니다.  
+남이 **받아서 켜는** 프로그램을 끝까지 만들어 봅니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### C를 배웠으니 읽을 수 있습니다
+::sub[올해 읽은 책을 세는 같은 코드입니다. 둘 다 `올해 2권`이 나옵니다]
+
+<div class="lab-side">
+<div>
+
+- C
+
+```c
+int count = 0;
+for (int i = 0; i < n; i++) {
+  if (books[i].year == 2027) {
+    count++;
+  }
+}
+printf("올해 %d권\n", count);
+```
+
+</div>
+<div>
+
+- JavaScript
+
+```js
+let count = 0;
+for (let i = 0; i < books.length; i++) {
+  if (books[i].year === 2027) {
+    count++;
+  }
+}
+console.log(`올해 ${count}권`);
+```
+
+</div>
+</div>
+
+JavaScript를 따로 가르치지는 않습니다.  
+쓰는 것은 AI와 함께 하고, 모르는 줄은 **물어보며** 읽습니다.
 
 </Slide>
 
@@ -828,7 +926,7 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 3. **첫 화면**이 그려지나요?  
    종이에 그려 봅니다.
 4. 컴퓨터 **한 대**에서 돌아가나요?  
-   서버와 회원 가입이 필요하면 훨씬 커집니다.
+   서버와 회원 가입이 필요하면 Electron 앱 하나로 끝나지 않습니다.
 5. 돈이 들거나 **남의 개인정보**가 필요하지 않나요?
 
 </Slide>
@@ -858,7 +956,7 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 
 > 나는 대학교 1학년이고 자취를 해. C를 두 달 배웠어.  
 > 지난주에 귀찮았던 일은 유통기한 지난 우유를 버린 것, 빨래 시간을 잊은 것이야.  
-> 이 가운데 혼자 한 달 안에 만들 수 있는 작은 프로그램을 세 개 제안하고,  
+> 이 가운데 혼자 한 달 안에 Electron으로 만들 수 있는 작은 앱을 세 개 제안하고,  
 > 각각 가장 어려운 부분이 무엇인지 알려 줘. 코드는 쓰지 마.
 
 <br/>

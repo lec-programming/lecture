@@ -29,6 +29,12 @@ export const glossary = {
       ko: '실행 파일을 따로 만들지 않고, 소스 코드를 읽어 가며 바로 실행하는 프로그램. Python이 대표적이다.',
     },
   },
+  electron: {
+    label: { ko: 'Electron', en: 'Electron' },
+    def: {
+      ko: 'HTML, CSS, JavaScript로 그린 화면을 컴퓨터 프로그램으로 만들어 주는 도구. 브라우저가 함께 들어 있어 Windows와 Mac에서 같은 코드로 켠다.',
+    },
+  },
   executable: {
     label: { ko: '실행 파일', en: 'Executable' },
     def: {

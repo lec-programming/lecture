@@ -1,5 +1,6 @@
 ---
 // site/public/의 HTML 한 장을 창 안에 띄운다. 눌러 볼 수 있는 화면 모형과 설계 문서를 보여 줄 때 쓴다.
+// 파일이 .mp4이면 영상을 튼다. 이름이 같은 .jpg가 첫 장면이다.
 //
 //   <Screen slide file="samples/reading-log/design/list.html" title="독서 기록" height="21em" />
 //
@@ -19,7 +20,9 @@ const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${file}`;
 
 <figure class:list={['aas-screen', slide && 'is-slide']}>
   <figcaption><i></i><i></i><i></i><span>{title}</span><a href={src} target="_blank" rel="noopener">새 창으로 열기</a></figcaption>
-  <iframe {src} {title} loading="lazy" style={`height:${height}`}></iframe>
+  {file.endsWith('.mp4')
+    ? <video {src} poster={src.replace(/mp4$/, 'jpg')} aria-label={title} controls playsinline preload="none"></video>
+    : <iframe {src} {title} loading="lazy" style={`height:${height}`}></iframe>}
 </figure>
 
 <script>
@@ -66,6 +69,14 @@ const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${file}`;
   figcaption span {
     flex: 1;
     margin-left: 0.4rem;
+  }
+  video {
+    display: block;
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+    background: #0a2b20;
   }
   iframe {
     display: block;

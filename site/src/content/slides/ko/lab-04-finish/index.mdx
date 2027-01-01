@@ -16,6 +16,7 @@ import FlowCard from '@components/FlowCard.astro';
 import MinuteFilm from '@components/MinuteFilm.astro';
 import PickQuiz from '@components/PickQuiz.astro';
 import RealFilm from '@components/RealFilm.astro';
+import Screen from '@components/Screen.astro';
 
 {/* 작성 규칙은 docs/writing-rules.md의 "슬라이드 규칙"을 따른다. 코드와 출력은
     programming-code에서 실제로 돌린 것이다. 예제를 고치면 여기도 함께 고친다. */}
@@ -70,13 +71,14 @@ import RealFilm from '@components/RealFilm.astro';
 <Slide class="compact">
 
 ### 새 방에서 켜 봅니다
-::sub[손님이 되어 처음부터 따라 해 봅니다]
+::sub[손님이 되어 README에 **적힌 그대로만** 따라 해 봅니다]
 
-1. 저장소에서 **새 codespace**를 하나 더 만듭니다.
-2. README를 위에서부터 **적힌 그대로만** 합니다.  
-   머릿속으로 아는 것은 쓰지 않습니다.
-3. 막히면 그 자리에서 README를 고칩니다.
-4. 다 봤으면 새로 만든 codespace를 지웁니다.
+| 누가 오나요 | 어디에서 해 보나요 | 독서 기록에서는 |
+| --- | --- | --- |
+| **받아서 쓰는** 사람 | 파일을 만든 적 없는 다른 컴퓨터 | Windows와 Mac에서 켭니다 |
+| **코드를 고치는** 사람 | 새로 하나 더 만든 codespace | `npm start`로 켭니다 |
+
+막히면 그 자리에서 README를 고칩니다.
 
 > 너는 이 저장소를 처음 보는 사람이야. README에 적힌 것만 그대로 해 보고,  
 > 막힌 곳과 빠진 설명을 알려 줘. 파일은 고치지 마.
@@ -89,7 +91,27 @@ import RealFilm from '@components/RealFilm.astro';
 
 ### 적힌 대로만 하기
 
-<RealFilm session="newroom" slide />
+<RealFilm session="friend" slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 적어 두기보다 고치기
+::sub[기다리라고 적은 다음, 느린 까닭을 찾아 없앴습니다]
+
+| Windows에서 창이 뜨기까지 | 처음 | 두 번째 | 세 번째 |
+| --- | --- | --- | --- |
+| 설치하지 않는 `.exe`, `v1.0.2` | 17초 | 11초 | 8초 |
+| 한 번 설치하는 `.exe`, `v1.0.3` | 30\~40초 | 1초 안 | 1초 안 |
+
+- 설치하지 않는 파일은 켤 때마다 360MB를 **새로 풀었습니다.**
+- 이제 처음에는 **설치하는 창**이 보이고, 다음부터는 바로 켜집니다.
+
+> 켤 때마다 10초씩 걸려. 어디에서 시간을 쓰는지 먼저 재어 보고,  
+> 까닭과 고치는 방법을 알려 줘. 아직 고치지는 마.
+
+짐작으로 고치지 않고 **먼저 잽니다.**
 
 </Slide>
 
@@ -156,8 +178,8 @@ import RealFilm from '@components/RealFilm.astro';
 
 | 붙는 파일 | 크기 | 누가 받나요 |
 | --- | --- | --- |
-| `…-win-x64.exe` | 105MB | Windows를 쓰는 사람. **대부분** 이것입니다 |
-| `…-win-arm64.exe` | 100MB | ARM 칩이 든 Windows를 쓰는 사람 |
+| `…-win-x64.exe` | 108MB | Windows를 쓰는 사람. **대부분** 이것입니다 |
+| `…-win-arm64.exe` | 102MB | ARM 칩이 든 Windows를 쓰는 사람 |
 | `…-mac-arm64.dmg` | 114MB | Apple 칩이 든 Mac을 쓰는 사람. **M1 이후**입니다 |
 | `…-mac-x64.dmg` | 121MB | Intel 칩이 든 예전 Mac을 쓰는 사람 |
 | `Source code` | 작음 | 코드를 보려는 사람. 저절로 붙습니다 |
@@ -178,10 +200,10 @@ import RealFilm from '@components/RealFilm.astro';
   <FlowArrow label="추가 정보" />
   <FlowCard tone="trace" title="누가 만들었나요" name="이름표를 보여 줍니다" note="서명이 없으면 이름을 모릅니다" rows={[{ text: '게시자', value: '알 수 없는 게시자' }, { text: '누를 것', value: '실행' }]} />
   <FlowArrow label="실행" />
-  <FlowCard tone="eval" title="내 프로그램" name="켜집니다" note="다음부터는 대개 묻지 않습니다" rows={[{ text: '읽은 책', value: '없음' }, { text: '첫 책', value: '더하기' }]} />
+  <FlowCard tone="eval" title="내 프로그램" name="설치되고 켜집니다" note="처음 한 번만 설치합니다" rows={[{ text: '걸리는 시간', value: '30초쯤' }, { text: '다음부터', value: '바탕 화면의 아이콘' }]} />
 </Flow>
 
-- 창이 **늦게** 뜨면 다시 누르지 말고 기다립니다.
+- 설치한 것은 **설정 → 앱 → 설치된 앱**에서 지웁니다.
 - **서명**은 만든 사람을 확인해 주는 도장입니다.  
   돈이 들어서 수업에서는 없어도 됩니다.
 - 내가 받을 때는 **누가 만들었는지 아는 것만** 실행합니다.
@@ -216,7 +238,7 @@ import RealFilm from '@components/RealFilm.astro';
 ## 실행 방법: Windows 11
 1. Release에서 reading-log-win-x64.exe를 받아 두 번 누릅니다.
 2. "Windows의 PC 보호"가 나오면 추가 정보를 누르고 실행을 누릅니다.
-3. 창이 늦게 뜰 수 있습니다. 다시 누르지 말고 기다립니다.
+3. 설치가 끝나면 저절로 켜집니다. 다음부터는 바탕 화면의 Reading Log를 누릅니다.
 
 ## 실행 방법: Mac
 1. M1 이후는 reading-log-mac-arm64.dmg, Intel 칩은 reading-log-mac-x64.dmg를 받아 엽니다.
@@ -246,11 +268,11 @@ import RealFilm from '@components/RealFilm.astro';
 
 | 질문 | 예 |
 | --- | --- |
-| 왜 이것을 만들었나요? | 한 달에 우유를 세 번 버렸습니다 |
-| 어떻게 돌아가나요? | 넣을 때마다 남은 날짜로 다시 늘어놓습니다 |
-| 무엇을 **정했나요?** | 지난 음식도 지우지 않습니다. 버렸는지 확인해야 해서 |
-| 어디에서 막혔나요? | 오늘까지인 음식이 지난 것으로 나왔습니다 |
-| 무엇을 배웠나요? | 날짜를 빼면 하루가 어긋나기 쉽습니다 |
+| 왜 이것을 만들었나요? | 몇 달이 지나면 제목도 느낌도 잊습니다 |
+| 어떻게 돌아가나요? | 다 읽은 날이 올해인 책만 그때그때 셉니다 |
+| 무엇을 **정했나요?** | “읽는 중”은 따로 적지 않습니다. 다 읽은 날이 비었으면 읽는 중이라서 |
+| 어디에서 막혔나요? | 제목을 적었는데도 “제목을 적어 주세요”가 남았습니다 |
+| 무엇을 배웠나요? | 날짜를 세계 표준시로 세면 아침 9시까지 어제로 나옵니다 |
 
 무엇을 꼭 넣어야 하는지는 프로젝트 안내를 따릅니다.
 
@@ -262,9 +284,9 @@ import RealFilm from '@components/RealFilm.astro';
 ::sub[읽는 사람은 금방 압니다]
 
 <PickQuiz slide title="무엇이 빠졌는지 고릅니다" items={[
-  { say: '“본 프로젝트는 혁신적인 사용자 경험을 제공하는 냉장고 관리 솔루션입니다”', picks: ['누가 왜 쓰는지', '빠진 것이 없다', '맞춤법'], answer: 0, why: '어느 프로젝트에 붙여도 되는 문장입니다. “우유를 세 번 버려서 만들었습니다”가 낫습니다', hint: '냉장고를 자전거로 바꾸어도 말이 되나요?' },
+  { say: '“본 프로젝트는 혁신적인 사용자 경험을 제공하는 독서 관리 솔루션입니다”', picks: ['누가 왜 쓰는지', '빠진 것이 없다', '맞춤법'], answer: 0, why: '어느 프로젝트에 붙여도 되는 문장입니다. “읽은 책을 자꾸 잊어서 만들었습니다”가 낫습니다', hint: '독서를 자전거로 바꾸어도 말이 되나요?' },
   { say: '“AI를 활용하여 효율적으로 개발하였습니다”', picks: ['더 어려운 낱말', '무엇을 맡기고 무엇을 고쳤는지', '빠진 것이 없다'], answer: 1, why: '한 일이 보이지 않습니다. 맡긴 일, 틀린 것, 알아챈 방법을 적습니다', hint: '읽고 나서 무엇을 했는지 말할 수 있나요?' },
-  { say: '“정렬은 에이전트가 만들었습니다. 직접 넣어 보니 오늘까지인 음식이 맨 아래로 가서, 0일도 앞에 오게 고쳤습니다”', picks: ['누가 왜 쓰는지', '무엇을 했는지', '빠진 것이 없다'], answer: 2, why: '맡긴 일, 틀린 것, 알아챈 방법, 고친 방법이 두 문장에 다 있습니다', hint: '맡긴 일, 틀린 것, 알아챈 방법, 고친 방법이 보이나요?' },
+  { say: '“빈 제목을 알려 주는 일은 에이전트가 만들었습니다. 써 보니 제목을 적어도 빨간 글이 남아서, 적는 동안 다시 살피게 고쳤습니다”', picks: ['누가 왜 쓰는지', '무엇을 했는지', '빠진 것이 없다'], answer: 2, why: '맡긴 일, 틀린 것, 알아챈 방법, 고친 방법이 두 문장에 다 있습니다', hint: '맡긴 일, 틀린 것, 알아챈 방법, 고친 방법이 보이나요?' },
 ]} />
 
 </Slide>
@@ -272,15 +294,15 @@ import RealFilm from '@components/RealFilm.astro';
 <Slide class="compact">
 
 ### AI를 쓴 일 적기
-::sub[실습 3에서 한 일을 적으면 이렇게 됩니다]
+::sub[독서 기록 `v1.0.1`에서 고친 일을 적으면 이렇게 됩니다]
 
 ```md
-다섯 번 안에 못 맞히면 끝나는 기능을 에이전트에게 맡겼습니다.
-돌려 보니 두 번째에 맞히는 것과 모두 틀리는 것은 잘 되었습니다.
+제목을 비우고 저장하면 까닭을 알려 주는 일을 에이전트에게 맡겼습니다.
+확인표에 적은 것은 모두 되었습니다.
 
-그런데 다섯 번째에 맞히면 "졌습니다"라고 나왔습니다.
-바뀐 줄을 읽다가 if (count < limit)이 이상해서 직접 쳐 보고 알았습니다.
-맞혔는지를 묻도록 고치고, 다섯 번째에 맞히는 테스트를 더했습니다.
+그런데 켜서 책을 넣어 보니, 제목을 적었는데도 "제목을 적어 주세요"가 남았습니다.
+코드를 읽어 보니 저장을 누를 때만 칸을 살피고 있었습니다.
+적는 동안 그 칸을 다시 살피게 고치고, 확인표에도 그 경우를 더했습니다.
 ```
 
 - **맡긴 일** → **틀린 것** → **알아챈 방법** → **고친 방법**
@@ -292,16 +314,15 @@ import RealFilm from '@components/RealFilm.astro';
 <Slide class="compact">
 
 ### 글감은 이미 있습니다
-::sub[이슈와 커밋에 적어 둔 것을 꺼냅니다]
+::sub[이슈와 `git log --oneline`에 적어 둔 것을 꺼냅니다]
 
-```sh
-git log --oneline
+```plaintext
+5b58ada Say that the Windows app opens slowly (closes #6)
+1966b23 Clear the message as soon as the field is fixed
 ```
 
 > 이 저장소의 커밋과 이슈를 읽고 보고서에 쓸 만한 일을 열 가지 골라 줘.  
 > 각각 어디에서 보았는지 번호를 붙여 줘. 보고서는 내가 쓸 거야.
-
-<br/>
 
 그다음에는 **거꾸로** 물어보게 합니다.
 
@@ -324,6 +345,31 @@ git log --oneline
 ::sub[지금은 75초입니다. 60초로 줄이고 소리 내어 연습합니다]
 
 <MinuteFilm slide />
+
+</Slide>
+
+<Slide class="compact is-view">
+
+### 독서 기록의 1분
+
+<Screen slide file="videos/reading-log.mp4" title="독서 기록 1분 영상" />
+
+**5초**: 물음 하나
+
+**35초**: 책 한 권을  
+다 읽은 날
+
+**10초**: 껐다 켜기
+
+**10초**: 받는 곳
+
+지우기, 틀렸을 때,  
+코드는 **뺐습니다.**
+
+소리 없이 봐도 알게  
+**자막**을 넣었습니다.
+
+[장면과 정한 까닭](https://github.com/lec-programming/reading-log/blob/main/docs/text/video.md)
 
 </Slide>
 
@@ -401,7 +447,7 @@ git log --oneline
   { text: '잘못 넣어도 꺼지지 않는다', how: '빈칸, 이상한 값, 하나도 없을 때' },
   { text: '바뀐 것을 설계 문서에도 적었다', how: '만들지 않은 기능은 뺐습니다' },
   { text: '키와 개인정보가 없다', how: '예전 커밋에도 없는지 봅니다' },
-  { text: '영상이 60초 안에 끝난다', how: '소리가 들리는지 다른 기기로 확인합니다' },
+  { text: '영상이 60초 안에 끝난다', how: '다른 기기에서 소리가 들리고 자막이 읽히는지 봅니다' },
   { text: '보고서에 AI를 쓴 일을 적었다', how: '맡긴 일, 틀린 것, 알아챈 방법, 고친 방법' },
   { text: '모르는 줄이 없다', how: '있으면 물어보고 내 말로 적어 둡니다' },
   { text: 'Release v1.0.0이 보인다', how: '로그아웃한 창에서 열어 봅니다' },

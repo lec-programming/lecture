@@ -1455,57 +1455,62 @@ const limit: Session = {
   },
 };
 
-/** README대로만 따라 해 보고 막힌 곳을 고친다. 화면은 assets/agent/newroom에 있다. */
-const newroom: Session = {
-  title: 'GitHub와 codespace',
+/** reading-log를 README대로 윈도우에서 켜 보고, 빠진 말을 채운다. 화면은 assets/agent/friend에 있다. */
+const friend: Session = {
+  title: 'GitHub와 Windows',
   isUncounted: true,
   frames: [
     {
       file: 'start',
-      half: 'code',
-      mark: [70, 606, 892, 186],
-      step: { who: '나', say: '처음 온 사람이 되어\nREADME를 엽니다.\n칠 것은 두 줄입니다.', path: ['input'] },
+      half: 'middle',
+      mark: [440, 596, 640, 126],
+      step: { who: '나', say: '처음 온 사람이 되어\nREADME를 엽니다.\nWindows는 두 줄입니다.', path: ['input'] },
     },
     {
-      file: 'fail',
+      file: 'wait',
       half: 'middle',
-      mark: [320, 777, 364, 55],
-      step: { who: '나', say: '새 폴더에 받아\n적힌 대로만 칩니다.\n./guess가 없다고 합니다.', path: ['terminal'] },
+      step: { who: '나', say: '.exe를 받아\n두 번 눌렀습니다.\n10초가 지나도 조용합니다.', path: ['desk'] },
+    },
+    {
+      file: 'late',
+      half: 'code',
+      step: { who: '나', say: '20초쯤 지나 떴습니다.\n고장이 아니라\n느린 것이었습니다.', path: ['desk'] },
     },
     {
       file: 'report',
       half: 'code',
-      mark: [98, 448, 876, 290],
+      mark: [20, 358, 1122, 252],
       step: { who: '나', say: '이슈로 남깁니다.\n한 것, 나온 것,\n바라는 것을 적습니다.', path: ['input'] },
     },
     {
       file: 'diff',
-      half: 'middle',
-      mark: [320, 758, 430, 90],
-      step: { who: '나', say: '만든 사람이 고칩니다.\n-o guess가 빠져 있어\na.out이 생겼습니다.', path: ['terminal'] },
+      half: 'code',
+      mark: [22, 384, 740, 36],
+      step: { who: '나', say: '만든 사람이 고칩니다.\n기다리라는 말을\n한 줄 넣었습니다.', path: ['terminal'] },
     },
     {
       file: 'merge',
-      half: 'middle',
-      mark: [320, 628, 500, 202],
-      step: { who: '나', say: '커밋하고 main에\n합쳐 올립니다.', path: ['terminal'] },
+      half: 'code',
+      mark: [22, 77, 890, 37],
+      step: { who: '나', say: '커밋하고 main에\n합쳐 올립니다.\ncloses #6도 적습니다.', path: ['terminal'] },
     },
     {
       file: 'again',
       half: 'middle',
-      mark: [320, 628, 712, 140],
-      step: { who: '나', say: '또 새 폴더에 받아\n처음부터 해 봅니다.\n이번에는 켜집니다.', path: ['terminal'] },
+      mark: [440, 596, 640, 158],
+      step: { who: '나', say: 'README를 다시 봅니다.\n이제 처음 온 사람도\n기다릴 줄 압니다.', path: ['input'] },
     },
     {
       file: 'closed',
       half: 'code',
-      mark: [36, 834, 546, 50],
+      mark: [26, 622, 484, 56],
       step: { who: '나', say: '이슈도 닫혔습니다.\n남의 컴퓨터에서 되어야\n된 것입니다.', path: ['input'] },
     },
   ],
   spots: {
-    input: [1000, 880, 0, 0],
-    send: [1000, 880, 0, 0],
+    input: [1110, 850, 0, 0],
+    send: [1110, 850, 0, 0],
+    desk: [700, 560, 0, 0],
     terminal: [1100, 850, 0, 0],
   },
 };
@@ -1597,4 +1602,4 @@ const app: Session = {
   },
 };
 
-export const sessions = { steps, build, pieces, explain, add, submit, attend, round, release, plan, design, mockup, repo, rules, issue, limit, newroom, app };
+export const sessions = { steps, build, pieces, explain, add, submit, attend, round, release, plan, design, mockup, repo, rules, issue, limit, friend, app };

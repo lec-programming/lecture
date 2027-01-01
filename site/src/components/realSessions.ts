@@ -1510,4 +1510,92 @@ const newroom: Session = {
   },
 };
 
-export const sessions = { steps, build, pieces, explain, add, submit, attend, round, release, plan, design, mockup, repo, rules, issue, limit, newroom };
+/** 완성한 reading-log v1.0.0. Mac에서 켠 창을 찍었다. 날짜는 2027년 5월 17일로 맞췄다. 화면은 assets/agent/app에 있다. */
+const app: Session = {
+  title: '독서 기록 v1.0.0',
+  isUncounted: true,
+  frames: [
+    {
+      file: 'start',
+      half: 'code',
+      mark: [22, 610, 306, 256],
+      step: { who: '나', say: '올해 3권 읽었습니다.\n읽던 “노인과 바다”를\n오늘 다 읽었습니다.', path: ['input'] },
+    },
+    {
+      file: 'book',
+      half: 'middle',
+      mark: [382, 145, 949, 205],
+      step: { who: '나', say: '책을 누릅니다.\n적어 둔 것이\n모두 나옵니다.', path: ['first'] },
+    },
+    {
+      file: 'today',
+      half: 'chat',
+      mark: [822, 315, 474, 59],
+      step: { who: '나', say: '다 읽었습니다를\n누릅니다. 오늘 날짜가\n채워져 있습니다.', path: ['finish'] },
+    },
+    {
+      file: 'typed',
+      half: 'middle',
+      mark: [386, 392, 924, 238],
+      step: { who: '나', say: '별점을 고르고\n한 줄 느낌을 적습니다.', path: ['star', 'note'] },
+    },
+    {
+      file: 'saved',
+      half: 'middle',
+      mark: [382, 145, 949, 218],
+      step: { who: '나', say: '저장을 누릅니다.\n고친 책이\n바로 보입니다.', path: ['save'] },
+    },
+    {
+      file: 'four',
+      half: 'code',
+      mark: [22, 610, 306, 256],
+      step: { who: '나', say: '목록으로 갑니다.\n맨 앞에 꽂혔고\n올해 4권이 됐습니다.', path: ['back'] },
+    },
+    {
+      file: 'blank',
+      half: 'middle',
+      step: { who: '나', say: '새 책을 넣습니다.\n왼쪽에는 꽂힐 표지가\n미리 보입니다.', path: ['add'] },
+    },
+    {
+      file: 'wrong',
+      half: 'middle',
+      mark: [390, 186, 916, 108],
+      step: { who: '나', say: '제목을 비우고\n저장해 봅니다.\n까닭을 알려 줍니다.', path: ['save'] },
+    },
+    {
+      file: 'momo',
+      half: 'code',
+      mark: [57, 333, 235, 353],
+      step: { who: '나', say: '제목과 지은이를\n적습니다. 적는 대로\n표지가 바뀝니다.', path: ['title', 'author'] },
+    },
+    {
+      file: 'shelf',
+      half: 'code',
+      mark: [392, 115, 183, 290],
+      step: { who: '나', say: '저장합니다.\n아직 읽는 중이라\n올해는 그대로 4권입니다.', path: ['saveLow'] },
+    },
+    {
+      file: 'again',
+      half: 'code',
+      mark: [392, 115, 183, 290],
+      step: { who: '나', say: '창을 닫고\n다시 켭니다. 넣은 책이\n그대로 있습니다.', path: ['close'] },
+    },
+  ],
+  spots: {
+    input: [700, 250, 0, 0],
+    send: [700, 250, 0, 0],
+    first: [400, 123, 167, 251],
+    finish: [400, 378, 174, 59],
+    star: [597, 437, 49, 55],
+    note: [400, 557, 896, 59],
+    save: [400, 649, 97, 59],
+    back: [39, 78, 92, 33],
+    add: [39, 882, 272, 59],
+    title: [400, 192, 896, 59],
+    author: [400, 353, 395, 59],
+    saveLow: [400, 687, 97, 59],
+    close: [20, 23, 0, 0],
+  },
+};
+
+export const sessions = { steps, build, pieces, explain, add, submit, attend, round, release, plan, design, mockup, repo, rules, issue, limit, newroom, app };

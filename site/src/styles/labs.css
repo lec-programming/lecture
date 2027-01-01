@@ -1274,6 +1274,9 @@
 .aas-slide.is-real:has(.rf-screen.is-build) {
   --rf-ratio: 1276 / 952;
 }
+.aas-slide.is-real:has(.rf-screen.is-app) {
+  --rf-ratio: 1400 / 980;
+}
 .aas-slide.is-real:has(.rf-screen.is-attend) {
   --rf-ratio: 1620 / 1080;
 }
@@ -1399,16 +1402,6 @@
 .lab-desks span {
   margin-left: 0.6em;
   color: var(--aas-muted);
-}
-/* 아직 만들지 않은 데모가 들어갈 자리 */
-.lab-slot {
-  display: grid;
-  place-content: center;
-  min-height: 52vh;
-  border: 2px dashed var(--aas-muted);
-  border-radius: 0.7rem;
-  color: var(--aas-muted);
-  text-align: center;
 }
 /* 설계 문서처럼 넓은 화면은 슬라이드를 채우고, 제목과 글을 오른쪽 칸에 둔다. */
 .aas-slide.is-view {

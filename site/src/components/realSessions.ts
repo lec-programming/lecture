@@ -1,4 +1,4 @@
-// 실제 화면을 차례대로 찍은 것. RealFilm이 쓴다. submit 말고는 모두 2026년 12월에 codespace에서 찍었다.
+// 실제 화면을 차례대로 찍은 것. RealFilm이 쓴다. submit과 attend 말고는 모두 2026년 12월에 codespace에서 찍었다.
 //
 // 좌표는 캡처의 픽셀이다. 다시 찍으면 함께 고친다. AI 말은 찍힌 그대로고, 설명만 내가 붙였다.
 import type { Step } from './film';
@@ -652,4 +652,81 @@ const submit: Session = {
   },
 };
 
-export const sessions = { steps, build, pieces, explain, add, submit };
+/**
+ * 오리엔테이션: 출석 사이트에서 휴대폰으로 출석하기. 화면은 assets/agent/attend에 있다.
+ * 사이트 화면은 시험용으로 띄워 찍었고, 카메라 화면과 휴대폰 틀은 그린 것이다. QR은 어디로도 이어지지 않는다.
+ */
+const attend: Session = {
+  title: '출석 사이트',
+  isUncounted: true,
+  frames: [
+    {
+      file: 'start',
+      half: 'code',
+      mark: [101, 363, 891, 440],
+      step: { who: '나', say: '강의실 화면에\nQR이 두 개 나옵니다.\n여기 있는 QR은 예시입니다.', path: ['qrIn'] },
+    },
+    {
+      file: 'join',
+      half: 'chat',
+      mark: [1224, 650, 227, 73],
+      step: { who: '나', say: '처음에는 왼쪽 QR입니다.\n휴대폰의 기본 카메라로\n비춥니다.', path: ['qrIn', 'camera'] },
+    },
+    {
+      file: 'login',
+      half: 'chat',
+      mark: [1139, 372, 399, 239],
+      step: { who: '나', say: '나온 주소를 누릅니다.\n로그인 화면이 열립니다.', path: ['chip'] },
+    },
+    {
+      file: 'filled',
+      half: 'chat',
+      mark: [1139, 616, 399, 122],
+      step: { who: '나', say: '쪽지로 받은 학번과\n비밀번호를 적습니다.\n로그인 유지는 켜 둡니다.', path: ['id', 'password', 'keep'] },
+    },
+    {
+      file: 'joined',
+      half: 'chat',
+      mark: [1114, 342, 448, 160],
+      step: { who: '나', say: '들어가기를 누릅니다.\n이 휴대폰에서는 학기 동안\n다시 로그인하지 않습니다.', path: ['enter'] },
+    },
+    {
+      file: 'scan',
+      half: 'chat',
+      mark: [1224, 650, 227, 73],
+      step: { who: '나', say: '이제 오른쪽 QR을 비춥니다.\n20초마다 바뀌므로\n화면을 보고 바로 찍습니다.', path: ['qrOn', 'camera'] },
+    },
+    {
+      file: 'present',
+      half: 'chat',
+      mark: [1114, 342, 448, 204],
+      step: { who: '나', say: '나온 주소를 누릅니다.\n출석이 끝났습니다.', path: ['chip'] },
+    },
+    {
+      file: 'next',
+      half: 'chat',
+      mark: [1224, 650, 227, 73],
+      step: { who: '나', say: '다음 수업부터는\n오른쪽 QR만 찍습니다.', path: ['qrOn', 'camera'] },
+    },
+    {
+      file: 'again',
+      half: 'chat',
+      mark: [1139, 702, 399, 189],
+      step: { who: '나', say: '로그인하지 않아도\n바로 출석이 됩니다.\n지금까지의 출석도 보입니다.', path: ['chip'] },
+    },
+  ],
+  spots: {
+    input: [1338, 940, 0, 0],
+    send: [1338, 940, 0, 0],
+    qrIn: [113, 375, 398, 398],
+    qrOn: [582, 375, 398, 398],
+    camera: [1338, 945, 0, 0],
+    chip: [1232, 658, 211, 57],
+    id: [1147, 420, 383, 61],
+    password: [1147, 542, 383, 61],
+    keep: [1456, 628, 0, 0],
+    enter: [1147, 758, 383, 58],
+  },
+};
+
+export const sessions = { steps, build, pieces, explain, add, submit, attend };

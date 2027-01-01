@@ -291,7 +291,7 @@ algorithm-lecture의 같은 문서에서 가져와 이 과정에 맞게 고쳤�
 - 새로운 컴파일러 메시지를 다루면 사전(`site/src/data/compiler-messages.ts`)에도 더한다. 틀린 코드와 고친 코드를
   모두 실습 환경에서 돌려 보고, 고친 코드에는 경고가 없어야 한다.
 - 교안에 데모를 더하면 모음 글 `articles/ko/demos.mdx`에도 물음 한 줄과 링크를 더한다.
-- 실습의 데모는 `AskBuilder`(부탁 조각), `AgentFilm`(채팅과 에이전트의 화면 녹화), `TeamFilm`(내 에이전트와 공유 에이전트), `ContextFilm`(컨텍스트와 도구), `RealFilm`(codespace와 평가 사이트의 실제 화면을 한 걸음씩), `PickQuiz`(하나씩 풀어 보는 문제),
+- 실습의 데모는 `AskBuilder`(부탁 조각), `AgentFilm`(채팅과 에이전트의 화면 녹화), `TeamFilm`(내 에이전트와 공유 에이전트), `ContextFilm`(컨텍스트와 도구), `RealFilm`(codespace와 출석·평가 사이트의 실제 화면을 한 걸음씩), `PickQuiz`(하나씩 풀어 보는 문제),
   `CheckList`(점검표), `FlowLab`(브랜치에서 릴리스까지), `NextWord`(다음 낱말 고르기), `AgentLoop`(방 안의 모델),
   `DeskLab`(책상과 벽), `MinuteFilm`(1분 영상), `SwapLab`(날을 갈아 끼우는 드라이버, 오리엔테이션)이고 모양은 `labs.css`에 모여 있다.
   슬라이드에서는 `slide`를 붙인다.

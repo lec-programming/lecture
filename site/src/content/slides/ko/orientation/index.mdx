@@ -13,6 +13,7 @@ import Flow from '@components/Flow.astro';
 import FlowArrow from '@components/FlowArrow.astro';
 import FlowCard from '@components/FlowCard.astro';
 import Pictures from '@components/Pictures.astro';
+import RealFilm from '@components/RealFilm.astro';
 import SwapLab from '@components/SwapLab.astro';
 import XPost from '@components/XPost.astro';
 import XPosts from '@components/XPosts.astro';
@@ -508,8 +509,43 @@ import text2026 from '../../../../assets/ai-images/text-2026.jpg';
 
 <br/>
 
-출석은 **수업용 출석 앱**으로 확인합니다.  
-앱 사용법은 따로 안내합니다.
+강의실 화면의 QR을 **휴대폰으로 찍어** 출석합니다.  
+LearnUs의 출석은 쓰지 않습니다.
+
+</Slide>
+
+<Slide class="compact is-real">
+
+### 휴대폰으로 출석합니다
+
+<RealFilm session="attend" slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 출석할 때 알아 둘 것
+::sub[로그인은 처음 한 번, 출석 QR은 수업마다 찍습니다]
+
+<Flow slide height="8.3em">
+  <FlowCard tone="model" title="언제" name="수업마다 한 번" note="그날 한 번 찍으면 출석입니다" rows={[
+    { text: '접속 QR', value: '처음 한 번' },
+    { text: '출석 QR', value: '20초마다 바뀜' },
+  ]} />
+  <FlowCard tone="tool" title="무엇으로" name="내 휴대폰" note="늘 같은 휴대폰으로 찍습니다" rows={[
+    { text: '찍는 앱', value: '기본 카메라' },
+    { text: '휴대폰 한 대', value: '하루에 한 명' },
+  ]} />
+  <FlowCard tone="guard" title="찍지 못했을 때" name="바로 말하기" note="수업이 끝나기 전에 말해 주세요" rows={[
+    { text: '휴대폰이 없으면', value: '직접 확인' },
+    { text: '비밀번호를 잊으면', value: '새로 받기' },
+  ]} />
+</Flow>
+
+<br/>
+
+카카오톡 같은 다른 앱으로 찍으면 다시 로그인해야 할 수 있습니다.  
+화면은 한국어, 영어, 중국어로 볼 수 있습니다.
 
 </Slide>
 

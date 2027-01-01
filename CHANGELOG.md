@@ -3,6 +3,19 @@
 이 저장소(강의 자료)의 변경 기록. 형식은
 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따른다.
 
+## [0.9.0] - 2027-01-02
+
+### Added
+
+- 실습 4에 독서 기록 샘플의 1분 소개 영상
+- 실습 4에 "적어 두기보다 고치기": Windows에서 늦게 켜지던 까닭을 재어 보고 고친 과정
+- 슬라이드에 영상을 넣는 `Screen`
+
+### Changed
+
+- 실습 4의 예시를 모두 독서 기록으로 바꿨다. 새 컴퓨터에서 README대로 켜 보는 화면, 보고서와 영상의 계획이 한 샘플로 이어진다.
+- Windows용 실행 안내를 한 번 설치하는 파일에 맞췄다.
+
 ## [0.8.0] - 2027-01-02
 
 ### Added
@@ -138,6 +151,7 @@
 - GitHub Release를 발행하면 GitHub Pages에 배포하는 워크플로
 - 수업계획서, 주제 목록, 작성 규칙과 스타일 검사 스크립트
 
+[0.9.0]: https://github.com/lec-programming/lecture/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/lec-programming/lecture/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/lec-programming/lecture/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/lec-programming/lecture/compare/v0.5.0...v0.6.0

@@ -1283,7 +1283,7 @@
 .aas-slide.is-real:has(.rf-screen:is(.is-pieces, .is-explain, .is-add, .is-submit)) {
   --rf-ratio: 1204 / 1007;
 }
-.aas-slide.is-real:has(.rf-screen:is(.is-round, .is-release, .is-rules, .is-issue, .is-limit, .is-newroom)) {
+.aas-slide.is-real:has(.rf-screen:is(.is-round, .is-release, .is-rules, .is-issue, .is-limit, .is-friend)) {
   --rf-ratio: 1271 / 952;
 }
 .aas-slide.is-real:has(.rf-screen:is(.is-plan, .is-design, .is-mockup)) {

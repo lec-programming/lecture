@@ -3,6 +3,23 @@
 이 저장소(강의 자료)의 변경 기록. 형식은
 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따른다.
 
+## [0.8.0] - 2027-01-02
+
+### Added
+
+- 실습 1 "AI 에이전트 입문" 강의 문서와 슬라이드 65장: 에이전트가 일하는 방식, 컨텍스트와 도구, 개인 프로젝트의 목표와 글로 쓰는 계획
+- 실습 2 "설계 문서, GitHub Flow와 릴리스" 강의 문서와 슬라이드 64장
+- 실습 3 "AI 에이전트 제대로 쓰기" 강의 문서와 슬라이드 49장: 커밋하면서 진행하게 하기
+- 실습 4 "보고서와 영상, 마무리" 강의 문서와 슬라이드 28장: Windows와 Mac용으로 묶어 릴리스하기
+- 실제 codespace와 GitHub 화면을 한 단계씩 따라가는 `RealFilm`, 대화와 명령이 오가는 모습을 보이는 `Film`
+- 브라우저에서 눌러 보는 독서 기록 샘플: 설계 문서, 화면 모형, 완성한 앱
+- 개인 프로젝트를 시작하는 Electron 앱의 뼈대 소개
+- 오리엔테이션에 휴대폰으로 출석하는 방법
+
+### Changed
+
+- 개인 프로젝트는 주제를 자유롭게 정하고 Electron 앱으로 만든다.
+
 ## [0.7.0] - 2026-12-31
 
 ### Added
@@ -121,6 +138,7 @@
 - GitHub Release를 발행하면 GitHub Pages에 배포하는 워크플로
 - 수업계획서, 주제 목록, 작성 규칙과 스타일 검사 스크립트
 
+[0.8.0]: https://github.com/lec-programming/lecture/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/lec-programming/lecture/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/lec-programming/lecture/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/lec-programming/lecture/compare/v0.4.0...v0.5.0

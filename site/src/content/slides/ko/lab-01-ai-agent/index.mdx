@@ -1,22 +1,37 @@
 ---
 title: "실습 1. AI 에이전트 입문"
-description: "채팅과 에이전트의 차이, 부탁하는 방법, 결과 확인하고 되돌리기, 개인 프로젝트 시작"
+description: "채팅과 에이전트의 차이, 부탁하는 방법, 결과 확인하고 되돌리기, 공유 에이전트, 개인 프로젝트의 목표와 계획"
 date: "실습 1 · v1"
 order: 101
 transition: none
 toc_level: 3
 toc_open: false
-draft: true
 ---
 
 import Slide from 'stack-site-builder/components/Slide.astro';
+import AgentFilm from '@components/AgentFilm.astro';
 import AskBuilder from '@components/AskBuilder.astro';
-import ChatOrAgent from '@components/ChatOrAgent.astro';
 import CodeTrace from '@components/CodeTrace.astro';
+import ContextFilm from '@components/ContextFilm.astro';
+import DeskSize from '@components/DeskSize.astro';
 import Flow from '@components/Flow.astro';
+import FlowArrow from '@components/FlowArrow.astro';
 import FlowCard from '@components/FlowCard.astro';
-import guessTrace from '@aas-data/traces/lab-01-ai-agent/guess.json';
-import mysteryTrace from '@aas-data/traces/lab-01-ai-agent/mystery.json';
+import Pictures from '@components/Pictures.astro';
+import PickQuiz from '@components/PickQuiz.astro';
+import RealFilm from '@components/RealFilm.astro';
+import Screen from '@components/Screen.astro';
+import SearchFilm from '@components/SearchFilm.astro';
+import Shot from '@components/Shot.astro';
+import TeamFilm from '@components/TeamFilm.astro';
+import approveShot from '@assets/agent/approve.png';
+import diffShot from '@assets/agent/diff.png';
+import inputShot from '@assets/agent/input.png';
+import permissionsShot from '@assets/agent/permissions.png';
+import sevenShot from '@assets/agent/seven.png';
+import undoShot from '@assets/agent/undo.png';
+import macApp from '@assets/electron/mac.png';
+import windowsApp from '@assets/electron/windows.png';
 import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 {/* 작성 규칙은 docs/writing-rules.md의 "슬라이드 규칙"을 따른다. 코드와 출력은
@@ -36,10 +51,11 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 ## 오늘 할 것
 
-1. **채팅**과 **에이전트**가 어떻게 다른지 봅니다.
+1. **채팅**과 **에이전트**가 어떻게 다른지, 어떻게 움직이는지 봅니다.
 2. 에이전트에게 **작은 일**을 맡겨 봅니다.
 3. 결과가 맞는지 **확인하고 되돌립니다.**
-4. 개인 프로젝트의 **주제**를 생각합니다.
+4. 여럿이 **함께 쓰는 에이전트**를 봅니다.
+5. 개인 프로젝트의 **최종 목표**를 보고, 주제를 골라 **글로 계획**합니다.
 
 노트북으로 따라 합니다.  
 `programming-code`의 codespace를 미리 열어 두면 좋습니다.
@@ -72,10 +88,19 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 <Slide class="compact">
 
-### 같은 부탁을 두 곳에
-::sub[다음을 눌러 누가 무엇을 하는지 봅니다]
+### 채팅에 부탁하면
+::sub[다음을 누를 때마다 내가 한 번씩 나섭니다]
 
-<ChatOrAgent slide />
+<AgentFilm slide side="chat" />
+
+</Slide>
+
+<Slide class="compact">
+
+### 에이전트에게 부탁하면
+::sub[같은 부탁입니다. 얼마나 물어보게 할지 고를 수 있습니다]
+
+<AgentFilm slide side="agent" />
 
 </Slide>
 
@@ -89,6 +114,7 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 | 고치기 | 답을 내가 옮깁니다 | 파일을 **직접 고칩니다** |
 | 실행 | 하지 않습니다 | 터미널에서 **돌려 봅니다** |
 | 틀렸을 때 | 내가 오류를 옮겨 줍니다 | 오류를 읽고 다시 고칩니다 |
+| 내가 옮긴 것 | 코드, 답, 오류, 빠진 줄 | **없습니다** |
 | 어울리는 일 | 개념 묻기, 생각 정리 | 코드 고치기, 기능 더하기 |
 
 <br/>
@@ -114,7 +140,181 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 <Slide class="center">
 
-## 2. 준비
+## 2. 에이전트는 어떻게 움직이나요
+
+</Slide>
+
+<Slide class="compact">
+
+### 책상과 연장통
+::sub[기술자가 일을 잘하려면 두 가지가 필요합니다]
+
+<Flow slide height="9.4em">
+  <FlowCard tone="model" title="컨텍스트" name="일감을 펼쳐 둔 책상" note="올라와 있는 것만 보고 판단합니다" rows={[{ text: '올라오는 것', value: '지침, 부탁, 읽은 파일' }, { text: '자리가 차면', value: '요약해서 줄임' }]} />
+  <FlowCard tone="tool" title="도구" name="골라 쓰는 연장통" note="지금 필요한 것을 하나씩 꺼내 씁니다" rows={[{ text: '들어 있는 것', value: '읽기, 고치기, 실행' }, { text: '쓰고 나면', value: '결과가 책상으로' }]} />
+</Flow>
+
+- 책상을 보고 → 도구를 고르고 → 결과를 책상에 올립니다.  
+  **일이 끝날 때까지** 되풀이합니다.
+- 채팅 앱도 웹 검색 같은 도구는 씁니다.  
+  에이전트는 **내 파일과 터미널**까지 다룹니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 책상 위에서 벌어지는 일
+::sub[다음을 눌러 컨텍스트에 무엇이 오르고 내리는지 봅니다]
+
+<ContextFilm slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 컨텍스트에 올라오는 것
+
+| | 누가 쓰나 | 새 채팅을 열면 |
+| --- | --- | --- |
+| **지침** | 내가 적습니다 | 다시 올라옵니다 |
+| **메모리** | AI가 필요할 때 적습니다 | 관련 있는 것이 올라옵니다 |
+| **대화**, 읽은 파일, 고친 기록, 실행 결과 | 일하면서 쌓입니다 | **사라집니다** |
+
+<br/>
+
+- 꼭 지킬 것은 말로만 하지 말고 **지침에** 적습니다.  
+  앱의 **설정**에 적으면 내 모든 채팅에, 저장소의 `AGENTS.md`에 적으면 그 저장소에서 통합니다.
+- 메모리에 틀린 것이 적힐 수도 있습니다.  
+  가끔 열어 보고 지웁니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 책상은 얼마나 큰가요
+::sub[크기는 **토큰**으로 잽니다. 토큰은 AI가 글을 읽을 때 자르는 조각입니다]
+
+<DeskSize />
+
+- 가장 큰 책상에도 **다 들어가지는 않습니다.**  
+  읽은 파일, 실행 결과, 찾은 글이 대화에 계속 쌓입니다.
+- 거의 차면 앞의 대화를 요약해 **압축**(compact)합니다.  
+  요약에서 빠진 자세한 말은 잊습니다.
+- 내 화면에는 대화가 그대로 보여도, AI가 보는 것은 **요약**일 수 있습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### “웹 검색 중…”이 도구입니다
+::sub[ChatGPT나 Claude와 이야기할 때 이미 보던 것입니다]
+
+<SearchFilm slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 내가 에이전트라면
+::sub[어떤 도구를 꺼낼까요?]
+
+<PickQuiz slide title="도구를 고릅니다" items={[
+  { say: '“split.c에서 1원이 모자라”라는 부탁을 받았습니다. 코드를 아직 본 적이 없습니다', picks: ['파일 읽기', '파일 고치기', '명령 실행', '웹 검색'], answer: 0, why: '보지 않고 고치면 짐작이 됩니다. 읽은 내용이 컨텍스트에 올라와야 압니다', hint: '무엇이 적혀 있는지 아나요?' },
+  { say: '나머지를 더하는 줄이 없다는 것을 알았습니다', picks: ['파일 읽기', '파일 고치기', '명령 실행', '웹 검색'], answer: 1, why: '어디를 어떻게 바꿀지 정했으니 고칩니다', hint: '이미 읽었고, 바꿀 곳도 압니다' },
+  { say: '고쳤습니다. 정말 10000원이 되는지 알고 싶습니다', picks: ['파일 읽기', '파일 고치기', '명령 실행', '웹 검색'], answer: 2, why: '빌드하고 실행한 결과가 컨텍스트로 돌아옵니다. 오류가 나면 그것도 보고 다시 고칩니다', hint: '눈으로 읽는 것보다 확실한 방법이 있습니다' },
+  { say: '“올해 과자 값이 얼마나 올랐는지 넣어 줘”라는 부탁을 받았습니다', picks: ['파일 읽기', '파일 고치기', '명령 실행', '웹 검색'], answer: 3, why: '내 폴더에도, 모델이 배운 것에도 없는 새 소식입니다. 찾지 않으면 그럴듯하게 지어냅니다', hint: '내 폴더에 적혀 있을까요?' },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 연장통 늘리기
+::sub[직접 만들 수도 있고, 남이 공개한 것을 설치할 수도 있습니다]
+
+<Flow slide height="9.4em">
+  <FlowCard tone="model" title="기본 도구" name="처음부터 든 연장" note="설치하지 않아도 씁니다" rows={[{ text: '예', value: '파일 읽기, 웹 검색' }, { text: '비유', value: '드라이버' }]} />
+  <FlowCard tone="trace" title="스킬 (skill)" name="일하는 법을 적은 설명서" note="필요할 때 꺼내 읽고 그대로 합니다" rows={[{ text: '예', value: '보고서 쓰는 법' }, { text: '비유', value: '작업 설명서' }]} />
+  <FlowCard tone="tool" title="MCP" name="바깥 서비스를 잇는 규격" note="그 서비스의 도구가 연장통에 들어옵니다" rows={[{ text: '예', value: 'GitHub, 캘린더' }, { text: '비유', value: '콘센트' }]} />
+</Flow>
+
+<br/>
+
+- 스킬은 도구라기보다 **도구로 일하는 방법**입니다.
+- MCP는 콘센트처럼 **모양을 맞춘 약속**입니다.  
+  한 번 맞춰 만들면 여러 AI 앱에 꽂아 쓸 수 있습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 스킬은 이렇게 생겼습니다
+::sub[폴더 하나에 `SKILL.md`를 넣으면 스킬이 됩니다]
+
+<div class="lab-side">
+<div>
+
+```md
+---
+name: report-style
+description: 보고서를 쓸 때 지킬 차례와 말투
+---
+1. 차례는 목표, 방법, 결과, 배운 점이다.
+2. 한 문단은 다섯 줄을 넘기지 않는다.
+3. 다 쓰면 맞춤법을 확인한다.
+```
+
+</div>
+<div>
+
+1. 평소에는 **이름과 설명만** 책상에 올라옵니다.
+2. 보고서를 부탁받으면 그때 **나머지를 읽습니다.**
+
+<br/>
+
+책상이 좁아서 이렇게 합니다.  
+계산이나 변환을 하는 프로그램을  
+함께 넣어 둘 수도 있습니다.
+
+</div>
+</div>
+
+</Slide>
+
+<Slide class="compact">
+
+### 무엇이 필요할까요
+::sub[기본 도구, 스킬, MCP, 지침 가운데 고릅니다]
+
+<PickQuiz slide title="알맞은 것을 고릅니다" items={[
+  { say: '캘린더에 시험 날짜를 넣어 달라고 하고 싶습니다', picks: ['기본 도구', '스킬', 'MCP', '지침'], answer: 2, why: '캘린더는 바깥의 서비스입니다. 그 서비스의 MCP 서버를 이으면 쓸 수 있습니다', hint: '캘린더는 내 폴더 안에 있나요?' },
+  { say: '보고서를 쓸 때마다 같은 차례와 말투를 지키게 하고 싶습니다', picks: ['기본 도구', '스킬', 'MCP', '지침'], answer: 1, why: '보고서를 쓸 때만 필요한 방법입니다. 스킬로 적어 두면 그때만 꺼내 읽습니다', hint: '보고서를 쓰지 않을 때도 책상에 있어야 할까요?' },
+  { say: '폴더의 코드를 읽고 고치게 하고 싶습니다', picks: ['기본 도구', '스킬', 'MCP', '지침'], answer: 0, why: '에이전트에 처음부터 들어 있습니다. 아무것도 설치하지 않아도 됩니다', hint: '앞의 데모에서 이미 했습니다' },
+  { say: '무슨 일을 하든 설명은 짧게 하게 하고 싶습니다', picks: ['기본 도구', '스킬', 'MCP', '지침'], answer: 3, why: '늘 지킬 한 줄이면 지침이 맞습니다. 지침은 채팅을 열 때마다 올라옵니다', hint: '늘 필요한 것인가요, 가끔 필요한 것인가요?' },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 참고: 설치하기 전에
+
+- **누가 만들었는지** 봅니다.  
+  스킬과 MCP 서버는 내 컴퓨터에서 프로그램을 실행할 수 있습니다.
+- **무엇을 맡기는지** 봅니다.  
+  캘린더를 이으면 AI가 내 일정을 읽고 고칠 수 있습니다.
+- **쓸 것만** 설치합니다.  
+  많을수록 책상을 차지하고, 엉뚱한 것을 고르기도 합니다.
+
+<br/>
+
+이 수업의 프로젝트는 **기본 도구만으로** 만들 수 있습니다.
+
+</Slide>
+
+<Slide class="center">
+
+## 3. 준비
 
 </Slide>
 
@@ -126,16 +326,30 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
    전에 만든 것이면 터미널에서 `git pull`을 합니다.
 2. 위쪽의 **Copilot 아이콘**을 눌러 채팅 창을 엽니다.  
    로그인하라고 하면 GitHub 계정으로 합니다.
-3. 입력창 아래의 메뉴를 확인합니다.
+3. `split.c`를 열어 둡니다.  
+   열어 둔 파일을 채팅에 붙이기 쉽습니다.
 
-| 메뉴 | 오늘 고를 것 | 뜻 |
-| --- | --- | --- |
-| 모드 | **Interactive** | 한 걸음씩 묻고 답하며 일합니다 |
-| 권한 | **Manual permissions** | 정해 둔 것이 아니면 실행하기 전에 묻습니다 |
-| 모델 | 그대로 | 학생 플랜은 모델을 저절로 고릅니다 |
+<br/>
 
-메뉴의 이름은 자주 바뀝니다.  
-2026년 12월에 확인한 이름입니다.
+- 단추 이름은 브라우저의 언어에 따라 한국어이거나 영어입니다.
+- 이름과 자리는 자주 바뀝니다.  
+  다음 화면은 2026년 12월에 찍었습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 입력창 살펴보기
+::sub[보내기 전에 네 곳을 봅니다]
+
+<Shot slide max="26vh" src={inputShot} alt="codespace의 Copilot 채팅 입력창. 1원이 모자라 고쳐 줘라고 쓰고 split.c를 붙였다" marks={[
+  { at: [260, 32, 151, 40], name: '붙인 파일', text: '파일 이름 앞의 +를 눌러 붙입니다', badge: 'top' },
+  { at: [212, 110, 190, 34], name: '모델', text: '그대로 둡니다', badge: 'top' },
+  { at: [163, 177, 152, 34], name: 'Interactive', text: '한 걸음씩 묻고 답하며 일합니다', badge: 'top' },
+  { at: [338, 177, 212, 34], name: 'Manual permissions', text: '실행하기 전에 묻습니다', badge: 'top' },
+]} />
+
+- 모델 이름은 플랜에 따라 다르게 보입니다.
 
 </Slide>
 
@@ -144,19 +358,32 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 ### 허락을 묻는 창
 ::sub[누르기 전에 무엇을 하려는지 읽습니다]
 
-| 단추 | 뜻 |
-| --- | --- |
-| **Allow Once** | 이번 한 번만 허락합니다 |
-| **Skip** | 실행하지 않습니다 |
-| In this Session | 이 대화에서는 같은 일을 묻지 않습니다 |
-| Always Allow | 앞으로 계속 묻지 않습니다 |
+<Shot slide max="30vh" src={approveShot} alt="Copilot이 gcc로 빌드하고 실행하는 명령을 보여 주며 허락을 묻는 창" marks={[
+  { at: [14, 80, 750, 142], name: '하려는 명령', text: '빌드해서 실행하고, 그 실행 파일을 지웁니다' },
+  { at: [20, 240, 146, 44], name: 'Allow Once', text: '이번 한 번만 허락합니다', badge: 'bottom' },
+  { at: [174, 240, 120, 44], name: 'Skip', text: '실행하지 않습니다', badge: 'bottom' },
+  { at: [302, 240, 120, 44], name: '설명', text: '새 채팅에서 명령을 풀어 줍니다', badge: 'bottom' },
+]} />
 
-<br/>
+- `rm`은 **지우는** 명령입니다.
+- 다음부터 묻지 않겠다는 단추가 보여도 처음에는 **Allow Once만** 씁니다.
 
-- 처음에는 **Allow Once만** 씁니다.
-- 무슨 명령인지 모르면 에이전트에게 묻습니다.
+</Slide>
 
-> 이 명령이 무엇을 하는지, 되돌릴 수 있는지 알려 줘.
+<Slide class="compact">
+
+### 얼마나 물어보게 할까요
+::sub[입력창 아래의 권한 메뉴에서 고릅니다]
+
+<Shot slide max="40vh" src={permissionsShot} alt="입력창 아래의 권한 메뉴. Manual permissions, Assisted permissions, Allow all이 있다" marks={[
+  { at: [8, 110, 602, 96], name: 'Manual permissions', text: '정해 둔 것이 아니면 묻습니다. 오늘은 이것' },
+  { at: [8, 212, 602, 86], name: 'Assisted permissions', text: '다른 AI가 살펴보고 필요한 것만 묻습니다' },
+  { at: [8, 308, 602, 82], name: 'Allow all', text: '지우는 명령도 묻지 않고 합니다' },
+]} />
+
+- 묻지 않을수록 **편하고**, 잘못됐을 때 **늦게 압니다.**
+- Allow all은 두 가지를 갖춘 뒤에 씁니다.  
+  내 컴퓨터가 아닌 **codespace**, 그리고 맡기기 전의 **커밋**
 
 </Slide>
 
@@ -167,6 +394,7 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 - 학생 플랜은 **자동완성**은 마음껏, 채팅과 에이전트는 **정해진 양**만큼 씁니다.
 - 긴 대화와 큰 파일일수록 빨리 줄어듭니다.
+- 답에 마우스를 올리면 그 답에 **쓴 양**(크레딧)이 보입니다.
 
 <br/>
 
@@ -181,7 +409,7 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 <Slide class="center">
 
-## 3. 작은 일 맡기기
+## 4. 작은 일 맡기기
 
 </Slide>
 
@@ -251,6 +479,22 @@ printf("모은 돈 %.0f원\n", each * people);
 
 </Slide>
 
+<Slide class="compact is-real">
+
+### 실제로 시켜 보았습니다
+
+<RealFilm slide />
+
+</Slide>
+
+<Slide class="compact is-real">
+
+### 이번에는 Allow all로
+
+<RealFilm session="build" slide />
+
+</Slide>
+
 <Slide class="compact">
 
 ### 확인하는 세 가지
@@ -272,12 +516,57 @@ printf("모은 돈 %.0f원\n", each * people);
 
 <Slide class="compact">
 
+### 바뀐 줄 읽기
+::sub[편집기에 색으로 보입니다]
+
+<Shot slide max="50vh" src={diffShot} alt="편집기에 보이는 바뀐 줄. 더한 줄은 초록, 지운 줄은 빨강이다" marks={[
+  { at: [90, 217, 624, 38], name: '초록', text: '더한 줄' },
+  { at: [90, 290, 624, 73], name: '빨강', text: '지운 줄' },
+  { at: [363, 452, 62, 44], name: '유지', text: '읽어 보고 마음에 들 때', badge: 'left' },
+  { at: [437, 452, 98, 44], name: '실행 취소', text: '고치기 전으로', badge: 'top' },
+]} />
+
+다른 채팅에서 **똑같이** 부탁한 결과입니다.  
+앞에서는 `first`를, 여기서는 `extra`를 만들었습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 다른 수로 해 보기
+
+> 7명일 때도 실행해서 표로 보여 줘
+
+<Shot slide max="38vh" src={sevenShot} alt="7명으로 실행한 결과 표. 첫 번째 사람 1,432원, 나머지 6명 각 1,428원, 합계 10,000원" marks={[
+  { at: [13, 204, 302, 56], name: '첫 번째 사람', text: '혼자 4원을 더 냅니다' },
+  { at: [13, 318, 302, 56], name: '합계', text: '10000원으로 맞습니다' },
+]} />
+
+- 합계는 맞지만, 이대로 **괜찮은가요?**
+- 네 사람이 1원씩 더 내는 방법도 있습니다.  
+  어느 쪽인지는 AI가 아니라 **내가 정합니다.**
+
+</Slide>
+
+<Slide class="compact">
+
 ### 되돌리기
 ::sub[마음에 들지 않으면 고쳐 달라고 하기 전에 되돌립니다]
 
-- 채팅에서 되돌리고 싶은 **부탁 위에 마우스**를 올리고 **Restore Checkpoint**를 누릅니다.  
-  그때의 파일과 대화로 돌아갑니다.
-- 터미널에서는
+<Shot slide max="50vh" src={undoShot} alt="첫 부탁 위의 다시 시작과 입력창 위의 유지, 실행 취소 단추" marks={[
+  { at: [366, 8, 130, 44], name: '다시 시작', text: '채팅을 지우고 파일도 되돌립니다' },
+  { at: [586, 786, 66, 44], name: '유지', text: '고친 것을 받아들입니다', badge: 'left' },
+  { at: [664, 786, 110, 44], name: '실행 취소', text: '고친 것만 되돌립니다', badge: 'top' },
+]} />
+
+두 번째 부탁부터는 그 위에 **검사점 복원**(Restore Checkpoint)이 보입니다.  
+그 부탁을 하기 전의 파일과 대화로 돌아갑니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 터미널에서 되돌리기
 
 ```sh
 git restore src/lab-01-ai-agent/01_fix/split.c
@@ -287,93 +576,180 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 - 내 프로젝트에서는 맡기기 전에 **커밋해 둡니다.**  
   `programming-code`에는 커밋하지 않습니다.
 
+<br/>
+
 터미널 명령이 한 일이나 이미 보낸 메일은 되돌아오지 않습니다.
 
 </Slide>
 
-<Slide>
+<Slide class="compact">
 
-### 직접 해 보기 ①
+### 내 프로젝트에서는 커밋하면서
+::sub[부탁 끝에 한 줄을 더하면, 될 때마다 돌아올 자리가 생깁니다]
 
-[`split.c`](https://github.com/lec-programming/programming-code/blob/main/src/lab-01-ai-agent/01_fix/split.c)를 에이전트와 고칩니다.
+> 책 넣기와 지우기를 만들어 줘. **GitHub Flow로, 커밋하면서** 진행해 줘.
 
-1. `1원이 모자라. 고쳐 줘`라고만 부탁합니다.  
-   어떻게 고쳤나요?
-2. 되돌립니다.
-3. 네 조각을 모두 넣어 다시 부탁합니다.  
-   결과가 어떻게 달라졌나요?
-4. 옆 사람의 결과와 견주어 봅니다.  
-   처음 부탁의 답이 서로 같은가요?
+<Flow slide height="8.6em">
+  <FlowCard tone="model" title="목록 보기" name="커밋 1" note="맡기기 전에 된 것" rows={[{ text: '켜면', value: '됨' }]} />
+  <FlowArrow label="고치기" />
+  <FlowCard tone="model" title="책 넣기" name="커밋 2" note="되는 것을 보고 커밋" rows={[{ text: '켜면', value: '됨' }]} />
+  <FlowArrow label="고치기" />
+  <FlowCard tone="guard" title="책 지우기" name="커밋 전" note="고치다가 망가짐" rows={[{ text: '돌아갈 곳', value: '커밋 2' }]} />
+</Flow>
+
+- 커밋 2가 없으면 커밋 1로 돌아가 **책 넣기도 다시** 만듭니다.
+- **커밋**은 지금 모습을 남기는 일이고, **GitHub Flow**는 실습 2에서 배웁니다.
 
 </Slide>
 
-<Slide class="compact">
+<Slide class="compact is-real">
 
-### 설명 부탁하기
-::sub[`mystery`는 무엇을 하는 함수일까요?]
+### 짧게, 그리고 네 조각으로
 
-<CodeTrace trace={mysteryTrace} slide />
+<RealFilm session="pieces" slide />
 
 </Slide>
 
-<Slide class="compact">
+<Slide class="compact is-real">
 
 ### 설명도 확인합니다
 
-> `mystery` 함수가 하는 일을 한 문장으로 설명하고,  
-> 넣은 값과 나온 값의 예를 세 개 들어 줘. 파일은 고치지 마.
-
-<br/>
-
-- “숫자를 거꾸로 뒤집습니다”라고 하면 **반만 맞은** 설명입니다.
-- 1200을 넣으면 0021이 아니라 **21**이 나옵니다.
-- 설명을 들으면 **틀릴 만한 값을 하나 골라** 직접 넣어 봅니다.  
-  0, 음수, 0으로 끝나는 수
-
-읽기만 할 때는 “파일은 고치지 마”를 **꼭 붙입니다.**
+<RealFilm session="explain" slide />
 
 </Slide>
 
-<Slide class="compact">
+<Slide class="compact is-real">
 
 ### 기능 더하기
-::sub[50, 25, 37을 쳤습니다]
 
-<CodeTrace trace={guessTrace} slide />
-
-</Slide>
-
-<Slide>
-
-### 직접 해 보기 ②
-
-[`guess.c`](https://github.com/lec-programming/programming-code/blob/main/src/lab-01-ai-agent/03_add/guess.c)에 기능을 하나 더합니다.
-
-1. 하나를 고릅니다.
-   - 열 번 안에 못 맞히면 끝나기
-   - 할 때마다 답이 달라지기
-   - 맞힌 뒤에 다시 할지 묻기
-2. **네 조각**을 갖춘 부탁을 먼저 적습니다.
-3. 에이전트에게 맡기고, 허락을 묻는 창을 읽습니다.
-4. 바뀐 줄에서 **모르는 것 하나**를 골라 물어봅니다.
+<RealFilm session="add" slide />
 
 </Slide>
 
 <Slide class="center">
 
-## 4. 개인 프로젝트 시작
+## 5. 함께 쓰는 에이전트
+
+</Slide>
+
+<Slide class="compact">
+
+### 각자 부른 기술자
+::sub[한집에 사는 두 사람이 기술자를 따로 불렀습니다]
+
+<Flow slide height="9.4em">
+  <FlowCard tone="model" title="내 기술자" name="벽에 책장을 세웁니다" note="내가 시킨 대로 잘했습니다" rows={[{ text: '들은 말', value: '내가 한 말' }, { text: '모르는 것', value: '콘센트를 달 자리' }]} />
+  <FlowCard tone="tool" title="룸메이트의 기술자" name="같은 벽에 콘센트를 답니다" note="룸메이트가 시킨 대로 잘했습니다" rows={[{ text: '들은 말', value: '룸메이트가 한 말' }, { text: '모르는 것', value: '책장을 세울 자리' }]} />
+</Flow>
+
+<br/>
+
+둘 다 잘했는데 콘센트가 **책장 뒤에** 가려졌습니다.
+
+- 내 에이전트도 **나와 나눈 말**만 압니다.
+- 팀에서 저마다 개인 AI를 쓰면 **서로 아무것도 공유되지 않습니다.**
+
+</Slide>
+
+<Slide class="compact">
+
+### 셋이서 앱을 만듭니다
+::sub[세 방법에서 같은 말을 해 봅니다. 답이 어떻게 달라지나요?]
+
+<TeamFilm slide />
+
+각자 쓰면 내가 정한 것을 **팀원의 AI는 모릅니다.**
+
+</Slide>
+
+<Slide class="compact">
+
+### 함께 쓰는 세 가지 방법
+
+| | 각자 개인 AI | + 함께 보는 문서 | 공유 에이전트 |
+| --- | --- | --- | --- |
+| 비유하면 | 각자 부른 기술자 | 벽에 붙인 **안내문** | 우리 집을 맡은 **한 사람** |
+| 아는 것 | 나와 나눈 말 | 거기에 더해 적어 둔 것 | 팀이 함께 나눈 말 |
+| 시키는 사람 | 나 | 각자 | 팀원 누구나 |
+| 어울리는 일 | 혼자 하는 일 | 함께 만드는 프로그램 | 여럿이 묻고 맡기는 일 |
+
+<br/>
+
+- 처음에는 **가운데**가 시작하기 쉽습니다.  
+  쓰던 에이전트를 그대로 두고 문서만 함께 봅니다.
+- 어느 쪽이든 말로만 정하고 **적지 않은 것**은 모릅니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 참고: 공유 에이전트는 어디에 있나요
+::sub[내 노트북이 아니라 팀이 모이는 곳에 있습니다]
+
+| 어디에 | 어떻게 부르나 | 누가 함께 보나 |
+| --- | --- | --- |
+| GitHub의 **Copilot** | 할 일을 적은 글을 맡기면 고쳐서 “봐 주세요”라고 올립니다 | 저장소를 볼 수 있는 사람 |
+| Slack 대화방의 **Claude** | 대화방에서 `@Claude`로 부릅니다 | 대화방에 있는 사람 |
+
+<br/>
+
+- 한 사람이 시킨 일을 다른 사람이 **이어서** 시킬 수 있습니다.  
+  GitHub에서는 저장소에 쓸 권한이 있어야 합니다.
+- 영어로는 **multiplayer agent**라고도 합니다.
+- 요금제와 관리자 설정에 따라 쓰지 못할 수 있습니다.
+
+2026년 12월에 확인했습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 참고: 함께 쓸 때 조심할 것
+
+- 에이전트에게 한 말을 **팀이 함께 봅니다.**  
+  비밀번호와 남의 개인정보는 적지 않습니다.
+- 한 사람이 잘못 알려 주면 **모두가 틀립니다.**  
+  적어 둔 것이 지금도 맞는지 가끔 읽어 봅니다.
+- 누가 **확인할지** 정합니다.  
+  “누군가 봤겠지” 하면 아무도 보지 않습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 혼자 만들 때도 팀입니다
+::sub[새 채팅은 지난주에 나눈 말을 모릅니다]
+
+| 누가 | 무엇을 모르나 |
+| --- | --- |
+| 새로 연 채팅 | 어제 채팅에서 정한 것 |
+| 바꿔 끼운 다른 AI | 지금까지의 모든 것 |
+| 다음 달의 나 | 왜 그렇게 정했는지 |
+
+<br/>
+
+그래서 정한 것은 채팅이 아니라 **저장소에** 적어 둡니다.
+
+- 지킬 규칙은 `AGENTS.md`, 만들 것은 설계 문서, 할 일은 이슈
+- 설계 문서와 이슈는 실습 2에서, `AGENTS.md`는 실습 3에서 만듭니다.
+
+</Slide>
+
+<Slide class="center">
+
+## 6. 개인 프로젝트의 목표와 계획
 
 </Slide>
 
 <Slide class="compact">
 
 ### AI와 함께 내 프로그램 만들기
-::sub[주제와 언어는 자유입니다]
+::sub[주제는 자유이고, Electron 앱으로 만듭니다]
 
 | 언제 | 무엇을 |
 | --- | --- |
-| 오늘부터 | 주제 생각하기 |
-| 실습 2 | 설계 문서, GitHub Flow와 릴리스 |
+| 오늘 | 최종 목표 보기, 주제 고르기, 글로 계획하기 |
+| 실습 2 | 저장소, 설계 문서, 화면 모형, 릴리스 |
 | **5월 23일 일요일** 23:59 | `v0.1.0` 설계 |
 | 실습 3 | AI 에이전트 제대로 쓰기 |
 | 실습 4 | 보고서와 소개 영상 |
@@ -381,23 +757,167 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 
 <br/>
 
-완성한 프로그램은 GitHub에 **공개**합니다.  
 크기보다 **끝까지 만드는 것**이 중요합니다.
 
 </Slide>
 
 <Slide class="compact">
 
-### 주제를 고르는 질문
+### Electron 앱이란
+::sub[두 번 눌러 켜는, 창이 있는 컴퓨터 프로그램입니다]
+
+<Flow slide height="10.6em">
+  <FlowCard tone="trace" title="화면" name="그림" note="웹 페이지를 만드는 것과 같은 방법으로 그립니다" rows={[{ text: '짜임', value: 'HTML' }, { text: '모양', value: 'CSS' }, { text: '움직임', value: 'JavaScript' }]} />
+  <FlowArrow label="끼우기" />
+  <FlowCard tone="tool" title="Electron" name="액자" note="그림에 창을 달고, 브라우저를 함께 넣어 줍니다" rows={[{ text: '창', value: '열고 닫기' }, { text: '저장', value: '내 컴퓨터에' }]} />
+  <FlowArrow label="묶기" />
+  <FlowCard tone="model" title="내 앱" name="벽에 걸기" note="받은 사람은 아무것도 따로 깔지 않습니다" rows={[{ text: 'Windows', value: '.exe' }, { text: 'Mac', value: '.app' }]} />
+</Flow>
+
+<br/>
+
+컴퓨터에 까는 **VS Code, Slack, Discord**도 Electron으로 만들었습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 같은 앱, 두 컴퓨터
+::sub[작은 Electron 앱 하나를 Windows와 Mac에서 켠 것입니다]
+
+<Pictures slide ratio="1012 / 768" max="40vh" items={[
+  { src: windowsApp, alt: 'Windows에서 켠 독서 기록 앱. 왼쪽에 7권이 크게 보이고 오른쪽에 책 표지 일곱 장이 늘어서 있다', tone: 'trace', title: 'Windows', name: '.exe를 켠 모습', note: '닫기 단추가 오른쪽 위에 있습니다' },
+  { src: macApp, alt: 'Mac에서 켠 같은 앱. 왼쪽 위에 창 단추 셋이 있다', tone: 'model', title: 'Mac', name: '.app을 켠 모습', note: '닫기 단추가 왼쪽 위에 있습니다' },
+]} />
+
+코드는 **한 벌**이고, 고친 곳도 없습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 왜 Electron인가요
+
+| 까닭 | 풀어 말하면 |
+| --- | --- |
+| **Windows와 Mac**에서 모두 켭니다 | 코드는 하나이고, 묶을 때만 나뉩니다 |
+| **화면 모형**을 그대로 씁니다 | 실습 2에서 만들 모형도 HTML입니다 |
+| 노트북에 **설치할 것이 없습니다** | codespace에서 만들고, 묶는 일은 GitHub이 합니다 |
+| **서버**가 필요 없습니다 | 넣은 것은 쓰는 사람의 컴퓨터에 남습니다 |
+
+<br/>
+
+웹 사이트로는 만들지 않습니다.  
+남이 **받아서 켜는** 프로그램을 끝까지 만들어 봅니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### C를 배웠으니 읽을 수 있습니다
+::sub[올해 읽은 책을 세는 같은 코드입니다. 둘 다 `올해 2권`이 나옵니다]
+
+<div class="lab-side">
+<div>
+
+- C
+
+```c
+int count = 0;
+for (int i = 0; i < n; i++) {
+  if (books[i].year == 2027) {
+    count++;
+  }
+}
+printf("올해 %d권\n", count);
+```
+
+</div>
+<div>
+
+- JavaScript
+
+```js
+let count = 0;
+for (let i = 0; i < books.length; i++) {
+  if (books[i].year === 2027) {
+    count++;
+  }
+}
+console.log(`올해 ${count}권`);
+```
+
+</div>
+</div>
+
+JavaScript를 따로 가르치지는 않습니다.  
+쓰는 것은 AI와 함께 하고, 모르는 줄은 **물어보며** 읽습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 다 만들면 남는 것
+::sub[6월 13일에 내는 `v1.0.0`입니다]
+
+| 무엇이 | 어떤 모습 |
+| --- | --- |
+| **돌아가는 프로그램** | 정한 일이 처음부터 끝까지 됩니다 |
+| **공개된 저장소** | 코드와 설계 문서가 GitHub에 있습니다 |
+| **릴리스 `v1.0.0`** | 다른 사람이 받아서 써 볼 수 있습니다 |
+| **1분 소개 영상** | 프로그램이 움직이는 모습을 보여 줍니다 |
+| **보고서** | 무엇을 정했고 어디에서 막혔는지 적습니다 |
+
+<br/>
+
+수업이 끝나도 저장소는 남습니다.  
+“이런 것을 만들어 보았습니다”라고 **보여 줄 수 있습니다.**
+
+</Slide>
+
+<Slide class="compact is-view">
+
+### 최종 목표의 예
+
+<Screen slide file="samples/reading-log/app/index.html" title="독서 기록" height="80vh" />
+
+**독서 기록**입니다.  
+읽은 책을 적어 두고  
+**올해 몇 권**인지 봅니다.
+
+- 책 넣기
+- 목록과 올해 권수 보기
+- 고치고 지우기
+
+이 **셋**이면 충분합니다.
+
+**진짜 프로그램**이라  
+넣은 책이 남습니다.
+
+[내 컴퓨터에서 켜기](https://github.com/lec-programming/reading-log/releases/tag/v1.0.2)
+
+</Slide>
+
+<Slide class="compact is-real">
+
+### 이렇게 움직입니다
+
+<RealFilm session="app" slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### 이제 내 차례: 주제를 고르는 질문
 
 1. **내가 쓸** 것인가요?  
    쓸 사람이 나라면 무엇이 불편한지 바로 압니다.
 2. **한 문장**으로 말할 수 있나요?  
-   “냉장고에 있는 것의 유통기한이 다가오면 알려 준다”
+   “읽은 책을 적어 두고 올해 몇 권인지 보여 준다”
 3. **첫 화면**이 그려지나요?  
    종이에 그려 봅니다.
 4. 컴퓨터 **한 대**에서 돌아가나요?  
-   서버와 회원 가입이 필요하면 훨씬 커집니다.
+   서버와 회원 가입이 필요하면 Electron 앱 하나로 끝나지 않습니다.
 5. 돈이 들거나 **남의 개인정보**가 필요하지 않나요?
 
 </Slide>
@@ -427,7 +947,7 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 
 > 나는 대학교 1학년이고 자취를 해. C를 두 달 배웠어.  
 > 지난주에 귀찮았던 일은 유통기한 지난 우유를 버린 것, 빨래 시간을 잊은 것이야.  
-> 이 가운데 혼자 한 달 안에 만들 수 있는 작은 프로그램을 세 개 제안하고,  
+> 이 가운데 혼자 한 달 안에 Electron으로 만들 수 있는 작은 앱을 세 개 제안하고,  
 > 각각 가장 어려운 부분이 무엇인지 알려 줘. 코드는 쓰지 마.
 
 <br/>
@@ -437,15 +957,100 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 
 </Slide>
 
-<Slide>
+<Slide class="compact">
 
-### 다음 실습까지
+### 글로 계획하기
+::sub[주제를 골랐으면 이렇게 적습니다. 샘플의 계획입니다]
 
-1. 이번 주에 **귀찮았던 일** 다섯 가지를 적습니다.
-2. 그 가운데 하나를 골라 **한 문장**으로 씁니다.
-3. 첫 화면을 **종이에** 그려 사진을 찍어 둡니다.
+```md
+## 한 문장
+읽은 책을 한 줄 느낌과 함께 적어 두고, 올해 몇 권 읽었는지 보여 준다.
 
-다음 실습에서 이 문장과 그림으로 **설계 문서**를 만듭니다.
+## 꼭 만들 것
+1. 책을 넣는다. 제목, 지은이, 다 읽은 날, 별점, 한 줄 느낌
+2. 목록을 본다. 최근에 읽은 책이 위에 오고, 맨 위에 올해 읽은 권수가 나온다
+3. 고치고 지운다
+
+## 안 만들 것
+- 회원 가입, 다른 기기와 맞추기: 서버가 필요하다
+- 책 표지와 책 정보 불러오기: 인터넷과 다른 회사의 서비스가 필요하다
+- 책 추천
+```
+
+서툴러도 **내 말로** 씁니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 한 문장을 또렷하게
+
+| 흐릿한 문장 | 또렷한 문장 |
+| --- | --- |
+| 독서를 관리해 주는 앱 | 읽은 책을 적어 두고 **올해 몇 권** 읽었는지 보여 준다 |
+| 공부를 도와주는 프로그램 | 틀린 단어만 모아 **하루 열 개씩** 다시 묻는다 |
+| 재미있는 게임 | **1분** 안에 끝말잇기를 몇 번 잇는지 겨룬다 |
+
+<br/>
+
+또렷한 문장은 다 만든 뒤에 **되는지 안 되는지** 말할 수 있습니다.  
+“관리해 준다”는 됐는지 알 수 없습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 꼭 만들 것은 셋까지
+::sub[이것이 없으면 독서 기록이 아닌가요?]
+
+<PickQuiz slide title="꼭 만들 것인지 나중에 할 것인지 고릅니다" items={[
+  { say: '책의 제목과 다 읽은 날, 느낌 넣기', picks: ['꼭 만들 것', '여유가 되면', '안 만들 것'], answer: 0, why: '넣을 수 없으면 아무것도 보여 줄 수 없습니다' },
+  { say: '제목과 지은이로 찾기', picks: ['꼭 만들 것', '여유가 되면', '안 만들 것'], answer: 1, why: '책이 서른 권을 넘으면 필요합니다. 처음에는 눈으로 찾으면 됩니다', hint: '처음 한 달에 몇 권이나 들어갈까요?' },
+  { say: '올해 몇 권 읽었는지 보여 주기', picks: ['꼭 만들 것', '여유가 되면', '안 만들 것'], answer: 0, why: '한 문장에 적은 바로 그 일입니다' },
+  { say: '친구와 기록을 나누어 보기 (회원 가입, 서버)', picks: ['꼭 만들 것', '여유가 되면', '안 만들 것'], answer: 2, why: '서버와 비밀번호를 다루면 다른 프로젝트 하나만큼 커집니다', hint: '혼자 한 달 안에 만들 수 있을까요? 돈은 누가 내나요?' },
+  { say: '잘못 적은 것을 고치고 지우기', picks: ['꼭 만들 것', '여유가 되면', '안 만들 것'], answer: 0, why: '읽는 중인 책을 다 읽으면 날짜를 적어야 합니다. 고칠 수 없으면 거기서 막힙니다', hint: '읽는 중이던 책을 다 읽으면 무엇을 해야 하나요?' },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 과제: 다음 실습까지
+::sub[주제를 하나 고르고, 계획을 적어 옵니다. 제출하지는 않습니다]
+
+<div class="lab-side">
+<div>
+
+```md
+## 한 문장
+
+## 꼭 만들 것
+1.
+2.
+3.
+
+## 안 만들 것
+-
+```
+
+</div>
+<div>
+
+왼쪽의 틀을 메모장에 옮겨 채웁니다.
+
+- AI에게 써 달라고 하지 않고  
+  **내 말로** 씁니다.
+- 안 만들 것에는 **까닭**도 적습니다.
+- 빈 곳이 있어도 괜찮습니다.
+
+<br/>
+
+다음 실습에서 이 계획을  
+**상세한 설계 문서**로 만들고,  
+그것을 LearnUs에 냅니다.
+
+</div>
+</div>
 
 </Slide>
 
@@ -454,9 +1059,15 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 ## 정리
 
 - 에이전트는 파일을 **직접 읽고, 고치고, 실행합니다.**
+- **컨텍스트**에 올라온 것만 알고, **도구**를 골라 일합니다.
 - 적지 않은 것은 AI가 **마음대로 정합니다.**
 - 부탁에는 문제, 바라는 결과, 건드리지 말 것, **확인하는 방법**을 넣습니다.
 - 출력이 맞아 보여도 **바뀐 줄을 읽고** 다른 값으로 실행해 봅니다.
-- 맡기기 전에 **되돌아올 자리**를 만들어 둡니다.
+- **GitHub Flow로, 커밋하면서** 진행하게 해 되돌아올 자리를 만듭니다.  
+  엉키면 되돌리고 **새 채팅에서** 다시 부탁합니다.
+- 내 에이전트는 나와 나눈 말만 압니다.  
+  함께 알아야 할 것은 **함께 읽는 곳에** 적습니다.
+- 개인 프로젝트는 **작은 것을 끝까지** 만듭니다.  
+  계획에는 **안 만들 것**도 적습니다.
 
 </Slide>

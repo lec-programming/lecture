@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>독서 기록</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="side">
+    <a class="back" href="index.html">목록으로</a>
+  </aside>
+  <main>
+    <p class="note" id="missing" hidden>그런 책이 없습니다. 지웠을 수 있습니다.</p>
+    <div id="page" hidden>
+      <h1 id="title"></h1>
+      <dl>
+        <dt>지은이</dt><dd id="author"></dd>
+        <dt>다 읽은 날</dt><dd id="finished"></dd>
+        <dt>별점</dt><dd id="stars"></dd>
+        <dt>한 줄 느낌</dt><dd id="note"></dd>
+      </dl>
+      <div class="actions">
+        <a class="button main" id="finish" hidden>다 읽었습니다</a>
+        <a class="button" id="edit">고치기</a>
+        <button class="danger" id="remove">지우기</button>
+      </div>
+      <div class="ask" id="ask" role="alertdialog" aria-labelledby="question" hidden>
+        <p id="question"></p>
+        <div class="actions">
+          <button class="danger" id="yes">지우기</button>
+          <button id="no">그만두기</button>
+        </div>
+      </div>
+      <p class="error" id="removeError" role="alert"></p>
+    </div>
+  </main>
+
+  <script src="seed.js"></script>
+  <script src="store.js"></script>
+  <script src="books.js"></script>
+  <script src="book.js"></script>
+</body>
+</html>

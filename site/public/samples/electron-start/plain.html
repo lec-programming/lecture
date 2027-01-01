@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>독서 기록</title>
+</head>
+<body>
+  <aside>
+    <h1>독서 기록</h1>
+    <p class="count"><b id="count">0</b>권</p>
+    <p id="message"></p>
+  </aside>
+
+  <main>
+    <form id="add">
+      <input id="title" aria-label="책 제목" placeholder="책 제목" autocomplete="off" autofocus>
+      <input id="author" aria-label="지은이" placeholder="지은이" autocomplete="off">
+      <button>넣기</button>
+    </form>
+    <ul id="books"></ul>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

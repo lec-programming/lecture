@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>책 쓰기 · 독서 기록 화면 모형</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="preview"></aside>
+  <main>
+    <h1 id="heading">책 넣기</h1>
+    <p class="note" id="missing" hidden>그런 책이 없습니다. 지웠을 수 있습니다.</p>
+    <form id="form" novalidate>
+      <div class="wide">
+        <label>제목 <input id="title" autocomplete="off" aria-describedby="titleError"></label>
+        <p class="error" id="titleError" role="alert"></p>
+      </div>
+      <div>
+        <label>지은이 <input id="author" autocomplete="off"></label>
+      </div>
+      <div>
+        <label>다 읽은 날 <span class="hint">읽는 중이면 비워 둡니다</span> <input id="finished" type="date" aria-describedby="finishedError"></label>
+        <p class="error" id="finishedError" role="alert"></p>
+      </div>
+      <fieldset class="wide">
+        <legend>별점</legend>
+        <div class="picks" id="picks"></div>
+      </fieldset>
+      <div class="wide">
+        <label><span class="row">한 줄 느낌 <span class="hint" id="length"></span></span> <input id="note" autocomplete="off"></label>
+      </div>
+      <p class="error wide" id="saveError" role="alert"></p>
+      <p class="actions wide"><button class="main">저장</button><a class="button" id="back" href="list.html">그만두기</a></p>
+    </form>
+    <div class="ask" id="ask" role="alertdialog" aria-labelledby="question" hidden>
+      <p id="question">적은 것을 두고 나갈까요? 저장하지 않은 것은 사라집니다.</p>
+      <div class="actions">
+        <a class="button danger" id="leave">나가기</a>
+        <button type="button" id="stay">계속 쓰기</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="sample.js"></script>
+  <script>
+    const at = (id) => document.getElementById(id);
+    const FIELDS = ['title', 'author', 'finished', 'note'];
+    const fill = (book) => {
+      for (const name of FIELDS) at(name).value = book[name];
+      for (const pick of document.getElementsByName('stars')) pick.checked = Number(pick.value) === book.stars;
+    };
+    const read = () => ({
+      ...Object.fromEntries(FIELDS.map((name) => [name, at(name).value])),
+      stars: Number(document.querySelector('[name=stars]:checked')?.value ?? 0),
+    });
+    // 적는 대로 글자 수와 왼쪽의 표지가 바뀐다. 새 책은 다음 번호인 6번의 색이다.
+    const showTyped = () => {
+      at('length').textContent = `${at('note').value.length}/${LIMITS.note}`;
+      const cover = makeCover({ ...read(), id: picked?.id ?? 6 });
+      cover.setAttribute('aria-hidden', 'true');
+      at('preview').replaceChildren(cover);
+    };
+
+    const clear = make('button', '지움');
+    clear.type = 'button';
+    clear.onclick = () => fill({ ...read(), stars: 0 });
+    at('picks').append(...[1, 2, 3, 4, 5].map((n) => {
+      const label = make('label');
+      const pick = make('input');
+      Object.assign(pick, { type: 'radio', name: 'stars', value: n });
+      pick.setAttribute('aria-label', `${n}점`);
+      label.append(pick);
+      return label;
+    }), clear);
+    for (const [name, limit] of Object.entries(LIMITS)) at(name).maxLength = limit;
+
+    if (picked) {
+      fill(picked);
+      at('heading').textContent = '책 고치기';
+      at('back').href = `book.html?id=${picked.id}`;
+    }
+    if (query.has('today')) at('finished').value = TODAY;
+    // 여기까지가 처음 모습이다. 이것과 달라졌으면 나갈 때 묻는다.
+    const before = JSON.stringify(read());
+    const example = { title: '노인과 바다', author: '헤밍웨이', finished: '', stars: 0, note: '' };
+    if (query.has('leave')) fill(example);
+    const typed = BOOKS.find((book) => book.id === Number(query.get('fill')));
+    if (typed) fill(typed);
+    if (query.has('wrong')) fill({ ...example, title: '', finished: '2027-05-18' });
+    if (query.has('fail')) fill({ ...example, finished: TODAY, stars: 5, note: '잡은 고기보다 버틴 하루가 남는다' });
+    showTyped();
+
+    const showError = (name, error = '') => {
+      at(`${name}Error`).textContent = error;
+      at(name).setAttribute('aria-invalid', error !== '');
+    };
+    const check = () => {
+      const errors = checkBook(read(), at('finished'));
+      for (const name of ['title', 'finished']) showError(name, errors[name]);
+      return Object.keys(errors);
+    };
+    // 까닭이 나온 칸은 적는 동안 다시 살핀다. 맞게 고치면 까닭이 사라진다.
+    at('form').oninput = ({ target }) => {
+      showTyped();
+      if (target.getAttribute('aria-invalid') === 'true') showError(target.id, checkBook(read(), at('finished'))[target.id]);
+    };
+    const showFail = () => { at('saveError').textContent = '저장하지 못했습니다. 적은 것은 그대로 있으니 다른 곳에 옮겨 적어 두세요.'; };
+    at('form').onsubmit = (event) => {
+      event.preventDefault();
+      const [wrong] = check();
+      if (wrong) at(wrong).focus();
+      else if (query.has('fail')) showFail();
+      else location.href = !picked ? 'list.html?saved' : query.has('today') && picked.id === 4 ? 'book.html?id=4&done' : `book.html?id=${picked.id}&saved`;
+    };
+    if (query.has('wrong')) check();
+    if (query.has('fail')) showFail();
+
+    const ask = (isOpen) => {
+      at('ask').hidden = !isOpen;
+      at(isOpen ? 'stay' : 'back').focus();
+    };
+    at('leave').href = at('back').href;
+    at('back').onclick = (event) => {
+      if (JSON.stringify(read()) === before) return;
+      event.preventDefault();
+      ask(true);
+    };
+    at('stay').onclick = () => ask(false);
+    if (query.has('leave')) at('ask').hidden = false;
+
+    // 없는 번호로 열면 한 권 보기와 같은 말을 한다.
+    if (query.has('id') && !picked) {
+      at('form').hidden = true;
+      at('missing').hidden = false;
+      at('heading').hidden = true;
+      const back = make('a', '목록으로', 'back');
+      back.href = 'list.html';
+      at('preview').replaceChildren(back);
+    }
+
+    views([
+      ['edit.html', '넣을 때'], ['edit.html?id=5', '고칠 때'], ['edit.html?id=4&today', '다 읽었을 때'], ['edit.html?wrong', '잘못 적었을 때'],
+      ['edit.html?fail', '저장하지 못했을 때'], ['edit.html?leave', '적다가 나갈 때'], ['edit.html?id=6', '없는 책'],
+    ], '화면 모형입니다. 제목을 비우거나 5월 17일보다 뒤를 고르고 저장해 보세요.');
+  </script>
+</body>
+</html>

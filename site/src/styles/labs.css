@@ -1,4 +1,4 @@
-/* 실습 데모(AskBuilder, ChatOrAgent, PickQuiz, CheckList, FlowLab, NextWord, DeskLab, AgentLoop, MinuteFilm)의 모양.
+/* 실습 데모(AskBuilder, AgentFilm, TeamFilm, ContextFilm, SearchFilm, RealFilm, PickQuiz, CheckList, FlowLab, NextWord, DeskLab, AgentLoop, MinuteFilm)의 모양.
    바깥 상자, 단추, 설명 칸은 lockers.css의 것을 그대로 쓴다. */
 .aas-locker.is-lab p,
 .aas-locker.is-lab ul,
@@ -76,25 +76,268 @@
   text-decoration: line-through;
 }
 
-/* ChatOrAgent */
-.aas-locker .lb-rows {
+/* Film(AgentFilm, TeamFilm, ContextFilm, SearchFilm, RealFilm). 방식을 겹쳐 두어 바꿔도 높이가 같다.
+   채팅은 창이 둘로 떨어져 있고, 에이전트는 한 창에 붙어 있다. */
+.aas-locker .af-modes {
   display: grid;
-  gap: 0.25em;
+  grid-template-columns: minmax(0, 1fr);
 }
-.aas-locker.is-lab .lb-rows {
-  margin-top: 0.5em;
+.aas-locker .af-modes > .is-off {
+  visibility: hidden;
 }
-.aas-locker .lb-rows li {
+.aas-locker.is-film .lk-ways small {
+  display: inline;
+  margin-left: 0.5em;
+  font-family: inherit;
+  font-size: 0.85em;
+}
+.aas-locker .af-screen {
+  position: relative;
+  grid-area: 1 / 1;
   display: grid;
-  grid-template-columns: 2.6em minmax(0, 1fr);
-  align-items: center;
-  gap: 0.6em;
-  min-height: 1.9em;
-  padding: 0.1em 0.4em;
-  border-radius: 0.4em;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  padding: 0.6em;
+  background: color-mix(in srgb, var(--aas-muted) 14%, var(--aas-bg));
+}
+.aas-locker.is-chat .af-screen {
+  gap: 2.4em;
+}
+.aas-locker.is-team .af-screen {
+  grid-template: auto minmax(0, 1fr) / repeat(3, minmax(0, 1fr));
+  gap: 0.8em 1.4em;
+}
+.aas-locker.is-team .af-window:first-child {
+  grid-column: 1 / -1;
+}
+.aas-locker.is-team .is-shared > .af-window {
+  grid-row: 1 / -1;
+}
+.aas-locker.is-team .af-note {
+  min-height: 0;
+}
+.aas-locker:is(.is-context, .is-search) .af-screen {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 0.62fr);
+  gap: 1.4em;
+}
+.aas-locker .af-window {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--aas-muted) 45%, transparent);
+  border-radius: 0.5em;
+  background: var(--aas-bg);
+}
+.aas-locker.is-agent .af-window:first-child {
+  border-right: 0;
+  border-radius: 0.5em 0 0 0.5em;
+}
+.aas-locker.is-agent .af-window:nth-child(2) {
+  border-radius: 0 0.5em 0.5em 0;
+}
+.aas-locker.is-film h4 {
+  min-height: 1.8em;
+  padding: 0.1em 0.8em;
+  border-bottom: 1px solid var(--aas-border);
+  font-size: 0.85em;
+}
+.aas-locker .af-window > div + h4 {
+  border-top: 1px solid var(--aas-border);
+}
+.aas-locker .af-log {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0.5em;
+  min-height: 15em;
+  padding: 0.6em 0.8em;
+  overflow: hidden;
+}
+.aas-locker .af-msg {
+  flex: none;
+  max-width: 100%;
+  font-size: 0.85em;
   word-break: keep-all;
 }
-.aas-locker .lb-rows i {
+.aas-locker .af-msg.is-me {
+  align-self: flex-end;
+  padding: 0.4em 0.8em;
+  border: 1px solid var(--aas-role-model);
+  border-radius: 0.6em;
+}
+.aas-locker.is-film [hidden] {
+  display: none;
+}
+.aas-locker .af-typing,
+.aas-locker .af-status {
+  color: var(--aas-muted);
+}
+.aas-locker .af-chip {
+  display: inline-block;
+  padding: 0 0.6em;
+  border: 1px solid var(--aas-border);
+  border-radius: 0.3em;
+  background: var(--aas-panel);
+  color: var(--aas-muted);
+  font-size: 0.92em;
+}
+.aas-locker.aas-locker .af-msg pre {
+  margin: 0.3em 0 0;
+  padding: 0.4em 0.7em;
+  border: 1px solid var(--aas-border);
+  border-radius: 0.4em;
+  background: var(--aas-panel) !important;
+  color: var(--aas-text) !important;
+  font-family: var(--lk-mono);
+  font-size: 0.9em;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.aas-locker.is-lab .af-allow {
+  display: flex;
+  gap: 0.5em;
+  margin-top: 0.4em;
+}
+.aas-locker .af-allow b {
+  padding: 0.1em 0.7em;
+  border: 1px solid var(--aas-border);
+  border-radius: 0.4em;
+}
+.aas-locker .af-allow b:first-child {
+  border-color: var(--aas-accent);
+  color: var(--aas-accent);
+}
+.aas-locker.is-lab .af-input {
+  margin: 0 0.8em 0.7em;
+  padding: 0.3em 0.8em;
+  border: 1px solid var(--aas-border);
+  border-radius: 0.5em;
+  color: var(--aas-muted);
+  font-size: 0.85em;
+}
+.aas-locker .af-code {
+  flex: 1 0 auto;
+  min-height: 11.4em;
+  padding: 0.3em 0;
+}
+.aas-locker .af-code li {
+  display: flex;
+  gap: 1em;
+  padding: 0 0.9em;
+  font-size: 0.88em;
+  line-height: 1.5;
+}
+.aas-locker .af-code i {
+  flex: none;
+  width: 1.4em;
+  color: var(--aas-muted);
+  font-family: var(--lk-mono);
+  font-style: normal;
+  text-align: right;
+}
+.aas-locker .af-code li code {
+  min-height: 1.5em;
+  white-space: pre-wrap;
+}
+.aas-locker .af-code .is-new {
+  background: rgb(46 160 67 / 20%);
+}
+.aas-locker .af-term {
+  min-height: 5.8em;
+  padding: 0.25em 0.9em;
+}
+.aas-locker.aas-locker .af-term pre,
+.aas-locker.aas-locker .af-note pre {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none !important;
+  color: var(--aas-text) !important;
+  font-family: var(--lk-mono);
+  font-size: 0.88em;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+.aas-locker .af-term span,
+.aas-locker .af-note span {
+  display: block;
+}
+.aas-locker .af-term span:first-child {
+  color: var(--aas-muted);
+}
+.aas-locker .af-window .is-error {
+  color: var(--aas-role-guard);
+}
+.aas-locker.is-film .is-look {
+  outline: 0.16em solid var(--aas-role-trace);
+  outline-offset: -0.16em;
+}
+.aas-locker .af-cursor {
+  --af-color: var(--aas-role-model);
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 1em 0 0 0.8em;
+  pointer-events: none;
+}
+.aas-locker .af-cursor.is-ai {
+  --af-color: var(--aas-role-tool);
+}
+.aas-locker .af-cursor::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.1em;
+  height: 1.4em;
+  background: var(--af-color);
+  clip-path: polygon(0 0, 100% 62%, 52% 66%, 24% 100%);
+}
+.aas-locker .af-cursor.is-moving {
+  transition:
+    left 0.7s ease-in-out,
+    top 0.7s ease-in-out;
+}
+.aas-locker .af-cursor.is-idle {
+  opacity: 0.35;
+}
+.aas-locker .af-cursor b,
+.aas-locker .af-cursor em {
+  padding: 0.05em 0.6em;
+  border: 1px solid var(--af-color);
+  border-radius: 0.35em;
+  background: var(--af-color);
+  color: var(--aas-bg);
+  font-size: 0.85em;
+  font-style: normal;
+  white-space: nowrap;
+}
+.aas-locker .af-cursor em {
+  background: var(--aas-bg);
+  color: var(--af-color);
+  font-weight: 700;
+}
+.aas-locker .af-say {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  min-height: 2.5em;
+  padding: 0.1em 1.1em;
+  border-bottom: 1px solid var(--aas-border);
+}
+.aas-locker.is-lab .af-say p {
+  font-weight: 600;
+  word-break: keep-all;
+}
+.aas-locker .af-say i {
+  display: inline-block;
+  min-width: 2.4em;
+  margin-right: 0.7em;
+  padding: 0 0.4em;
   border: 1px solid var(--aas-role-model);
   border-radius: 0.3em;
   color: var(--aas-role-model);
@@ -103,24 +346,12 @@
   font-weight: 700;
   text-align: center;
 }
-.aas-locker .lb-rows .is-ai {
+.aas-locker .af-say .is-ai {
   border-color: var(--aas-role-tool);
   color: var(--aas-role-tool);
 }
-.aas-locker.aas-locker .lb-rows code {
-  margin-left: 0.7em;
-  color: var(--aas-muted);
-  font-size: 0.85em;
-}
-.aas-locker .lb-rows .is-wait {
-  visibility: hidden;
-}
-.aas-locker .lb-rows .is-now {
-  background: color-mix(in srgb, var(--aas-role-trace) 16%, transparent);
-}
 .aas-locker.is-lab .lb-tally {
-  margin-top: 0.6em;
-  text-align: right;
+  flex: none;
 }
 .aas-locker .lb-tally b {
   display: inline-block;
@@ -128,6 +359,188 @@
   color: var(--aas-accent);
   font-size: 1.4em;
   line-height: 1;
+  text-align: right;
+}
+.aas-locker .lb-tally .is-up {
+  animation: af-up 0.5s ease-out;
+}
+@keyframes af-up {
+  40% {
+    transform: scale(1.5);
+  }
+}
+.aas-locker .af-note {
+  min-height: 3.6em;
+  padding: 0.4em 0.9em 0.6em;
+  word-break: keep-all;
+}
+.aas-locker.is-lab .af-knows {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  padding: 0.35em 0.9em;
+  border-top: 1px solid var(--aas-border);
+  font-size: 0.88em;
+  word-break: keep-all;
+}
+.aas-locker .af-knows small {
+  flex: none;
+  font-family: inherit;
+  font-size: 0.92em;
+}
+.aas-locker.is-team .af-input {
+  margin-top: 0.2em;
+}
+.aas-locker.is-team .af-log {
+  min-height: 7em;
+}
+.aas-locker.is-team .is-shared .af-log {
+  gap: 0.25em;
+  padding-block: 0.3em;
+}
+.aas-locker.is-team .is-shared .af-msg.is-me {
+  padding-block: 0.15em;
+}
+.aas-locker .af-msg p {
+  text-wrap: balance;
+}
+.aas-locker .af-msg.is-named {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7em;
+}
+.aas-locker .af-msg > small {
+  flex: none;
+  font-family: inherit;
+  font-size: 0.85em;
+}
+
+/* ContextFilm */
+.aas-locker .af-settings > div {
+  padding: 0.6em 0.9em 0.7em;
+  word-break: keep-all;
+}
+.aas-locker .af-settings > div + div {
+  border-top: 1px solid var(--aas-border);
+}
+.aas-locker.aas-locker .af-settings h5 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  margin: 0 0 0.4em;
+  font-size: 0.95em;
+}
+.aas-locker .af-settings small {
+  color: var(--aas-muted);
+  font-family: inherit;
+  font-size: 0.85em;
+  font-weight: 400;
+}
+.aas-locker.is-lab .af-settings .af-field {
+  min-height: 3.6em;
+  padding: 0.4em 0.7em;
+  border-radius: 0.5em;
+  background: var(--aas-border);
+}
+.aas-locker.is-lab .af-settings li {
+  padding-left: 0.9em;
+  text-indent: -0.9em;
+}
+.aas-locker .af-settings li::before {
+  content: '-';
+  display: inline-block;
+  width: 0.9em;
+  text-indent: 0;
+}
+.aas-locker .af-settings li:has(> [hidden])::before {
+  visibility: hidden;
+}
+.aas-locker.is-lab .af-settings .af-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+  margin-bottom: 0.4em;
+  color: var(--aas-muted);
+  font-size: 0.9em;
+}
+.aas-locker .af-switch i {
+  position: relative;
+  flex: none;
+  width: 2em;
+  height: 1.15em;
+  border-radius: 1em;
+  background: var(--aas-role-model);
+}
+.aas-locker .af-switch i::after {
+  content: '';
+  position: absolute;
+  top: 0.15em;
+  right: 0.15em;
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 50%;
+  background: var(--aas-bg);
+}
+.aas-locker .af-later {
+  min-height: 1.5em;
+  color: var(--aas-role-tool);
+  font-weight: 700;
+}
+.aas-locker .af-gauge {
+  height: 0.7em;
+  margin: 0.7em 0.9em 0.2em;
+  overflow: hidden;
+  border-radius: 0.35em;
+  background: color-mix(in srgb, var(--aas-muted) 22%, transparent);
+}
+.aas-locker .af-gauge i {
+  display: block;
+  height: 100%;
+  background: var(--aas-role-trace);
+}
+.aas-locker .af-gauge .is-full {
+  background: var(--aas-role-guard);
+}
+.aas-locker .af-papers {
+  display: grid;
+  align-content: start;
+  gap: 0.3em;
+  min-height: 17em;
+}
+.aas-locker.is-lab .af-papers,
+.aas-locker.is-lab .af-tools {
+  padding: 0.5em 0.9em 0.8em;
+}
+.aas-locker .af-papers li {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  gap: 0.6em;
+  padding: 0.15em 0.7em;
+  border: 1px solid var(--aas-border);
+  border-radius: 0.35em;
+  background: var(--aas-panel);
+  font-size: 0.88em;
+  word-break: keep-all;
+}
+.aas-locker .af-papers .is-file {
+  border-color: var(--aas-role-tool);
+}
+.aas-locker .af-papers .is-sum {
+  border-style: dashed;
+  border-color: var(--aas-text);
+}
+.aas-locker .af-papers span {
+  color: var(--aas-muted);
+}
+.aas-locker .af-tools {
+  display: grid;
+  gap: 0.6em;
+}
+.aas-locker .af-tools li {
+  padding: 0.5em 0.8em;
+  border: 1px solid var(--aas-border);
+  border-radius: 0.4em;
 }
 
 /* PickQuiz. 카드를 겹쳐 두어 문제마다 높이가 같다. */
@@ -243,7 +656,8 @@
 .aas-locker .lb-picks .lk-btn {
   font-size: 1em;
 }
-.aas-locker .lb-picks .is-right {
+.aas-locker .lb-picks .is-right,
+.aas-locker .lb-picks .is-right:hover:not(:disabled) {
   border-color: var(--aas-accent);
   background: var(--aas-accent);
   color: var(--aas-bg);
@@ -608,7 +1022,14 @@
   border-color: var(--aas-accent);
   color: var(--aas-accent);
 }
+.aas-locker .lb-lane i:has(b) {
+  margin-inline: 0.7em;
+}
+.aas-locker .lb-lane i.is-released {
+  margin-inline: 2.2em;
+}
 .aas-locker .lb-lane i b {
+  white-space: nowrap;
   position: absolute;
   bottom: calc(100% + 0.1em);
   padding: 0 0.35em;
@@ -618,16 +1039,6 @@
   color: var(--aas-role-tool);
   font-size: 0.75em;
   line-height: 1.4;
-}
-.aas-locker .lb-pr {
-  position: relative;
-  padding: 0.05em 0.6em;
-  border: 1px solid var(--aas-role-eval);
-  border-radius: 0.3em;
-  background: var(--aas-bg);
-  color: var(--aas-role-eval);
-  font-size: 0.85em;
-  font-weight: 700;
 }
 .aas-locker.is-flow .lk-log {
   height: 6.6em;
@@ -646,9 +1057,37 @@
   .aas-locker.is-ask .lb-two > section {
     min-height: 0;
   }
-  .aas-locker.aas-locker .lb-rows code {
-    display: block;
-    margin-left: 0;
+  .aas-locker.is-film .af-screen.af-screen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aas-locker.is-chat .af-screen {
+    gap: 1.2em;
+  }
+  .aas-locker.is-agent .af-window:first-child {
+    border: 1px solid color-mix(in srgb, var(--aas-muted) 45%, transparent);
+    border-bottom: 0;
+    border-radius: 0.5em 0.5em 0 0;
+  }
+  .aas-locker.is-agent .af-window:nth-child(2) {
+    border-radius: 0 0 0.5em 0.5em;
+  }
+  .aas-locker .af-log {
+    flex-basis: 19em;
+  }
+  .aas-locker.is-team .af-screen.af-screen {
+    grid-template-rows: none;
+  }
+  .aas-locker.is-team .af-log {
+    flex-basis: 8em;
+  }
+  .aas-locker .af-code {
+    min-height: 16em;
+  }
+  .aas-locker .af-say {
+    align-items: flex-start;
+    min-height: 6em;
+    flex-direction: column;
+    gap: 0;
   }
   .aas-locker .lb-lane > div {
     gap: 0.6em;
@@ -770,4 +1209,221 @@
     border-top: 1px solid var(--aas-border);
     border-left: 0;
   }
+}
+
+/* RealFilm. 캡처 위에 볼 곳과 커서를 퍼센트로 얹는다. 화면은 라이트 테마로 찍은 것이라 표시 색도 고정한다. */
+.aas-locker.is-real .af-screen {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+}
+/* 캡처의 글을 가리지 않게 쉬는 커서는 감춘다. */
+.aas-locker.is-real .af-cursor.is-idle {
+  opacity: 0;
+}
+.aas-locker.is-real .af-say p {
+  white-space: pre-line;
+}
+.aas-locker .rf-screen {
+  position: relative;
+}
+.aas-locker .rf-frame {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  print-color-adjust: exact;
+}
+/* 숨길 때도 자리를 남겨, 넘기는 순간 비어 보이지 않게 캡처를 미리 받아 둔다. */
+.aas-locker .rf-frame[hidden] {
+  display: block;
+  visibility: hidden;
+}
+.aas-locker .rf-mark,
+.aas-locker .rf-spot {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.aas-locker .rf-mark {
+  border: 0.16em solid #e11d48;
+  border-radius: 0.4em;
+}
+.aas-locker.is-real .rf-spot.is-look {
+  outline: 0.2em solid #e11d48;
+  outline-offset: 0.15em;
+  border-radius: 0.2em;
+}
+.aas-locker.is-real .rf-spot.is-point {
+  outline: 0;
+}
+.aas-locker.is-real:not(.is-slide) .af-say {
+  min-height: 5.2em;
+}
+.aas-locker.is-real:not(.is-slide) .af-say p:first-child {
+  display: flex;
+  align-items: flex-start;
+}
+.aas-locker.is-real:not(.is-slide) .af-say i {
+  flex: none;
+  margin-top: 0.15em;
+}
+/* 슬라이드에서는 캡처를 화면 높이에 맞춰 키우고, 제목과 설명과 단추를 오른쪽 칸에 둔다. */
+.aas-slide.is-real {
+  --rf-ratio: 1316 / 906;
+  padding: 5.5vh 2.5vw 8vh;
+}
+.aas-slide.is-real:has(.rf-screen.is-build) {
+  --rf-ratio: 1276 / 952;
+}
+.aas-slide.is-real:has(.rf-screen.is-app) {
+  --rf-ratio: 1400 / 980;
+}
+.aas-slide.is-real:has(.rf-screen.is-attend) {
+  --rf-ratio: 1620 / 1080;
+}
+.aas-slide.is-real:has(.rf-screen:is(.is-pieces, .is-explain, .is-add, .is-submit)) {
+  --rf-ratio: 1204 / 1007;
+}
+.aas-slide.is-real:has(.rf-screen:is(.is-round, .is-release, .is-rules, .is-issue, .is-limit, .is-newroom)) {
+  --rf-ratio: 1271 / 952;
+}
+.aas-slide.is-real:has(.rf-screen:is(.is-plan, .is-design, .is-mockup)) {
+  --rf-ratio: 1120 / 1087;
+}
+.aas-slide.is-real .aas-slide-inner {
+  display: grid;
+  grid-template-columns: min(86vh * var(--rf-ratio), 95vw - 17.5rem) minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: 2vw;
+  align-content: center;
+  max-width: none;
+  min-height: 86vh;
+}
+.aas-slide.is-real .aas-slide-inner > h3:first-child {
+  grid-area: 1 / 2;
+  margin: 1.4em 0 1em;
+  font-size: clamp(1.4rem, min(2.4vw, 4vh), 2.6rem);
+}
+.aas-locker.is-real.is-slide {
+  display: contents;
+  font-size: clamp(0.95rem, min(1.6vw, 2.6vh), 1.9rem);
+}
+.aas-locker.is-real.is-slide .af-modes {
+  grid-area: 1 / 1 / -1 / 2;
+  align-self: center;
+  border: 1px solid color-mix(in srgb, var(--aas-muted) 45%, transparent);
+  border-radius: 0.6rem;
+}
+.aas-locker.is-real.is-slide .rf-frame {
+  border-radius: 0.55rem;
+}
+.aas-locker.is-real.is-slide .af-say {
+  grid-area: 2 / 2;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 13em;
+  padding: 0;
+  border: 0;
+}
+.aas-locker.is-real.is-slide .af-say i {
+  display: block;
+  width: fit-content;
+  margin: 0 0 0.6em;
+}
+.aas-locker.is-real.is-slide .lk-bar {
+  grid-area: 3 / 2;
+  margin-top: 1.2em;
+  padding: 0;
+  border: 0;
+}
+.aas-locker.is-real.is-slide .lk-bar > span {
+  display: none;
+}
+.aas-locker.is-real.is-slide .lk-controls {
+  flex-wrap: wrap;
+}
+/* 좁은 화면에서는 글자가 보이도록 볼 곳이 있는 반쪽만 크게 보여 준다. */
+@container (max-width: 40em) {
+  .aas-locker.is-real:not(.is-slide) .af-say {
+    min-height: 7.9em;
+  }
+  .aas-locker.is-real .rf-screen {
+    width: 176%;
+  }
+  .aas-locker.is-real .rf-screen:has(.is-chat:not([hidden])) {
+    margin-left: -76%;
+  }
+  .aas-locker.is-real .rf-screen:has(.is-middle:not([hidden])) {
+    margin-left: -38%;
+  }
+}
+
+/* 슬라이드에서 눌러 보는 화면을 왼쪽에, 설명을 오른쪽에 둔다. */
+.lab-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.6em;
+  align-items: start;
+}
+.lab-side .aas-screen {
+  margin: 0;
+}
+/* 제출하는 주소는 이름 뒤에 숨기지 않고 모양 그대로 보인다. */
+.aas-slide .lab-address a {
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+/* DeskSize. 막대의 길이가 컨텍스트의 크기다. */
+.lab-desks {
+  display: grid;
+  gap: 1em;
+  margin: 1em 0;
+}
+.aas-slide .lab-desks {
+  font-size: 1.4em;
+}
+.lab-desks dt {
+  margin: 0;
+  font-weight: 400;
+}
+.lab-desks b {
+  display: inline-block;
+  min-width: 3.2em;
+}
+.lab-desks dd {
+  margin: 0.2em 0 0;
+}
+.lab-desks i {
+  display: block;
+  height: 1.5em;
+  border-radius: 0.2em;
+  background: var(--aas-role-trace);
+}
+.lab-desks span {
+  margin-left: 0.6em;
+  color: var(--aas-muted);
+}
+/* 설계 문서처럼 넓은 화면은 슬라이드를 채우고, 제목과 글을 오른쪽 칸에 둔다. */
+.aas-slide.is-view {
+  padding: 5.5vh 2.5vw 8vh;
+}
+.aas-slide.is-view .aas-slide-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17.5rem;
+  grid-template-rows: repeat(6, auto) 1fr;
+  column-gap: 2vw;
+  max-width: none;
+}
+.aas-slide.is-view .aas-slide-inner > * {
+  grid-column: 2;
+  min-width: 0;
+}
+.aas-slide.is-view .aas-slide-inner > h3:first-child {
+  margin: 1.4em 0 0.8em;
+  font-size: clamp(1.4rem, min(2.4vw, 4vh), 2.6rem);
+}
+.aas-slide.is-view .aas-slide-inner > .aas-screen {
+  grid-area: 1 / 1 / -1 / 2;
+  max-width: none;
+  margin: 0;
 }

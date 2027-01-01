@@ -1,0 +1,50 @@
+---
+// 실제 화면(codespace의 에이전트, 출석과 프로젝트 평가 사이트, 완성한 샘플 앱)을 한 걸음씩 넘겨 보는 데모(실습 1에서 4, 오리엔테이션).
+//
+//   <Slide class="compact is-real">   슬라이드를 화면으로 꽉 채운다. 제목은 오른쪽 칸으로 간다.
+//   ### 제목
+//   <RealFilm slide />
+//   </Slide>
+//
+// session은 찍은 것의 이름이자 assets/agent 아래 폴더다. 화면 차례와 좌표는 realSessions.ts에 있다.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import Film from './Film.astro';
+import type { Mode } from './film';
+import { sessions, type Box } from './realSessions';
+
+interface Props {
+  session?: keyof typeof sessions;
+  slide?: boolean;
+}
+const { session = 'steps', slide = false } = Astro.props;
+const { title, frames, spots, isUncounted } = sessions[session];
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/agent/{steps,build,pieces,explain,add,submit,attend,round,release,plan,design,mockup,repo,rules,issue,limit,newroom,app}/*.png', { eager: true });
+const images = await Promise.all(
+  frames.map(({ file }) => getImage({ src: files[`../assets/agent/${session}/${file}.png`].default, format: 'webp', quality: 88 })),
+);
+const { width, height } = files[`../assets/agent/${session}/start.png`].default;
+const at = ([x, y, w, h]: Box) =>
+  `left:${((x / width) * 100).toFixed(2)}%;top:${((y / height) * 100).toFixed(2)}%;width:${((w / width) * 100).toFixed(2)}%;height:${((h / height) * 100).toFixed(2)}%`;
+const modes: Mode[] = [
+  {
+    id: 'real',
+    cursors: [{ who: '나', home: 'input' }, { who: 'AI', home: 'send' }],
+    steps: frames.map(({ step }) => step),
+  },
+];
+---
+
+<Film name="real" {title} {modes} tally={isUncounted ? undefined : '내가 개입한 횟수'} every {slide}>
+  <div class={`rf-screen is-${session}`} style={`aspect-ratio:${width} / ${height}`}>
+    {frames.map(({ half, mark, step }, i) => (
+      <Fragment>
+        {/* img로 두면 덱이 크게 보기 단추로 감싸 자리가 무너진다. */}
+        <div class={`rf-frame is-${half}`} style={`background-image:url("${images[i].src}")`} role="img" aria-label={step.say.replaceAll('\n', ' ')} data-from={i} data-to={i} hidden={i > 0}></div>
+        {mark && <span class="rf-mark" style={at(mark)} data-from={i} data-to={i} hidden={i > 0}></span>}
+      </Fragment>
+    ))}
+    {Object.entries(spots).map(([name, box]) => <span class:list={['rf-spot', box[2] === 0 && 'is-point']} style={at(box)} data-af-spot={name}></span>)}
+  </div>
+</Film>

@@ -6,13 +6,16 @@ order: 104
 transition: none
 toc_level: 3
 toc_open: false
-draft: true
 ---
 
 import Slide from 'stack-site-builder/components/Slide.astro';
 import CheckList from '@components/CheckList.astro';
+import Flow from '@components/Flow.astro';
+import FlowArrow from '@components/FlowArrow.astro';
+import FlowCard from '@components/FlowCard.astro';
 import MinuteFilm from '@components/MinuteFilm.astro';
 import PickQuiz from '@components/PickQuiz.astro';
+import RealFilm from '@components/RealFilm.astro';
 
 {/* 작성 규칙은 docs/writing-rules.md의 "슬라이드 규칙"을 따른다. 코드와 출력은
     programming-code에서 실제로 돌린 것이다. 예제를 고치면 여기도 함께 고친다. */}
@@ -82,49 +85,149 @@ import PickQuiz from '@components/PickQuiz.astro';
 
 </Slide>
 
+<Slide class="compact is-real">
+
+### 적힌 대로만 하기
+
+<RealFilm session="newroom" slide />
+
+</Slide>
+
 <Slide class="compact">
 
 ### 어느 줄에서 막힐까요
 ::sub[처음 온 사람의 눈으로 README를 읽습니다]
 
 <PickQuiz slide title="처음 온 사람이 막힐 줄을 누릅니다" items={[
-  { say: '파이썬으로 만든 프로그램입니다', diff: [' ## 실행 방법', ' 1. Code에서 codespace를 엽니다', ' 2. 필요한 것을 설치합니다', ' 3. python3 main.py를 실행합니다'], answer: 2, why: '무엇을 어떻게 설치하는지 없습니다. 명령을 그대로 적습니다', hint: '이 줄만 보고 터미널에 무엇을 칠지 알 수 있나요?' },
-  { say: 'C로 만든 프로그램입니다', diff: [' ## 실행 방법', ' 1. git clone으로 내려받습니다', ' 2. cd /work', ' 3. make run을 실행합니다'], answer: 2, why: '내 codespace에만 있는 폴더입니다. git clone으로 받으면 저장소 이름의 폴더가 생깁니다', hint: '다른 사람의 컴퓨터에도 이 폴더가 있을까요?' },
-  { say: '웹 화면으로 만든 프로그램입니다', diff: [' ## 실행 방법', ' 1. Release에서 zip 파일을 받아 풉니다', ' 2. index.html을 브라우저로 엽니다', ' 3. 잘 되면 음식 목록이 보입니다'], answer: 3, why: '무엇이 보여야 하는지는 적었지만, 처음에는 비어 있다면 틀린 줄 압니다. “처음에는 비어 있습니다”까지 적습니다', hint: '처음 연 사람의 냉장고에는 무엇이 들어 있나요?' },
+  { say: 'Release에 파일이 여섯 개 붙어 있습니다', diff: [' ## 실행 방법 (Windows)', ' 1. Release에서 파일을 받습니다', ' 2. 두 번 눌러 켭니다', ' 3. 처음에는 “아직 적은 책이 없습니다”가 보입니다'], answer: 1, why: 'Windows용 둘, Mac용 둘, 소스 코드 둘입니다. 받을 파일의 이름을 그대로 적습니다', hint: '여섯 가운데 어느 것을 받아야 할까요?' },
+  { say: 'Mac에서 처음 켭니다', diff: [' ## 실행 방법 (Mac)', ' 1. reading-log-mac-arm64.dmg를 열고 앱을 Applications로 옮깁니다', ' 2. 응용 프로그램 폴더에서 켭니다', ' 3. 처음에는 “아직 적은 책이 없습니다”가 보입니다'], answer: 2, why: '처음에는 경고가 나오고 켜지지 않습니다. 여는 방법을 차례대로 적습니다', hint: '모르는 사람이 만든 앱을 Mac은 어떻게 할까요?' },
+  { say: '코드를 고쳐 보고 싶은 사람이 읽습니다', diff: [' ## 만드는 방법', ' 1. git clone으로 내려받습니다', ' 2. cd /workspaces/reading-log', ' 3. npm install을 하고 npm start를 합니다'], answer: 2, why: '내 codespace에만 있는 폴더입니다. 다른 사람에게는 받은 자리에 생깁니다', hint: '다른 사람의 컴퓨터에도 이 폴더가 있을까요?' },
 ]} />
 
 </Slide>
 
 <Slide class="compact">
 
-### 무엇을 받게 할까요
-::sub[Release에는 파일을 붙일 수 있습니다]
+### 묶는 일은 GitHub이 합니다
+::sub[codespace는 Linux라서 Mac용을 묶지 못합니다. 실습 3에서 가져온 `release.yml`이 대신 시킵니다]
 
-| 만든 것 | Release에 | README에 |
-| --- | --- | --- |
-| 웹 화면 | 묶은 zip 파일 | 어느 파일을 열지 |
-| Python 같은 것 | 소스는 저절로 붙습니다 | 설치와 실행 명령 |
-| **C 프로그램** | 실행 파일과 소스 | **어디에서 도는지**, 빌드하는 명령 |
+<Flow slide height="9em">
+  <FlowCard tone="model" title="Release" name="내가 냅니다" note="태그 v1.0.0을 붙여 공개합니다" rows={[{ text: '누를 것', value: 'Publish release' }]} />
+  <FlowArrow label="저절로" />
+  <FlowCard tone="tool" title="GitHub Actions" name="GitHub이 묶습니다" note="Windows 컴퓨터와 Mac 컴퓨터를 잠깐 빌려 씁니다" rows={[{ text: 'Mac', value: '2분쯤' }, { text: 'Windows', value: '5분쯤' }]} />
+  <FlowArrow label="붙이기" />
+  <FlowCard tone="trace" title="Assets" name="받을 파일이 생깁니다" note="Release 아래쪽에 나타납니다" rows={[{ text: 'Windows', value: '.exe 2개' }, { text: 'Mac', value: '.dmg 2개' }]} />
+</Flow>
 
 <br/>
 
-- codespace는 **Linux**입니다.  
-  거기서 만든 실행 파일은 Windows와 Mac에서 **열리지 않습니다.**
-- 그래서 C로 만들었으면 codespace에서 여는 방법을 꼭 적습니다.
-- 붙일 파일은 오른쪽 클릭 → **Download**로 받아, Release를 쓰는 화면에 끌어다 놓습니다.
+- 저장소의 **Actions** 탭에서 어디까지 했는지 봅니다.  
+  빨간 표시가 나오면 나온 글을 에이전트에게 줍니다.
+- `package.json`의 `version`도 릴리스와 **같은 번호**로 올립니다.
 
 </Slide>
 
-<Slide>
+<Slide class="compact">
 
-### 직접 해 보기 ①
+### 파일이 안 붙었을 때
+::sub[내 코드가 맞아도, 빌릴 Mac이 모자라면 취소됩니다]
 
-1. `git status`로 올리지 않은 것이 있는지 봅니다.
-2. 옆 사람과 저장소 주소를 바꿉니다.
-3. README에 적힌 대로만 해서 **실행해 봅니다.**  
-   말로 물어보지 않습니다.
-4. 막힌 곳을 상대의 저장소에 **이슈**로 남깁니다.
-5. 받은 이슈를 고칩니다.
+<Flow slide height="8.2em">
+  <FlowCard tone="guard" title="Actions" name="빨간 표시를 누릅니다" note="어느 쪽인지 봅니다" rows={[{ text: 'Windows', value: '붙었음' }, { text: 'Mac', value: '취소됨' }]} />
+  <FlowArrow label="Re-run jobs" />
+  <FlowCard tone="tool" title="Re-run failed jobs" name="그 일만 다시 시킵니다" note="된 것은 그대로 둡니다" rows={[{ text: '언제까지', value: '30일 안' }]} />
+  <FlowArrow label="기다리기" />
+  <FlowCard tone="trace" title="Assets" name="파일이 붙습니다" note="릴리스를 새로 내지 않아도 됩니다" rows={[{ text: 'Mac', value: '.dmg 2개' }]} />
+</Flow>
+
+| 눌러서 나온 글 | 이렇게 합니다 |
+| --- | --- |
+| `not acquired by Runner` | 내 잘못이 아닙니다. **다시 돌립니다** |
+| 그 밖의 오류 | 나온 글을 에이전트에게 줍니다. 고쳤으면 **새 번호**로 냅니다 |
+
+마감 날에는 모두가 빌리느라 붐비니 **하루 전에** 릴리스를 냅니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 무엇을 받게 될까요
+::sub[샘플을 묶어 보니 이렇게 나왔습니다. 칩마다 파일이 다릅니다]
+
+| 붙는 파일 | 크기 | 누가 받나요 |
+| --- | --- | --- |
+| `…-win-x64.exe` | 105MB | Windows를 쓰는 사람. **대부분** 이것입니다 |
+| `…-win-arm64.exe` | 100MB | ARM 칩이 든 Windows를 쓰는 사람 |
+| `…-mac-arm64.dmg` | 114MB | Apple 칩이 든 Mac을 쓰는 사람. **M1 이후**입니다 |
+| `…-mac-x64.dmg` | 121MB | Intel 칩이 든 예전 Mac을 쓰는 사람 |
+| `Source code` | 작음 | 코드를 보려는 사람. 저절로 붙습니다 |
+
+- **브라우저가 통째로** 들어 있어 100MB가 넘으니 **커밋하지 않습니다.**
+- 내 칩은 Windows는 **설정 → 시스템 → 정보**, Mac은 **이 Mac에 관하여**에서 봅니다.
+- 내 노트북에서 한 번, 다른 쪽을 쓰는 **친구의 컴퓨터**에서 한 번 켜 봅니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 처음 켜면 경고가 나옵니다: Windows
+::sub[처음 보는 프로그램을 한 번 멈춰 세웁니다]
+
+<Flow slide height="8.4em">
+  <FlowCard tone="guard" title="Windows의 PC 보호" name="한 번 멈춥니다" note="내려받은 적이 드문 파일이라서" rows={[{ text: '누를 것', value: '추가 정보' }, { text: '아직', value: '켜지지 않음' }]} />
+  <FlowArrow label="추가 정보" />
+  <FlowCard tone="trace" title="누가 만들었나요" name="이름표를 보여 줍니다" note="서명이 없으면 이름을 모릅니다" rows={[{ text: '게시자', value: '알 수 없는 게시자' }, { text: '누를 것', value: '실행' }]} />
+  <FlowArrow label="실행" />
+  <FlowCard tone="eval" title="내 프로그램" name="켜집니다" note="다음부터는 대개 묻지 않습니다" rows={[{ text: '읽은 책', value: '없음' }, { text: '첫 책', value: '더하기' }]} />
+</Flow>
+
+- 창이 **늦게** 뜨면 다시 누르지 말고 기다립니다.
+- **서명**은 만든 사람을 확인해 주는 도장입니다.  
+  돈이 들어서 수업에서는 없어도 됩니다.
+- 내가 받을 때는 **누가 만들었는지 아는 것만** 실행합니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 처음 켜면 경고가 나옵니다: Mac
+::sub[Mac은 시스템 설정에서 허락해야 켜집니다]
+
+<Flow slide height="8.4em">
+  <FlowCard tone="guard" title="확인할 수 없습니다" name="한 번 멈춥니다" note="Apple이 검사하지 않은 앱이라서" rows={[{ text: '누를 것', value: '완료' }, { text: '누르지 않을 것', value: '휴지통으로 이동' }]} />
+  <FlowArrow label="시스템 설정" />
+  <FlowCard tone="trace" title="개인정보 보호 및 보안" name="허락합니다" note="아래로 내려가면 앱의 이름이 있습니다" rows={[{ text: '누를 것', value: '그래도 열기' }]} />
+  <FlowArrow label="다시 물으면" />
+  <FlowCard tone="eval" title="내 프로그램" name="켜집니다" note="다음부터는 두 번 누르면 켜집니다" rows={[{ text: '누를 것', value: '열기' }]} />
+</Flow>
+
+- 한 번 켜 보아야 **그래도 열기**가 나타납니다.
+- “손상되었다”고 나오면 `package.json`을 봅니다.  
+  `mac` 칸에 `"identity": "-"`가 있어야 합니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### README에 이렇게 적습니다
+::sub[모르고 경고를 만나면 바이러스인 줄 압니다]
+
+```md
+## 실행 방법: Windows 11
+1. Release에서 reading-log-win-x64.exe를 받아 두 번 누릅니다.
+2. "Windows의 PC 보호"가 나오면 추가 정보를 누르고 실행을 누릅니다.
+3. 창이 늦게 뜰 수 있습니다. 다시 누르지 말고 기다립니다.
+
+## 실행 방법: Mac
+1. M1 이후는 reading-log-mac-arm64.dmg, Intel 칩은 reading-log-mac-x64.dmg를 받아 엽니다.
+2. Reading Log를 Applications로 끌어다 놓고, 응용 프로그램 폴더에서 켭니다.
+3. 경고가 나오면 완료를 누르고, 시스템 설정의 개인정보 보호 및 보안에서 그래도 열기를 누릅니다.
+
+서명하지 않은 앱이라 나오는 안내입니다. 처음에는 "아직 적은 책이 없습니다"가 보입니다.
+```
+
+- **백신을 끄라고 적지 않습니다.**
+- 켜지 못하는 사람을 위해 **실행한 화면**도 넣어 둡니다.
 
 </Slide>
 
@@ -189,13 +292,13 @@ import PickQuiz from '@components/PickQuiz.astro';
 <Slide class="compact">
 
 ### 글감은 이미 있습니다
-::sub[이슈와 PR에 적어 둔 것을 꺼냅니다]
+::sub[이슈와 커밋에 적어 둔 것을 꺼냅니다]
 
 ```sh
 git log --oneline
 ```
 
-> 이 저장소의 커밋과 이슈, PR을 읽고 보고서에 쓸 만한 일을 열 가지 골라 줘.  
+> 이 저장소의 커밋과 이슈를 읽고 보고서에 쓸 만한 일을 열 가지 골라 줘.  
 > 각각 어디에서 보았는지 번호를 붙여 줘. 보고서는 내가 쓸 거야.
 
 <br/>
@@ -289,10 +392,11 @@ git log --oneline
 <Slide class="compact">
 
 ### 내기 전에
-::sub[6월 13일 일요일 23:59까지 제출 사이트에 냅니다]
+::sub[6월 13일 일요일 23:59까지 LearnUs에 제출합니다]
 
 <CheckList id="lab-04-finish" slide items={[
   { text: '새 codespace에서 실행했다', how: 'README에 적힌 대로만 했습니다' },
+  { text: 'Release에서 받은 앱이 켜진다', how: '내 노트북에서 켜고, 다른 쪽은 친구에게 부탁합니다' },
   { text: '정한 기능이 끝까지 된다', how: '설계 문서의 예를 하나씩 해 보았습니다' },
   { text: '잘못 넣어도 꺼지지 않는다', how: '빈칸, 이상한 값, 하나도 없을 때' },
   { text: '바뀐 것을 설계 문서에도 적었다', how: '만들지 않은 기능은 뺐습니다' },
@@ -311,6 +415,7 @@ git log --oneline
 
 | 이런 일 | 미리 하면 |
 | --- | --- |
+| 묶다가 실패해 받을 파일이 없음 | `v0.9.0`을 내서 **미리** 묶어 봅니다 |
 | “한 가지만 더” 하다가 망가짐 | 되는 모습에 **먼저 릴리스**하고 고칩니다 |
 | AI 사용량을 다 써 버림 | 큰일은 **앞당기고** 마지막에는 다듬기만 합니다 |
 | 저장소가 비공개로 되어 있음 | 로그아웃한 창에서 **오늘** 열어 봅니다 |
@@ -319,19 +424,6 @@ git log --oneline
 <br/>
 
 > 새 기능은 넣지 마. 지금 있는 것 가운데 설계 문서와 다르게 움직이는 것만 찾아 줘.
-
-</Slide>
-
-<Slide>
-
-### 직접 해 보기 ②
-
-1. 60초의 네 장면을 **한 문장씩** 적습니다.
-2. 데모의 시계를 켜고 소리 내어 읽습니다.
-3. 두 번째 장면만 **지금 찍어 봅니다.**
-4. 옆 사람에게 보여 주고 묻습니다.  
-   “무엇을 하는 프로그램 같아요?”
-5. 대답이 다르면 첫 장면을 고칩니다.
 
 </Slide>
 

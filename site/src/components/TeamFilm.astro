@@ -1,0 +1,121 @@
+---
+// 셋이서 앱을 만들 때, 각자 개인 AI를 쓰면 팀에 아무것도 공유되지 않는 것을 보이는 데모(실습 1).
+// 세 방식에서 같은 말 셋을 똑같이 한다. 답이 어떻게 달라지는지만 견준다.
+//
+//   <TeamFilm slide />
+//
+// 대화는 보이려고 만든 예다.
+import Film from './Film.astro';
+import type { Mode, Step, Window } from './film';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+
+const decide = '로그인은 빼고, 학번으로 찾기로 하자.';
+const ask = '로그인 화면은 어떻게 할까?';
+const status = '우리 팀, 어디까지 정했어?';
+const rule = '로그인은 빼고, 학번으로 찾는다.';
+const start: Step = { who: '나', say: '셋이서 동아리 회비 앱을 만듭니다.', path: ['a'] };
+const people = [
+  { spot: 'a', who: '나', ai: '내 AI', title: '나', note: '내 개인 AI' },
+  { spot: 'b', who: '팀원 1', ai: '팀원 1의 AI', title: '팀원 1', note: '팀원 1의 개인 AI' },
+  { spot: 'c', who: '팀원 2', ai: '팀원 2의 AI', title: '팀원 2', note: '팀원 2의 개인 AI' },
+];
+const cursors = people.flatMap(({ spot, who, ai }) => [{ who, home: spot }, { who: ai, home: spot }]);
+
+/** 세 사람의 창. asked와 told는 저마다 말한 걸음과 답을 들은 걸음 */
+const desks = (talks: { asked: number; told: number; say: string; reply: string; knows: string; isWrong?: boolean }[]): Window[] =>
+  talks.map(({ asked, told, say, reply, knows, isWrong }, i) => ({
+    title: people[i].title,
+    note: people[i].note,
+    owner: people[i].ai,
+    input: { spot: people[i].spot, text: '무엇이든 물어보세요' },
+    messages: [{ from: asked, who: people[i].who, text: say }, { from: told, who: 'AI', text: reply }],
+    knows: [{ from: 0, to: told - 1, text: '아직 없음' }, { from: told, text: knows, isWrong }],
+  }));
+const board = (written?: number): Window => ({
+  title: '팀이 함께 보는 문서',
+  panes: [{ title: '', spot: 'board', kind: 'note', shown: written ? [{ from: 0, to: written - 1, lines: ['비어 있음'] }, { from: written, lines: [rule] }] : [{ from: 0, lines: ['없음'] }] }],
+});
+
+const modes: Mode[] = [
+  {
+    id: 'own',
+    label: '각자 개인 AI',
+    cursors,
+    steps: [
+      start,
+      { who: '나', say: '내 AI와 이야기해 로그인을 빼기로 정합니다.', path: ['a'] },
+      { who: '내 AI', say: '내 AI는 이제 압니다. 하지만 이 창 안에서만 압니다.' },
+      { who: '팀원 1', say: '자기 AI에게 로그인 화면을 묻습니다.', path: ['b'] },
+      { who: '팀원 1의 AI', say: '빼기로 한 것을 모르고 로그인 화면을 만듭니다.' },
+      { who: '팀원 2', say: '자기 AI에게 어디까지 정했는지 묻습니다.', path: ['c'] },
+      { who: '팀원 2의 AI', say: '팀에서 나눈 이야기는 하나도 모릅니다.' },
+    ],
+    windows: [
+      board(),
+      ...desks([
+        { asked: 1, told: 2, say: decide, reply: '네, 로그인 없이 학번으로 찾겠습니다.', knows: '로그인 없음' },
+        { asked: 3, told: 4, say: ask, reply: '이메일 로그인이 좋겠습니다. 바로 만들겠습니다.', knows: '이메일 로그인', isWrong: true },
+        { asked: 5, told: 6, say: status, reply: '저는 팀에서 나눈 이야기를 모릅니다. 처음부터 알려 주세요.', knows: '아무것도 모름', isWrong: true },
+      ]),
+    ],
+  },
+  {
+    id: 'docs',
+    label: '개인 AI + 함께 보는 문서',
+    cursors,
+    steps: [
+      start,
+      { who: '나', say: '똑같이 정하고, 이번에는 팀 문서에 적어 달라고 합니다.', path: ['a'] },
+      { who: '내 AI', say: '정한 것을 팀 문서에 적습니다.', path: ['a', 'board'], carry: '로그인 없음' },
+      { who: '팀원 1', say: '자기 AI에게 로그인 화면을 묻습니다.', path: ['b'] },
+      { who: '팀원 1의 AI', say: '팀 문서를 먼저 읽고 답합니다.', path: ['board', 'b'], carry: '로그인 없음' },
+      { who: '팀원 2', say: '자기 AI에게 어디까지 정했는지 묻습니다.', path: ['c'] },
+      { who: '팀원 2의 AI', say: 'AI는 셋이지만 같은 문서를 읽었습니다.', path: ['board', 'c'], carry: '로그인 없음' },
+    ],
+    windows: [
+      board(2),
+      ...desks([
+        { asked: 1, told: 2, say: `${decide} 팀 문서에 적어 줘.`, reply: '팀 문서에 적었습니다.', knows: '로그인 없음' },
+        { asked: 3, told: 4, say: ask, reply: '팀 문서를 보니 로그인은 빼기로 했습니다.', knows: '로그인 없음' },
+        { asked: 5, told: 6, say: status, reply: '로그인은 빼고, 학번으로 찾기로 정했습니다.', knows: '로그인 없음' },
+      ]),
+    ],
+  },
+  {
+    id: 'shared',
+    label: '공유 에이전트 하나',
+    cursors: [{ who: '나', home: 'room' }, { who: '팀원 1', home: 'room', shift: 0.12 }, { who: '팀원 2', home: 'room', shift: 0.24 }],
+    steps: [
+      { ...start, path: ['room'] },
+      { who: '나', say: '팀 대화방에서 공유 에이전트에게 말합니다.', path: ['room'] },
+      { who: '공유 AI', say: '모두가 보는 곳에서 답합니다.' },
+      { who: '팀원 1', say: '같은 대화방에서 로그인 화면을 묻습니다.', path: ['room'] },
+      { who: '공유 AI', say: '앞의 대화를 알고 있습니다.' },
+      { who: '팀원 2', say: '같은 대화방에서 어디까지 정했는지 묻습니다.', path: ['room'] },
+      { who: '공유 AI', say: '누가 물어도 같은 것을 압니다.' },
+    ],
+    windows: [
+      {
+        title: '팀 대화방',
+        note: '나, 팀원 1, 팀원 2, 공유 에이전트',
+        input: { spot: 'room', text: '팀에게 말하기' },
+        messages: [
+          { from: 1, who: '나', name: '나', text: `@에이전트 ${decide}` },
+          { from: 2, who: 'AI', name: '공유 에이전트', text: '네, 로그인 없이 학번으로 찾겠습니다.' },
+          { from: 3, who: '팀원 1', name: '팀원 1', text: `@에이전트 ${ask}` },
+          { from: 4, who: 'AI', name: '공유 에이전트', text: '조금 전에 로그인은 빼기로 했습니다.' },
+          { from: 5, who: '팀원 2', name: '팀원 2', text: `@에이전트 ${status}` },
+          { from: 6, who: 'AI', name: '공유 에이전트', text: '로그인은 빼고, 학번으로 찾기로 정했습니다.' },
+        ],
+        knows: [{ from: 0, to: 1, text: '아직 없음' }, { from: 2, text: '로그인 없음' }],
+      },
+    ],
+  },
+];
+---
+
+<Film name="team" title="" {modes} {slide} />

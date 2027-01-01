@@ -187,7 +187,7 @@ algorithm-lecture의 같은 문서에서 가져와 이 과정에 맞게 고쳤�
   `slide` prop으로 키운다. 안쪽 치수는 모두 루트에 대한 `em`으로 쓴다.
 - **교안과 슬라이드의 그림은 mermaid로 그리지 않고 HTML 컴포넌트로 만든다.** 이름만 든
   상자를 잇는 대신, 파일이면 파일의 모습, 터미널이면 터미널의 모습을 그린다.
-  `CompileFlow`가 본보기다. 저장소 문서(`docs/`)에서는 mermaid를 써도 된다.
+  `CompileFlow`가 본보기다. 저장소 문서(`docs/`)와, AI가 그려 준 mermaid를 보여 주는 자리(실습 1)에서는 써도 된다.
 - **카드와 화살표는 `Flow`, `FlowCard`, `FlowArrow`로 그린다.** 얇은 테두리, 점과 제목이
   붙은 머리, 흰 본문, 카드 아래 설명이 이 과정의 그림 모양이다.
 - 배열이나 바이트처럼 나란한 칸은 `FlowCard` 안에 `Cells`를 넣어 그린다.
@@ -291,11 +291,22 @@ algorithm-lecture의 같은 문서에서 가져와 이 과정에 맞게 고쳤�
 - 새로운 컴파일러 메시지를 다루면 사전(`site/src/data/compiler-messages.ts`)에도 더한다. 틀린 코드와 고친 코드를
   모두 실습 환경에서 돌려 보고, 고친 코드에는 경고가 없어야 한다.
 - 교안에 데모를 더하면 모음 글 `articles/ko/demos.mdx`에도 물음 한 줄과 링크를 더한다.
-- 실습의 데모는 `AskBuilder`(부탁 조각), `ChatOrAgent`(채팅과 에이전트), `PickQuiz`(하나씩 풀어 보는 문제),
+- 실습의 데모는 `AskBuilder`(부탁 조각), `AgentFilm`(채팅과 에이전트의 화면 녹화), `TeamFilm`(내 에이전트와 공유 에이전트), `ContextFilm`(컨텍스트와 도구), `SearchFilm`(채팅 앱의 웹 검색), `DeskSize`(컨텍스트의 크기), `RealFilm`(codespace, GitHub, 출석·평가 사이트, 완성한 샘플 앱의 실제 화면을 한 걸음씩), `PickQuiz`(하나씩 풀어 보는 문제),
   `CheckList`(점검표), `FlowLab`(브랜치에서 릴리스까지), `NextWord`(다음 낱말 고르기), `AgentLoop`(방 안의 모델),
   `DeskLab`(책상과 벽), `MinuteFilm`(1분 영상), `SwapLab`(날을 갈아 끼우는 드라이버, 오리엔테이션)이고 모양은 `labs.css`에 모여 있다.
   슬라이드에서는 `slide`를 붙인다.
-- 눌러 보는 화면 설계는 `site/public/labs/`에 HTML 한 장으로 두고 `Screen`으로 띄운다.
+- `AgentFilm`, `TeamFilm`, `ContextFilm`, `SearchFilm`, `RealFilm`은 틀 `Film.astro`와 움직임 `film.ts`를 함께 쓴다. `다음`은 사람이 나서는 걸음으로만 가고,
+  `every`를 주면 걸음마다 멈춘다.
+- 실제 화면을 차례대로 보일 때는 `RealFilm`처럼 만든다. 슬라이드에 `is-real`을 주면 캡처가 화면을 채우고 제목과 설명은 오른쪽 칸으로 간다.
+  화면의 차례와 좌표는 `realSessions.ts`에 적고 `session`으로 고른다.
+  캡처는 창 크기를 바꾸지 않고 같은 자리에서 찍고, 끝나면 codespace를 원래대로 돌려놓는다.
+- 실습 슬라이드에는 `직접 해 보기` 장을 두지 않는다. 할 일은 `RealFilm`으로 보여 주고, 혼자 해 볼 것은 교안에 적는다.
+- 눌러 보는 화면 모형은 `site/public/labs/`에 HTML 한 장으로 두고 `Screen`으로 띄운다. 슬라이드에 `is-view`를 주면 창이
+  화면을 채우고 제목과 글은 오른쪽 칸으로 간다. 설명을 나란히 둘 때는 `lab-side`로 감싼다.
+- 프로젝트 샘플은 [`reading-log`](https://github.com/lec-programming/reading-log) 저장소가 원본이다. 그쪽을 고친 뒤
+  `sh scripts/sync-sample.sh <저장소>`로 옮긴다. 앱의 뼈대 `electron-start`는
+  `sh scripts/sync-starter.sh <저장소>`로 옮긴다. `site/public/samples/`는 직접 고치지 않는다.
+- 학생 프로젝트의 문서는 글로 쓴 계획 `docs/text`(md), 구체화한 설계 `docs/html`, 화면 모형 `docs/design` 차례로 쓴다.
 
 ## 커밋 전 검증
 

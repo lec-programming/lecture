@@ -1,0 +1,60 @@
+---
+// 채팅 앱의 "웹 검색 중…" 뒤에서 도구가 쓰이는 모습(실습 1).
+//
+//   <SearchFilm slide />
+//
+// ChatGPT, Claude 같은 채팅 앱을 줄여 그린 보기다. 물음과 답은 지어낸 것이다.
+import Film from './Film.astro';
+import type { Mode } from './film';
+
+interface Props {
+  slide?: boolean;
+}
+const { slide = false } = Astro.props;
+
+const modes: Mode[] = [
+  {
+    id: 'search',
+    cursors: [{ who: '나', home: 'chat' }, { who: 'AI', home: 'context' }],
+    steps: [
+      { who: '나', say: '채팅 앱을 엽니다. 여기에도 연장통이 있습니다.', path: ['chat'] },
+      { who: '나', say: '이번 주말의 날씨를 묻습니다.', path: ['chat'] },
+      { who: 'AI', say: '배운 것에는 없는 새 소식입니다. 웹 검색을 고릅니다. 화면에는 “웹 검색 중…”이 나옵니다.', path: ['web'] },
+      { who: 'AI', say: '찾은 글을 책상에 올립니다.', path: ['web', 'context'], carry: '찾은 글' },
+      { who: 'AI', say: '책상에 올라온 글을 보고 답합니다. 어디에서 보았는지도 적습니다.', path: ['chat'] },
+      { who: '나', say: '출처를 눌러 답이 맞는지 봅니다.', path: ['source'] },
+    ],
+  },
+];
+---
+
+<Film name="search" title="채팅 앱의 예" {modes} every {slide}>
+  <section class="af-window">
+    <h4>채팅 앱<small>내가 보는 화면</small></h4>
+    <div class="af-log" data-af-log data-af-spot="chat" data-aim="0.5" data-aim-y="0.85">
+      <div class="af-msg is-me" data-from="1" data-to="99" hidden><p>이번 토요일에 서울에 비 와?</p></div>
+      <div class="af-msg af-status" data-from="2" data-to="2" hidden><p>웹 검색 중…</p></div>
+      <div class="af-msg af-status" data-from="3" data-to="3" hidden><p>찾은 글을 읽는 중…</p></div>
+      <div class="af-msg" data-from="4" data-to="99" hidden>
+        <p>토요일 오후부터 비가 옵니다. 우산을 챙기세요.</p>
+        <p><span class="af-chip" data-af-spot="source">출처: 날씨 사이트</span></p>
+      </div>
+    </div>
+  </section>
+  <section class="af-window">
+    <h4>컨텍스트<small>AI가 지금 보는 책상</small></h4>
+    <ul class="af-papers" data-af-spot="context" data-aim="0.55" data-aim-y="0.8">
+      <li class="is-talk" data-from="1" data-to="99" hidden><b>나의 물음</b><span>토요일에 서울에 비 와?</span></li>
+      <li class="is-talk" data-from="3" data-to="99" hidden><b>찾은 글</b><span>토요일 오후부터 비, 강수 확률 80%</span></li>
+      <li class="is-talk" data-from="4" data-to="99" hidden><b>AI의 답</b><span>오후부터 비가 온다</span></li>
+    </ul>
+  </section>
+  <section class="af-window">
+    <h4>도구<small>골라서 씀</small></h4>
+    <ul class="af-tools">
+      <li data-af-spot="web" data-aim="0.4">웹 검색</li>
+      <li>올린 파일 읽기</li>
+      <li>코드 실행</li>
+    </ul>
+  </section>
+</Film>

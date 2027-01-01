@@ -1,0 +1,152 @@
+---
+// 같은 부탁을 채팅과 에이전트에 했을 때의 화면을 녹화한 것처럼 보여 주는 데모(실습 1).
+// 왼쪽은 AI와 말하는 곳, 오른쪽은 내 codespace다. `다음`은 내가 개입하는 곳으로만 간다.
+//
+//   <AgentFilm slide side="chat" />
+//   <AgentFilm slide side="agent" />
+//
+// 코드, 오류, 출력은 실습 환경에서 실제로 돌린 것이다. AI의 말과 고치는 차례는 보이려고 만든 예다.
+import Film from './Film.astro';
+import type { Message, Mode, Pane, Step } from './film';
+
+interface Props {
+  side: 'chat' | 'agent';
+  slide?: boolean;
+}
+const { side, slide = false } = Astro.props;
+
+const command = 'gcc split.c -o split && ./split';
+const request = '1원이 모자라. 남는 돈은 첫 사람이 내게 고쳐 줘.';
+const head = ['int total = 10000;', 'int people = 3;', 'int each = total / people;'];
+const rest = 'int rest = total % people;';
+const prints = [
+  String.raw`printf("첫 사람은 %d원\n", each + rest);`,
+  String.raw`printf("나머지는 %d원\n", each);`,
+  String.raw`printf("모은 돈 %d원\n", each * people + rest);`,
+];
+const before = [...head, '', String.raw`printf("한 사람이 %d원\n", each);`, String.raw`printf("모은 돈 %d원\n", each * people);`];
+
+/** 코드와 터미널이 바뀌는 걸음 */
+const panes = (edit: number, fail: number, fix: number, pass: number, title = 'split.c'): Pane[] => [
+  {
+    title,
+    spot: 'editor',
+    kind: 'code',
+    first: 4,
+    shown: [
+      { from: 0, to: edit - 1, lines: before },
+      { from: edit, to: fix - 1, lines: [...head, '', ...prints], fresh: [4, 5, 6] },
+      { from: fix, lines: [...head, rest, '', ...prints], fresh: [3] },
+    ],
+  },
+  {
+    title: '터미널',
+    spot: 'terminal',
+    kind: 'term',
+    shown: [
+      { from: 0, to: fail - 1, lines: [`$ ${command}`, '한 사람이 3333원', '모은 돈 9999원'] },
+      { from: fail, to: pass - 1, lines: [`$ ${command}`, 'split.c:8:39: error: ‘rest’ undeclared (first use in this function)'] },
+      { from: pass, lines: [`$ ${command}`, '첫 사람은 3334원', '나머지는 3333원', '모은 돈 10000원'] },
+    ],
+  },
+];
+const cursors = [{ who: '나', home: 'input' }, { who: 'AI', home: 'input' }];
+const input = (text: string) => ({ spot: 'input', text });
+
+const chat: Mode[] = [
+  {
+    id: 'chat',
+    cursors,
+    steps: [
+      { who: '나', say: '모은 돈이 9999원입니다. 채팅에 물어봅니다.', path: ['terminal'] },
+      { who: '나', say: '코드를 복사해 채팅창에 붙이고 묻습니다.', path: ['editor', 'input'], carry: '코드' },
+      { who: 'AI', say: '고친 코드를 글로 보여 줍니다. split.c는 그대로입니다.' },
+      { who: '나', say: '답을 복사해 split.c에 붙입니다.', path: ['answer', 'editor'], carry: '답' },
+      { who: '나', say: '실행해 봅니다. 오류가 납니다.', path: ['terminal'] },
+      { who: '나', say: '오류를 복사해 다시 묻습니다.', path: ['terminal', 'input'], carry: '오류' },
+      { who: 'AI', say: '빠진 줄을 글로 알려 줍니다.' },
+      { who: '나', say: '그 줄을 복사해 split.c에 붙입니다.', path: ['answer', 'editor'], carry: '한 줄' },
+      { who: '나', say: '다시 실행해 결과를 확인합니다.', path: ['terminal'] },
+    ],
+    windows: [
+      {
+        title: '웹 브라우저',
+        note: '채팅',
+        input: input('무엇이든 물어보세요'),
+        messages: [
+          { from: 1, who: '나', chip: '붙여 넣은 코드', text: request },
+          { from: 2, who: 'AI', text: '이렇게 고치세요.', code: prints.join('\n') },
+          { from: 5, who: '나', chip: '붙여 넣은 오류', text: '이런 오류가 나.' },
+          { from: 6, who: 'AI', text: 'each 아래에 이 줄이 빠졌습니다.', code: rest },
+        ],
+      },
+      { title: '내 codespace', note: 'split.c', panes: panes(3, 4, 7, 8, '') },
+    ],
+  },
+];
+
+const start: Step[] = [
+  { who: '나', say: '모은 돈이 9999원입니다. 에이전트에게 부탁합니다.', path: ['terminal'] },
+  { who: '나', say: '한 번 부탁합니다. 코드는 붙이지 않습니다.', path: ['input'] },
+  { who: 'AI', say: 'split.c를 직접 열어 읽습니다.', path: ['editor'] },
+];
+const opening: Message[] = [
+  { from: 1, who: '나', text: `split.c에서 ${request}` },
+  { from: 2, who: 'AI', text: 'split.c를 읽었습니다.' },
+];
+const noticed = '오류가 났습니다. rest를 만드는 줄이 빠졌네요.';
+const report = '남는 1원을 첫 사람이 냅니다. 모은 돈은 10000원입니다.';
+const talk = (messages: Message[]) => ({ title: '내 codespace', note: '에이전트', input: input('무엇을 할까요?'), messages: [...opening, ...messages] });
+const agent: Mode[] = [
+  {
+    id: 'all',
+    label: '그냥 진행하기',
+    note: 'Allow all',
+    cursors,
+    steps: [
+      ...start,
+      { who: 'AI', say: 'split.c를 직접 고칩니다.', path: ['editor'] },
+      { who: 'AI', say: '묻지 않고 바로 실행합니다. 오류도 직접 읽습니다.', path: ['terminal'] },
+      { who: 'AI', say: '빠진 줄을 더합니다.', path: ['editor'] },
+      { who: 'AI', say: '다시 실행하고, 무엇을 바꿨는지 알려 줍니다.', path: ['terminal'] },
+    ],
+    windows: [
+      talk([
+        { from: 4, who: 'AI', ran: command },
+        { from: 4, who: 'AI', text: noticed },
+        { from: 6, who: 'AI', ran: command },
+        { from: 6, who: 'AI', text: report },
+      ]),
+      { panes: panes(3, 4, 5, 6) },
+    ],
+  },
+  {
+    id: 'ask',
+    label: '매번 물어보기',
+    note: 'Manual permissions',
+    cursors,
+    steps: [
+      ...start,
+      { who: 'AI', say: 'split.c를 직접 고치고, 실행해도 되는지 묻습니다.', path: ['editor'] },
+      { who: '나', say: '무슨 명령인지 읽고 허락합니다.', path: ['allow'] },
+      { who: 'AI', say: '직접 실행하고, 오류도 직접 읽습니다.', path: ['terminal'] },
+      { who: 'AI', say: '빠진 줄을 더하고 다시 묻습니다.', path: ['editor'] },
+      { who: '나', say: '한 번 더 허락합니다.', path: ['allow'] },
+      { who: 'AI', say: '다시 실행하고, 무엇을 바꿨는지 알려 줍니다.', path: ['terminal'] },
+    ],
+    windows: [
+      talk([
+        { from: 3, to: 3, who: 'AI', ask: command },
+        { from: 5, who: 'AI', ran: command },
+        { from: 5, who: 'AI', text: noticed },
+        { from: 6, to: 6, who: 'AI', ask: command },
+        { from: 8, who: 'AI', ran: command },
+        { from: 8, who: 'AI', text: report },
+      ]),
+      { panes: panes(3, 5, 6, 8) },
+    ],
+  },
+];
+---
+
+<Film name={side} title="채팅에 부탁하기" modes={side === 'chat' ? chat : agent} tally="내가 개입한 횟수" {slide} />

@@ -1,7 +1,12 @@
 ---
-// site/public/labs/의 HTML 한 장을 창 안에 띄운다. 눌러 볼 수 있는 화면 설계를 보여 줄 때 쓴다(실습 2).
+// site/public/의 HTML 한 장을 창 안에 띄운다. 눌러 볼 수 있는 화면 모형과 설계 문서를 보여 줄 때 쓴다.
 //
-//   <Screen slide file="fridge.html" title="냉장고 지킴이" height="21em" />
+//   <Screen slide file="samples/reading-log/design/list.html" title="독서 기록" height="21em" />
+//
+// 슬라이드 전체를 창으로 채울 때는 <Slide class="compact is-view">로 감싼다. 제목과 글은 오른쪽 칸으로 간다.
+// samples/reading-log/는 프로젝트 샘플에서 scripts/sync-sample.sh로 옮긴 것이다. 여기서 고치지 않는다.
+import '../styles/labs.css';
+
 interface Props {
   file: string;
   title: string;
@@ -9,13 +14,24 @@ interface Props {
   slide?: boolean;
 }
 const { file, title, height = '22em', slide = false } = Astro.props;
-const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/labs/${file}`;
+const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${file}`;
 ---
 
 <figure class:list={['aas-screen', slide && 'is-slide']}>
   <figcaption><i></i><i></i><i></i><span>{title}</span><a href={src} target="_blank" rel="noopener">새 창으로 열기</a></figcaption>
   <iframe {src} {title} loading="lazy" style={`height:${height}`}></iframe>
 </figure>
+
+<script>
+  // 덱은 창을 단추 뒤에 숨겨 두고 슬라이드를 떠나면 닫는다. 여기서 띄우는 화면은 가벼우므로 보이면 바로 연다.
+  const run = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (isIntersecting) target.querySelector<HTMLButtonElement>('.aas-embed:not(.running) > .aas-embed-run')?.click();
+    }
+  }, { threshold: 0.6 });
+  // 덱이 단추를 붙인 뒤에 살펴본다.
+  requestAnimationFrame(() => document.querySelectorAll('.aas-slide .aas-screen').forEach((screen) => run.observe(screen)));
+</script>
 
 <style>
   .aas-screen {

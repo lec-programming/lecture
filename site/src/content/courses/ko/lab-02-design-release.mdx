@@ -66,6 +66,8 @@ reading-log
 스물여섯 가지까지 늘었습니다. 앞에서 고칠수록 쉽습니다. 파일을
 나누면 에이전트에게 볼 것만 콕 집어 줄 수 있습니다.
 
+적어 온 글을 꺼내 저장소에 담고, 설계 문서와 화면 모형으로 구체화한 다음, GitHub Flow로 합치고 태그를 붙여 릴리스합니다.
+
 ## 저장소 만들기 \{#repo}
 
 - C로 만들면 [`programming-env`](https://github.com/lec-programming/programming-env)에서 **Use this template**을 누릅니다.
@@ -84,7 +86,7 @@ reading-log
 
 ## ① 글로 계획하기 \{#plan}
 
-`docs/text/plan.md`에는 한 문장, 누가 왜 쓰는지, 꼭 만들 것 셋, 여유가 되면 할 것, 안 만들 것, 화면을 적습니다. 서툴러도
+지난 실습 뒤에 적어 온 몇 줄을 다듬습니다. `docs/text/plan.md`에는 한 문장, 누가 왜 쓰는지, 꼭 만들 것 셋, 여유가 되면 할 것, 안 만들 것, 화면을 적습니다. 서툴러도
 내 말로 씁니다. 안 만들 것에는 까닭도 적습니다. 회원 가입은 서버가 필요해서, 책 표지는 다른 회사의 서비스가 필요해서 뺐습니다.
 
 ### 한 문장을 또렷하게 \{#sentence}
@@ -238,6 +240,10 @@ docs/text를 읽고 docs/html에 무엇을 저장하는지와 어떻게 움직�
 
 <FlowLab />
 
+샘플에서 실제로 돈 한 바퀴입니다. 터미널에서 브랜치를 만들어 올리고, GitHub에서 읽어 보고 합친 다음, 다시 내려받습니다.
+
+<RealFilm session="round" />
+
 | 할 일 | 단추 | 명령 |
 | --- | --- | --- |
 | 브랜치 만들기 | 왼쪽 아래 `main` → Create new branch | `git switch -c add-design` |
@@ -302,10 +308,25 @@ Closes #1
   { say: '지금 v1.10.0입니다. 저장 방식을 바꾸어 전에 넣은 책을 읽지 못합니다', picks: ['v1.10.1', 'v1.11.0', 'v2.0.0'], answer: 2, why: '쓰던 사람이 그대로 올리면 곤란해집니다. 맨 앞자리로 알립니다', hint: '전에 쓰던 사람이 새 판을 받으면 무슨 일이 생기나요?' },
 ]} />
 
+### 태그 붙이기 \{#tag}
+
+`main`을 새것으로 만든 다음 마지막 커밋에 이름표를 답니다. 태그는 커밋을 올릴 때 함께 올라가지 않으므로 따로 올립니다.
+
+```sh
+git switch main
+git pull
+git tag -a v0.1.0 -m "v0.1.0"
+git push origin v0.1.0
+```
+
+터미널이 낯설면 GitHub에서 해도 됩니다. Release를 만들 때 태그도 함께 생깁니다. 샘플의 `v0.1.0`은 이렇게 나왔습니다.
+
+<RealFilm session="release" />
+
 ### Release 만들기 \{#make}
 
 1. 저장소 오른쪽의 **Releases**에서 **Draft a new release**를 누릅니다. 처음이면 **Create a new release**입니다.
-2. **Choose a tag**에 `v0.1.0`을 치고 **Create new tag**를 고릅니다. 대상 브랜치는 `main`입니다.
+2. **Choose a tag**에서 올려 둔 `v0.1.0`을 고릅니다. 없으면 `v0.1.0`을 치고 **Create new tag**를 고릅니다. 대상 브랜치는 `main`입니다.
 3. 제목과 설명을 적습니다. **Generate release notes**를 누르면 머지한 PR이 목록으로 들어옵니다.
 4. 읽고 고친 뒤 **Publish release**를 누릅니다.
 

@@ -20,7 +20,7 @@ interface Props {
 const { session = 'steps', slide = false } = Astro.props;
 const { title, frames, spots, isUncounted } = sessions[session];
 
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/agent/{steps,build,pieces,explain,add,submit,attend}/*.png', { eager: true });
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/agent/{steps,build,pieces,explain,add,submit,attend,round,release}/*.png', { eager: true });
 const images = await Promise.all(
   frames.map(({ file }) => getImage({ src: files[`../assets/agent/${session}/${file}.png`].default, format: 'webp', quality: 88 })),
 );

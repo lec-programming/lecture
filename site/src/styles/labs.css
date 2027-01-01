@@ -1279,7 +1279,7 @@
 .aas-slide.is-real:has(.rf-screen.is-attend) {
   --rf-ratio: 1620 / 1080;
 }
-.aas-slide.is-real:has(.rf-screen:is(.is-pieces, .is-explain, .is-add, .is-submit)) {
+.aas-slide.is-real:has(.rf-screen:is(.is-pieces, .is-explain, .is-add, .is-submit, .is-round, .is-release)) {
   --rf-ratio: 1204 / 1007;
 }
 .aas-slide.is-real .aas-slide-inner {

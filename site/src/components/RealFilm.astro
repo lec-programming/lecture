@@ -1,5 +1,5 @@
 ---
-// 실제 codespace에서 에이전트에게 일을 맡긴 화면을 한 걸음씩 넘겨 보는 데모(실습 1).
+// 실제 화면(codespace의 에이전트, 프로젝트 평가 사이트)을 한 걸음씩 넘겨 보는 데모(실습 1).
 //
 //   <Slide class="compact is-real">   슬라이드를 화면으로 꽉 채운다. 제목은 오른쪽 칸으로 간다.
 //   ### 제목
@@ -18,9 +18,9 @@ interface Props {
   slide?: boolean;
 }
 const { session = 'steps', slide = false } = Astro.props;
-const { title, frames, spots } = sessions[session];
+const { title, frames, spots, isUncounted } = sessions[session];
 
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/agent/{steps,build,pieces,explain,add}/*.png', { eager: true });
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/agent/{steps,build,pieces,explain,add,submit}/*.png', { eager: true });
 const images = await Promise.all(
   frames.map(({ file }) => getImage({ src: files[`../assets/agent/${session}/${file}.png`].default, format: 'webp', quality: 88 })),
 );
@@ -36,7 +36,7 @@ const modes: Mode[] = [
 ];
 ---
 
-<Film name="real" {title} {modes} tally="내가 개입한 횟수" every {slide}>
+<Film name="real" {title} {modes} tally={isUncounted ? undefined : '내가 개입한 횟수'} every {slide}>
   <div class={`rf-screen is-${session}`} style={`aspect-ratio:${width} / ${height}`}>
     {frames.map(({ half, mark, step }, i) => (
       <Fragment>

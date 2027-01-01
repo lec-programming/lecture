@@ -1,4 +1,4 @@
-// 실제 codespace에서 차례대로 찍은 화면. RealFilm이 쓴다. 모두 2026년 12월에 찍었다.
+// 실제 화면을 차례대로 찍은 것. RealFilm이 쓴다. submit 말고는 모두 2026년 12월에 codespace에서 찍었다.
 //
 // 좌표는 캡처의 픽셀이다. 다시 찍으면 함께 고친다. AI 말은 찍힌 그대로고, 설명만 내가 붙였다.
 import type { Step } from './film';
@@ -14,6 +14,8 @@ export interface Frame {
 }
 export interface Session {
   title: string;
+  /** 개입한 횟수를 세지 않는다. AI에게 일을 맡기는 화면이 아닐 때 */
+  isUncounted?: boolean;
   frames: Frame[];
   /** 커서가 가는 곳. 너비가 0이면 글을 가리지 않으려고 글 옆의 한 점을 고른 것이다. */
   spots: Record<string, Box>;
@@ -551,4 +553,103 @@ const add: Session = {
   },
 };
 
-export const sessions = { steps, build, pieces, explain, add };
+/** 샘플을 프로젝트 평가 사이트에 내고, 지적을 고쳐 다시 낸다. 2027년 1월에 시험용 사이트에서 찍었고 점수와 글은 그때 AI가 쓴 것이다. */
+const submit: Session = {
+  title: '프로젝트 평가 사이트',
+  isUncounted: true,
+  frames: [
+    {
+      file: 'start',
+      half: 'code',
+      mark: [132, 14, 1310, 42],
+      step: { who: '나', say: '릴리스를 내면\n이런 페이지가 생깁니다.\n주소창의 주소를 복사합니다.', path: ['address'] },
+    },
+    {
+      file: 'login',
+      half: 'middle',
+      mark: [438, 384, 594, 388],
+      step: { who: '나', say: '평가 사이트를 엽니다.\n쪽지로 받은 학번과\n비밀번호를 씁니다.', path: ['address'] },
+    },
+    {
+      file: 'filled',
+      half: 'middle',
+      mark: [465, 676, 541, 83],
+      step: { who: '나', say: '학번과 비밀번호를 적습니다.', path: ['id', 'password'] },
+    },
+    {
+      file: 'home',
+      half: 'code',
+      mark: [282, 84, 185, 46],
+      step: { who: '나', say: '들어가기를 누릅니다.\n먼저 출석이 나옵니다.', path: ['enter'] },
+    },
+    {
+      file: 'project',
+      half: 'code',
+      mark: [56, 704, 724, 84],
+      step: { who: '나', say: '프로젝트 1차 평가를 누릅니다.\n다섯 번 받을 수 있습니다.', path: ['menu'] },
+    },
+    {
+      file: 'typed',
+      half: 'code',
+      mark: [66, 438, 704, 85],
+      step: { who: '나', say: '복사한 릴리스 주소를\n붙여 넣습니다.', path: ['input'], carry: '릴리스 주소' },
+    },
+    {
+      file: 'running',
+      half: 'code',
+      mark: [54, 380, 600, 184],
+      step: { who: '나', say: 'AI 평가받기를 누릅니다.\n창을 닫아도\n평가는 이어집니다.', path: ['send'] },
+    },
+    {
+      file: 'scored',
+      half: 'code',
+      mark: [28, 481, 1414, 522],
+      step: { who: 'AI', say: '문서 37개를 읽고\n일곱 영역을 평가했습니다.\n참고용 점수는 97.5점입니다.', path: ['steps'] },
+    },
+    {
+      file: 'detail',
+      half: 'code',
+      mark: [60, 430, 1350, 390],
+      step: { who: '나', say: '깎인 영역을 누릅니다.\n부족한 점과 보완하는 법을\n읽습니다.', path: ['order'] },
+    },
+    {
+      file: 'fixed',
+      half: 'code',
+      mark: [70, 706, 1352, 88],
+      step: { who: '나', say: '직접 확인하니 맞는 말입니다.\n문서를 고치고\nv0.1.1로 다시 릴리스합니다.', path: ['lack'] },
+    },
+    {
+      file: 'typed-again',
+      half: 'code',
+      mark: [66, 438, 704, 85],
+      step: { who: '나', say: '새 릴리스의 주소를\n붙여 넣습니다.', path: ['address'], carry: '새 주소' },
+    },
+    {
+      file: 'better',
+      half: 'code',
+      mark: [28, 760, 1414, 239],
+      step: { who: '나', say: '다시 평가를 받습니다.\n지난번에 보완할 점이\n고침으로 바뀌었습니다.', path: ['send'] },
+    },
+    {
+      file: 'graph',
+      half: 'code',
+      mark: [886, 600, 520, 90],
+      step: { who: '나', say: '처음 화면으로 돌아옵니다.\n마지막으로 LearnUs에도\n같은 주소를 제출합니다.', path: ['done'] },
+    },
+  ],
+  spots: {
+    input: [74, 446, 688, 69],
+    send: [74, 534, 168, 67],
+    address: [700, 35, 0, 0],
+    id: [473, 441, 525, 69],
+    password: [473, 581, 525, 69],
+    enter: [473, 684, 525, 67],
+    menu: [290, 87, 169, 40],
+    steps: [640, 428, 0, 0],
+    order: [647, 866, 179, 27],
+    lack: [1330, 620, 0, 0],
+    done: [1360, 800, 0, 0],
+  },
+};
+
+export const sessions = { steps, build, pieces, explain, add, submit };

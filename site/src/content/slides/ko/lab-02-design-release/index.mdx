@@ -1,6 +1,6 @@
 ---
 title: "실습 2. 설계 문서, GitHub Flow와 릴리스"
-description: "만들 것을 먼저 정하기, HTML로 화면 그리기, 브랜치와 PR로 고치기, v0.1.0 내기"
+description: "저장소 만들기, 글로 계획하기, 설계 문서와 화면 모형, 브랜치와 PR로 고치기, v0.1.0 내기"
 date: "실습 2 · v1"
 order: 102
 transition: none
@@ -15,6 +15,8 @@ import FlowArrow from '@components/FlowArrow.astro';
 import FlowCard from '@components/FlowCard.astro';
 import FlowLab from '@components/FlowLab.astro';
 import PickQuiz from '@components/PickQuiz.astro';
+import RealFilm from '@components/RealFilm.astro';
+import Screen from '@components/Screen.astro';
 
 {/* 작성 규칙은 docs/writing-rules.md의 "슬라이드 규칙"을 따른다. 코드와 출력은
     programming-code에서 실제로 돌린 것이다. 예제를 고치면 여기도 함께 고친다. */}
@@ -33,12 +35,12 @@ import PickQuiz from '@components/PickQuiz.astro';
 
 ## 오늘 할 것
 
-1. 무엇을 만들지 **글과 그림으로** 정합니다.
-2. 프로젝트 **저장소**를 만듭니다.
+1. 내 프로젝트의 **저장소**를 만듭니다.
+2. 계획을 **글**로 적고, AI와 함께 **설계 문서**와 **화면 모형**을 만듭니다.
 3. 브랜치에서 고치고 **PR로 합칩니다.**
-4. **릴리스**하는 방법을 익히고 `v0.0.1`을 연습으로 냅니다.
+4. **릴리스**하고 제출하는 방법을 익힙니다.
 
-지난 실습에서 적은 **계획**과 **화면 그림**을 꺼내 둡니다.
+지난 실습에서 고른 **주제 한 문장**과 **화면 그림**을 꺼내 둡니다.
 
 </Slide>
 
@@ -68,8 +70,30 @@ import PickQuiz from '@components/PickQuiz.astro';
 
 <Slide class="compact">
 
+### 세 번에 나누어 또렷하게
+::sub[코드를 쓰기 전에 여기까지 합니다]
+
+<Flow slide height="8.6em">
+  <FlowCard tone="trace" title="docs/text" name="① 글로 계획" note="무엇을 만들고 무엇을 안 만들지" monoTitle rows={[{ text: '형식', value: 'md' }, { text: '쓰는 사람', value: '나' }]} />
+  <FlowArrow label="AI와 함께" />
+  <FlowCard tone="model" title="docs/html" name="② 구체화한 설계" note="무엇을 저장하고 무엇을 고려할지" monoTitle rows={[{ text: '형식', value: 'HTML' }, { text: '정하는 사람', value: '나' }]} />
+  <FlowArrow label="AI와 함께" />
+  <FlowCard tone="tool" title="docs/design" name="③ 화면 모형" note="눌러 보고 다시 ②에 넣습니다" monoTitle rows={[{ text: '형식', value: 'HTML' }, { text: '눌러 보는 사람', value: '나' }]} />
+</Flow>
+
+<br/>
+
+- 앞에서 고칠수록 **쉽습니다.**  
+  글 한 줄이 나중에는 코드 백 줄입니다.
+- AI는 그리고 적습니다.  
+  **정하는 것**은 모두 내가 합니다.
+
+</Slide>
+
+<Slide class="compact">
+
 ### 설계 문서에 적는 것
-::sub[지난 실습에서 본 샘플 [`reading-log`](https://github.com/lec-programming/reading-log/tree/v0.1.1)입니다. 모두 `docs` 안에 있습니다]
+::sub[지난 실습에서 본 독서 기록 [`reading-log`](https://github.com/lec-programming/reading-log/tree/v0.1.1)입니다. 모두 `docs` 안에 있습니다]
 
 | 질문 | 답 | 적는 곳 |
 | --- | --- | --- |
@@ -84,6 +108,121 @@ import PickQuiz from '@components/PickQuiz.astro';
 <br/>
 
 **안 만드는 것**을 적어 두면 에이전트가 덜 벗어납니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 저장소는 이런 모습입니다
+
+```plaintext
+reading-log
+├── README.md      무엇을, 왜 만드나
+├── AGENTS.md      에이전트가 지킬 규칙
+└── docs
+    ├── text       plan.md       할 일, 안 할 일, 화면
+    │              decisions.md  물음과 답, 그렇게 정한 까닭
+    ├── html       index.html    화면의 흐름, 만드는 순서
+    │              data.html     자료 구조
+    │              rules.html    움직임과 예외
+    │              screens.html  화면 모형과 설명
+    └── design     list.html     목록
+                   book.html     한 권 보기
+                   edit.html     책 쓰기
+```
+
+**이만큼으로 시작해서,** 답하지 못한 물음이 생길 때마다 한 장씩 늘립니다.  
+샘플은 지금 글 열한 장, 설계 열 쪽, 화면의 모습 스물여섯 가지입니다.
+
+</Slide>
+
+<Slide class="center">
+
+## 2. 저장소 만들기
+
+</Slide>
+
+<Slide class="compact">
+
+### 프로젝트 저장소
+
+| 무엇으로 만드나요 | 저장소를 만드는 방법 |
+| --- | --- |
+| **C** | [`programming-env`](https://github.com/lec-programming/programming-env)에서 **Use this template** |
+| **그 밖의 언어, 웹** | 오른쪽 위 **+** → **New repository** |
+
+<br/>
+
+1. 이름은 영어 소문자와 붙임표로 짓습니다.  
+   예: `reading-log`
+2. 새로 만들 때는 **Public**으로 두고 **README를 넣습니다.**  
+   비어 있으면 codespace를 열 자리가 없습니다.
+3. **Code** → **Codespaces**에서 codespace를 엽니다.
+
+새로 만든 저장소의 codespace에는 Python, Node.js, Java, C++가 들어 있습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 올리면 안 되는 것
+::sub[한 번 올린 것은 지워도 기록에 남습니다]
+
+| 올리면 안 되는 것 | 까닭 |
+| --- | --- |
+| **API 키, 비밀번호**, `.env` 파일 | 공개된 키는 자동으로 찾아다니는 프로그램이 가져갑니다 |
+| 친구의 **이름, 전화번호, 사진** | 내 것이 아닙니다. 예시는 지어낸 것으로 씁니다 |
+| 산 책의 PDF, 남의 음악과 그림 | 나누어 줄 권리가 없습니다 |
+| 만들어지는 파일(`*.out`, `node_modules`) | 다시 만들 수 있고 크기만 큽니다 |
+
+<br/>
+
+- 올리지 않을 파일의 이름은 **`.gitignore`** 에 적습니다.
+- 키를 올렸다면 지우는 것보다 **그 키를 못 쓰게 하는 것**이 먼저입니다.
+
+</Slide>
+
+<Slide>
+
+### 직접 해 보기 ①
+
+1. 내 프로젝트의 저장소를 만듭니다.  
+   C로 만들면 `programming-env`에서, 아니면 **New repository**에서 만듭니다.
+2. **Public**인지, **README**가 있는지 봅니다.
+3. codespace를 열고 채팅을 켭니다.
+4. 에이전트에게 물어봅니다.
+
+> 이 저장소에 무엇이 있는지 알려 줘. 아무것도 바꾸지 마.
+
+</Slide>
+
+<Slide class="center">
+
+## 3. 글로 계획하기
+
+</Slide>
+
+<Slide class="compact">
+
+### ① 글로 계획하기
+::sub[`docs/text/plan.md`에서 옮겼습니다]
+
+```md
+## 한 문장
+읽은 책을 한 줄 느낌과 함께 적어 두고, 올해 몇 권 읽었는지 보여 준다.
+
+## 꼭 만들 것
+1. 책을 넣는다. 제목, 지은이, 다 읽은 날, 별점, 한 줄 느낌
+2. 목록을 본다. 최근에 읽은 책이 위에 오고, 맨 위에 올해 읽은 권수가 나온다
+3. 고치고 지운다
+
+## 안 만들 것
+- 회원 가입, 다른 기기와 맞추기: 서버가 필요하다
+- 책 표지와 책 정보 불러오기: 인터넷과 다른 회사의 서비스가 필요하다
+- 책 추천
+```
+
+서툴러도 **내 말로** 씁니다.
 
 </Slide>
 
@@ -121,8 +260,108 @@ import PickQuiz from '@components/PickQuiz.astro';
 
 <Slide class="compact">
 
-### 어떻게 움직이는지 적기
-::sub[넣는 것과 나오는 것을 예로 적습니다. 오늘은 5월 17일이고, 올해 3권을 읽었습니다]
+### AI에게 빈 곳을 묻게 합니다
+::sub[대신 써 달라고 하지 않고, 물어봐 달라고 합니다]
+
+> `docs/text/plan.md`를 읽고, 만들기 전에 정해야 하는데 **적혀 있지 않은 것**을 하나씩 물어봐 줘.  
+> 내가 대답하면 다음 것을 묻고, 열 개를 넘기지 마.  
+> 다 물으면 물음과 내 답, 그 까닭을 `docs/text/decisions.md`에 표로 적어 줘.
+
+| 물음 | 내 답 | 까닭 |
+| --- | --- | --- |
+| 읽는 중인 책도 넣나? | 넣는다. 다 읽은 날을 비워 둔다 | 다 읽을 때까지 기다리면 잊는다 |
+| 같은 책을 두 번 읽으면? | 두 번 넣는다 | 읽을 때마다 느낌이 다르다 |
+| 꼭 적어야 하는 것은? | 제목 하나 | 적을 것이 많으면 안 쓰게 된다 |
+| 작년에 읽은 책은? | 올해 권수에는 세지 않는다 | 해가 바뀌면 0권부터 센다 |
+
+</Slide>
+
+<Slide class="compact">
+
+### 물음에 답하는 법
+
+| 이렇게 물으면 | 이렇게 답합니다 |
+| --- | --- |
+| 정해 둔 것이면 | 답과 함께 **까닭**도 말합니다. 까닭도 문서에 남습니다 |
+| 생각해 본 적이 없으면 | “어떤 방법이 있는지 두 가지만 알려 줘”라고 되묻습니다 |
+| 필요 없는 기능이면 | “안 만들 것에 적어 줘”라고 합니다 |
+
+<br/>
+
+- 까닭이 남아 있어야 **새 채팅**도, 다음 달의 **나**도 같은 결정을 합니다.
+- 다 끝나면 `decisions.md`를 열어 **내 답 그대로인지** 읽습니다.
+
+</Slide>
+
+<Slide>
+
+### 직접 해 보기 ②
+
+1. `docs/text/plan.md`를 만들고 **내 손으로** 씁니다.  
+   한 문장, 꼭 만들 것 셋, 안 만들 것
+2. 에이전트에게 **빈 곳을 묻게** 합니다.
+3. 까닭과 함께 답합니다.
+4. `docs/text/decisions.md`에 내 답이 맞게 적혔는지 읽습니다.
+
+</Slide>
+
+<Slide class="center">
+
+## 4. 설계 문서와 화면 모형
+
+</Slide>
+
+<Slide class="compact">
+
+### ② 구체화 부탁하기
+
+> `docs/text`의 `plan.md`와 `decisions.md`를 읽고, `docs/html`에 설계 문서를 HTML로 만들어 줘.  
+> **자료 구조, 움직임과 예외, 만드는 순서**를 나누어 적고, 그렇게 정한 까닭도 적어 줘.  
+> 계획에 없는 기능은 넣지 마. 정해지지 않은 것이 있으면 나에게 물어봐.
+
+<br/>
+
+| | 글 `md` | 설계 `html` |
+| --- | --- | --- |
+| 좋은 점 | 쓰고 고치기 쉽다 | 표와 그림, **눌러 보는 화면**까지 넣는다 |
+| 누가 고치나 | 내가 직접 | 에이전트에게 시킨다 |
+| GitHub에서 | 바로 읽힌다 | 코드로 보인다. 브라우저로 연다 |
+
+</Slide>
+
+<Slide class="compact is-view">
+
+### 무엇을 저장할까요
+
+<Screen slide file="samples/reading-log/html/data.html" title="독서 기록 설계: 자료 구조" height="80vh" />
+
+조금 내려가서  
+책을 바꿔 가며 눌러 보세요.
+
+“읽는 중”과 올해 권수는  
+**저장하지 않습니다.**  
+다 읽은 날을 보고 셉니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 어떻게 될까요
+::sub[오늘은 5월 17일이고, 올해 3권을 읽었습니다. 먼저 정해 보세요]
+
+<PickQuiz slide title="계획에 적지 않으면 AI가 마음대로 정합니다" items={[
+  { say: '제목만 적고 저장했습니다', picks: ['올해 4권이 된다', '“읽는 중”에 나온다', '저장하지 않는다'], answer: 1, why: '다 읽은 날이 비었으면 읽는 중입니다. 다 읽으면 그때 날짜를 적습니다', hint: '다 읽은 날이 비어 있습니다' },
+  { say: '작년 12월 31일에 다 읽은 책을 넣었습니다', picks: ['목록에 나오고 올해는 3권 그대로', '목록에 나오고 올해 4권', '저장하지 않는다'], answer: 0, why: '올해 읽은 것만 셉니다. 해가 바뀌는 날이 틀리기 쉬운 경계입니다', hint: '맨 위의 수는 무엇을 센 것인가요?' },
+  { say: '다 읽은 날로 내일을 골랐습니다', picks: ['내일 저절로 옮겨 간다', '그대로 저장한다', '까닭을 알리고 저장하지 않는다'], answer: 2, why: '잘못 고른 것입니다. 말없이 막지 않고 “아직 오지 않은 날입니다”라고 알려 줍니다', hint: '아직 읽지 않은 날입니다. 잘못 고른 것이겠지요?' },
+  { say: '이미 있는 “어린 왕자”를 또 넣었습니다', picks: ['하나로 합친다', '둘 다 남긴다', '저장하지 않는다'], answer: 1, why: '두 번 읽은 것입니다. 답은 프로그램마다 다르니 내가 정해서 적습니다', hint: '앞에서 정한 것 가운데 있었습니다' },
+]} />
+
+</Slide>
+
+<Slide class="compact">
+
+### 정한 것을 예로 적기
+::sub[왼쪽이 넣는 것, 오른쪽이 나오는 것입니다. 오늘은 5월 17일이고, 올해 3권을 읽었습니다]
 
 | 이렇게 하면 | 이렇게 됩니다 |
 | --- | --- |
@@ -142,42 +381,6 @@ import PickQuiz from '@components/PickQuiz.astro';
 
 <Slide class="compact">
 
-### 내 프로젝트로 부탁하기 (1/2)
-::sub[① 대신 써 달라고 하지 말고, 빈 곳을 물어봐 달라고 합니다]
-
-> `docs/text/plan.md`를 읽고, 만들기 전에 정해야 하는데 **적혀 있지 않은 것**을 하나씩 물어봐 줘.  
-> 내가 대답하면 다음 것을 묻고, 열 개를 넘기지 마.  
-> 다 물으면 물음과 내 답, 그 까닭을 `docs/text/decisions.md`에 표로 적어 줘.
-
-<br/>
-
-| 이렇게 물으면 | 이렇게 답합니다 |
-| --- | --- |
-| 정해 둔 것이면 | 답과 함께 **까닭**도 말합니다. 까닭도 문서에 남습니다 |
-| 생각해 본 적이 없으면 | “어떤 방법이 있는지 두 가지만 알려 줘”라고 되묻습니다 |
-| 필요 없는 기능이면 | “안 만들 것에 적어 줘”라고 합니다 |
-
-</Slide>
-
-<Slide class="compact">
-
-### 내 프로젝트로 부탁하기 (2/2)
-::sub[하나가 끝나면 읽어 보고 다음으로 갑니다]
-
-**② 설계 문서**
-
-> `docs/text`를 읽고 `docs/html`에 **무엇을 저장하는지**와 **어떻게 움직이는지**를 나누어 설계 문서로 만들어 줘.  
-> 정해지지 않은 것이 있으면 나에게 물어봐.
-
-**③ 화면 모형**
-
-> 그 설계대로 **첫 화면의 모형**을 `docs/design/main.html`에 만들어 줘. 저장은 하지 않아도 돼.  
-> **비었을 때**와 **잘못 넣었을 때**의 모습도 볼 수 있게 해 줘. 설계에 없는 단추와 메뉴는 넣지 마.
-
-</Slide>
-
-<Slide class="compact">
-
 ### 부탁하지 않은 줄 찾기
 ::sub[AI가 정리한 설계 문서입니다. 내가 말하지 않은 줄을 누릅니다]
 
@@ -189,36 +392,26 @@ import PickQuiz from '@components/PickQuiz.astro';
 
 </Slide>
 
-<Slide class="center">
-
-## 2. 저장소 만들기
-
-</Slide>
-
 <Slide class="compact">
 
-### 프로젝트 저장소
+### ③ 화면 모형 부탁하기
 
-| 무엇으로 만드나요 | 저장소를 만드는 방법 |
-| --- | --- |
-| **C** | [`programming-env`](https://github.com/lec-programming/programming-env)에서 **Use this template** |
-| **그 밖의 언어, 웹** | 오른쪽 위 **+** → **New repository** |
+> `docs/html`의 설계대로 화면 셋의 모형을 `docs/design`에 만들어 줘. **화면마다 HTML 파일 하나씩**이야.  
+> 예시 책 다섯 권이 들어 있고, 단추를 누르면 화면 사이를 오가게 해 줘.  
+> 진짜로 저장하지는 않아도 돼. 설계에 없는 단추와 메뉴는 넣지 마.  
+> 책이 **하나도 없을 때**와 **잘못 넣었을 때**의 모습도 볼 수 있게 해 줘.
 
 <br/>
 
-1. 이름은 영어 소문자와 붙임표로 짓습니다.  
-   예: `reading-log`
-2. 새로 만들 때는 **Public**으로 두고 **README를 넣습니다.**  
-   비어 있으면 codespace를 열 자리가 없습니다.
-3. **Code** → **Codespaces**에서 codespace를 엽니다.
-
-새로 만든 저장소의 codespace에는 Python, Node.js, Java, C++가 들어 있습니다.
+- 색과 모양보다 **무엇이 어디에 있는지**를 봅니다.
+- 예시는 지어낸 것으로 넣습니다.
+- 빈 화면과 틀렸을 때의 화면은 부탁하지 않으면 **빠집니다.**
 
 </Slide>
 
 <Slide class="compact">
 
-### 화면 모형 미리 보기
+### 만든 화면 열어 보기
 
 - 터미널에서
 
@@ -239,32 +432,87 @@ C template에는 Python이 없습니다.
 
 <Slide class="compact">
 
-### 올리면 안 되는 것
-::sub[한 번 올린 것은 지워도 기록에 남습니다]
+### 눌러 보고 고칩니다
+::sub[종이 그림과 다른 점입니다]
 
-| 올리면 안 되는 것 | 까닭 |
-| --- | --- |
-| **API 키, 비밀번호**, `.env` 파일 | 공개된 키는 자동으로 찾아다니는 프로그램이 가져갑니다 |
-| 친구의 **이름, 전화번호, 사진** | 내 것이 아닙니다. 예시는 지어낸 것으로 씁니다 |
-| 산 책의 PDF, 남의 음악과 그림 | 나누어 줄 권리가 없습니다 |
-| 만들어지는 파일(`*.out`, `node_modules`) | 다시 만들 수 있고 크기만 큽니다 |
+<div class="lab-side">
+<Screen slide file="samples/reading-log/design/edit.html" title="독서 기록: 책 쓰기" height="56vh" />
+<div>
+
+1. 제목을 **비우고** 저장해 봅니다.
+2. 다 읽은 날로 **5월 18일**을 골라 봅니다.
+3. **그만두기**로 목록에 가서 책을 지워 봅니다.
+4. 목록 맨 아래의 **책이 없을 때**를 눌러 봅니다.
 
 <br/>
 
-- 올리지 않을 파일의 이름은 **`.gitignore`** 에 적습니다.
-- 키를 올렸다면 지우는 것보다 **그 키를 못 쓰게 하는 것**이 먼저입니다.
+불편한 것이 있나요?  
+빠진 것이 있나요?  
+지금 고치면 **부탁 한 줄**이면 됩니다.
+
+</div>
+</div>
+
+</Slide>
+
+<Slide class="compact is-view">
+
+### 화면을 설계 문서에
+
+<Screen slide file="samples/reading-log/html/screens.html" title="독서 기록 설계: 화면" height="80vh" />
+
+> `docs/html`에 화면 문서를 더해 줘.  
+> `docs/design`의 모형을 불러오고, 옆에 설명을 붙여 줘.
+
+모형을 고치면 문서도  
+**함께 바뀝니다.**
+
+</Slide>
+
+<Slide class="compact">
+
+### 바뀌면 글부터 고칩니다
+::sub[별점을 빼기로 했다면]
+
+| 차례 | 고칠 곳 |
+| --- | --- |
+| ① 글 | `plan.md`의 “꼭 만들 것”에서 별점을 지운다 |
+| ② 설계 | `data.html`의 `stars`를 지운다 |
+| ③ 화면 | `list.html`, `book.html`, `edit.html`에서 별을 지운다 |
+
+> `plan.md`에서 별점을 뺐어.  
+> `docs/html`과 `docs/design`에서 함께 바꿔야 할 곳을 찾아 줘. 아직 고치지는 마.
+
+화면만 고치면 문서와 **어긋납니다.**  
+다음에 온 에이전트는 문서를 읽고 별점을 다시 넣습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 내 프로젝트로 부탁하기
+::sub[샘플에서 본 부탁을 줄였습니다. 하나가 끝나면 읽어 보고 다음으로 갑니다]
+
+**② 설계 문서**
+
+> `docs/text`를 읽고 `docs/html`에 **무엇을 저장하는지**와 **어떻게 움직이는지**를 나누어 설계 문서로 만들어 줘.  
+> 정해지지 않은 것이 있으면 나에게 물어봐.
+
+**③ 화면 모형**
+
+> 그 설계대로 **첫 화면의 모형**을 `docs/design/main.html`에 만들어 줘. 저장은 하지 않아도 돼.  
+> **비었을 때**와 **잘못 넣었을 때**의 모습도 볼 수 있게 해 줘. 설계에 없는 단추와 메뉴는 넣지 마.
 
 </Slide>
 
 <Slide>
 
-### 직접 해 보기 ①
+### 직접 해 보기 ③
 
-1. 프로젝트 저장소를 만들고 codespace를 엽니다.
-2. 지난 실습에서 적은 계획을 `docs/text/plan.md`에 넣습니다.
-3. 에이전트에게 **빈 곳을 묻게** 합니다.
-4. 설계 문서와 화면 모형을 만들게 하고 눌러 봅니다.
-5. **내가 말하지 않은 줄**을 찾아 지웁니다.
+1. 설계 문서를 만들게 하고 **처음부터 끝까지** 읽습니다.
+2. **내가 말하지 않은 줄**을 찾아 지웁니다.
+3. 첫 화면의 모형을 만들게 하고 눌러 봅니다.
+4. 불편한 것은 `plan.md`**부터** 고칩니다.
 
 아직 커밋하지 않습니다.  
 다음 절에서 **브랜치**를 만들어 올립니다.
@@ -273,7 +521,7 @@ C template에는 Python이 없습니다.
 
 <Slide class="center">
 
-## 3. GitHub Flow
+## 5. GitHub Flow
 
 </Slide>
 
@@ -466,7 +714,7 @@ Closes #1
 
 <Slide>
 
-### 직접 해 보기 ②
+### 직접 해 보기 ④
 
 1. 이슈를 하나 만듭니다.  
    **“설계 문서와 첫 화면”**
@@ -479,7 +727,7 @@ Closes #1
 
 <Slide class="center">
 
-## 4. 릴리스
+## 6. 릴리스와 제출
 
 </Slide>
 
@@ -622,7 +870,7 @@ gh release create v0.1.0 --title "v0.1.0 설계" --generate-notes
 
 <Slide>
 
-### 직접 해 보기 ③
+### 직접 해 보기 ⑤
 
 1. README를 고치는 브랜치를 만들어 한 바퀴 더 돕니다.
 2. `v0.0.1`을 **연습으로** 릴리스해 봅니다.
@@ -643,11 +891,40 @@ gh release create v0.1.0 --title "v0.1.0 설계" --generate-notes
 | 무엇을 | `v0.1.0` 릴리스의 주소 | 같은 주소를 내면 영역별 점수, 잘한 점, 부족한 점, 보완하는 법이 나옵니다 |
 | 몇 번 | 고쳐서 새로 냈으면 주소도 바꿉니다 | 설계는 모두 **다섯 번**까지 |
 
+<br/>
+
+내는 것은 저장소의 주소가 아니라 이런 **릴리스 주소**입니다.
+
+<div class="lab-address">
+
+[https://github.com/lec-programming/reading-log/releases/tag/v0.1.1](https://github.com/lec-programming/reading-log/releases/tag/v0.1.1)
+
+</div>
+
+</Slide>
+
+<Slide class="compact is-real">
+
+### 내고, 고쳐서 다시 내기
+
+<RealFilm session="submit" slide />
+
+</Slide>
+
+<Slide class="compact">
+
+### AI의 평가를 읽는 법
+
 - AI가 매긴 점수는 **참고용**이며 실제 점수가 아닙니다.  
   성적은 교수가 직접 보고 정합니다.
 - AI도 그럴듯하게 틀립니다.  
   지적을 읽고 **고칠지는 내가** 정합니다.
-- 평가 사이트의 주소와 비밀번호는 **따로** 알려 드립니다.
+- 고치지 않기로 했으면 **까닭**을 `decisions.md`에 적어 둡니다.
+- 점수를 올리려고 쓸 일 없는 기능을 넣지 않습니다.
+
+<br/>
+
+평가 사이트의 주소와 비밀번호는 **따로** 알려 드립니다.
 
 </Slide>
 
@@ -674,9 +951,10 @@ gh release create v0.1.0 --title "v0.1.0 설계" --generate-notes
 
 ## 정리
 
-- 고치기 쉬울 때 정합니다.  
-  **문서, 모형, 코드** 순서로 비싸집니다.
-- AI에게 써 달라고 하기 전에 **물어봐 달라고** 합니다.
+- **글, 설계, 화면 모형** 차례로 구체화합니다.  
+  뒤로 갈수록 고치기 비싸집니다.
+- AI에게 써 달라고 하기 전에 **물어봐 달라고** 합니다.  
+  정하는 것은 내가 합니다.
 - `main`은 늘 돌아가게 두고, 고치는 일은 **브랜치**에서 합니다.
 - 머지하기 전에 **바뀐 줄을 읽습니다.**
 - 릴리스는 찍은 책입니다.  

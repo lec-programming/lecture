@@ -99,8 +99,8 @@ import RealFilm from '@components/RealFilm.astro';
 ::sub[처음 온 사람의 눈으로 README를 읽습니다]
 
 <PickQuiz slide title="처음 온 사람이 막힐 줄을 누릅니다" items={[
-  { say: 'Release에 파일이 네 개 붙어 있습니다', diff: [' ## 실행 방법 (Windows)', ' 1. Release에서 파일을 받습니다', ' 2. 두 번 눌러 켭니다', ' 3. 처음에는 “아직 적은 책이 없습니다”가 보입니다'], answer: 1, why: 'Windows용, Mac용, 소스 코드가 함께 있습니다. 받을 파일의 이름을 그대로 적습니다', hint: '넷 가운데 어느 것을 받아야 할까요?' },
-  { say: 'Mac에서 처음 켭니다', diff: [' ## 실행 방법 (Mac)', ' 1. reading-log-mac-arm64.zip을 받아 풉니다', ' 2. 두 번 눌러 켭니다', ' 3. 처음에는 “아직 적은 책이 없습니다”가 보입니다'], answer: 2, why: '처음에는 경고가 나오고 켜지지 않습니다. 여는 방법을 차례대로 적습니다', hint: '모르는 사람이 만든 앱을 Mac은 어떻게 할까요?' },
+  { say: 'Release에 파일이 여섯 개 붙어 있습니다', diff: [' ## 실행 방법 (Windows)', ' 1. Release에서 파일을 받습니다', ' 2. 두 번 눌러 켭니다', ' 3. 처음에는 “아직 적은 책이 없습니다”가 보입니다'], answer: 1, why: 'Windows용 둘, Mac용 둘, 소스 코드 둘입니다. 받을 파일의 이름을 그대로 적습니다', hint: '여섯 가운데 어느 것을 받아야 할까요?' },
+  { say: 'Mac에서 처음 켭니다', diff: [' ## 실행 방법 (Mac)', ' 1. reading-log-mac-arm64.dmg를 열고 앱을 Applications로 옮깁니다', ' 2. 응용 프로그램 폴더에서 켭니다', ' 3. 처음에는 “아직 적은 책이 없습니다”가 보입니다'], answer: 2, why: '처음에는 경고가 나오고 켜지지 않습니다. 여는 방법을 차례대로 적습니다', hint: '모르는 사람이 만든 앱을 Mac은 어떻게 할까요?' },
   { say: '코드를 고쳐 보고 싶은 사람이 읽습니다', diff: [' ## 만드는 방법', ' 1. git clone으로 내려받습니다', ' 2. cd /workspaces/reading-log', ' 3. npm install을 하고 npm start를 합니다'], answer: 2, why: '내 codespace에만 있는 폴더입니다. 다른 사람에게는 받은 자리에 생깁니다', hint: '다른 사람의 컴퓨터에도 이 폴더가 있을까요?' },
 ]} />
 
@@ -116,7 +116,7 @@ import RealFilm from '@components/RealFilm.astro';
   <FlowArrow label="저절로" />
   <FlowCard tone="tool" title="GitHub Actions" name="GitHub이 묶습니다" note="Windows 컴퓨터와 Mac 컴퓨터를 잠깐 빌려 씁니다" rows={[{ text: 'Mac', value: '2분쯤' }, { text: 'Windows', value: '5분쯤' }]} />
   <FlowArrow label="붙이기" />
-  <FlowCard tone="trace" title="Assets" name="받을 파일이 생깁니다" note="Release 아래쪽에 나타납니다" rows={[{ text: 'Windows', value: 'win-x64.exe' }, { text: 'Mac', value: 'mac-arm64.zip' }]} />
+  <FlowCard tone="trace" title="Assets" name="받을 파일이 생깁니다" note="Release 아래쪽에 나타납니다" rows={[{ text: 'Windows', value: '.exe 2개' }, { text: 'Mac', value: '.dmg 2개' }]} />
 </Flow>
 
 <br/>
@@ -137,7 +137,7 @@ import RealFilm from '@components/RealFilm.astro';
   <FlowArrow label="Re-run jobs" />
   <FlowCard tone="tool" title="Re-run failed jobs" name="그 일만 다시 시킵니다" note="된 것은 그대로 둡니다" rows={[{ text: '언제까지', value: '30일 안' }]} />
   <FlowArrow label="기다리기" />
-  <FlowCard tone="trace" title="Assets" name="파일이 붙습니다" note="릴리스를 새로 내지 않아도 됩니다" rows={[{ text: 'Mac', value: 'mac-arm64.zip' }]} />
+  <FlowCard tone="trace" title="Assets" name="파일이 붙습니다" note="릴리스를 새로 내지 않아도 됩니다" rows={[{ text: 'Mac', value: '.dmg 2개' }]} />
 </Flow>
 
 | 눌러서 나온 글 | 이렇게 합니다 |
@@ -152,20 +152,18 @@ import RealFilm from '@components/RealFilm.astro';
 <Slide class="compact">
 
 ### 무엇을 받게 될까요
-::sub[작은 앱을 묶어 보니 이렇게 나왔습니다]
+::sub[샘플을 묶어 보니 이렇게 나왔습니다. 칩마다 파일이 다릅니다]
 
 | 붙는 파일 | 크기 | 누가 받나요 |
 | --- | --- | --- |
-| `…-win-x64.exe` | 105MB | Windows를 쓰는 사람. 풀지 않고 바로 켭니다 |
-| `…-mac-arm64.zip` | 110MB | Mac을 쓰는 사람. **M1 이후**의 Apple 칩이어야 합니다 |
+| `…-win-x64.exe` | 105MB | Windows를 쓰는 사람. **대부분** 이것입니다 |
+| `…-win-arm64.exe` | 100MB | ARM 칩이 든 Windows를 쓰는 사람 |
+| `…-mac-arm64.dmg` | 114MB | Apple 칩이 든 Mac을 쓰는 사람. **M1 이후**입니다 |
+| `…-mac-x64.dmg` | 121MB | Intel 칩이 든 예전 Mac을 쓰는 사람 |
 | `Source code` | 작음 | 코드를 보려는 사람. 저절로 붙습니다 |
 
-<br/>
-
-- 작은 앱도 100MB가 넘습니다.  
-  **브라우저가 통째로** 들어 있기 때문입니다.
-- 이 파일은 **커밋하지 않습니다.**  
-  100MB가 넘으면 GitHub이 받지도 않습니다.
+- **브라우저가 통째로** 들어 있어 100MB가 넘으니 **커밋하지 않습니다.**
+- 내 칩은 Windows는 **설정 → 시스템 → 정보**, Mac은 **이 Mac에 관하여**에서 봅니다.
 - 내 노트북에서 한 번, 다른 쪽을 쓰는 **친구의 컴퓨터**에서 한 번 켜 봅니다.
 
 </Slide>
@@ -220,10 +218,10 @@ import RealFilm from '@components/RealFilm.astro';
 2. "Windows의 PC 보호"가 나오면 추가 정보를 누르고 실행을 누릅니다.
 3. 창이 늦게 뜰 수 있습니다. 다시 누르지 말고 기다립니다.
 
-## 실행 방법: Mac (M1 이후)
-1. Release에서 reading-log-mac-arm64.zip을 받아 풀고, 앱을 두 번 누릅니다.
-2. 경고가 나오면 완료를 누릅니다.
-3. 시스템 설정의 개인정보 보호 및 보안에서 그래도 열기를 누릅니다.
+## 실행 방법: Mac
+1. M1 이후는 reading-log-mac-arm64.dmg, Intel 칩은 reading-log-mac-x64.dmg를 받아 엽니다.
+2. Reading Log를 Applications로 끌어다 놓고, 응용 프로그램 폴더에서 켭니다.
+3. 경고가 나오면 완료를 누르고, 시스템 설정의 개인정보 보호 및 보안에서 그래도 열기를 누릅니다.
 
 서명하지 않은 앱이라 나오는 안내입니다. 처음에는 "아직 적은 책이 없습니다"가 보입니다.
 ```

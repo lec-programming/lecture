@@ -1510,9 +1510,9 @@ const newroom: Session = {
   },
 };
 
-/** 완성한 reading-log v1.0.1. Mac에서 켠 창을 찍었다. 날짜는 2027년 5월 17일로 맞췄다. 화면은 assets/agent/app에 있다. */
+/** 완성한 reading-log v1.0.1. Mac에서 켠 창을 찍었다. v1.0.2도 화면은 같다. 날짜는 2027년 5월 17일로 맞췄다. 화면은 assets/agent/app에 있다. */
 const app: Session = {
-  title: '독서 기록 v1.0.1',
+  title: '독서 기록',
   isUncounted: true,
   frames: [
     {

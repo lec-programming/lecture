@@ -586,7 +586,7 @@ const submit: Session = {
       file: 'project',
       half: 'code',
       mark: [56, 704, 724, 84],
-      step: { who: '나', say: '프로젝트 1차 평가를 누릅니다.\n다섯 번 받을 수 있습니다.', path: ['menu'] },
+      step: { who: '나', say: '프로젝트 1차 평가를 누릅니다.\n세 번 받을 수 있습니다.', path: ['menu'] },
     },
     {
       file: 'typed',

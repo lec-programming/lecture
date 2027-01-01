@@ -1358,6 +1358,11 @@
 .lab-side .aas-screen {
   margin: 0;
 }
+/* 제출하는 주소는 이름 뒤에 숨기지 않고 모양 그대로 보인다. */
+.aas-slide .lab-side .lab-address a {
+  font-size: 0.68em;
+  white-space: nowrap;
+}
 /* 설계 문서처럼 넓은 화면은 슬라이드를 채우고, 제목과 글을 오른쪽 칸에 둔다. */
 .aas-slide.is-view {
   padding: 5.5vh 2.5vw 8vh;

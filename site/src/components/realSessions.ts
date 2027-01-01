@@ -1222,4 +1222,292 @@ const mockup: Session = {
   },
 };
 
-export const sessions = { steps, build, pieces, explain, add, submit, attend, round, release, plan, design, mockup };
+/** New repository로 저장소를 만들고 codespace에서 에이전트에게 묻는다. 화면은 assets/agent/repo에 있다. */
+const repo: Session = {
+  title: 'GitHub와 codespace',
+  isUncounted: true,
+  frames: [
+    {
+      file: 'start',
+      half: 'code',
+      mark: [270, 126, 262, 40],
+      step: { who: '나', say: 'GitHub 오른쪽 위의\n+ 단추에서\nNew repository를 눌렀습니다.', path: ['input'] },
+    },
+    {
+      file: 'named',
+      half: 'code',
+      mark: [312, 272, 746, 222],
+      step: { who: '나', say: '이름과 설명을 적습니다.\n이름은 영어 소문자와\n붙임표로 짓습니다.', path: ['name', 'about'] },
+    },
+    {
+      file: 'menu',
+      half: 'code',
+      mark: [689, 612, 346, 168],
+      step: { who: '나', say: '처음에는 Private입니다.\n눌러서 고르는 곳을\n엽니다.', path: ['visibility'] },
+    },
+    {
+      file: 'public',
+      half: 'code',
+      mark: [900, 568, 152, 220],
+      step: { who: '나', say: 'Public을 고르고\nAdd README를 켭니다.', path: ['public', 'readme'] },
+    },
+    {
+      file: 'create',
+      half: 'code',
+      mark: [895, 689, 160, 42],
+      step: { who: '나', say: '아래로 내려가\n한 번 더 읽어 봅니다.', path: ['input'] },
+    },
+    {
+      file: 'made',
+      half: 'code',
+      mark: [20, 158, 320, 46],
+      step: { who: '나', say: 'Create repository를\n누릅니다.\n저장소가 생겼습니다.', path: ['create'] },
+    },
+    {
+      file: 'cloud',
+      half: 'code',
+      mark: [620, 630, 230, 48],
+      step: { who: '나', say: 'Code를 누르고\nCloud를 고릅니다.\nCodespaces가 보입니다.', path: ['code'] },
+    },
+    {
+      file: 'opened',
+      half: 'middle',
+      step: { who: '나', say: '그 아래 단추를 누르고\n기다립니다. 탐색기, 터미널,\n채팅이 열립니다.', path: ['codespace'] },
+    },
+    {
+      file: 'asked',
+      half: 'chat',
+      mark: [826, 712, 476, 104],
+      step: { who: '나', say: '채팅에 물어봅니다.\n아무것도 바꾸지 말라고\n함께 적습니다.', path: ['chat'] },
+    },
+    {
+      file: 'answer',
+      half: 'chat',
+      mark: [832, 212, 472, 440],
+      step: { who: '나', say: '보냅니다.\nREADME 하나뿐이고\n코드는 아직 없다고 합니다.', path: ['send'] },
+    },
+  ],
+  spots: {
+    input: [1180, 560, 0, 0],
+    send: [1262, 778, 30, 30],
+    name: [960, 320, 0, 0],
+    about: [960, 447, 0, 0],
+    visibility: [908, 577, 124, 36],
+    public: [850, 641, 0, 0],
+    readme: [981, 757, 52, 27],
+    create: [899, 693, 152, 34],
+    code: [803, 259, 146, 42],
+    codespace: [626, 635, 218, 37],
+    chat: [1180, 745, 0, 0],
+  },
+};
+
+/** 규칙 파일이 없을 때와 있을 때의 답을 견준다. 화면은 assets/agent/rules에 있다. */
+const rules: Session = {
+  title: '실제 codespace',
+  isUncounted: true,
+  frames: [
+    {
+      file: 'start',
+      half: 'chat',
+      mark: [842, 260, 412, 396],
+      step: { who: '나', say: '규칙 파일이 없을 때\n물었습니다. 정한 적 없는\n그럴듯한 규칙을 댑니다.', path: ['input'] },
+    },
+    {
+      file: 'file',
+      half: 'middle',
+      mark: [340, 186, 400, 170],
+      step: { who: '나', say: '저장소 맨 위에\nAGENTS.md를 만들고\n다섯 줄을 적습니다.', path: ['page'] },
+    },
+    {
+      file: 'asked',
+      half: 'chat',
+      mark: [842, 765, 408, 118],
+      step: { who: '나', say: '새 채팅을 엽니다.\n같은 말을 그대로\n물어봅니다.', path: ['plus', 'input'] },
+    },
+    {
+      file: 'answer',
+      half: 'chat',
+      mark: [842, 254, 412, 420],
+      step: { who: '나', say: '내가 적은 다섯 줄이\n나왔습니다. 펼치면\nAGENTS.md를 읽은 것도\n보입니다.', path: ['send', 'steps'] },
+    },
+  ],
+  spots: {
+    input: [1200, 822, 0, 0],
+    send: [1217, 850, 26, 26],
+    page: [700, 430, 0, 0],
+    plus: [1122, 51, 18, 18],
+    steps: [1170, 322, 0, 0],
+  },
+};
+
+/** 이슈를 만든다. 화면은 assets/agent/issue에 있다. */
+const issue: Session = {
+  title: 'GitHub',
+  isUncounted: true,
+  frames: [
+    {
+      file: 'start',
+      half: 'code',
+      mark: [98, 448, 876, 232],
+      step: { who: '나', say: 'Issues에서 New issue를\n눌렀습니다. 지금,\n바라는 것, 확인할 것을\n적습니다.', path: ['input'] },
+    },
+    {
+      file: 'made',
+      half: 'code',
+      mark: [34, 178, 720, 56],
+      step: { who: '나', say: 'Create를 누릅니다.\n번호 1이 붙었습니다.\n커밋에 closes #1로\n적을 번호입니다.', path: ['create'] },
+    },
+  ],
+  spots: {
+    input: [760, 740, 0, 0],
+    send: [760, 740, 0, 0],
+    create: [832, 896, 152, 42],
+  },
+};
+
+/** 이슈 하나를 main에 합치기까지 가져간다. 화면은 assets/agent/limit에 있다. */
+const limit: Session = {
+  title: 'GitHub와 codespace',
+  frames: [
+    {
+      file: 'start',
+      half: 'code',
+      mark: [98, 640, 400, 32],
+      step: { who: '나', say: '이슈를 적습니다.\n이번에는 경계인\n다섯 번째도 넣습니다.', path: ['issue'] },
+    },
+    {
+      file: 'made',
+      half: 'code',
+      mark: [34, 178, 720, 56],
+      step: { who: '나', say: 'Create를 누릅니다.\n1번 이슈가\n생겼습니다.', path: ['create'], isSame: true },
+    },
+    {
+      file: 'plan',
+      half: 'chat',
+      mark: [842, 741, 408, 142],
+      step: { who: '나', say: '브랜치 add-limit을\n만들고 새 채팅을 엽니다.\n계획만 부탁합니다.', path: ['terminal', 'input'] },
+    },
+    {
+      file: 'planned',
+      half: 'chat',
+      mark: [842, 272, 412, 438],
+      step: { who: '나', say: '보냅니다. 고칠 곳과\n확인할 것을 말합니다.\n줄 번호는 7이 아니라\n8입니다.', path: ['send'], isSame: true },
+    },
+    {
+      file: 'edited',
+      half: 'middle',
+      mark: [390, 249, 356, 42],
+      step: { who: '나', say: '계획이 맞아서 맡깁니다.\n고친 뒤에 빌드해도\n되는지 묻습니다.', path: ['input', 'send'] },
+    },
+    {
+      file: 'test',
+      half: 'chat',
+      mark: [842, 598, 408, 124],
+      step: { who: '나', say: '명령을 읽고\n하나씩 허락합니다.\n마지막이 경계입니다.', path: ['allow'] },
+    },
+    {
+      file: 'done',
+      half: 'chat',
+      mark: [842, 422, 412, 212],
+      step: { who: '나', say: '허락합니다.\n모두 통과했다고 합니다.\n아직은 말뿐입니다.', path: ['allow'] },
+    },
+    {
+      file: 'diff',
+      half: 'middle',
+      mark: [390, 191, 356, 388],
+      step: { who: '나', say: '바뀐 줄을 읽습니다.\n맞혔는지를\n바로 묻고 있습니다.', path: ['code'] },
+    },
+    {
+      file: 'edge',
+      half: 'middle',
+      mark: [320, 628, 304, 188],
+      step: { who: '나', say: '유지를 누르고\n경계를 직접 넣습니다.\n다섯 번째에 맞혔습니다.', path: ['keep', 'terminal'] },
+    },
+    {
+      file: 'commit',
+      half: 'middle',
+      mark: [320, 628, 492, 156],
+      step: { who: '나', say: '부탁하지 않은 파일\nguess가 있습니다.\n지우고 guess.c만\n커밋합니다.', path: ['terminal'] },
+    },
+    {
+      file: 'push',
+      half: 'middle',
+      mark: [320, 628, 492, 252],
+      step: { who: '나', say: 'main으로 돌아와\n합치고 올립니다.\n머지는 내가 합니다.', path: ['terminal'] },
+    },
+    {
+      file: 'closed',
+      half: 'code',
+      mark: [36, 838, 552, 50],
+      step: { who: '나', say: 'closes #1을 적어서\n이슈가 저절로\n닫혔습니다.', path: ['input'] },
+    },
+  ],
+  spots: {
+    input: [1200, 822, 0, 0],
+    send: [1217, 850, 26, 26],
+    issue: [760, 740, 0, 0],
+    create: [832, 896, 152, 42],
+    terminal: [700, 860, 0, 0],
+    allow: [852, 692, 84, 25],
+    code: [770, 380, 0, 0],
+    keep: [1101, 734, 38, 25],
+  },
+};
+
+/** README대로만 따라 해 보고 막힌 곳을 고친다. 화면은 assets/agent/newroom에 있다. */
+const newroom: Session = {
+  title: 'GitHub와 codespace',
+  isUncounted: true,
+  frames: [
+    {
+      file: 'start',
+      half: 'code',
+      mark: [70, 606, 892, 186],
+      step: { who: '나', say: '처음 온 사람이 되어\nREADME를 엽니다.\n칠 것은 두 줄입니다.', path: ['input'] },
+    },
+    {
+      file: 'fail',
+      half: 'middle',
+      mark: [320, 777, 364, 55],
+      step: { who: '나', say: '새 폴더에 받아\n적힌 대로만 칩니다.\n./guess가 없다고 합니다.', path: ['terminal'] },
+    },
+    {
+      file: 'report',
+      half: 'code',
+      mark: [98, 448, 876, 290],
+      step: { who: '나', say: '이슈로 남깁니다.\n한 것, 나온 것,\n바라는 것을 적습니다.', path: ['input'] },
+    },
+    {
+      file: 'diff',
+      half: 'middle',
+      mark: [320, 758, 430, 90],
+      step: { who: '나', say: '만든 사람이 고칩니다.\n-o guess가 빠져 있어\na.out이 생겼습니다.', path: ['terminal'] },
+    },
+    {
+      file: 'merge',
+      half: 'middle',
+      mark: [320, 628, 500, 202],
+      step: { who: '나', say: '커밋하고 main에\n합쳐 올립니다.', path: ['terminal'] },
+    },
+    {
+      file: 'again',
+      half: 'middle',
+      mark: [320, 628, 712, 140],
+      step: { who: '나', say: '또 새 폴더에 받아\n처음부터 해 봅니다.\n이번에는 켜집니다.', path: ['terminal'] },
+    },
+    {
+      file: 'closed',
+      half: 'code',
+      mark: [36, 834, 546, 50],
+      step: { who: '나', say: '이슈도 닫혔습니다.\n남의 컴퓨터에서 되어야\n된 것입니다.', path: ['input'] },
+    },
+  ],
+  spots: {
+    input: [1000, 880, 0, 0],
+    send: [1000, 880, 0, 0],
+    terminal: [1100, 850, 0, 0],
+  },
+};
+
+export const sessions = { steps, build, pieces, explain, add, submit, attend, round, release, plan, design, mockup, repo, rules, issue, limit, newroom };

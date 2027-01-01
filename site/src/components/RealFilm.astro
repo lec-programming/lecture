@@ -1,5 +1,5 @@
 ---
-// 실제 화면(codespace의 에이전트, 출석과 프로젝트 평가 사이트)을 한 걸음씩 넘겨 보는 데모(실습 1, 실습 2, 오리엔테이션).
+// 실제 화면(codespace의 에이전트, 출석과 프로젝트 평가 사이트)을 한 걸음씩 넘겨 보는 데모(실습 1에서 4, 오리엔테이션).
 //
 //   <Slide class="compact is-real">   슬라이드를 화면으로 꽉 채운다. 제목은 오른쪽 칸으로 간다.
 //   ### 제목
@@ -20,7 +20,7 @@ interface Props {
 const { session = 'steps', slide = false } = Astro.props;
 const { title, frames, spots, isUncounted } = sessions[session];
 
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/agent/{steps,build,pieces,explain,add,submit,attend,round,release,plan,design,mockup}/*.png', { eager: true });
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/agent/{steps,build,pieces,explain,add,submit,attend,round,release,plan,design,mockup,repo,rules,issue,limit,newroom}/*.png', { eager: true });
 const images = await Promise.all(
   frames.map(({ file }) => getImage({ src: files[`../assets/agent/${session}/${file}.png`].default, format: 'webp', quality: 88 })),
 );

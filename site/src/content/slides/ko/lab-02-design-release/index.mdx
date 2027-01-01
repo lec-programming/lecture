@@ -172,14 +172,22 @@ reading-log
 1. GitHub 오른쪽 위의 **+** → **New repository**를 누릅니다.
 2. 이름은 영어 소문자와 붙임표로 짓습니다.  
    예: `reading-log`
-3. **Public**으로 두고 **README를 넣습니다.**  
+3. **Public**으로 바꾸고 **README를 켭니다.**  
    비어 있으면 codespace를 열 자리가 없습니다.
-4. **Code** → **Codespaces**에서 codespace를 엽니다.
+4. **Code** → **Cloud**의 Codespaces에서 codespace를 엽니다.
 
 <br/>
 
 어떤 언어로 만들어도 **같은 방법**입니다.  
 codespace에 C, C++, Python, Node.js, Java가 들어 있습니다.
+
+</Slide>
+
+<Slide class="compact is-real">
+
+### 저장소를 만들고 물어보기
+
+<RealFilm session="repo" slide />
 
 </Slide>
 
@@ -243,19 +251,6 @@ codespace에 C, C++, Python, Node.js, Java가 들어 있습니다.
 
 > 커밋하기 전에 10MB가 넘는 파일이 있는지 봐 줘.  
 > 있으면 커밋하지 말고, 저장소 밖에 둘 방법을 알려 줘.
-
-</Slide>
-
-<Slide>
-
-### 직접 해 보기 ①
-
-1. **New repository**로 내 프로젝트의 저장소를 만듭니다.
-2. **Public**인지, **README**가 있는지 봅니다.
-3. codespace를 열고 채팅을 켭니다.
-4. 에이전트에게 물어봅니다.
-
-> 이 저장소에 무엇이 있는지 알려 줘. 아무것도 바꾸지 마.
 
 </Slide>
 
@@ -325,17 +320,6 @@ codespace에 C, C++, Python, Node.js, Java가 들어 있습니다.
 
 - 까닭이 남아 있어야 **새 채팅**도, 다음 달의 **나**도 같은 결정을 합니다.
 - 다 끝나면 `decisions.md`를 열어 **내 답 그대로인지** 읽습니다.
-
-</Slide>
-
-<Slide>
-
-### 직접 해 보기 ②
-
-1. 적어 온 계획을 `docs/text/plan.md`에 옮깁니다.
-2. 에이전트에게 **빈 곳을 묻게** 합니다.
-3. 까닭과 함께 답합니다.
-4. `docs/text/decisions.md`에 내 답이 맞게 적혔는지 읽습니다.
 
 </Slide>
 
@@ -575,20 +559,6 @@ python3 -m http.server --directory docs
 
 </Slide>
 
-<Slide>
-
-### 직접 해 보기 ③
-
-1. 설계 문서를 만들게 하고 **처음부터 끝까지** 읽습니다.
-2. **내가 말하지 않은 줄**을 찾아 지웁니다.
-3. 첫 화면의 모형을 만들게 하고 눌러 봅니다.
-4. 불편한 것은 `plan.md`**부터** 고칩니다.
-
-아직 커밋하지 않습니다.  
-다음 절에서 **브랜치**를 만들어 올립니다.
-
-</Slide>
-
 <Slide class="center">
 
 ## 5. GitHub Flow
@@ -730,6 +700,14 @@ git diff main
 
 </Slide>
 
+<Slide class="compact is-real">
+
+### 이슈 만들기
+
+<RealFilm session="issue" slide />
+
+</Slide>
+
 <Slide class="compact">
 
 ### 자주 막히는 곳
@@ -781,21 +759,6 @@ git diff main
 <br/>
 
 혼자 하는 작은 프로젝트에는 브랜치가 **적을수록** 쉽습니다.
-
-</Slide>
-
-<Slide>
-
-### 직접 해 보기 ④
-
-1. 이슈를 하나 만듭니다.  
-   **“설계 문서와 첫 화면”**
-2. 브랜치 `add-design`을 만듭니다.
-3. 설계 문서와 화면 모형을 커밋합니다.  
-   메시지에 `closes #1`처럼 내 이슈의 번호를 적습니다.
-4. `git diff main`으로 바뀐 줄을 **처음부터 끝까지** 읽습니다.
-5. `main`에 합치고 push합니다.  
-   GitHub에서 파일이 보이는지, 이슈가 닫혔는지 봅니다.
 
 </Slide>
 
@@ -969,18 +932,6 @@ gh release create v0.1.0 --title "v0.1.0 설계" --notes "첫 화면을 눌러 �
 
 에이전트에게 맡기면 **되지 않는 기능까지** 자랑합니다.  
 적힌 것이 정말 되는지 한 줄씩 확인합니다.
-
-</Slide>
-
-<Slide>
-
-### 직접 해 보기 ⑤
-
-1. README를 고치는 브랜치를 만들어 한 바퀴 더 돕니다.
-2. `main`에 태그 `v0.0.1`을 붙이고 **연습으로** 릴리스해 봅니다.
-3. 옆 사람의 저장소에서 Release를 찾아 노트를 읽습니다.  
-   무엇이 달라졌는지 알 수 있나요?
-4. 알 수 없는 것이 있으면 그 저장소에 **이슈**로 남깁니다.
 
 </Slide>
 

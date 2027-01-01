@@ -10,6 +10,9 @@ toc_open: false
 
 import Slide from 'stack-site-builder/components/Slide.astro';
 import CheckList from '@components/CheckList.astro';
+import Flow from '@components/Flow.astro';
+import FlowArrow from '@components/FlowArrow.astro';
+import FlowCard from '@components/FlowCard.astro';
 import MinuteFilm from '@components/MinuteFilm.astro';
 import PickQuiz from '@components/PickQuiz.astro';
 
@@ -104,13 +107,74 @@ import PickQuiz from '@components/PickQuiz.astro';
 | 웹 화면 | 묶은 zip 파일 | 어느 파일을 열지 |
 | Python 같은 것 | 소스는 저절로 붙습니다 | 설치와 실행 명령 |
 | **C 프로그램** | 실행 파일과 소스 | **어디에서 도는지**, 빌드하는 명령 |
+| **Windows 프로그램** | `.exe`나 묶은 zip 파일 | Windows용이라는 것, 빌드하는 방법 |
 
 <br/>
 
 - codespace는 **Linux**입니다.  
   거기서 만든 실행 파일은 Windows와 Mac에서 **열리지 않습니다.**
-- 그래서 C로 만들었으면 codespace에서 여는 방법을 꼭 적습니다.
 - 붙일 파일은 오른쪽 클릭 → **Download**로 받아, Release를 쓰는 화면에 끌어다 놓습니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### Windows 프로그램을 만들었으면
+::sub[`.exe`는 저장소가 아니라 Release에 둡니다]
+
+| 어디에 | 무엇을 |
+| --- | --- |
+| 저장소 | **소스 코드만** 둡니다. `bin`, `obj`, `dist` 폴더는 `.gitignore`에 적습니다 |
+| Release | `.exe` 하나, 또는 함께 있어야 하는 파일까지 묶은 zip 파일 |
+| README | Windows용이라는 것, 받아서 켜는 차례, 빌드하는 방법 |
+
+> 이 프로그램을 개발 도구가 없는 Windows 컴퓨터에서도 켜지게 묶어 줘.  
+> 함께 넣어야 하는 파일이 있으면 알려 주고, 빌드하는 방법을 README에 적어 줘.  
+> 만든 실행 파일은 커밋하지 마.
+
+내 컴퓨터에는 개발 도구가 깔려 있어서 켜집니다.  
+**아무것도 깔지 않은 친구의 컴퓨터**에서 한 번 켜 봅니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### 처음 켜면 경고가 나옵니다
+::sub[Windows가 처음 보는 프로그램을 한 번 멈춰 세웁니다]
+
+<Flow slide height="8.4em">
+  <FlowCard tone="guard" title="Windows의 PC 보호" name="한 번 멈춥니다" note="내려받은 적이 드문 파일이라서" rows={[{ text: '누를 것', value: '추가 정보' }, { text: '아직', value: '켜지지 않음' }]} />
+  <FlowArrow label="추가 정보" />
+  <FlowCard tone="trace" title="누가 만들었나요" name="이름표를 보여 줍니다" note="서명이 없으면 이름을 모릅니다" rows={[{ text: '게시자', value: '알 수 없는 게시자' }, { text: '누를 것', value: '실행' }]} />
+  <FlowArrow label="실행" />
+  <FlowCard tone="eval" title="내 프로그램" name="켜집니다" note="다음부터는 대개 묻지 않습니다" rows={[{ text: '읽은 책', value: '없음' }, { text: '첫 책', value: '더하기' }]} />
+</Flow>
+
+- **서명**은 만든 사람을 확인해 주는 도장입니다.  
+  대개 돈이 들어 수업에서는 없어도 됩니다.
+- 내가 받을 때는 **누가 만들었는지 아는 것만** 실행합니다.
+
+</Slide>
+
+<Slide class="compact">
+
+### README에 이렇게 적습니다
+::sub[모르고 경고를 만나면 바이러스인 줄 압니다]
+
+```md
+## 실행 방법 (Windows 11)
+1. Release에서 reading-log.zip을 받아 압축을 풉니다.
+2. reading-log.exe를 두 번 누릅니다.
+3. "Windows의 PC 보호"가 나오면 추가 정보를 누르고 실행을 누릅니다.
+   서명하지 않은 프로그램이라 나오는 안내입니다.
+4. 처음에는 "읽은 책이 없습니다"가 보입니다.
+
+## 빌드 방법
+Visual Studio에서 reading-log.sln을 열고, 구성을 Release로 바꾸고 빌드합니다.
+```
+
+- **백신을 끄라고 적지 않습니다.**
+- Mac을 쓰는 사람을 위해 **실행한 화면**도 넣어 둡니다.
 
 </Slide>
 

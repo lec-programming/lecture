@@ -1,0 +1,19 @@
+---
+// 컨텍스트의 크기 견주기(실습 1). 숫자는 2027년 1월 Claude 도움말과 개발자 문서에서 보았다.
+// 도움말은 200K를 글 500쪽쯤이라고 한다. 1M의 쪽수는 그 다섯 배로 셈했다.
+import '../styles/labs.css';
+
+const desks = [
+  { size: '200K', share: 20, who: 'Claude Haiku 4.5', pages: '글 500쪽쯤' },
+  { size: '1M', share: 100, who: 'Claude Opus 5.6, Sonnet 5.6', pages: '글 2500쪽쯤' },
+];
+---
+
+<dl class="lab-desks">
+  {desks.map(({ size, share, who, pages }) => (
+    <div>
+      <dt><b>{size}</b>{who} <span>{pages}</span></dt>
+      <dd><i style={`width:${share}%`}></i></dd>
+    </div>
+  ))}
+</dl>

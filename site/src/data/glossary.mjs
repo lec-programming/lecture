@@ -315,6 +315,18 @@ export const glossary = {
     label: { ko: '컨텍스트', en: 'Context' },
     def: { ko: '언어 모델이 답을 만들 때 한 번에 보는 글 전체. 한도가 있어서 길어지면 앞의 것이 요약되거나 빠진다.' },
   },
+  token: {
+    label: { ko: '토큰', en: 'Token' },
+    def: { ko: '언어 모델이 글을 읽고 쓸 때 자르는 조각. 낱말 하나가 한 조각이기도 하고 여러 조각으로 나뉘기도 한다. 컨텍스트의 크기와 쓴 양을 토큰으로 센다.' },
+  },
+  skill: {
+    label: { ko: '스킬', en: 'Skill' },
+    def: { ko: 'AI가 필요할 때 꺼내 읽는 작업 설명서. 일하는 방법을 적은 SKILL.md와 함께 쓸 프로그램, 자료를 폴더 하나에 담는다.' },
+  },
+  mcp: {
+    label: { ko: 'MCP', en: 'Model Context Protocol' },
+    def: { ko: 'AI 앱을 바깥의 서비스와 자료에 잇는 공개 규격. 규격에 맞춰 만든 MCP 서버를 이으면 그 서비스의 도구를 쓸 수 있다.' },
+  },
   'prompt-injection': {
     label: { ko: '프롬프트 인젝션', en: 'Prompt injection' },
     def: { ko: '웹 페이지나 파일에 숨겨 둔 말로 AI에게 엉뚱한 일을 시키는 공격' },

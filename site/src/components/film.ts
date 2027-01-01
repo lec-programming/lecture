@@ -1,4 +1,4 @@
-// 화면 녹화처럼 움직이는 데모(AgentFilm, TeamFilm, ContextFilm, RealFilm)의 데이터와 움직임. 틀은 Film.astro에 있다.
+// 화면 녹화처럼 움직이는 데모(AgentFilm, TeamFilm, ContextFilm, SearchFilm, RealFilm)의 데이터와 움직임. 틀은 Film.astro에 있다.
 //
 // 걸음(step)은 커서가 한 번 움직이는 단위다. `다음`은 사람이 나서는 걸음에서 시작해 그 뒤로 AI가 하는 걸음까지
 // 한 번에 간다. 그래서 `다음`을 누른 횟수가 곧 사람이 개입한 횟수다. every를 주면 걸음마다 멈춘다.

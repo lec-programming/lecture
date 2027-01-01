@@ -1,4 +1,4 @@
-/* 실습 데모(AskBuilder, AgentFilm, TeamFilm, ContextFilm, RealFilm, PickQuiz, CheckList, FlowLab, NextWord, DeskLab, AgentLoop, MinuteFilm)의 모양.
+/* 실습 데모(AskBuilder, AgentFilm, TeamFilm, ContextFilm, SearchFilm, RealFilm, PickQuiz, CheckList, FlowLab, NextWord, DeskLab, AgentLoop, MinuteFilm)의 모양.
    바깥 상자, 단추, 설명 칸은 lockers.css의 것을 그대로 쓴다. */
 .aas-locker.is-lab p,
 .aas-locker.is-lab ul,
@@ -76,7 +76,7 @@
   text-decoration: line-through;
 }
 
-/* Film(AgentFilm, TeamFilm, ContextFilm, RealFilm). 방식을 겹쳐 두어 바꿔도 높이가 같다.
+/* Film(AgentFilm, TeamFilm, ContextFilm, SearchFilm, RealFilm). 방식을 겹쳐 두어 바꿔도 높이가 같다.
    채팅은 창이 둘로 떨어져 있고, 에이전트는 한 창에 붙어 있다. */
 .aas-locker .af-modes {
   display: grid;
@@ -115,7 +115,7 @@
 .aas-locker.is-team .af-note {
   min-height: 0;
 }
-.aas-locker.is-context .af-screen {
+.aas-locker:is(.is-context, .is-search) .af-screen {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 0.62fr);
   gap: 1.4em;
 }
@@ -168,7 +168,8 @@
 .aas-locker.is-film [hidden] {
   display: none;
 }
-.aas-locker .af-typing {
+.aas-locker .af-typing,
+.aas-locker .af-status {
   color: var(--aas-muted);
 }
 .aas-locker .af-chip {
@@ -1368,6 +1369,36 @@
 .aas-slide .lab-address a {
   font-size: 0.9em;
   white-space: nowrap;
+}
+/* DeskSize. 막대의 길이가 컨텍스트의 크기다. */
+.lab-desks {
+  display: grid;
+  gap: 1em;
+  margin: 1em 0;
+}
+.aas-slide .lab-desks {
+  font-size: 1.4em;
+}
+.lab-desks dt {
+  margin: 0;
+  font-weight: 400;
+}
+.lab-desks b {
+  display: inline-block;
+  min-width: 3.2em;
+}
+.lab-desks dd {
+  margin: 0.2em 0 0;
+}
+.lab-desks i {
+  display: block;
+  height: 1.5em;
+  border-radius: 0.2em;
+  background: var(--aas-role-trace);
+}
+.lab-desks span {
+  margin-left: 0.6em;
+  color: var(--aas-muted);
 }
 /* 아직 만들지 않은 데모가 들어갈 자리 */
 .lab-slot {

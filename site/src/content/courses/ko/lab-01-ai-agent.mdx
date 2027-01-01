@@ -13,9 +13,11 @@ import AgentFilm from '@components/AgentFilm.astro';
 import AskBuilder from '@components/AskBuilder.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import ContextFilm from '@components/ContextFilm.astro';
+import DeskSize from '@components/DeskSize.astro';
 import PickQuiz from '@components/PickQuiz.astro';
 import RealFilm from '@components/RealFilm.astro';
 import Screen from '@components/Screen.astro';
+import SearchFilm from '@components/SearchFilm.astro';
 import Shot from '@components/Shot.astro';
 import approveShot from '@assets/agent/approve.png';
 import diffShot from '@assets/agent/diff.png';
@@ -68,7 +70,7 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
 
 기술자가 일을 잘하려면 일감을 펼쳐 둘 **책상**과 골라 쓸 **연장통**이 필요합니다. 에이전트에게 책상은
 [[context|컨텍스트]]이고 연장통은 도구입니다. 책상을 보고, 도구를 고르고, 그 결과를 다시 책상에 올립니다. 일이 끝날 때까지
-되풀이합니다. 채팅과 다른 점은 이 도구와 되풀이입니다.
+되풀이합니다. 채팅 앱도 웹 검색 같은 도구는 쓰지만, 에이전트는 내 파일과 터미널까지 다룹니다.
 
 다음을 눌러 컨텍스트에 무엇이 오르고 내리는지 보세요. 왼쪽은 Claude 앱의 설정 화면을 줄여 그린 것이고,
 다른 서비스도 비슷합니다.
@@ -89,10 +91,24 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
   지울 수 있습니다. 메모리가 없거나 꺼져 있는 서비스도 있습니다.
 - **고친 기록**은 고친 파일과 다릅니다. 에이전트가 고치는 곳은 파일이고, 컨텍스트에는 무엇을 고쳤는지가 남습니다. 새 채팅을
   열면 고친 파일은 그대로 있지만, 왜 그렇게 고쳤는지는 모릅니다.
-- **압축**(compact)은 컨텍스트가 거의 찼을 때 나눈 대화를 요약으로 줄이는 일입니다. 요약에서 빠진 자세한 말은 잊으므로, 꼭
-  지킬 것은 말로만 하지 말고 지침에 적습니다.
 
-도구는 에이전트가 그때그때 고릅니다. 내가 에이전트라면 무엇을 꺼낼까요?
+### 책상의 크기와 압축 \{#size}
+
+컨텍스트의 크기는 [[token|토큰]]으로 잽니다. 모델마다 다르고, 2027년 1월의 Claude에는 100만(1M) 토큰까지 보는 모델도 있습니다.
+
+<DeskSize />
+
+가장 큰 책상에도 다 들어가지는 않습니다. 읽은 파일, 실행 결과, 웹에서 찾은 글이 대화에 계속 쌓이기 때문입니다. 거의 차면 앞의
+대화를 요약으로 줄이는데, 이것을 **압축**(compact)이라고 합니다. 내 화면에는 대화가 그대로 보여도 AI가 보는 것은 요약일 수
+있습니다. 요약에서 빠진 자세한 말은 잊으므로, 꼭 지킬 것은 말로만 하지 말고 지침에 적습니다.
+
+### 이미 보던 도구 \{#tools}
+
+ChatGPT나 Claude와 이야기하다 보면 “웹 검색 중…” 같은 말이 잠깐 나옵니다. 그때 도구를 쓰고 있는 것입니다.
+
+<SearchFilm />
+
+도구는 AI가 그때그때 고릅니다. 내가 에이전트라면 무엇을 꺼낼까요?
 
 <PickQuiz title="도구를 고릅니다" items={[
   { say: '“split.c에서 1원이 모자라”라는 부탁을 받았습니다. 코드를 아직 본 적이 없습니다', picks: ['파일 읽기', '파일 고치기', '명령 실행', '웹 검색'], answer: 0, why: '보지 않고 고치면 짐작이 됩니다. 읽은 내용이 컨텍스트에 올라와야 압니다', hint: '무엇이 적혀 있는지 아나요?' },
@@ -100,6 +116,44 @@ import splitTrace from '@aas-data/traces/lab-01-ai-agent/split.json';
   { say: '고쳤습니다. 정말 10000원이 되는지 알고 싶습니다', picks: ['파일 읽기', '파일 고치기', '명령 실행', '웹 검색'], answer: 2, why: '빌드하고 실행한 결과가 컨텍스트로 돌아옵니다. 오류가 나면 그것도 보고 다시 고칩니다', hint: '눈으로 읽는 것보다 확실한 방법이 있습니다' },
   { say: '“올해 과자 값이 얼마나 올랐는지 넣어 줘”라는 부탁을 받았습니다', picks: ['파일 읽기', '파일 고치기', '명령 실행', '웹 검색'], answer: 3, why: '내 폴더에도, 모델이 배운 것에도 없는 새 소식입니다. 찾지 않으면 그럴듯하게 지어냅니다', hint: '내 폴더에 적혀 있을까요?' },
 ]} />
+
+### 연장통 늘리기 \{#extend}
+
+기본 도구 말고도 더 넣을 수 있습니다. 직접 만들 수도 있고, 남이 공개한 것을 설치할 수도 있습니다.
+
+| | 무엇인가요 | 비유 | 예 |
+| --- | --- | --- | --- |
+| 기본 도구 | 처음부터 들어 있는 것 | 드라이버 | 파일 읽기, 명령 실행, 웹 검색 |
+| [[skill|스킬]] | 일하는 법을 적은 폴더. 필요할 때 꺼내 읽습니다 | 작업 설명서 | 보고서 쓰는 법 |
+| [[mcp|MCP]] | 바깥 서비스의 도구와 자료를 잇는 공통 규격 | 콘센트 | GitHub, 캘린더 |
+
+스킬은 도구라기보다 **도구로 일하는 방법**입니다. 폴더에 `SKILL.md`를 넣으면 스킬이 됩니다.
+
+```md
+---
+name: report-style
+description: 보고서를 쓸 때 지킬 차례와 말투
+---
+1. 차례는 목표, 방법, 결과, 배운 점이다.
+2. 한 문단은 다섯 줄을 넘기지 않는다.
+3. 다 쓰면 맞춤법을 확인한다.
+```
+
+평소에는 이름과 설명만 컨텍스트에 올라오고, 보고서를 부탁받으면 그때 나머지를 읽습니다. 책상이 좁기 때문입니다. 계산이나 변환을
+하는 프로그램을 함께 넣어 둘 수도 있습니다.
+
+**MCP**(Model Context Protocol)는 콘센트처럼 모양을 맞춘 약속입니다. 서비스가 이 모양에 맞춰 MCP 서버를 만들면 여러 AI 앱에
+꽂아 쓸 수 있습니다. 서버는 인터넷에 있기도 하고, 내 컴퓨터에서 돌기도 합니다.
+
+<PickQuiz title="알맞은 것을 고릅니다" items={[
+  { say: '캘린더에 시험 날짜를 넣어 달라고 하고 싶습니다', picks: ['기본 도구', '스킬', 'MCP', '지침'], answer: 2, why: '캘린더는 바깥의 서비스입니다. 그 서비스의 MCP 서버를 이으면 쓸 수 있습니다', hint: '캘린더는 내 폴더 안에 있나요?' },
+  { say: '보고서를 쓸 때마다 같은 차례와 말투를 지키게 하고 싶습니다', picks: ['기본 도구', '스킬', 'MCP', '지침'], answer: 1, why: '보고서를 쓸 때만 필요한 방법입니다. 스킬로 적어 두면 그때만 꺼내 읽습니다', hint: '보고서를 쓰지 않을 때도 책상에 있어야 할까요?' },
+  { say: '폴더의 코드를 읽고 고치게 하고 싶습니다', picks: ['기본 도구', '스킬', 'MCP', '지침'], answer: 0, why: '에이전트에 처음부터 들어 있습니다. 아무것도 설치하지 않아도 됩니다', hint: '앞의 데모에서 이미 했습니다' },
+  { say: '무슨 일을 하든 설명은 짧게 하게 하고 싶습니다', picks: ['기본 도구', '스킬', 'MCP', '지침'], answer: 3, why: '늘 지킬 한 줄이면 지침이 맞습니다. 지침은 채팅을 열 때마다 올라옵니다', hint: '늘 필요한 것인가요, 가끔 필요한 것인가요?' },
+]} />
+
+설치하기 전에 누가 만들었는지, 무엇을 맡기는지 봅니다. 스킬과 MCP 서버는 내 컴퓨터에서 프로그램을 실행할 수 있고, 캘린더를 이으면
+AI가 내 일정을 읽고 고칠 수 있습니다. 쓸 것만 설치합니다. 이 수업의 프로젝트는 기본 도구만으로 만들 수 있습니다.
 
 왜 이렇게 되는지는 [실습 3](/course/lab-03-agent-workflow/#inside)에서 더 들여다봅니다.
 
@@ -516,7 +570,7 @@ AI에게 주제를 물을 때는 나의 사정을 알려 줍니다. “주제 �
 2. [`mystery.c`](https://github.com/lec-programming/programming-code/blob/main/src/lab-01-ai-agent/02_explain/mystery.c)를 설명해 달라고 하고, 설명이 맞는지 직접 고른 값으로 확인하세요.
 3. [`guess.c`](https://github.com/lec-programming/programming-code/blob/main/src/lab-01-ai-agent/03_add/guess.c)에 기능을 하나 더하세요. 열 번 안에 못 맞히면 끝나기, 할 때마다 답이 달라지기, 다시 할지 묻기 가운데 고릅니다.
 4. 이번 주에 귀찮았던 일 다섯 가지를 적고, 하나를 주제로 고르세요.
-5. **과제**: 고른 주제의 계획을 [글로 계획하기](#plan)의 틀로 적어 오세요. 메모장이면 됩니다. AI에게 써 달라고 하지 않고 내 말로 씁니다. 다음 실습에서 저장소를 만들고 이 글로 시작합니다.
+5. **과제**: 고른 주제의 계획을 [글로 계획하기](#plan)의 틀로 적어 오세요. 메모장이면 됩니다. AI에게 써 달라고 하지 않고 내 말로 씁니다. 제출하지는 않습니다. 다음 실습에서 이 계획을 상세한 설계 문서로 만들고, 그것을 LearnUs에 냅니다.
 
 ## 정리 \{#summary}
 

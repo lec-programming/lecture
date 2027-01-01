@@ -99,8 +99,8 @@ import RealFilm from '@components/RealFilm.astro';
 ::sub[처음 온 사람의 눈으로 README를 읽습니다]
 
 <PickQuiz slide title="처음 온 사람이 막힐 줄을 누릅니다" items={[
-  { say: 'Release에 파일이 네 개 붙어 있습니다', diff: [' ## 실행 방법 (Windows)', ' 1. Release에서 파일을 받습니다', ' 2. 두 번 눌러 켭니다', ' 3. 처음에는 “읽은 책이 없습니다”가 보입니다'], answer: 1, why: 'Windows용, Mac용, 소스 코드가 함께 있습니다. 받을 파일의 이름을 그대로 적습니다', hint: '넷 가운데 어느 것을 받아야 할까요?' },
-  { say: 'Mac에서 처음 켭니다', diff: [' ## 실행 방법 (Mac)', ' 1. reading-log-mac-arm64.zip을 받아 풉니다', ' 2. 두 번 눌러 켭니다', ' 3. 처음에는 “읽은 책이 없습니다”가 보입니다'], answer: 2, why: '처음에는 경고가 나오고 켜지지 않습니다. 여는 방법을 차례대로 적습니다', hint: '모르는 사람이 만든 앱을 Mac은 어떻게 할까요?' },
+  { say: 'Release에 파일이 네 개 붙어 있습니다', diff: [' ## 실행 방법 (Windows)', ' 1. Release에서 파일을 받습니다', ' 2. 두 번 눌러 켭니다', ' 3. 처음에는 “아직 적은 책이 없습니다”가 보입니다'], answer: 1, why: 'Windows용, Mac용, 소스 코드가 함께 있습니다. 받을 파일의 이름을 그대로 적습니다', hint: '넷 가운데 어느 것을 받아야 할까요?' },
+  { say: 'Mac에서 처음 켭니다', diff: [' ## 실행 방법 (Mac)', ' 1. reading-log-mac-arm64.zip을 받아 풉니다', ' 2. 두 번 눌러 켭니다', ' 3. 처음에는 “아직 적은 책이 없습니다”가 보입니다'], answer: 2, why: '처음에는 경고가 나오고 켜지지 않습니다. 여는 방법을 차례대로 적습니다', hint: '모르는 사람이 만든 앱을 Mac은 어떻게 할까요?' },
   { say: '코드를 고쳐 보고 싶은 사람이 읽습니다', diff: [' ## 만드는 방법', ' 1. git clone으로 내려받습니다', ' 2. cd /workspaces/reading-log', ' 3. npm install을 하고 npm start를 합니다'], answer: 2, why: '내 codespace에만 있는 폴더입니다. 다른 사람에게는 받은 자리에 생깁니다', hint: '다른 사람의 컴퓨터에도 이 폴더가 있을까요?' },
 ]} />
 
@@ -183,6 +183,7 @@ import RealFilm from '@components/RealFilm.astro';
   <FlowCard tone="eval" title="내 프로그램" name="켜집니다" note="다음부터는 대개 묻지 않습니다" rows={[{ text: '읽은 책', value: '없음' }, { text: '첫 책', value: '더하기' }]} />
 </Flow>
 
+- 창이 **늦게** 뜨면 다시 누르지 말고 기다립니다.
 - **서명**은 만든 사람을 확인해 주는 도장입니다.  
   돈이 들어서 수업에서는 없어도 됩니다.
 - 내가 받을 때는 **누가 만들었는지 아는 것만** 실행합니다.
@@ -217,13 +218,14 @@ import RealFilm from '@components/RealFilm.astro';
 ## 실행 방법: Windows 11
 1. Release에서 reading-log-win-x64.exe를 받아 두 번 누릅니다.
 2. "Windows의 PC 보호"가 나오면 추가 정보를 누르고 실행을 누릅니다.
+3. 창이 늦게 뜰 수 있습니다. 다시 누르지 말고 기다립니다.
 
 ## 실행 방법: Mac (M1 이후)
 1. Release에서 reading-log-mac-arm64.zip을 받아 풀고, 앱을 두 번 누릅니다.
 2. 경고가 나오면 완료를 누릅니다.
 3. 시스템 설정의 개인정보 보호 및 보안에서 그래도 열기를 누릅니다.
 
-서명하지 않은 앱이라 나오는 안내입니다. 처음에는 "읽은 책이 없습니다"가 보입니다.
+서명하지 않은 앱이라 나오는 안내입니다. 처음에는 "아직 적은 책이 없습니다"가 보입니다.
 ```
 
 - **백신을 끄라고 적지 않습니다.**

@@ -122,7 +122,7 @@ import Screen from '@components/Screen.astro';
 | --- | --- | --- |
 | **누가, 왜** 쓰나요? | 내가, 읽은 책을 자꾸 잊어서 | `text/plan.md` |
 | **꼭 되어야** 하는 것은? | 넣기, 목록과 올해 권수, 고치고 지우기 | `text/plan.md` |
-| **안 만드는** 것은? | 회원 가입, 책 표지 불러오기, 책 추천 | `text/plan.md` |
+| **안 만드는** 것은? | 회원 가입, 표지 그림 불러오기, 책 추천 | `text/plan.md` |
 | **왜 그렇게** 정했나요? | 제목만 꼭 적는다. 많으면 안 쓰게 되니까 | `text/decisions.md` |
 | **무엇을 저장**하나요? | 제목, 지은이, 다 읽은 날, 별점, 느낌 | `html/data.html` |
 | **잘못 넣으면?** | 까닭을 알려 주고 저장하지 않음 | `html/rules.html` |
@@ -500,28 +500,21 @@ python3 -m http.server --directory docs
 
 </Slide>
 
-<Slide class="compact">
+<Slide class="compact is-view">
 
 ### 눌러 보고 고칩니다
-::sub[종이 그림과 다른 점입니다]
 
-<div class="lab-side">
-<Screen slide file="samples/reading-log/design/edit.html" title="독서 기록: 책 쓰기" height="56vh" />
-<div>
+<Screen slide file="samples/reading-log/design/edit.html" title="독서 기록: 책 쓰기" height="80vh" />
 
 1. 제목을 **비우고** 저장해 봅니다.
-2. 다 읽은 날로 **5월 18일**을 골라 봅니다.
+2. 날짜로 **5월 18일**을 고릅니다.
 3. **그만두기**로 목록에 가서 책을 지워 봅니다.
-4. 목록 맨 아래의 **책이 없을 때**를 눌러 봅니다.
-
-<br/>
+4. 맨 아래에서  
+   **책이 없을 때**를 누릅니다.
 
 불편한 것이 있나요?  
-빠진 것이 있나요?  
-지금 고치면 **부탁 한 줄**이면 됩니다.
-
-</div>
-</div>
+지금은 **부탁 한 줄**이면  
+고칠 수 있습니다.
 
 </Slide>
 
@@ -529,10 +522,10 @@ python3 -m http.server --directory docs
 
 ### 화면을 설계 문서에
 
-<Screen slide file="samples/reading-log/html/screens.html" title="독서 기록 설계: 화면" height="80vh" />
+<Screen slide file="samples/reading-log/html/screens.html#list" title="독서 기록 설계: 화면" height="80vh" />
 
 > `docs/html`에 화면 문서를 더해 줘.  
-> `docs/design`의 모형을 불러오고, 옆에 설명을 붙여 줘.
+> `docs/design`의 모형을 불러오고, 설명을 함께 적어 줘.
 
 모형을 고치면 문서도  
 **함께 바뀝니다.**
@@ -701,7 +694,7 @@ git diff main
 ```md
 제목: 올해 권수를 센다
 
-지금: 목록 맨 위에 “올해 0권”이라고만 나온다
+지금: 목록에 “올해 0권”이라고만 나온다
 바라는 것: 다 읽은 날이 올해인 책의 수가 나온다
 
 확인

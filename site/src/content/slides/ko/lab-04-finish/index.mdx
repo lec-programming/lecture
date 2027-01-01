@@ -129,6 +129,28 @@ import RealFilm from '@components/RealFilm.astro';
 
 <Slide class="compact">
 
+### 파일이 안 붙었을 때
+::sub[내 코드가 맞아도, 빌릴 Mac이 모자라면 취소됩니다]
+
+<Flow slide height="8.2em">
+  <FlowCard tone="guard" title="Actions" name="빨간 표시를 누릅니다" note="어느 쪽인지 봅니다" rows={[{ text: 'Windows', value: '붙었음' }, { text: 'Mac', value: '취소됨' }]} />
+  <FlowArrow label="Re-run jobs" />
+  <FlowCard tone="tool" title="Re-run failed jobs" name="그 일만 다시 시킵니다" note="된 것은 그대로 둡니다" rows={[{ text: '언제까지', value: '30일 안' }]} />
+  <FlowArrow label="기다리기" />
+  <FlowCard tone="trace" title="Assets" name="파일이 붙습니다" note="릴리스를 새로 내지 않아도 됩니다" rows={[{ text: 'Mac', value: 'mac-arm64.zip' }]} />
+</Flow>
+
+| 눌러서 나온 글 | 이렇게 합니다 |
+| --- | --- |
+| `not acquired by Runner` | 내 잘못이 아닙니다. **다시 돌립니다** |
+| 그 밖의 오류 | 나온 글을 에이전트에게 줍니다. 고쳤으면 **새 번호**로 냅니다 |
+
+마감 날에는 모두가 빌리느라 붐비니 **하루 전에** 릴리스를 냅니다.
+
+</Slide>
+
+<Slide class="compact">
+
 ### 무엇을 받게 될까요
 ::sub[작은 앱을 묶어 보니 이렇게 나왔습니다]
 

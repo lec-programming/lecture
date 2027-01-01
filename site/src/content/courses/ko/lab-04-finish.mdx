@@ -69,6 +69,18 @@ Release에 파일을 붙여 줍니다. [실습 3](/course/lab-03-agent-workflow/
 저장소의 **Actions** 탭에서 지금 어디까지 했는지 봅니다. 빨간 표시가 나오면 눌러서 나온 글을 에이전트에게 줍니다. `package.json`의
 `version`도 릴리스와 같은 번호로 올립니다.
 
+#### 파일이 안 붙었을 때 \{#rerun}
+
+내 코드가 맞아도 한쪽 파일이 안 붙을 수 있습니다. GitHub이 빌려주는 Mac이 모자라면 묶는 일을 시작하지 못하고 그만둡니다. 수업의
+뼈대 `electron-start`를 올릴 때도 Mac 쪽이 한 번 취소되었습니다.
+
+1. **Actions** 탭에서 빨간 표시가 있는 줄을 누릅니다.
+2. 나온 글이 `not acquired by Runner`이면 내 잘못이 아닙니다. 오른쪽 위의 **Re-run jobs**에서 **Re-run failed jobs**를 고르고 한 번
+   더 누릅니다. 된 것은 그대로 두고 안 된 것만 다시 합니다. 처음 돌린 날부터 [30일 안](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)에 할 수 있습니다.
+3. 다른 글이 나오면 에이전트에게 줍니다. 코드를 고쳤으면 새 번호로 릴리스를 냅니다.
+
+마감 날에는 모두가 한꺼번에 빌리므로 더 오래 기다립니다. 적어도 하루 전에 릴리스를 냅니다.
+
 작은 앱을 묶어 보니 이렇게 나왔습니다.
 
 | 붙는 파일 | 크기 | 누가 받나요 |

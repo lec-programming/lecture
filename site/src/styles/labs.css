@@ -1282,6 +1282,9 @@
 .aas-slide.is-real:has(.rf-screen:is(.is-round, .is-release)) {
   --rf-ratio: 1271 / 952;
 }
+.aas-slide.is-real:has(.rf-screen:is(.is-plan, .is-design, .is-mockup)) {
+  --rf-ratio: 1120 / 1087;
+}
 .aas-slide.is-real .aas-slide-inner {
   display: grid;
   grid-template-columns: min(86vh * var(--rf-ratio), 95vw - 17.5rem) minmax(0, 1fr);

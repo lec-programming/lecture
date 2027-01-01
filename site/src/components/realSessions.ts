@@ -1,4 +1,4 @@
-// 실제 화면을 차례대로 찍은 것. RealFilm이 쓴다. submit, attend, round, release 말고는 모두 2026년 12월에 codespace에서 찍었다.
+// 실제 화면을 차례대로 찍은 것. RealFilm이 쓴다. steps에서 add까지는 2026년 12월, 나머지는 2027년 1월에 찍었다.
 //
 // 좌표는 캡처의 픽셀이다. 다시 찍으면 함께 고친다. AI 말은 찍힌 그대로고, 설명만 내가 붙였다.
 import type { Step } from './film';
@@ -865,4 +865,361 @@ const release: Session = {
   },
 };
 
-export const sessions = { steps, build, pieces, explain, add, submit, attend, round, release };
+/** 계획의 빈 곳을 묻게 하고 답한다. 화면은 assets/agent/plan에 있다. */
+const plan: Session = {
+  title: '실제 codespace',
+  isUncounted: true,
+  frames: [
+    {
+      file: 'start',
+      half: 'code',
+      mark: [96, 204, 400, 318],
+      step: { who: '나', say: '내가 쓴 계획입니다.\n이대로 맡기면\n빈 곳을 AI가 정합니다.', path: ['input'] },
+    },
+    {
+      file: 'asked',
+      half: 'chat',
+      mark: [614, 821, 468, 158],
+      step: { who: '나', say: '계획을 붙이고\n적혀 있지 않은 것을\n물어봐 달라고 합니다.', path: ['chip', 'input'], carry: 'plan.md' },
+    },
+    {
+      file: 'first',
+      half: 'chat',
+      mark: [610, 567, 482, 253],
+      step: { who: '나', say: '보냅니다.\n누가 쓰는지부터\n묻습니다.', path: ['send'] },
+    },
+    {
+      file: 'answer1',
+      half: 'chat',
+      mark: [614, 909, 468, 70],
+      step: { who: '나', say: '혼자 쓴다고 답합니다.\n까닭도 함께 적습니다.', path: ['input'] },
+    },
+    {
+      file: 'second',
+      half: 'chat',
+      mark: [610, 613, 482, 203],
+      step: { who: '나', say: '어떤 모양으로\n만들지 묻습니다.\n보기도 줍니다.', path: ['send'] },
+    },
+    {
+      file: 'answer2',
+      half: 'chat',
+      mark: [614, 909, 468, 70],
+      step: { who: '나', say: '기술 말고\n헷갈릴 만한 상황을\n물어봐 달라고 합니다.', path: ['input'] },
+    },
+    {
+      file: 'third',
+      half: 'chat',
+      mark: [610, 620, 482, 197],
+      step: { who: '나', say: '물음이 달라졌습니다.\n읽는 중인 책도\n넣는지 묻습니다.', path: ['send'] },
+    },
+    {
+      file: 'answer3',
+      half: 'chat',
+      mark: [614, 909, 468, 70],
+      step: { who: '나', say: '다 읽은 날이 비었으면\n읽는 중이라고\n정했습니다.', path: ['input'] },
+    },
+    {
+      file: 'fourth',
+      half: 'chat',
+      mark: [610, 567, 482, 253],
+      step: { who: '나', say: '“올해 읽은 책”이\n무슨 뜻인지 묻습니다.\n계획에 없던 것입니다.', path: ['send'] },
+    },
+    {
+      file: 'answer4',
+      half: 'chat',
+      mark: [614, 909, 468, 70],
+      step: { who: '나', say: '다 읽은 날로 셉니다.\n작년 책은 목록에만\n나오게 합니다.', path: ['input'] },
+    },
+    {
+      file: 'fifth',
+      half: 'chat',
+      mark: [610, 591, 482, 225],
+      step: { who: '나', say: '고치고 지우는 일을\n어느 화면에서 할지\n묻습니다.', path: ['send'] },
+    },
+    {
+      file: 'answer5',
+      half: 'chat',
+      mark: [614, 909, 468, 70],
+      step: { who: '나', say: '따로 있는 화면에서\n하기로 합니다.\n뒤에서 다시 나옵니다.', path: ['input'] },
+    },
+    {
+      file: 'written',
+      half: 'chat',
+      mark: [610, 491, 482, 181],
+      step: { who: '나', say: '물음이 끝났습니다.\n13초 만에\n표로 정리했습니다.', path: ['send'] },
+    },
+    {
+      file: 'read',
+      half: 'code',
+      mark: [96, 316, 404, 92],
+      step: { who: '나', say: '열어서 읽습니다.\n로컬 스토리지는\nAI의 보기에 있던\n말입니다.', path: ['file'] },
+    },
+    {
+      file: 'kept',
+      half: 'code',
+      mark: [96, 180, 404, 528],
+      step: { who: '나', say: '내 생각과 같아서\n유지를 누릅니다.\n이제 내가 정한 것이\n글로 남았습니다.', path: ['keep'] },
+    },
+  ],
+  spots: {
+    input: [1000, 968, 0, 0],
+    send: [1050, 998, 33, 33],
+    keep: [901, 848, 50, 32],
+    chip: [617, 897, 128, 28],
+    file: [800, 420, 0, 0],
+  },
+};
+
+/** 정한 것으로 설계 문서를 만든다. 화면은 assets/agent/design에 있다. */
+const design: Session = {
+  title: '실제 codespace',
+  isUncounted: true,
+  frames: [
+    {
+      file: 'start',
+      half: 'code',
+      mark: [96, 180, 404, 528],
+      step: { who: '나', say: '앞에서 정한 것이\ndecisions.md에\n남아 있습니다.', path: ['input'] },
+    },
+    {
+      file: 'asked',
+      half: 'chat',
+      mark: [614, 851, 468, 128],
+      step: { who: '나', say: '저장할 것과 움직임을\n나누어 달라고 합니다.\n모르면 묻게 합니다.', path: ['input'] },
+    },
+    {
+      file: 'question',
+      half: 'chat',
+      mark: [610, 531, 482, 123],
+      step: { who: '나', say: '물음을 잘 읽습니다.\n말한 적 없는\n“저자”가 들어 있습니다.', path: ['send'] },
+    },
+    {
+      file: 'answer',
+      half: 'chat',
+      mark: [614, 881, 468, 98],
+      step: { who: '나', say: '저자는 빼 달라고 합니다.\n이미 정한 것은\n어디 있는지 알려 줍니다.', path: ['input'] },
+    },
+    {
+      file: 'order',
+      half: 'chat',
+      mark: [610, 527, 482, 289],
+      step: { who: '나', say: '목록의 차례를 묻습니다.\n이것도 정한 적이\n없습니다.', path: ['send'] },
+    },
+    {
+      file: 'input',
+      half: 'chat',
+      mark: [610, 539, 482, 277],
+      step: { who: '나', say: '읽는 중인 책이 먼저라고\n답했습니다.\n남은 것을 한꺼번에\n묻습니다.', path: ['input', 'send'] },
+    },
+    {
+      file: 'input-answer',
+      half: 'chat',
+      mark: [614, 851, 468, 128],
+      step: { who: '나', say: '제목만 꼭 적습니다.\n새로 정한 것도\ndecisions.md에\n더하게 합니다.', path: ['input'] },
+    },
+    {
+      file: 'decided',
+      half: 'code',
+      mark: [96, 538, 404, 420],
+      step: { who: '나', say: '정한 것이 넷 늘었습니다.\n7번과 9번의 까닭은\n내가 말한 적이 없습니다.\nAI가 지어 적었습니다.', path: ['send'] },
+    },
+    {
+      file: 'markdown',
+      half: 'chat',
+      mark: [630, 432, 464, 238],
+      step: { who: 'AI', say: '다 되었다고 합니다.\n그런데 파일 이름이\ndesign.md입니다.', path: ['work'] },
+    },
+    {
+      file: 'opened',
+      half: 'code',
+      mark: [172, 6, 188, 36],
+      step: { who: '나', say: '열어 보니 글입니다.\n“설계 문서”라고만 적고\nHTML이라고는\n하지 않았습니다.', path: ['link'] },
+    },
+    {
+      file: 'html-asked',
+      half: 'chat',
+      mark: [614, 851, 468, 128],
+      step: { who: '나', say: 'HTML로 다시 만들고\nmd는 지워 달라고\n합니다.', path: ['input'] },
+    },
+    {
+      file: 'deleting',
+      half: 'chat',
+      mark: [622, 462, 432, 34],
+      step: { who: '나', say: '파일을 지웁니다.\nAllow all이라\n묻지 않습니다.', path: ['send'] },
+    },
+    {
+      file: 'html',
+      half: 'chat',
+      mark: [610, 331, 484, 313],
+      step: { who: 'AI', say: '425줄짜리\ndesign.html을\n만들었습니다.', path: ['work'] },
+    },
+    {
+      file: 'server',
+      half: 'code',
+      mark: [28, 754, 538, 100],
+      step: { who: '나', say: '유지를 누른 뒤\n터미널에서 서버를 켭니다.\n알림이 나옵니다.', path: ['keep', 'term'] },
+    },
+    {
+      file: 'page',
+      half: 'middle',
+      mark: [64, 370, 990, 320],
+      step: { who: '나', say: '브라우저에서 열기를\n누릅니다.\n저장할 것이 표로 보이고\n저자는 없습니다.', path: ['open'] },
+    },
+    {
+      file: 'overlap',
+      half: 'middle',
+      mark: [500, 594, 122, 136],
+      step: { who: '나', say: '내려 봅니다.\n가운데 글자가 겹쳐\n읽을 수 없습니다.', path: ['page'] },
+    },
+    {
+      file: 'fix-asked',
+      half: 'chat',
+      mark: [614, 909, 468, 70],
+      step: { who: '나', say: '어디가 어떻게\n이상한지 적습니다.', path: ['input'] },
+    },
+    {
+      file: 'fixed',
+      half: 'chat',
+      mark: [610, 481, 484, 131],
+      step: { who: '나', say: '두 줄을 고쳤다고 합니다.\n말만으로는\n알 수 없습니다.', path: ['send'] },
+    },
+    {
+      file: 'page-fixed',
+      half: 'middle',
+      mark: [500, 594, 122, 136],
+      step: { who: '나', say: '새로고침합니다.\n이제 읽힙니다.', path: ['reload'] },
+    },
+  ],
+  spots: {
+    input: [1000, 968, 0, 0],
+    send: [1050, 998, 33, 33],
+    keep: [901, 848, 50, 32],
+    link: [880, 452, 0, 0],
+    term: [300, 960, 0, 0],
+    open: [780, 1026, 156, 39],
+    page: [900, 880, 0, 0],
+    reload: [800, 722, 0, 0],
+    work: [1000, 800, 0, 0],
+  },
+};
+
+/** 설계대로 화면 모형을 만들고 눌러 본다. 화면은 assets/agent/mockup에 있다. */
+const mockup: Session = {
+  title: '실제 codespace',
+  isUncounted: true,
+  frames: [
+    {
+      file: 'start',
+      half: 'chat',
+      mark: [610, 481, 484, 131],
+      step: { who: '나', say: '설계 문서를 고쳤습니다.\n이제 화면 차례입니다.', path: ['input'] },
+    },
+    {
+      file: 'asked',
+      half: 'chat',
+      mark: [614, 851, 468, 128],
+      step: { who: '나', say: '눌러 볼 수만 있으면\n된다고 합니다.\n비었을 때와 틀렸을 때도\n부탁합니다.', path: ['keep', 'input'] },
+    },
+    {
+      file: 'making',
+      half: 'chat',
+      mark: [622, 264, 432, 34],
+      step: { who: '나', say: '폴더를 만들고\n모형을 쓰기\n시작합니다.', path: ['send'] },
+    },
+    {
+      file: 'made',
+      half: 'chat',
+      mark: [610, 619, 486, 101],
+      step: { who: 'AI', say: '“설계 문서에 없는 기능은\n포함하지 않았습니다”\n정말인지 눌러 봅니다.', path: ['work'] },
+    },
+    {
+      file: 'list',
+      half: 'middle',
+      mark: [222, 414, 676, 246],
+      step: { who: '나', say: '오늘은 1월 1일입니다.\n1월 15일에 읽은 책이\n있습니다.', path: ['reload'] },
+    },
+    {
+      file: 'popup',
+      half: 'middle',
+      mark: [258, 276, 604, 556],
+      step: { who: '나', say: '책 추가를 누르니\n팝업이 뜹니다.\n따로 있는 화면으로\n정했습니다.', path: ['add'] },
+    },
+    {
+      file: 'no-title',
+      half: 'middle',
+      mark: [294, 338, 532, 60],
+      step: { who: '나', say: '제목을 비우고\n저장합니다.\n까닭을 알려 줍니다.', path: ['savePop'] },
+    },
+    {
+      file: 'tomorrow',
+      half: 'middle',
+      mark: [294, 338, 532, 60],
+      step: { who: '나', say: '내일 날짜를 넣고\n저장합니다.\n이것도 막습니다.', path: ['date', 'savePop2'] },
+    },
+    {
+      file: 'fix-asked',
+      half: 'chat',
+      mark: [614, 851, 468, 128],
+      step: { who: '나', say: '정한 것과 다른\n두 곳만 적습니다.\n번호를 붙입니다.', path: ['input'] },
+    },
+    {
+      file: 'fixed',
+      half: 'chat',
+      mark: [630, 392, 464, 280],
+      step: { who: '나', say: '1분 13초 뒤에\n둘 다 고쳤다고\n합니다.', path: ['send'] },
+    },
+    {
+      file: 'list-again',
+      half: 'middle',
+      mark: [476, 114, 168, 40],
+      step: { who: '나', say: '새로고침합니다.\n작년 책만 남아\n올해는 0권입니다.', path: ['reload'] },
+    },
+    {
+      file: 'screen',
+      half: 'middle',
+      mark: [200, 18, 720, 132],
+      step: { who: '나', say: '책 추가를 누르니\n이번에는 화면이\n바뀝니다.', path: ['add'] },
+    },
+    {
+      file: 'filled',
+      half: 'middle',
+      mark: [222, 192, 676, 160],
+      step: { who: '나', say: '오늘 다 읽은 책을\n넣어 봅니다.', path: ['title'] },
+    },
+    {
+      file: 'added',
+      half: 'middle',
+      mark: [476, 114, 168, 40],
+      step: { who: '나', say: '저장을 누릅니다.\n올해 1권이\n되었습니다.', path: ['saveNew'] },
+    },
+    {
+      file: 'empty',
+      half: 'middle',
+      mark: [440, 280, 242, 140],
+      step: { who: '나', say: '책을 모두 지웁니다.\n비었을 때의 말도\n나옵니다.', path: ['del'] },
+    },
+    {
+      file: 'files',
+      half: 'code',
+      mark: [10, 86, 238, 272],
+      step: { who: '나', say: 'docs에 글, 설계,\n모형이 모였습니다.\n이제 커밋합니다.', path: ['page'] },
+    },
+  ],
+  spots: {
+    input: [1000, 968, 0, 0],
+    send: [1050, 998, 33, 33],
+    keep: [901, 848, 50, 32],
+    work: [1000, 800, 0, 0],
+    reload: [800, 740, 0, 0],
+    add: [487, 847, 146, 50],
+    savePop: [735, 746, 85, 43],
+    date: [480, 568, 0, 0],
+    savePop2: [735, 781, 85, 43],
+    title: [560, 222, 0, 0],
+    saveNew: [562, 842, 86, 43],
+    del: [818, 286, 53, 31],
+    page: [900, 1000, 0, 0],
+  },
+};
+
+export const sessions = { steps, build, pieces, explain, add, submit, attend, round, release, plan, design, mockup };

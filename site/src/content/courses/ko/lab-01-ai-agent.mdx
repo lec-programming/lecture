@@ -14,6 +14,9 @@ import AskBuilder from '@components/AskBuilder.astro';
 import CodeTrace from '@components/CodeTrace.astro';
 import ContextFilm from '@components/ContextFilm.astro';
 import DeskSize from '@components/DeskSize.astro';
+import Flow from '@components/Flow.astro';
+import FlowArrow from '@components/FlowArrow.astro';
+import FlowCard from '@components/FlowCard.astro';
 import Pictures from '@components/Pictures.astro';
 import PickQuiz from '@components/PickQuiz.astro';
 import RealFilm from '@components/RealFilm.astro';
@@ -323,6 +326,27 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 
 터미널 명령이 한 일이나 이미 보낸 메일, 올린 글은 어느 방법으로도 되돌아오지 않습니다.
 
+### 내 프로젝트에서는 커밋하면서 \{#commits}
+
+맡긴 일이 길면 그 사이에도 돌아올 자리가 필요합니다. 내 프로젝트에서는 부탁 끝에 한 줄을 더합니다.
+
+- 부탁
+
+```plaintext
+책 넣기와 지우기를 만들어 줘. GitHub Flow로, 커밋하면서 진행해 줘.
+```
+
+<Flow>
+  <FlowCard tone="model" title="목록 보기" name="커밋 1" note="맡기기 전에 된 것" rows={[{ text: '켜면', value: '됨' }]} />
+  <FlowArrow label="고치기" />
+  <FlowCard tone="model" title="책 넣기" name="커밋 2" note="되는 것을 보고 커밋" rows={[{ text: '켜면', value: '됨' }]} />
+  <FlowArrow label="고치기" />
+  <FlowCard tone="guard" title="책 지우기" name="커밋 전" note="고치다가 망가짐" rows={[{ text: '돌아갈 곳', value: '커밋 2' }]} />
+</Flow>
+
+커밋 2가 없으면 커밋 1로 돌아가 책 넣기도 다시 만들어야 합니다. 커밋은 지금 모습을 남기는 일이고, GitHub Flow는 원본을 그대로
+두고 따로 고친 뒤 합치는 방법입니다. 하는 법은 [실습 2](/course/lab-02-design-release/#github-flow)에서 배웁니다.
+
 ### 짧게, 그리고 네 조각으로 \{#twice}
 
 같은 `split.c`를 두 번 부탁해 보았습니다. 처음에는 짧게 한 줄만 적고, 되돌린 뒤 새 채팅에서 네 조각을 모두 넣었습니다.
@@ -541,7 +565,7 @@ console.log(`올해 ${count}권`);
 <Screen file="samples/reading-log/app/index.html" title="독서 기록" height="34em" />
 
 Mac에서 켠 모습을 한 걸음씩 찍었습니다. Windows에서도 똑같이 움직입니다. 내 컴퓨터에서 켜 보려면
-[릴리스 `v1.0.0`](https://github.com/lec-programming/reading-log/releases/tag/v1.0.0)에서 받습니다.
+[릴리스 `v1.0.1`](https://github.com/lec-programming/reading-log/releases/tag/v1.0.1)에서 받습니다.
 
 <RealFilm session="app" />
 
@@ -633,6 +657,7 @@ AI에게 주제를 물을 때는 나의 사정을 알려 줍니다. “주제 �
 - 적지 않은 것은 AI가 마음대로 정합니다.
 - 부탁에는 문제, 바라는 결과, 건드리지 말 것, 확인하는 방법을 넣습니다.
 - 출력이 맞아 보여도 바뀐 줄을 읽고 다른 값으로 실행해 봅니다.
+- 내 프로젝트는 GitHub Flow로, 커밋하면서 진행하게 합니다.
 - 맡기기 전에 되돌아올 자리를 만들어 둡니다. 엉키면 되돌리고 새 채팅에서 다시 부탁합니다.
 - 내 에이전트는 나와 나눈 말만 압니다. 함께 알아야 할 것은 함께 읽는 곳에 적습니다.
 - 개인 프로젝트는 작은 것을 끝까지 만듭니다. 주제는 내가 겪은 불편에서 고릅니다.

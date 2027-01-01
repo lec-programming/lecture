@@ -582,6 +582,26 @@ git restore src/lab-01-ai-agent/01_fix/split.c
 
 </Slide>
 
+<Slide class="compact">
+
+### 내 프로젝트에서는 커밋하면서
+::sub[부탁 끝에 한 줄을 더하면, 될 때마다 돌아올 자리가 생깁니다]
+
+> 책 넣기와 지우기를 만들어 줘. **GitHub Flow로, 커밋하면서** 진행해 줘.
+
+<Flow slide height="8.6em">
+  <FlowCard tone="model" title="목록 보기" name="커밋 1" note="맡기기 전에 된 것" rows={[{ text: '켜면', value: '됨' }]} />
+  <FlowArrow label="고치기" />
+  <FlowCard tone="model" title="책 넣기" name="커밋 2" note="되는 것을 보고 커밋" rows={[{ text: '켜면', value: '됨' }]} />
+  <FlowArrow label="고치기" />
+  <FlowCard tone="guard" title="책 지우기" name="커밋 전" note="고치다가 망가짐" rows={[{ text: '돌아갈 곳', value: '커밋 2' }]} />
+</Flow>
+
+- 커밋 2가 없으면 커밋 1로 돌아가 **책 넣기도 다시** 만듭니다.
+- **커밋**은 지금 모습을 남기는 일이고, **GitHub Flow**는 실습 2에서 배웁니다.
+
+</Slide>
+
 <Slide class="compact is-real">
 
 ### 짧게, 그리고 네 조각으로
@@ -874,7 +894,7 @@ JavaScript를 따로 가르치지는 않습니다.
 **진짜 프로그램**이라  
 넣은 책이 남습니다.
 
-[내 컴퓨터에서 켜기](https://github.com/lec-programming/reading-log/releases/tag/v1.0.0)
+[내 컴퓨터에서 켜기](https://github.com/lec-programming/reading-log/releases/tag/v1.0.1)
 
 </Slide>
 
@@ -1043,7 +1063,7 @@ JavaScript를 따로 가르치지는 않습니다.
 - 적지 않은 것은 AI가 **마음대로 정합니다.**
 - 부탁에는 문제, 바라는 결과, 건드리지 말 것, **확인하는 방법**을 넣습니다.
 - 출력이 맞아 보여도 **바뀐 줄을 읽고** 다른 값으로 실행해 봅니다.
-- 맡기기 전에 **되돌아올 자리**를 만들어 둡니다.  
+- **GitHub Flow로, 커밋하면서** 진행하게 해 되돌아올 자리를 만듭니다.  
   엉키면 되돌리고 **새 채팅에서** 다시 부탁합니다.
 - 내 에이전트는 나와 나눈 말만 압니다.  
   함께 알아야 할 것은 **함께 읽는 곳에** 적습니다.

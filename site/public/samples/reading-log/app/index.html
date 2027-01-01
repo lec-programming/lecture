@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>독서 기록</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <h1>독서 기록</h1>
+    <p class="count" id="total"><span>올해</span> <b id="count">0</b>권 <span>읽었습니다</span></p>
+    <a class="button main" id="add" href="edit.html">책 넣기</a>
+  </aside>
+  <main id="books"></main>
+
+  <script src="seed.js"></script>
+  <script src="store.js"></script>
+  <script src="books.js"></script>
+  <script src="list.js"></script>
+</body>
+</html>

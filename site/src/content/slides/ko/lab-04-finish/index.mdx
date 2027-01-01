@@ -97,6 +97,26 @@ import Screen from '@components/Screen.astro';
 
 <Slide class="compact">
 
+### 적어 두기보다 고치기
+::sub[기다리라고 적은 다음, 느린 까닭을 찾아 없앴습니다]
+
+| Windows에서 창이 뜨기까지 | 처음 | 두 번째 | 세 번째 |
+| --- | --- | --- | --- |
+| 설치하지 않는 `.exe`, `v1.0.2` | 17초 | 11초 | 8초 |
+| 한 번 설치하는 `.exe`, `v1.0.3` | 30\~40초 | 1초 안 | 1초 안 |
+
+- 설치하지 않는 파일은 켤 때마다 360MB를 **새로 풀었습니다.**
+- 이제 처음에는 **설치하는 창**이 보이고, 다음부터는 바로 켜집니다.
+
+> 켤 때마다 10초씩 걸려. 어디에서 시간을 쓰는지 먼저 재어 보고,  
+> 까닭과 고치는 방법을 알려 줘. 아직 고치지는 마.
+
+짐작으로 고치지 않고 **먼저 잽니다.**
+
+</Slide>
+
+<Slide class="compact">
+
 ### 어느 줄에서 막힐까요
 ::sub[처음 온 사람의 눈으로 README를 읽습니다]
 
@@ -158,8 +178,8 @@ import Screen from '@components/Screen.astro';
 
 | 붙는 파일 | 크기 | 누가 받나요 |
 | --- | --- | --- |
-| `…-win-x64.exe` | 105MB | Windows를 쓰는 사람. **대부분** 이것입니다 |
-| `…-win-arm64.exe` | 100MB | ARM 칩이 든 Windows를 쓰는 사람 |
+| `…-win-x64.exe` | 108MB | Windows를 쓰는 사람. **대부분** 이것입니다 |
+| `…-win-arm64.exe` | 102MB | ARM 칩이 든 Windows를 쓰는 사람 |
 | `…-mac-arm64.dmg` | 114MB | Apple 칩이 든 Mac을 쓰는 사람. **M1 이후**입니다 |
 | `…-mac-x64.dmg` | 121MB | Intel 칩이 든 예전 Mac을 쓰는 사람 |
 | `Source code` | 작음 | 코드를 보려는 사람. 저절로 붙습니다 |
@@ -180,10 +200,10 @@ import Screen from '@components/Screen.astro';
   <FlowArrow label="추가 정보" />
   <FlowCard tone="trace" title="누가 만들었나요" name="이름표를 보여 줍니다" note="서명이 없으면 이름을 모릅니다" rows={[{ text: '게시자', value: '알 수 없는 게시자' }, { text: '누를 것', value: '실행' }]} />
   <FlowArrow label="실행" />
-  <FlowCard tone="eval" title="내 프로그램" name="켜집니다" note="다음부터는 대개 묻지 않습니다" rows={[{ text: '읽은 책', value: '없음' }, { text: '첫 책', value: '더하기' }]} />
+  <FlowCard tone="eval" title="내 프로그램" name="설치되고 켜집니다" note="처음 한 번만 설치합니다" rows={[{ text: '걸리는 시간', value: '30초쯤' }, { text: '다음부터', value: '바탕 화면의 아이콘' }]} />
 </Flow>
 
-- 창이 **늦게** 뜨면 다시 누르지 말고 기다립니다.
+- 설치한 것은 **설정 → 앱 → 설치된 앱**에서 지웁니다.
 - **서명**은 만든 사람을 확인해 주는 도장입니다.  
   돈이 들어서 수업에서는 없어도 됩니다.
 - 내가 받을 때는 **누가 만들었는지 아는 것만** 실행합니다.
@@ -218,7 +238,7 @@ import Screen from '@components/Screen.astro';
 ## 실행 방법: Windows 11
 1. Release에서 reading-log-win-x64.exe를 받아 두 번 누릅니다.
 2. "Windows의 PC 보호"가 나오면 추가 정보를 누르고 실행을 누릅니다.
-3. 창이 늦게 뜰 수 있습니다. 다시 누르지 말고 기다립니다.
+3. 설치가 끝나면 저절로 켜집니다. 다음부터는 바탕 화면의 Reading Log를 누릅니다.
 
 ## 실행 방법: Mac
 1. M1 이후는 reading-log-mac-arm64.dmg, Intel 칩은 reading-log-mac-x64.dmg를 받아 엽니다.

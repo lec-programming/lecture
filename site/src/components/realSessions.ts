@@ -730,124 +730,138 @@ const attend: Session = {
 };
 
 /**
- * 샘플에서 실제로 돈 GitHub Flow 한 바퀴(reading-log의 4번 PR). 화면은 assets/agent/round에 있다.
- * GitHub 화면은 2027년 1월에 공개된 페이지를 찍었다. 터미널은 사본에서 같은 커밋을 다시 만들어 얻은 출력으로
- * 그렸고, 사본의 폴더 이름이 나오는 줄(To, From)은 뺐다. release도 같다.
+ * GitHub Flow 한 바퀴. 화면은 assets/agent/round에 있다.
+ * 2027년 1월에 연습용 저장소 lec-programming/flow-practice에서 실제로 했다. 터미널은 그때의 출력으로 그렸고,
+ * GitHub 화면은 계정의 이름과 사진만 가렸다. release도 같다.
  */
 const round: Session = {
-  title: '샘플의 4번 PR',
+  title: '연습용 저장소',
   isUncounted: true,
   frames: [
     {
       file: 'start',
       half: 'code',
-      mark: [30, 107, 772, 89],
+      mark: [23, 79, 508, 73],
       step: { who: '나', say: '고치기 전에\n브랜치부터 만듭니다.\n이름은 할 일로 짓습니다.', path: ['input'] },
     },
     {
       file: 'committed',
       half: 'code',
-      mark: [30, 238, 1048, 177],
-      step: { who: '나', say: '파일 셋을 고쳤습니다.\n무엇을 했는지 적어\n커밋으로 남깁니다.', path: ['prompt2'] },
+      mark: [23, 186, 680, 215],
+      step: { who: '나', say: '파일을 고쳤습니다.\n무엇을 했는지 적어\n커밋으로 남깁니다.', path: ['prompt2'] },
     },
     {
-      file: 'pushed',
+      file: 'read',
       half: 'code',
-      mark: [30, 457, 1227, 133],
-      step: { who: '나', say: '브랜치를 GitHub에\n올립니다.\nmain은 아직 그대로입니다.', path: ['prompt3'] },
-    },
-    {
-      file: 'pr',
-      half: 'code',
-      mark: [121, 480, 905, 570],
-      step: { who: '나', say: 'PR에 무엇을, 왜, 어떻게\n확인했는지 적습니다.\n화면은 합친 뒤의 것입니다.', path: ['page'] },
-    },
-    {
-      file: 'files',
-      half: 'middle',
-      mark: [440, 748, 1000, 68],
-      step: { who: '나', say: 'Files changed에서\n바뀐 줄을 읽습니다.\n빨강이 초록으로 됐습니다.', path: ['files'] },
+      mark: [23, 400, 530, 144],
+      step: { who: '나', say: '합치기 전에 읽습니다.\nmain과 달라진 줄만\n나옵니다.', path: ['input'] },
     },
     {
       file: 'merged',
       half: 'code',
-      mark: [110, 1018, 530, 60],
-      step: { who: '나', say: '읽어 보고 합칩니다.\nmain에 들어갔습니다.\n다 쓴 브랜치는 지웁니다.', path: ['conversation', 'page'] },
+      mark: [23, 79, 680, 465],
+      step: { who: '나', say: 'main으로 돌아와\n브랜치에서 고친 것을\n합칩니다.', path: ['input'] },
     },
     {
-      file: 'pulled',
+      file: 'pushed',
       half: 'code',
-      mark: [30, 107, 821, 439],
-      step: { who: '나', say: '내 codespace로 돌아와\n합친 것을 내려받습니다.\n한 바퀴를 돌았습니다.', path: ['input'] },
+      mark: [23, 578, 746, 108],
+      step: { who: '나', say: 'GitHub에 올립니다.\n올리기 전까지는\n나만 볼 수 있습니다.', path: ['prompt3'] },
+    },
+    {
+      file: 'repo',
+      half: 'code',
+      mark: [34, 258, 868, 146],
+      step: { who: '나', say: 'GitHub에 들어왔습니다.\n방금 적은\n커밋 메시지가 보입니다.', path: ['page'] },
+    },
+    {
+      file: 'issue',
+      half: 'code',
+      mark: [26, 598, 478, 46],
+      step: { who: '나', say: '메시지에 closes #1을\n적었더니 1번 이슈가\n저절로 닫혔습니다.', path: ['number'] },
     },
   ],
   spots: {
-    input: [1180, 150, 0, 0],
-    send: [1180, 150, 0, 0],
-    prompt2: [1180, 330, 0, 0],
-    prompt3: [1310, 520, 0, 0],
-    page: [1100, 1090, 0, 0],
-    files: [697, 417, 215, 34],
-    conversation: [52, 422, 190, 36],
+    input: [960, 130, 0, 0],
+    send: [960, 130, 0, 0],
+    prompt2: [960, 300, 0, 0],
+    prompt3: [960, 600, 0, 0],
+    page: [800, 860, 0, 0],
+    number: [342, 276, 22, 22],
   },
 };
 
 /** 합친 main에 태그를 붙이고 Release로 낸다. 화면은 assets/agent/release에 있다. */
 const release: Session = {
-  title: '샘플의 v0.1.0',
+  title: '연습용 저장소',
   isUncounted: true,
   frames: [
     {
       file: 'start',
       half: 'code',
-      mark: [30, 151, 1324, 89],
-      step: { who: '나', say: 'main의 마지막 커밋을\n봅니다. 방금 합친\n4번 PR입니다.', path: ['input'] },
+      mark: [23, 79, 1038, 180],
+      step: { who: '나', say: 'main의 마지막 커밋에\n태그를 붙입니다.\ntag: v0.1.0이 보입니다.', path: ['input'] },
     },
     {
-      file: 'tagged',
+      file: 'notyet',
       half: 'code',
-      mark: [30, 282, 1389, 177],
-      step: { who: '나', say: '태그를 붙입니다.\n같은 커밋에\ntag: v0.1.0이 생겼습니다.', path: ['prompt2'] },
+      mark: [252, 205, 90, 37],
+      step: { who: '나', say: 'GitHub에는 아직\n0 Tags입니다.\n태그는 따로 올려야 합니다.', path: ['page'] },
     },
     {
       file: 'tagpushed',
       half: 'code',
-      mark: [30, 501, 625, 89],
-      step: { who: '나', say: '태그는 따로 올립니다.\n올리지 않으면\n나만 볼 수 있습니다.', path: ['prompt3'] },
+      mark: [23, 293, 746, 108],
+      step: { who: '나', say: '태그의 이름을 적어\n올립니다.', path: ['prompt2'] },
     },
     {
-      file: 'tags',
-      half: 'middle',
-      mark: [474, 522, 970, 102],
-      step: { who: '나', say: 'GitHub의 Tags에\nv0.1.0이 보입니다.\n이름과 커밋뿐입니다.', path: ['page'] },
-    },
-    {
-      file: 'page',
+      file: 'tagged',
       half: 'code',
-      mark: [700, 445, 325, 58],
-      step: { who: '나', say: '태그에 설명을 더하면\nRelease가 됩니다.\n태그와 커밋이 적혀 있습니다.', path: ['notes'] },
+      mark: [252, 205, 80, 37],
+      step: { who: '나', say: '1 Tag가 되었습니다.\n이제 태그에\n설명을 더합니다.', path: ['page'] },
     },
     {
-      file: 'assets',
+      file: 'form',
       half: 'code',
-      mark: [55, 1062, 1360, 112],
-      step: { who: '나', say: '아래로 내려갑니다.\n그때의 파일을 묶은 zip을\n누구나 받을 수 있습니다.', path: ['page'] },
+      mark: [34, 232, 184, 35],
+      step: { who: '나', say: '오른쪽의\nCreate a new release를\n누릅니다.', path: ['create'] },
     },
     {
-      file: 'list',
+      file: 'picker',
       half: 'code',
-      mark: [12, 408, 425, 94],
-      step: { who: '나', say: '나중에 고친 것은\nv0.1.1로 새로 냈습니다.\nv0.1.0도 그대로 있습니다.', path: ['address'] },
+      mark: [42, 372, 326, 40],
+      step: { who: '나', say: 'Select tag를 누르면\n방금 올린 v0.1.0이\n나옵니다.', path: ['tag'] },
+    },
+    {
+      file: 'filled',
+      half: 'code',
+      mark: [26, 312, 900, 518],
+      step: { who: '나', say: 'v0.1.0을 고르고\n제목과 설명을 적습니다.\n읽을 사람에게 씁니다.', path: ['pick', 'title', 'notes'] },
+    },
+    {
+      file: 'publish',
+      half: 'code',
+      mark: [28, 851, 156, 46],
+      step: { who: '나', say: '아래로 내려갑니다.\n한 번 더 읽어 봅니다.', path: ['notes'] },
+    },
+    {
+      file: 'published',
+      half: 'code',
+      mark: [46, 208, 252, 52],
+      step: { who: '나', say: 'Publish release를 누릅니다.\nv0.1.0이 나왔습니다.\n이 페이지의 주소를 냅니다.', path: ['publish'] },
     },
   ],
   spots: {
-    input: [1180, 250, 0, 0],
-    send: [1180, 250, 0, 0],
-    prompt2: [1180, 420, 0, 0],
-    prompt3: [1180, 620, 0, 0],
-    page: [1100, 1000, 0, 0],
-    notes: [925, 575, 92, 36],
-    address: [1000, 35, 0, 0],
+    input: [1130, 150, 0, 0],
+    send: [1130, 150, 0, 0],
+    prompt2: [960, 350, 0, 0],
+    page: [800, 860, 0, 0],
+    create: [945, 657, 128, 22],
+    tag: [34, 232, 184, 35],
+    pick: [42, 372, 326, 40],
+    title: [400, 361, 0, 0],
+    notes: [700, 690, 0, 0],
+    publish: [34, 857, 144, 34],
   },
 };
 

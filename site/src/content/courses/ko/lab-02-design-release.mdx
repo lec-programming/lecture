@@ -1,6 +1,6 @@
 ---
 title: "실습 2. 설계 문서, GitHub Flow와 릴리스"
-description: "저장소 만들기, 글로 계획하기, 설계 문서와 화면 모형, 브랜치와 PR로 고치기, v0.1.0 내기"
+description: "저장소 만들기, 글로 계획하기, 설계 문서와 화면 모형, 브랜치에서 고쳐 합치기, v0.1.0 내기"
 date: 2026-12-31
 category: labs
 order: "8998"
@@ -16,7 +16,7 @@ import RealFilm from '@components/RealFilm.astro';
 import Screen from '@components/Screen.astro';
 
 > 이제 실제로 만듭니다. 저장소를 만들고, 코드를 쓰기 전에 무엇을 만들지 글과 그림으로 정합니다. 정한 것을 브랜치에
-> 담아 PR로 합치고, 첫 판인 `v0.1.0`을 냅니다. 여기서 익힌 한 바퀴를 프로젝트가 끝날 때까지 되풀이합니다.
+> 담아 `main`에 합치고, 첫 판인 `v0.1.0`을 냅니다. 여기서 익힌 한 바퀴를 프로젝트가 끝날 때까지 되풀이합니다.
 
 ## 만들기 전에 정하기 \{#design}
 
@@ -229,18 +229,18 @@ docs/text를 읽고 docs/html에 무엇을 저장하는지와 어떻게 움직�
 
 | 낱말 | 뜻 | 비유 |
 | --- | --- | --- |
+| branch | 따로 고쳐 보는 갈래 | 교정지 |
 | commit | 지금 모습을 남기기 | 교정지에 날짜 적기 |
+| merge | `main`에 합치기 | 원고에 옮겨 적기 |
 | push | GitHub에 올리기 | 편집부에 보내기 |
-| pull request (PR) | 합쳐 달라고 올리는 글 | “이렇게 고쳤으니 봐 주세요” |
-| merge | main에 합치기 | 원고에 옮겨 적기 |
 | pull | GitHub의 것을 내려받기 | 새 원고 받아 오기 |
 | issue | 할 일이나 문제를 적은 글 | 원고에 붙인 쪽지 |
 
-켜진 단추를 눌러 한 바퀴 돌아 보세요. 머지한 뒤에 내 codespace의 `main`이 어떻게 되어 있는지 눈여겨봅니다.
+켜진 단추를 눌러 한 바퀴 돌아 보세요. 머지한 뒤에 GitHub의 `main`이 어떻게 되어 있는지 눈여겨봅니다.
 
 <FlowLab />
 
-샘플에서 실제로 돈 한 바퀴입니다. 터미널에서 브랜치를 만들어 올리고, GitHub에서 읽어 보고 합친 다음, 다시 내려받습니다.
+연습용 저장소에서 실제로 돈 한 바퀴입니다. 브랜치에서 고치고, 바뀐 줄을 읽고, `main`에 합쳐 GitHub에 올립니다.
 
 <RealFilm session="round" />
 
@@ -248,42 +248,35 @@ docs/text를 읽고 docs/html에 무엇을 저장하는지와 어떻게 움직�
 | --- | --- | --- |
 | 브랜치 만들기 | 왼쪽 아래 `main` → Create new branch | `git switch -c add-design` |
 | 커밋 | Source Control → + → 메시지 → Commit | `git add .` 뒤에 `git commit -m "…"` |
-| push | Publish Branch | `git push -u origin add-design` |
-| PR 열기 | GitHub의 Compare & pull request | `gh pr create` |
-| 머지 | Merge pull request → Confirm merge | `gh pr merge` |
-| 돌아오기 | 왼쪽 아래 → `main`, 그리고 Pull | `git switch main` 뒤에 `git pull` |
+| 바뀐 줄 읽기 | Source Control에서 파일을 누름 (커밋하기 전) | `git diff main` |
+| `main`으로 돌아오기 | 왼쪽 아래 → `main` | `git switch main` |
+| 머지 | Source Control의 ⋯ → Branch → Merge… | `git merge add-design` |
+| push | Sync Changes | `git push` |
 
-에이전트에게 시켜도 되지만 머지는 내가 누릅니다. C template의 codespace에는 `gh`가 없으므로 GitHub 화면에서 합니다.
+에이전트에게 시켜도 되지만 머지는 내가 합니다. 브랜치에서 일하다 쉴 때는 Publish Branch로 브랜치도 올려 둡니다. codespace가
+지워져도 남습니다.
 
-### PR에 적는 것 \{#pr}
+커밋 메시지에 `closes #1`을 적어 `main`에 올리면 1번 이슈가 저절로 닫힙니다. 번호는 내 이슈의 번호로 바꿉니다.
 
-무엇을 바꿨는지, 왜 바꿨는지, 어떻게 확인했는지를 적습니다.
+### 합치기 전에 읽기 \{#read}
 
-```md
-## 무엇을 바꿨나
-목록과 책 쓰기의 모형을 더했습니다. `docs/design`
+브랜치에서 `git diff main`을 치면 `main`과 달라진 줄([[diff]])만 나옵니다. 길면 `q`를 눌러 빠져나옵니다. 내가 쓴 것이 아니라
+에이전트가 쓴 것이라 더 필요합니다.
 
-## 왜
-글로만 적으니 책이 하나도 없을 때의 첫 화면이 정해지지 않았습니다.
+1. 부탁하지 않은 파일이 바뀌지 않았나요?
+2. 모르는 줄이 있나요? 있으면 합치기 전에 묻습니다.
+3. 직접 눌러 보거나 실행해 보았나요?
 
-## 어떻게 확인했나
-- 제목을 비우고 저장: 까닭이 나오고 저장되지 않음
-- 다 읽은 날을 내일로 저장: 까닭이 나오고 저장되지 않음
+마음에 들지 않으면 합치지 않고 브랜치를 버립니다. `main`은 그대로입니다.
 
-Closes #1
-```
-
-마지막 줄을 적으면 `main`에 머지할 때 1번 이슈가 저절로 닫힙니다. 번호는 내 이슈의 번호로 바꿉니다.
-
-혼자 하는데 왜 PR을 만들까요? **Files changed** 탭에서 바뀐 줄([[diff]])만 모아 볼 수 있기 때문입니다. 내가 쓴 것이 아니라
-에이전트가 쓴 것이라 더 필요합니다. 왜 바꾸었는지가 글로 남아 보고서를 쓸 때도 꺼내 쓰고, 문제가 생기면 PR 하나를
-통째로 되돌릴 수 있습니다.
+원래 GitHub Flow에서는 [[pull-request|PR]]을 거쳐 합칩니다. 고친 것을 올려 “봐 주세요”라고 하면 팀원이 읽고 의견을 남깁니다. 이번
+프로젝트는 혼자 하므로 PR 없이 바로 합칩니다.
 
 ### 막혔을 때 \{#stuck}
 
 - **main에서 고쳐 버렸습니다.** 커밋하기 전이면 그대로 브랜치를 만듭니다. 고친 것이 따라옵니다.
-- **머지했는데 내 파일은 옛것입니다.** `main`으로 옮겨 pull을 합니다.
-- **PR 단추가 보이지 않습니다.** push를 했는지, 어느 브랜치에 있는지 봅니다.
+- **합쳤는데 GitHub에는 옛것이 보입니다.** `main`에서 push를 했는지 봅니다.
+- **push가 “rejected”라며 안 됩니다.** GitHub에서 고친 것이 있습니다. 먼저 pull을 합니다.
 - **conflict라고 나옵니다.** 같은 줄을 두 곳에서 고쳤다는 뜻입니다. 어느 쪽을 남길지 내가 정합니다.
 
 ## 릴리스 \{#release}
@@ -319,15 +312,16 @@ git tag -a v0.1.0 -m "v0.1.0"
 git push origin v0.1.0
 ```
 
-터미널이 낯설면 GitHub에서 해도 됩니다. Release를 만들 때 태그도 함께 생깁니다. 샘플의 `v0.1.0`은 이렇게 나왔습니다.
+터미널이 낯설면 GitHub에서 해도 됩니다. Release를 만들 때 태그도 함께 생깁니다. 연습용 저장소에서 태그를 붙여 `v0.1.0`을 내 본
+화면입니다.
 
 <RealFilm session="release" />
 
 ### Release 만들기 \{#make}
 
 1. 저장소 오른쪽의 **Releases**에서 **Draft a new release**를 누릅니다. 처음이면 **Create a new release**입니다.
-2. **Choose a tag**에서 올려 둔 `v0.1.0`을 고릅니다. 없으면 `v0.1.0`을 치고 **Create new tag**를 고릅니다. 대상 브랜치는 `main`입니다.
-3. 제목과 설명을 적습니다. **Generate release notes**를 누르면 머지한 PR이 목록으로 들어옵니다.
+2. **Tag: Select tag**를 눌러 올려 둔 `v0.1.0`을 고릅니다. 없으면 **Create new tag**로 만듭니다. 대상 브랜치는 `main`입니다.
+3. 제목과 설명을 적습니다.
 4. 읽고 고친 뒤 **Publish release**를 누릅니다.
 
 설명은 코드를 모르는 사람이 읽습니다. “버그 수정”보다 “1월 1일에 읽은 책이 올해 권수에서 빠지던 것을 고쳤습니다”가
@@ -375,7 +369,7 @@ git push origin v0.1.0
 - 글, 설계, 화면 모형 차례로 구체화합니다. 뒤로 갈수록 고치기 비싸집니다.
 - AI에게 써 달라고 하기 전에 물어봐 달라고 합니다. 정하는 것은 내가 합니다.
 - `main`은 늘 돌아가게 두고, 고치는 일은 브랜치에서 합니다.
-- 머지하기 전에 바뀐 줄을 읽습니다.
+- 합치기 전에 바뀐 줄을 읽습니다.
 - 릴리스는 찍은 책입니다. 고치면 새 번호로 냅니다.
 
 ## 자료 이력 \{#changelog}

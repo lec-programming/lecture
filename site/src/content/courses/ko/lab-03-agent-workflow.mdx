@@ -1,6 +1,6 @@
 ---
 title: "실습 3. AI 에이전트 제대로 쓰기"
-description: "에이전트가 일하는 원리, 컨텍스트와 규칙 파일, 일 쪼개기, 결과 검증, 이슈에서 PR까지"
+description: "에이전트가 일하는 원리, 컨텍스트와 규칙 파일, 일 쪼개기, 결과 검증, 이슈에서 머지까지"
 date: 2026-12-31
 category: labs
 order: "8997"
@@ -20,7 +20,7 @@ import testFailTrace from '@aas-data/traces/lab-03-agent-workflow/testFail.json'
 import testLimitTrace from '@aas-data/traces/lab-03-agent-workflow/testLimit.json';
 
 > 에이전트가 왜 잊고 왜 그럴듯하게 틀리는지를 원리로 이해하고, 규칙 파일과 쪼개기와 테스트로 틀릴 일을 줄입니다.
-> 마지막에는 [[issue|이슈]] 하나를 [[pull-request|PR]]까지 가져갑니다.
+> 마지막에는 [[issue|이슈]] 하나를 [[merge|머지]]까지 가져갑니다.
 
 ## 들여다보기 \{#inside}
 
@@ -236,7 +236,7 @@ import testLimitTrace from '@aas-data/traces/lab-03-agent-workflow/testLimit.jso
 
 1. 내 프로젝트에 `AGENTS.md`를 다섯 줄로 쓰고, 새 채팅에서 “이 저장소에서 지켜야 할 규칙이 무엇인지 말해 줘”라고 물어보세요.
 2. 설계 문서의 첫 조각을 이슈로 적으세요. 경계인 예를 하나 넣습니다.
-3. 브랜치를 만들고 계획부터 세우게 한 뒤, 맡기고, 바뀐 줄을 읽고, PR로 합치세요.
+3. 브랜치를 만들고 계획부터 세우게 한 뒤, 맡기고, 바뀐 줄을 읽고, `main`에 합치세요.
 4. [`testLimit.c`](https://github.com/lec-programming/programming-code/blob/main/src/lab-03-agent-workflow/02_test/testLimit.c)에 확인할 줄을 하나 더하세요. 무엇을 빠뜨렸을까요?
 5. [`guessLimit.c`](https://github.com/lec-programming/programming-code/blob/main/src/lab-03-agent-workflow/01_limit/guessLimit.c)에서 1보다 작거나 100보다 큰 수는 횟수에 넣지 않게 하세요. 먼저 이슈를 적습니다.
 

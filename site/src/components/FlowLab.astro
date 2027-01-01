@@ -1,6 +1,6 @@
 ---
-// GitHub Flow를 한 걸음씩 눌러 보는 데모(실습 2). 위는 내 codespace, 아래는 GitHub이고 저장소마다
-// main과 작업 브랜치의 커밋이 동그라미로 쌓인다.
+// GitHub Flow를 한 걸음씩 눌러 보는 데모(실습 2). 왼쪽은 내 codespace, 오른쪽은 GitHub이고
+// 커밋이 동그라미로 쌓인다. 혼자 하는 프로젝트라 PR 없이 main에 바로 합친다.
 //
 //   <FlowLab slide />
 import '../styles/lockers.css';
@@ -13,10 +13,9 @@ const { slide = false } = Astro.props;
 const actions = [
   { id: 'branch', label: '브랜치 만들기' },
   { id: 'commit', label: '고치고 커밋' },
+  { id: 'merge', label: 'main에 머지' },
   { id: 'push', label: 'push' },
-  { id: 'pr', label: 'PR 열기' },
-  { id: 'merge', label: '머지' },
-  { id: 'pull', label: 'main으로 돌아와 pull' },
+  { id: 'tag', label: '태그 붙이기' },
   { id: 'release', label: 'Release 만들기' },
 ];
 const places = [
@@ -37,7 +36,7 @@ const places = [
       <section data-lb-place={id}>
         <h4>{name}<small>{note}</small></h4>
         <div class="lb-lane"><code>main</code><div data-lb-lane="main"></div></div>
-        <div class="lb-lane is-branch"><code data-lb-name></code><div data-lb-lane="branch"></div></div>
+        {id === 'local' && <div class="lb-lane is-branch"><code data-lb-name></code><div data-lb-lane="branch"></div></div>}
       </section>
     ))}
   </div>
@@ -55,10 +54,7 @@ const places = [
     id: string;
     from: number;
     tag?: string;
-  }
-  interface Place {
-    main: Commit[];
-    branch: Commit[] | null;
+    isReleased?: boolean;
   }
 
   const works = [
@@ -70,12 +66,12 @@ const places = [
   function setup(root: HTMLElement) {
     const get = (name: string) => root.querySelector<HTMLElement>(`[data-lk-${name}]`)!;
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-lb-do]')];
-    let local: Place;
-    let remote: Place;
+    /** 내 codespace의 main, 작업 브랜치, GitHub의 main */
+    let main: Commit[];
+    let branch: Commit[] | null;
+    let remote: Commit[];
     /** 지금까지 만든 브랜치의 수 */
     let round = 0;
-    let onBranch = false;
-    let pr: 'none' | 'open' | 'merged' = 'none';
     let made = 1;
     let lines: string[] = [];
 
@@ -85,110 +81,90 @@ const places = [
       get('say').textContent = text;
       get('mean').textContent = mean;
     };
-    const nextTag = () => `v0.${remote.main.filter((c) => c.tag).length + 1}.0`;
+    const nextTag = () => `v0.${main.filter((c) => c.tag).length + 1}.0`;
 
     /** 지금 할 수 있는 일인가 */
     const can: Record<string, () => boolean> = {
-      branch: () => !onBranch && remote.main.length === local.main.length,
-      commit: () => onBranch && pr !== 'merged',
-      push: () => onBranch && pr !== 'merged' && local.branch!.length > (remote.branch?.length ?? 0),
-      pr: () => pr === 'none' && !!remote.branch?.length,
-      merge: () => pr === 'open',
-      pull: () => pr === 'merged' && local.main.length < remote.main.length,
-      release: () => remote.main.length > 1 && !remote.main.at(-1)!.tag,
+      branch: () => !branch,
+      commit: () => !!branch,
+      merge: () => !!branch?.length,
+      push: () => !branch && main.length > remote.length,
+      tag: () => !branch && main.length > 1 && main.length === remote.length && !main.at(-1)!.tag,
+      release: () => !!remote.at(-1)!.tag && !remote.at(-1)!.isReleased,
     };
 
     const doing: Record<string, () => void> = {
       branch() {
         round += 1;
-        onBranch = true;
-        pr = 'none';
-        local.branch = [];
-        remote.branch = null;
+        branch = [];
         lines.push(`git switch -c ${name()}`);
         say('원고를 복사해 고쳐 볼 교정지를 만듭니다', '여기서 무엇을 해도 main은 그대로입니다');
       },
       commit() {
-        local.branch!.push({ id: String((made += 1)), from: round });
+        branch!.push({ id: String((made += 1)), from: round });
         const { messages } = work();
-        lines.push('git add .', `git commit -m "${messages[(local.branch!.length - 1) % messages.length]}"`);
+        lines.push('git add .', `git commit -m "${messages[(branch!.length - 1) % messages.length]}"`);
         say('교정지에 고친 것을 남깁니다', '커밋마다 되돌아올 수 있는 자리가 하나 생깁니다');
       },
-      push() {
-        remote.branch = [...local.branch!];
-        lines.push(`git push -u origin ${name()}`);
-        say(pr === 'open' ? '열어 둔 PR에 새 커밋이 저절로 붙습니다' : '교정지를 GitHub에 올립니다', pr === 'open' ? '다시 열 필요가 없습니다' : 'codespace가 사라져도 GitHub에는 남습니다');
-      },
-      pr() {
-        pr = 'open';
-        lines.push('gh pr create --fill');
-        say('“이렇게 고쳤으니 봐 주세요”라고 올립니다', '무엇이 바뀌었는지 한 화면에서 읽어 봅니다');
-      },
       merge() {
-        remote.main.push(...remote.branch!, { id: 'M', from: round });
-        remote.branch = null;
-        pr = 'merged';
-        lines.push('gh pr merge --merge --delete-branch');
-        say('교정한 것을 원고에 옮깁니다', '합쳤다는 커밋 M이 생깁니다. 내 codespace의 main은 아직 옛것입니다');
+        main.push(...branch!);
+        branch = null;
+        lines.push('git switch main', `git merge ${name()}`, `git branch -d ${name()}`);
+        say('읽어 보고 좋으면 원고에 옮깁니다', '다 쓴 교정지는 버립니다. GitHub의 main은 아직 옛것입니다');
       },
-      pull() {
-        local.main = remote.main.map((c) => ({ ...c }));
-        local.branch = null;
-        onBranch = false;
-        lines.push('git switch main', 'git pull');
-        say('새 원고를 내려받습니다', '다음 일은 다시 여기에서 브랜치를 만들어 시작합니다');
+      push() {
+        remote.push(...main.slice(remote.length).map((c) => ({ ...c })));
+        lines.push('git push');
+        say('새 원고를 GitHub에 올립니다', 'codespace가 사라져도 GitHub에는 남습니다');
+      },
+      tag() {
+        const tag = nextTag();
+        main.at(-1)!.tag = tag;
+        remote.at(-1)!.tag = tag;
+        lines.push(`git tag -a ${tag} -m "${tag}"`, `git push origin ${tag}`);
+        say(`마지막 커밋에 ${tag}이라는 이름표를 붙여 올립니다`, '원고를 더 고쳐도 이름표는 이 커밋에 그대로 있습니다');
       },
       release() {
-        const tag = nextTag();
-        remote.main.at(-1)!.tag = tag;
-        lines.push(`gh release create ${tag} --generate-notes`);
-        say(`지금 원고를 ${tag}으로 출판합니다`, '원고를 더 고쳐도 이 판은 그대로 내려받을 수 있습니다');
+        const last = remote.at(-1)!;
+        last.isReleased = true;
+        lines.push(`gh release create ${last.tag} --title "${last.tag}" --notes "…"`);
+        say(`${last.tag}에 설명을 더해 출판합니다`, '누구나 이 판을 그대로 내려받을 수 있습니다');
       },
     };
 
     function draw() {
-      for (const [id, place] of Object.entries({ local, remote })) {
-        const box = root.querySelector<HTMLElement>(`[data-lb-place=${id}]`)!;
-        const dots = (list: Commit[]) =>
-          /* 커밋이 많아지면 최근 것만 그린다. */
-          list.slice(-7).map((c) => {
-            const dot = document.createElement('i');
-            dot.textContent = c.id;
-            dot.className = c.from ? 'is-mine' : '';
-            if (c.tag) {
-              const tag = document.createElement('b');
-              tag.textContent = c.tag;
-              dot.append(tag);
-            }
-            return dot;
-          });
-        box.querySelector('[data-lb-lane=main]')!.replaceChildren(...dots(place.main));
-        const lane = box.querySelector<HTMLElement>('[data-lb-lane=branch]')!;
-        lane.replaceChildren(...dots(place.branch ?? []));
-        if (id === 'remote' && pr === 'open') {
-          const mark = document.createElement('span');
-          mark.className = 'lb-pr';
-          mark.textContent = 'PR 열림';
-          lane.append(mark);
-        }
-        const label = box.querySelector<HTMLElement>('[data-lb-name]')!;
-        label.textContent = place.branch ? name() : '';
-        label.parentElement!.classList.toggle('is-none', !place.branch);
-        if (id === 'local') {
-          box.querySelector('.lb-lane:first-of-type')!.classList.toggle('is-here', !onBranch);
-          label.parentElement!.classList.toggle('is-here', onBranch);
-        }
-      }
+      const dots = (list: Commit[]) =>
+        /* 커밋이 많아지면 최근 것만 그린다. */
+        list.slice(-7).map((c) => {
+          const dot = document.createElement('i');
+          dot.textContent = c.id;
+          dot.classList.toggle('is-mine', !!c.from);
+          dot.classList.toggle('is-released', !!c.isReleased);
+          if (c.tag) {
+            const tag = document.createElement('b');
+            tag.textContent = c.isReleased ? `${c.tag} Release` : c.tag;
+            dot.append(tag);
+          }
+          return dot;
+        });
+      const lane = (place: string, kind: string) => root.querySelector<HTMLElement>(`[data-lb-place=${place}] [data-lb-lane=${kind}]`)!;
+      lane('local', 'main').replaceChildren(...dots(main));
+      lane('local', 'branch').replaceChildren(...dots(branch ?? []));
+      lane('remote', 'main').replaceChildren(...dots(remote));
+      lane('local', 'main').parentElement!.classList.toggle('is-here', !branch);
+      const row = lane('local', 'branch').parentElement!;
+      row.classList.toggle('is-none', !branch);
+      row.classList.toggle('is-here', !!branch);
+      root.querySelector('[data-lb-name]')!.textContent = branch ? name() : '';
       for (const button of buttons) button.disabled = !can[button.dataset.lbDo!]();
       writeLog(get('log'), lines, 0);
     }
 
     function reset() {
-      local = { main: [{ id: '1', from: 0 }], branch: null };
-      remote = { main: [{ id: '1', from: 0 }], branch: null };
+      main = [{ id: '1', from: 0 }];
+      branch = null;
+      remote = [{ id: '1', from: 0 }];
       round = 0;
-      onBranch = false;
-      pr = 'none';
       made = 1;
       lines = [];
       say('main은 언제나 돌아가는 원고입니다', '고치기 전에 브랜치부터 만듭니다');

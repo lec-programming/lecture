@@ -1021,7 +1021,14 @@
   border-color: var(--aas-accent);
   color: var(--aas-accent);
 }
+.aas-locker .lb-lane i:has(b) {
+  margin-inline: 0.7em;
+}
+.aas-locker .lb-lane i.is-released {
+  margin-inline: 2.2em;
+}
 .aas-locker .lb-lane i b {
+  white-space: nowrap;
   position: absolute;
   bottom: calc(100% + 0.1em);
   padding: 0 0.35em;
@@ -1031,16 +1038,6 @@
   color: var(--aas-role-tool);
   font-size: 0.75em;
   line-height: 1.4;
-}
-.aas-locker .lb-pr {
-  position: relative;
-  padding: 0.05em 0.6em;
-  border: 1px solid var(--aas-role-eval);
-  border-radius: 0.3em;
-  background: var(--aas-bg);
-  color: var(--aas-role-eval);
-  font-size: 0.85em;
-  font-weight: 700;
 }
 .aas-locker.is-flow .lk-log {
   height: 6.6em;
@@ -1279,8 +1276,11 @@
 .aas-slide.is-real:has(.rf-screen.is-attend) {
   --rf-ratio: 1620 / 1080;
 }
-.aas-slide.is-real:has(.rf-screen:is(.is-pieces, .is-explain, .is-add, .is-submit, .is-round, .is-release)) {
+.aas-slide.is-real:has(.rf-screen:is(.is-pieces, .is-explain, .is-add, .is-submit)) {
   --rf-ratio: 1204 / 1007;
+}
+.aas-slide.is-real:has(.rf-screen:is(.is-round, .is-release)) {
+  --rf-ratio: 1271 / 952;
 }
 .aas-slide.is-real .aas-slide-inner {
   display: grid;

@@ -1510,9 +1510,9 @@ const newroom: Session = {
   },
 };
 
-/** 완성한 reading-log v1.0.0. Mac에서 켠 창을 찍었다. 날짜는 2027년 5월 17일로 맞췄다. 화면은 assets/agent/app에 있다. */
+/** 완성한 reading-log v1.0.1. Mac에서 켠 창을 찍었다. 날짜는 2027년 5월 17일로 맞췄다. 화면은 assets/agent/app에 있다. */
 const app: Session = {
-  title: '독서 기록 v1.0.0',
+  title: '독서 기록 v1.0.1',
   isUncounted: true,
   frames: [
     {
@@ -1572,7 +1572,7 @@ const app: Session = {
       file: 'shelf',
       half: 'code',
       mark: [392, 115, 183, 290],
-      step: { who: '나', say: '저장합니다.\n아직 읽는 중이라\n올해는 그대로 4권입니다.', path: ['saveLow'] },
+      step: { who: '나', say: '저장합니다.\n아직 읽는 중이라\n올해는 그대로 4권입니다.', path: ['save'] },
     },
     {
       file: 'again',
@@ -1592,8 +1592,7 @@ const app: Session = {
     back: [39, 78, 92, 33],
     add: [39, 882, 272, 59],
     title: [400, 192, 896, 59],
-    author: [400, 353, 395, 59],
-    saveLow: [400, 687, 97, 59],
+    author: [400, 335, 395, 59],
     close: [20, 23, 0, 0],
   },
 };

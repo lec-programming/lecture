@@ -15,8 +15,13 @@ import FlowArrow from '@components/FlowArrow.astro';
 import FlowCard from '@components/FlowCard.astro';
 import MinuteFilm from '@components/MinuteFilm.astro';
 import PickQuiz from '@components/PickQuiz.astro';
+import Pictures from '@components/Pictures.astro';
 import RealFilm from '@components/RealFilm.astro';
 import Screen from '@components/Screen.astro';
+import Shot from '@components/Shot.astro';
+import macAllow from '../../../assets/electron/mac-allow.png';
+import macDamaged from '../../../assets/electron/mac-damaged.png';
+import macWarn from '../../../assets/electron/mac-warn.png';
 
 > 만든 것을 남이 받아 쓸 수 있게 다듬고, 보고서와 1분 영상을 준비해 `v1.0.0`을 냅니다. 새 기능은 더하지 않습니다.
 
@@ -143,10 +148,40 @@ Mac에서는 [시스템 설정에서 허락](https://support.apple.com/ko-kr/102
   <FlowArrow label="시스템 설정" />
   <FlowCard tone="trace" title="개인정보 보호 및 보안" name="허락합니다" note="아래로 내려가면 앱의 이름이 있습니다" rows={[{ text: '누를 것', value: '그래도 열기' }]} />
   <FlowArrow label="다시 물으면" />
-  <FlowCard tone="eval" title="내 프로그램" name="켜집니다" note="다음부터는 두 번 누르면 켜집니다" rows={[{ text: '누를 것', value: '열기' }]} />
+  <FlowCard tone="eval" title="내 프로그램" name="켜집니다" note="다음부터는 두 번 누르면 켜집니다" rows={[{ text: '누를 것', value: '열기' }, { text: '넣을 것', value: '내 Mac의 암호' }]} />
 </Flow>
 
-Mac에서 “손상되었다”고 나오면 `package.json`을 봅니다. `mac` 칸에 `"identity": "-"`가 있어야 합니다.
+독서 기록을 실제로 막은 화면입니다. 켜 본 지 한 시간쯤 지나면 이 줄이 사라지므로, 없으면 앱을 다시 켜 봅니다.
+
+<Shot src={macAllow} alt="개인정보 보호 및 보안의 보안 칸. Mac을 보호하기 위해 Reading Log를 차단했다고 적혀 있고 옆에 그래도 열기 단추가 있다" marks={[
+  { at: [380, 86, 90, 30], name: '그래도 열기', text: '켜 본 뒤에만 나옵니다', badge: 'left' },
+]} />
+
+Mac의 경고는 두 가지입니다. 비슷해 보여도 여는 방법이 다르므로 창에 적힌 말을 먼저 읽습니다.
+
+<div style="max-width:34rem">
+
+<Pictures ratio="262 / 285" items={[
+  { src: macWarn, alt: 'Reading Log를 열지 않음. Apple은 악성 코드가 없음을 확인할 수 없다고 적힌 창. 단추는 휴지통으로 이동과 완료다', tone: 'trace', title: '확인 못 함', name: '그래도 열기', note: 'Apple이 검사하지 않은 앱' },
+  { src: macDamaged, alt: 'Reading Log은 손상되었기 때문에 열 수 없다고 적힌 창. 단추는 휴지통으로 이동과 취소다', tone: 'guard', title: '손상됨', name: '그래도 열기 없음', note: '서명이 깨진 앱' },
+]} />
+
+</div>
+
+샘플에는 만든 사람의 이름이 없는 임시 서명이 들어 있습니다. 그래서 왼쪽 창이 나오고, 설정에서 허락하면 켜집니다. 오른쪽은 묶은
+뒤에 서명이 깨졌다는 뜻이라 허락하는 단추가 없습니다. 받은 사람이 아니라 만든 사람이 고칩니다. `package.json`의 `mac` 칸에
+`"identity": "-"`가 있는지 보고 다시 묶습니다.
+
+터미널에서 여는 방법도 있습니다. Mac은 내려받은 파일에 “인터넷에서 받음”이라는 표시를 붙여 두고, 처음 켤 때 그 표시를 보고 막습니다.
+아래 명령으로 표시를 지우면 두 경고 모두 나오지 않습니다.
+
+- 실행
+
+```sh
+xattr -dr com.apple.quarantine "/Applications/Reading Log.app"
+```
+
+검사를 건너뛰는 명령이므로 내가 만든 앱에만 씁니다. 남에게 건네는 README에는 시스템 설정에서 여는 방법을 적습니다.
 
 모르고 만나면 바이러스인 줄 압니다. README에 받는 사람이 만나는 차례대로 적어 둡니다.
 

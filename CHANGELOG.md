@@ -3,6 +3,16 @@
 이 저장소(강의 자료)의 변경 기록. 형식은
 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따른다.
 
+## [0.9.1] - 2027-01-02
+
+### Added
+
+- 실습 4에 Mac의 두 가지 경고: 실제 경고 창을 견주고, 설정에서 여는 방법과 터미널에서 `xattr`로 여는 방법을 나누어 설명한다.
+
+### Changed
+
+- 실습 4의 README 예시에 설정에서 열리지 않을 때 쓰는 `xattr` 명령을 넣었다.
+
 ## [0.9.0] - 2027-01-02
 
 ### Added
@@ -151,6 +161,7 @@
 - GitHub Release를 발행하면 GitHub Pages에 배포하는 워크플로
 - 수업계획서, 주제 목록, 작성 규칙과 스타일 검사 스크립트
 
+[0.9.1]: https://github.com/lec-programming/lecture/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/lec-programming/lecture/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/lec-programming/lecture/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/lec-programming/lecture/compare/v0.6.0...v0.7.0
